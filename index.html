@@ -47,6 +47,31 @@ textarea{width:100%;min-height:180px;resize:vertical}button{cursor:pointer}butto
 <script>
 const defaultEvents=[];
 // ============================================================
+// 시작 사건 추가 구역
+// 게임 시작 시 이 목록에서 가중치에 따라 사건 하나만 선택해 자동 처리합니다.
+// 시작 사건은 일반 사건 풀에 들어가지 않으며, 플레이 중 다시 발생하지 않습니다.
+// spawnWeight는 상대 가중치입니다. 아래 예시는 떠돌이 95, 희귀 시작 특성 5입니다.
+// 시작 사건에도 effects / traitsAdd 등을 일반 자동 사건처럼 사용할 수 있습니다.
+// ============================================================
+const startEvents=[
+  {
+    id:"start_wanderer",
+    title:"새로운 시작",
+    category:"시작",
+    spawnWeight:95,
+    text:"당신은 특별한 혈통이나 배경 없이, 떠돌이 모험가로서 새로운 여정을 시작했다.",
+    effects:{traitsAdd:"떠돌이"}
+  },
+  {
+    id:"start_dragon_blood",
+    title:"새로운 시작",
+    category:"시작",
+    spawnWeight:5,
+    text:"당신은 용의 혈통으로 태어났다.",
+    effects:{traitsAdd:"용의 혈통",combat:3}
+  }
+];
+// ============================================================
 // 사용자 사건 추가 구역
 // 아래 userEvents 배열 안에 사건 객체를 복사해 추가하세요.
 // 사건 객체 사이에는 반드시 쉼표(,)를 넣으세요.
@@ -68,6 +93,7 @@ const userEvents=[
   // 가중치는 상대값이며 70/20/10이면 각각 70%,20%,10%입니다.
   // 자동 사건: choices를 생략하거나 []로 두고 사건 자체의 effects 작성.
   // 출현 빈도: spawnWeight (기본값 1). 상대 가중치이며, 10은 1보다 10배 자주 선택.
+  // 특성 조건 사건도 spawnWeight로 빈도를 조정할 수 있습니다. 조건을 만족하는 사건들끼리 가중치 추첨합니다.
   // spawnWeight가 0 이하인 사건은 출현하지 않습니다.
   // ------------------------------------------------------------
   {
@@ -81,6 +107,18 @@ const userEvents=[
       {text:"부적을 보여주며 아는 척한다",traitRequirement:"낡은 부적",result:"상인은 당신을 아는 사람으로 착각하고 물건을 건넵니다.",effects:{asset:2}},
       {text:"위협해서 돈을 빼앗는다",roll:{stat:"combat",difficulty:12,bonus:0},success:{result:"상인을 제압하고 돈을 빼앗았습니다.",effects:{asset:4,fame:-1}},failure:{result:"상인의 호위에게 역으로 당했습니다.",effects:{hp:-15,fame:-1}}},
       {text:"도박에 참여한다",randomOutcomes:[{weight:70,result:"돈을 잃었습니다.",effects:{asset:-3}},{weight:20,result:"조금 이겼습니다.",effects:{asset:3}},{weight:10,result:"대박이 났습니다!",effects:{asset:10,fame:1}}]}
+    ]
+  },
+  {
+    id:"sample_dragon_trait_event",
+    title:"혈통의 각성",
+    category:"희귀 사건",
+    spawnWeight:1,
+    traitRequirement:"용의 혈통",
+    text:"당신의 혈관 속 용의 피가 반응합니다. 잠들어 있던 힘이 잠시 깨어납니다.",
+    choices:[
+      {text:"힘을 받아들인다",result:"용의 힘을 받아들여 신체가 강화되었습니다.",effects:{combat:2,traitsAdd:"용혈 각성"}},
+      {text:"힘을 억누른다",result:"힘을 억누르며 안정을 되찾았습니다.",effects:{fame:1}}
     ]
   },
   {
@@ -107,9 +145,15 @@ function statRoll(stat,difficulty,bonus=0){const roll=randRange(1,10);const stat
 function startGame(name,seed){
  rng=makeRng(seed);
  state={name:name||"이름 없는 용병",seed,hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},traits:[],turn:0,seen:[],dead:false,log:[]};
- document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("dead").classList.add("hidden");document.getElementById("choices").classList.remove("hidden");document.getElementById("nameDisplay").textContent=state.name;document.getElementById("seedDisplay").textContent=seed;render();nextEvent();
+ document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("dead").classList.add("hidden");document.getElementById("choices").classList.remove("hidden");document.getElementById("nameDisplay").textContent=state.name;document.getElementById("seedDisplay").textContent=seed;render();startBackground();
 }
 function allEvents(){return [...defaultEvents,...userEvents]}
+function startBackground(){
+ const candidates=startEvents.filter(e=>Number(e.spawnWeight??1)>0);
+ const chosen=chooseWeightedEvents(candidates);
+ if(!chosen){nextEvent();return}
+ showEvent(chosen);
+}
 function eligibleEvents(){return allEvents().filter(e=>checkTraitRequirement(e.traitRequirement)&&Number(e.spawnWeight??1)>0)}
 function chooseWeightedEvents(events){const total=events.reduce((sum,e)=>sum+Number(e.spawnWeight??1),0);if(total<=0)return null;let pick=rng()*total;for(const e of events){pick-=Number(e.spawnWeight??1);if(pick<0)return e}return events[events.length-1]}
 function nextEvent(){
