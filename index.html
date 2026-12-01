@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>버도 로그라이크</title>
+<title>세계관 로그라이크</title>
 <style>
 :root{--bg:#11151c;--panel:#1b222d;--panel2:#242e3b;--text:#e9eef5;--muted:#a6b2c2;--accent:#7cb7ff;--line:#364353;--danger:#ff7272;--good:#7ee0a1}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
@@ -21,8 +21,8 @@ textarea{width:100%;min-height:180px;resize:vertical}button{cursor:pointer}butto
 </head>
 <body>
 <main>
-<h1>버도 로그라이크</h1>
-<p class="muted">줴줴이야</p>
+<h1>세계관 로그라이크</h1>
+<p class="muted">게임 설명을 여기에 입력하세요.</p>
 <section id="start" class="card">
 <h2>새 플레이</h2>
 <div class="row"><label>플레이어 이름<input id="playerName" placeholder="이름"></label><label>시드<input id="seedInput" placeholder="비워두면 자동 생성"></label></div>
@@ -67,14 +67,61 @@ const startEvents=[
     title:"새로운 시작",
     category:"시작",
     spawnWeight:5,
-    text:"당신은 용의 혈통으로 태어났다.",
-    effects:{traitsAdd:"용의 혈통",combat:3}
+    text:"당신은 용의 혈통으로 태어났다. 평범한 인간과는 다른 힘이 당신의 혈관 속에 흐르고 있다.",
+    effects:{traitsAdd:"용의 혈통"}
   }
 ];
 // ============================================================
 // 사용자 사건 추가 구역
 // 아래 userEvents 배열 안에 사건 객체를 복사해 추가하세요.
 // 사건 객체 사이에는 반드시 쉼표(,)를 넣으세요.
+//
+// [사건 공통 변수]
+// id: 고유 ID (필수, 다른 사건과 중복 금지)
+// title: 사건 제목
+// category: 분류/표시용 문구
+// text: 사건 설명. 여러 줄은 백틱(`...`) 또는 문자열 안의 \n 사용
+// spawnChance: 이번 사건 순환에서 출현할 확률, 0~100% (기본 100)
+//             성공한 사건들만 이번 순환에 포함되고, 포함된 사건은 무작위 셔플 후 순서대로 발생합니다.
+// traitRequirement: 사건 발생 조건 특성. 문자열 또는 배열(배열은 모두 보유해야 함)
+//
+// [선택지 사건]
+// choices: 선택지 배열. 선택지 객체에는 text, result, effects 사용
+// text: 선택지 문구
+// result: 선택 결과 설명
+// effects: 효과 객체
+//
+// [효과 변수 effects]
+// hp: HP 증감 (0~100으로 제한)
+// combat: 무력 증감 (0~20으로 제한)
+// asset: 자산 증감 (0~20으로 제한)
+// fame: 명성 증감 (0~20으로 제한)
+// traitsAdd: 특성 획득 (문자열 또는 배열)
+// traitsRemove: 특성 제거 (문자열 또는 배열)
+// 효과가 없는 변수는 생략 가능
+//
+// [특성 조건 선택지]
+// choice 안에 traitRequirement: "특성명" 또는 ["특성A","특성B"]
+// 조건을 충족하는 경우에만 선택지가 표시됩니다.
+//
+// [능력치 판정 선택지]
+// roll: {stat:"combat"|"asset"|"fame"|"hp", difficulty:난이도, bonus:고정 보너스,
+//        traitBonus:{"특성명":추가 보너스}}
+// 판정: 해당 능력치 + 1~10 랜덤 + bonus + 보유 특성 보너스 >= difficulty
+// 성공 결과는 success:{result:"...",effects:{...}}
+// 실패 결과는 failure:{result:"...",effects:{...}}
+// bonus와 traitBonus는 생략 가능
+//
+// [완전 랜덤 결과 선택지]
+// randomOutcomes:[{weight:가중치,result:"...",effects:{...}}, ...]
+// weight는 상대 가중치. 예: 70/20/10은 70%/20%/10%
+//
+// [자동 사건]
+// choices를 생략하거나 []로 작성하고, 사건 객체에 effects를 직접 작성
+//
+// [시작 사건]
+// startEvents에 작성. 게임 시작 시 가중치 추첨으로 1개만 자동 처리하며 게임 중 재등장하지 않음.
+// 시작 사건은 spawnWeight를 이용해 시작 배경의 상대 확률을 조정합니다. (일반 사건에는 spawnWeight 사용 안 함)
 // ============================================================
 const userEvents=[
   // ============================================================
@@ -92,15 +139,14 @@ const userEvents=[
   // 완전 랜덤: randomOutcomes:[{weight:가중치,result:"...",effects:{...}}, ...]
   // 가중치는 상대값이며 70/20/10이면 각각 70%,20%,10%입니다.
   // 자동 사건: choices를 생략하거나 []로 두고 사건 자체의 effects 작성.
-  // 출현 빈도: spawnWeight (기본값 1). 상대 가중치이며, 10은 1보다 10배 자주 선택.
-  // 특성 조건 사건도 spawnWeight로 빈도를 조정할 수 있습니다. 조건을 만족하는 사건들끼리 가중치 추첨합니다.
-  // spawnWeight가 0 이하인 사건은 출현하지 않습니다.
+  // 출현 빈도: spawnChance (0~100, 기본값 100). 이번 순환에 사건이 포함될 확률입니다.
+  // 100이면 항상 포함, 10이면 10% 확률로 포함, 0이면 출현하지 않습니다.
+  // 포함된 사건들은 무작위 셔플 후 순서대로 진행되며, 이번 순환에서 최대 한 번씩 발생합니다.
   // ------------------------------------------------------------
   {
     id:"sample_choices_and_checks",
     title:"길가의 수상한 상인",
     category:"조우",
-    spawnWeight:10,
     text:"길가에서 수상한 상인이 물건을 펼쳐놓고 당신을 부릅니다.",
     choices:[
       {text:"값싼 물건을 산다",result:"쓸만한 물건을 구했습니다.",effects:{asset:-2,traitsAdd:"낡은 부적"}},
@@ -113,7 +159,7 @@ const userEvents=[
     id:"sample_dragon_trait_event",
     title:"혈통의 각성",
     category:"희귀 사건",
-    spawnWeight:1,
+    spawnChance:10,
     traitRequirement:"용의 혈통",
     text:"당신의 혈관 속 용의 피가 반응합니다. 잠들어 있던 힘이 잠시 깨어납니다.",
     choices:[
@@ -125,7 +171,7 @@ const userEvents=[
     id:"sample_rare_automatic",
     title:"별이 떨어진 자리",
     category:"희귀 사건",
-    spawnWeight:1,
+    spawnChance:5,
     text:"밤하늘에서 떨어진 빛이 숲속에 작은 흔적을 남겼습니다. 가까이 다가가자 희미한 열기가 느껴집니다.",
     effects:{hp:5,traitsAdd:"별의 잔향"}
   }
@@ -144,7 +190,7 @@ function checkTraitRequirement(requirement){if(!requirement)return true;const re
 function statRoll(stat,difficulty,bonus=0){const roll=randRange(1,10);const statValue=stat==="hp"?state.hp:(state.stats[stat]||0);const total=statValue+roll+bonus;return {roll,statValue,bonus,total,difficulty,success:total>=difficulty}}
 function startGame(name,seed){
  rng=makeRng(seed);
- state={name:name||"이름 없는 용병",seed,hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},traits:[],turn:0,seen:[],dead:false,log:[]};
+ state={name:name||"이름 없는 용병",seed,hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},traits:[],turn:0,seen:[],eventQueue:[],dead:false,log:[]};
  document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("dead").classList.add("hidden");document.getElementById("choices").classList.remove("hidden");document.getElementById("nameDisplay").textContent=state.name;document.getElementById("seedDisplay").textContent=seed;render();startBackground();
 }
 function allEvents(){return [...defaultEvents,...userEvents]}
@@ -154,14 +200,36 @@ function startBackground(){
  if(!chosen){nextEvent();return}
  showEvent(chosen);
 }
-function eligibleEvents(){return allEvents().filter(e=>checkTraitRequirement(e.traitRequirement)&&Number(e.spawnWeight??1)>0)}
-function chooseWeightedEvents(events){const total=events.reduce((sum,e)=>sum+Number(e.spawnWeight??1),0);if(total<=0)return null;let pick=rng()*total;for(const e of events){pick-=Number(e.spawnWeight??1);if(pick<0)return e}return events[events.length-1]}
+function eligibleEvents(){return allEvents().filter(e=>checkTraitRequirement(e.traitRequirement))}
+function prepareCycle(){
+ const candidates=eligibleEvents();
+ // spawnChance를 사건별로 독립 판정해 이번 순환에 포함될 사건을 결정합니다.
+ const selected=candidates.filter(e=>{
+  const chanceValue=Math.max(0,Math.min(100,Number(e.spawnChance??100)));
+  return chanceValue>=100 || (chanceValue>0 && randInt(100)<chanceValue);
+ });
+ state.eventQueue=shuffle(selected);
+ state.seen=[];
+}
 function nextEvent(){
  if(state.dead)return;
- let available=eligibleEvents();
- if(!available.length){document.getElementById("eventCategory").textContent="사건 없음";document.getElementById("eventTitle").textContent="등록된 사건이 없습니다";document.getElementById("eventText").textContent="userEvents 배열에 사건 데이터를 추가하세요.";document.getElementById("choices").innerHTML="";return}
- state.turn++;let pool=available.filter(e=>!state.seen.includes(e.id));if(pool.length<1){state.seen=[];pool=available}
- let chosen=chooseWeightedEvents(pool);state.seen.push(chosen.id);showEvent(chosen)
+ if(!state.eventQueue || state.eventQueue.length===0)prepareCycle();
+ state.turn++;
+ if(state.eventQueue.length){
+  const chosen=state.eventQueue.shift();
+  state.seen.push(chosen.id);
+  showEvent(chosen);
+  return;
+ }
+ // 이번 순환에 포함된 사건이 없으면 조용한 순간을 표시하고 다음 순환을 준비합니다.
+ state.log.unshift(`[${state.turn}] 사건 없음\n이번 순환에는 아무 사건도 발생하지 않았습니다.`);
+ document.getElementById("log").textContent=state.log.join("\n\n");
+ document.getElementById("eventCategory").textContent="사건 없음";
+ document.getElementById("eventTitle").textContent="조용한 순간";
+ document.getElementById("eventText").textContent="이번에는 아무 일도 일어나지 않았습니다.";
+ document.getElementById("choices").innerHTML="";
+ render();
+ setTimeout(()=>{if(!state.dead){state.eventQueue=[];nextEvent()}},1000);
 }
 function applyEffects(effects={}){
  state.hp+=Number(effects.hp||0);
