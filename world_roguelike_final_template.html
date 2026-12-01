@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계관 로그라이크</title>
+<style>
+:root{--bg:#11151c;--panel:#1b222d;--panel2:#242e3b;--text:#e9eef5;--muted:#a6b2c2;--accent:#7cb7ff;--line:#364353;--danger:#ff7272;--good:#7ee0a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:1000px;margin:auto;padding:20px}h1,h2,h3{margin:.2em 0 .65em}h1{font-size:1.5rem}h2{font-size:1.15rem}p{margin:.45em 0}.muted{color:var(--muted);font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+input,textarea,select,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea{width:100%;min-height:180px;resize:vertical}button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:#315b88;border-color:#467ab0}button.danger{border-color:#854747;color:#ffb0b0}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{background:var(--panel2);border-radius:8px;padding:8px;text-align:center}.stat b{display:block;font-size:1.2rem}
+#eventTitle{font-size:1.35rem}#eventText{white-space:pre-wrap}.choices{display:grid;gap:8px;margin-top:14px}.choice{text-align:left;padding:12px}.choice small{display:block;color:var(--muted);margin-top:4px}
+#log{max-height:260px;overflow:auto;white-space:pre-wrap}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;color:var(--muted);font-size:.8rem}
+.hidden{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}.footer{font-size:.8rem;color:var(--muted);margin-top:20px}
+@media(max-width:600px){main{padding:12px}.statgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>세계관 로그라이크</h1>
+<p class="muted">떠돌이 용병으로 시작해 사건을 경험하고, 선택과 결과에 따라 성장하거나 소속을 얻습니다. 죽으면 플레이가 종료됩니다. 선택형 사건과 선택지 없이 자동 처리되는 사건을 지원합니다.</p>
+
+<section id="start" class="card">
+<h2>새 플레이</h2>
+<div class="row"><label>플레이어 이름<input id="playerName" placeholder="이름"></label><label>시드<input id="seedInput" placeholder="비워두면 자동 생성"></label></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="startBtn">시작</button><button id="randomSeedBtn">시드 생성</button></div>
+</section>
+
+<section id="game" class="hidden">
+<div class="card">
+<div class="row"><div><b id="nameDisplay"></b> <span class="pill" id="affDisplay">떠돌이 용병</span><p class="muted">시드: <span id="seedDisplay"></span> · 진행 사건: <span id="turnDisplay">0</span></p></div><div><button id="newRunBtn" class="danger">새 플레이</button></div></div>
+<div class="statgrid" id="stats"></div>
+<p id="inventory" class="muted"></p>
+</div>
+<div class="card">
+<div class="pill" id="eventCategory"></div>
+<h2 id="eventTitle">사건</h2>
+<div id="eventText"></div>
+<div id="choices" class="choices"></div>
+<div id="dead" class="hidden"><h2>플레이 종료</h2><p>사망으로 이번 플레이가 종료되었습니다.</p><button class="primary" id="restartBtn">새 시드로 다시 시작</button></div>
+</div>
+<div class="card"><h2>사건 기록</h2><div id="log"></div></div>
+</section>
+
+
+</main>
+<script>
+const defaultEvents=[];
+// ============================================================
+// 사용자 사건 추가 구역
+// 아래 userEvents 배열 안에 사건 객체를 복사해 추가하세요.
+// 사건 객체 사이에는 반드시 쉼표(,)를 넣으세요.
+// ============================================================
+const userEvents=[
+  // 여기에 직접 작성한 사건 객체를 추가하세요.
+{
+  id: "event_000",
+  title: "사건 제목",
+  category: "사건 종류",
+  affiliation: "",
+  text: "사건 설명",
+
+  choices: [
+    {
+      text: "일반 선택지",
+      result: "결과 설명",
+      effects: { hp: 0, combat: 0, asset: 0, fame: 0 }
+    },
+
+    {
+      text: "능력치 판정 선택지",
+      requirement: { combat: 3 },
+      success: {
+        result: "판정 성공 결과",
+        effects: { hp: 0, combat: 0, asset: 0, fame: 0 }
+      },
+      failure: {
+        result: "판정 실패 결과",
+        effects: { hp: 0, combat: 0, asset: 0, fame: 0 }
+      }
+    },
+
+    {
+      text: "아이템 보유자 전용 선택지",
+      itemRequirement: "특정 아이템",
+      result: "결과 설명",
+      effects: { hp: 0, combat: 0, asset: 0, fame: 0 }
+    },
+
+    {
+      text: "특정 소속 전용 선택지",
+      affiliationRequirement: "특정 소속",
+      result: "결과 설명",
+      effects: { hp: 0, combat: 0, asset: 0, fame: 0 }
+    }
+  ]
+},
+
+{
+  id: "event_001",
+  title: "일상",
+  category: "일반",
+  affiliation: "",
+  text: "하루를 쉬면서 넘겼다..",
+  effects: { hp: 1, combat: 0, asset: 0, fame: 0 }
+}
+
+];
+let state=null, rng=null;
+const statsKeys=["combat","asset","fame"];
+const statNames={combat:"무력",asset:"자산",fame:"명성"};
+function seedHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function makeRng(seed){let x=seedHash(String(seed))||123456789;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
+function randInt(n){return Math.floor(rng()*n)}
+function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=randInt(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+function startGame(name,seed){rng=makeRng(seed);state={name:name||"이름 없는 용병",seed,affiliation:"떠돌이",hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},items:[],turn:0,seen:[],dead:false,log:[]};document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("dead").classList.add("hidden");document.getElementById("choices").classList.remove("hidden");document.getElementById("nameDisplay").textContent=state.name;document.getElementById("seedDisplay").textContent=seed;render();nextEvent()}
+function allEvents(){return [...defaultEvents,...userEvents]}
+function eligibleEvents(){return allEvents().filter(e=>!e.affiliation||e.affiliation===state.affiliation||e.affiliation==="떠돌이"&&state.affiliation==="떠돌이")}
+function nextEvent(){if(state.dead)return;let available=eligibleEvents();if(!available.length){document.getElementById("eventCategory").textContent="사건 없음";document.getElementById("eventTitle").textContent="등록된 사건이 없습니다";document.getElementById("eventText").textContent="userEvents 배열에 사건 데이터를 추가한 뒤 플레이하세요.";document.getElementById("choices").innerHTML="";return}state.turn++;let pool=available.filter(e=>!state.seen.includes(e.id));if(pool.length<1){state.seen=[];pool=available}let chosen=pool[randInt(pool.length)];state.seen.push(chosen.id);showEvent(chosen)}
+function applyEffects(effects){
+    state.hp += Number(effects.hp || 0);
+    for(let k of statsKeys) state.stats[k] += Number(effects[k] || 0);
+    state.hp = Math.min(state.maxhp, state.hp);
+    if(effects.item) state.items.push(effects.item);
+    if(effects.affiliation) state.affiliation = effects.affiliation;
+}
+function effectSummary(effects){
+    const labels={hp:"HP",combat:"무력",asset:"자산",fame:"명성"};
+    return Object.entries(labels)
+        .filter(([k])=>Number(effects[k] || 0)!==0)
+        .map(([k,label])=>`${label} ${Number(effects[k])>0?"+":""}${effects[k]}`)
+        .join(" / ");
+}
+function finishEvent(){
+    if(state.hp<=0){
+        state.hp=0;
+        state.dead=true;
+        document.getElementById("choices").classList.add("hidden");
+        document.getElementById("dead").classList.remove("hidden");
+        render();
+        return;
+    }
+    render();
+    nextEvent();
+}
+function showEvent(e){
+    document.getElementById("eventCategory").textContent=e.category||"사건";
+    document.getElementById("eventTitle").textContent=e.title;
+    document.getElementById("eventText").textContent=e.text;
+
+    let c=document.getElementById("choices");
+    c.innerHTML="";
+
+    // choices가 없거나 빈 배열이면 자동 처리 사건
+    if(!Array.isArray(e.choices)||e.choices.length===0){
+        const effects=e.effects||{};
+        applyEffects(effects);
+
+        const changes=effectSummary(effects);
+        const extra=[];
+        if(effects.item) extra.push(`아이템: ${effects.item}`);
+        if(effects.affiliation) extra.push(`소속: ${effects.affiliation}`);
+        const detail=[changes,...extra].filter(Boolean).join(" / ");
+
+        state.log.unshift(`[${state.turn}] ${e.title}\n${e.text}${detail?`\n${detail}`:""}`);
+        document.getElementById("log").textContent=state.log.join("\n\n");
+        render();
+
+        if(state.hp<=0){
+            finishEvent();
+            return;
+        }
+
+        setTimeout(()=>{if(!state.dead)nextEvent();},1500);
+        return;
+    }
+
+    // 선택형 사건
+    e.choices.forEach(choice=>{
+        // 아이템 조건 확인
+        if(choice.itemRequirement){
+            const requiredItems = Array.isArray(choice.itemRequirement)
+                ? choice.itemRequirement
+                : [choice.itemRequirement];
+
+            if(!requiredItems.every(item=>state.items.includes(item))){
+                return;
+            }
+        }
+
+        // 소속 조건 확인
+        if(choice.affiliationRequirement){
+            const requiredAffiliations = Array.isArray(choice.affiliationRequirement)
+                ? choice.affiliationRequirement
+                : [choice.affiliationRequirement];
+
+            if(!requiredAffiliations.includes(state.affiliation)){
+                return;
+            }
+        }
+
+        let b=document.createElement("button");
+        b.className="choice";
+
+        let subText="선택";
+
+        // 능력치 판정 조건 표시
+        if(choice.requirement){
+            const reqTexts=[];
+
+            for(const [key,value] of Object.entries(choice.requirement)){
+                const statName=key==="combat"?"무력"
+                    :key==="asset"?"자산"
+                    :key==="fame"?"명성"
+                    :key==="hp"?"HP"
+                    :key;
+
+                reqTexts.push(`${statName} ${value} 이상`);
+            }
+
+            subText=`판정 조건: ${reqTexts.join(", ")}`;
+        }
+        else if(choice.result){
+            subText=choice.result;
+        }
+
+        // 아이템 조건 표시
+        if(choice.itemRequirement){
+            const requiredItems=Array.isArray(choice.itemRequirement)
+                ? choice.itemRequirement
+                : [choice.itemRequirement];
+
+            subText += ` / 필요 아이템: ${requiredItems.join(", ")}`;
+        }
+
+        // 소속 조건 표시
+        if(choice.affiliationRequirement){
+            const requiredAffiliations=Array.isArray(choice.affiliationRequirement)
+                ? choice.affiliationRequirement
+                : [choice.affiliationRequirement];
+
+            subText += ` / 소속: ${requiredAffiliations.join(", ")}`;
+        }
+
+        b.innerHTML=`${escapeHtml(choice.text)}<small>${escapeHtml(subText)}</small>`;
+        b.onclick=()=>resolve(choice,e);
+        c.appendChild(b);
+    });
+
+    render();
+}
+function resolve(ch,e){
+    if(state.dead)return;
+
+    let outcome;
+    let success=true;
+
+    // 능력치 판정
+    if(ch.requirement){
+        success=Object.entries(ch.requirement).every(([key,value])=>{
+            let currentValue;
+
+            if(key==="hp"){
+                currentValue=state.hp;
+            }
+            else{
+                currentValue=state.stats[key];
+            }
+
+            return currentValue>=value;
+        });
+
+        outcome=success?ch.success:ch.failure;
+    }
+    else{
+        outcome=ch;
+    }
+
+    // 판정 결과가 없을 경우 기본 처리
+    if(!outcome){
+        outcome={
+            result:success?"판정에 성공했다.":"판정에 실패했다.",
+            effects:{}
+        };
+    }
+
+    const effects=outcome.effects||{};
+
+    // 효과 적용
+    applyEffects(effects);
+
+    // 로그
+    let logText=`[${state.turn}] ${e.title} — ${ch.text}`;
+
+    if(ch.requirement){
+        logText+=success?"\n[판정 성공]":"\n[판정 실패]";
+    }
+
+    if(outcome.result){
+        logText+="\n"+outcome.result;
+    }
+
+    const changes=effectSummary(effects);
+
+    if(changes){
+        logText+="\n"+changes;
+    }
+
+    if(effects.item){
+        logText+="\n아이템 획득: "+effects.item;
+    }
+
+    if(effects.affiliation){
+        logText+="\n소속 변경: "+effects.affiliation;
+    }
+
+    state.log.unshift(logText);
+
+    document.getElementById("log").textContent=state.log.join("\n\n");
+
+    finishEvent();
+}
+function render(){if(!state)return;document.getElementById("affDisplay").textContent=state.affiliation;document.getElementById("turnDisplay").textContent=state.turn;let s=document.getElementById("stats");s.innerHTML=`<div class="stat"><span>HP</span><b>${state.hp}/${state.maxhp}</b></div>`+statsKeys.map(k=>`<div class="stat"><span>${statNames[k]}</span><b>${state.stats[k]}</b></div>`).join("");document.getElementById("inventory").textContent="소지품: "+(state.items.length?state.items.join(", "):"없음")}
+function escapeHtml(str){return String(str).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+document.getElementById("startBtn").onclick=()=>{let seed=document.getElementById("seedInput").value.trim()||Math.random().toString(36).slice(2,10);startGame(document.getElementById("playerName").value,seed)};
+document.getElementById("randomSeedBtn").onclick=()=>document.getElementById("seedInput").value=Math.random().toString(36).slice(2,10);
+document.getElementById("newRunBtn").onclick=()=>{state=null;document.getElementById("game").classList.add("hidden");document.getElementById("start").classList.remove("hidden")};
+document.getElementById("restartBtn").onclick=()=>{document.getElementById("start").classList.remove("hidden");document.getElementById("game").classList.add("hidden");document.getElementById("seedInput").value="";};
+</script>
+</body>
+</html>
