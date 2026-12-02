@@ -198,7 +198,57 @@ const userEvents=[
        }
      }
    ]
- }
+ },
+ {
+   id: "event_003",
+   title: "사건 제목",
+   category: "사건 분류",
+   spawnChance: 100,
+   text: "사건 설명",
+   choices: [
+     {
+       text: "선택지",
+       result: "선택 결과 설명",
+       effects: {
+         hp: 0,
+         combat: 0,
+         asset: 0,
+         fame: 0
+       }
+     }
+   ]
+ },
+ {
+   id: "event_004",
+   title: "사건 제목",
+   category: "사건 분류",
+   spawnChance: 100,
+   text: "사건 설명",
+   choices: [
+     {
+       text: "선택지",
+       result: "선택 결과 설명",
+       effects: {
+         hp: 0,
+         combat: 0,
+         asset: 0,
+         fame: 0
+       }
+     }
+   ]
+ },
+ {
+    id: "auto_event_001",
+    title: "갑작스러운 사고",
+    category: "사고",
+    spawnChance: 50,
+    text: "이동 중 갑작스러운 사고를 당했습니다.",
+    effects: {
+      hp: -10,
+      traitsAdd: "부상"
+    }
+  }
+
 ];
 let state=null, rng=null;
 const statsKeys=["combat","asset","fame"];
@@ -211,6 +261,52 @@ function randRange(min,max){return min+randInt(max-min+1)}
 function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=randInt(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
 function hasTrait(trait){return state.traits.includes(trait)}
 function checkTraitRequirement(requirement){if(!requirement)return true;const required=Array.isArray(requirement)?requirement:[requirement];return required.every(trait=>hasTrait(trait))}
+function checkTraitExclusion(exclusion){
+  if(!exclusion) return true;
+
+  const excluded=Array.isArray(exclusion)
+    ? exclusion
+    : [exclusion];
+
+  return !excluded.some(trait=>hasTrait(trait));
+}
+function checkStatRequirement(requirement){
+  if(!requirement) return true;
+
+  for(const [stat, condition] of Object.entries(requirement)){
+    const value=state[stat];
+
+    if(value===undefined) return false;
+
+    if(typeof condition==="number"){
+      if(value < condition) return false;
+    }else{
+      if(condition.min!==undefined && value < condition.min) return false;
+      if(condition.max!==undefined && value > condition.max) return false;
+    }
+  }
+
+  return true;
+}
+
+function checkStatExclusion(exclusion){
+  if(!exclusion) return true;
+
+  for(const [stat, condition] of Object.entries(exclusion)){
+    const value=state[stat];
+
+    if(value===undefined) continue;
+
+    if(typeof condition==="number"){
+      if(value >= condition) return false;
+    }else{
+      if(condition.min!==undefined && value >= condition.min) return false;
+      if(condition.max!==undefined && value <= condition.max) return false;
+    }
+  }
+
+  return true;
+}
 function statRoll(stat,difficulty,bonus=0){const roll=randRange(1,10);const statValue=stat==="hp"?state.hp:(state.stats[stat]||0);const total=statValue+roll+bonus;return {roll,statValue,bonus,total,difficulty,success:total>=difficulty}}
 function startGame(name,seed){
  rng=makeRng(seed);
@@ -224,7 +320,14 @@ function startBackground(){
  if(!chosen){nextEvent();return}
  showEvent(chosen);
 }
-function eligibleEvents(){return allEvents().filter(e=>checkTraitRequirement(e.traitRequirement))}
+function eligibleEvents(){
+  return allEvents().filter(e=>
+    checkTraitRequirement(e.traitRequirement) &&
+    checkTraitExclusion(e.traitExclusion) &&
+    checkStatRequirement(e.statRequirement) &&
+    checkStatExclusion(e.statExclusion)
+  );
+}
 function prepareCycle(){
  const candidates=eligibleEvents();
  // spawnChance를 사건별로 독립 판정해 이번 순환에 포함될 사건을 결정합니다.
