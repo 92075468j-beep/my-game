@@ -148,6 +148,7 @@ const userEvents=[
    title: "부서진 용병단",
    category: "조우",
    spawnChance: 100,
+   statRequirement: {asset: 3}
    text: `지쳐 보이는 용병 무리를 만났다.
    검은 날이 다했고, 방패는 부러졌다.
    
@@ -182,39 +183,82 @@ const userEvents=[
  
  {
    id: "event_002",
-   title: "사건 제목",
-   category: "사건 분류",
-   spawnChance: 100,
-   text: "사건 설명",
+   title: "수상한 도망자",
+   category: "조우",
+   spawnChance: 50,
+   text: `숨을 몰아쉬는 행인과 마주쳤다. 두건과 로브로 얼굴과 몸을 가렸으며 남성인지 여성인지도 알 수가 없다.
+   
+   "곤란한 상황에 처해서 말입니다만, 잠시 도와주시겠습니까?"
+   
+   "쫓아오는 이들로부터 잠깐만 숨겨주세요. 바로 사례해드리겠습니다."
+   
+   멀리서 무기를 들고 뒤따라오는 사람들이 보인다.`,
    choices: [
      {
-       text: "선택지",
-       result: "선택 결과 설명",
-       effects: {
-         hp: 0,
-         combat: 0,
-         asset: 0,
-         fame: 0
-       }
+       text: "행인을 숨겨준다.",
+       randomOutcomes: [
+    {
+      weight: 60,
+      result: "추적자들은 눈치채지 못하고 당신을 지나첬다. 행인은 곧바로 두둑한 주머니를 건냈다.",
+      effects: { asset: 4}
+    },
+    {
+      weight: 40,
+      result: "추적자들에게 들켰다. 당신도 의심받았다.",
+      effects: { fame: -2 }
+    }
+  ]
+       },
+       {
+       text: "거절한다",
+       result: `"아쉽게 됐습니다."
+       
+       행인은 추적자들에게 잡혀가며 나에게서 시선을 떼지 않았다. 별다른 일은 없었다.`,
+     }
      }
    ]
  },
  {
    id: "event_003",
-   title: "사건 제목",
-   category: "사건 분류",
-   spawnChance: 100,
-   text: "사건 설명",
+   title: "정기적 생태 조사",
+   category: "의뢰",
+   spawnChance: 90,
+   statRequirement: {combat: { max: 5 }}
+   text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다.",
    choices: [
      {
-       text: "선택지",
-       result: "선택 결과 설명",
-       effects: {
-         hp: 0,
-         combat: 0,
-         asset: 0,
-         fame: 0
+       text: "의뢰를 받는다",
+       randomOutcomes: [
+    {
+      weight: 70,
+      result: "의뢰는 어렵지 않았고 당신은 적당한 보상을 받았다.",
+      effects: { asset: 2, fame: 2}
+    },
+    {
+      {
+  text: "탐사 도중 위협적인 몬스터와 마주쳤다",
+  roll: {
+    stat: "combat",
+    difficulty: 1,
+    bonus: 0
+  },
+  success: {
+    result: "몬스터를 토벌했다. 생태 조사에 더해 위험한 몬스터를 토벌한 보수까지 받았다.",
+    effects: { asset: 3, fame: 3 }
+  },
+  failure: {
+    result: "몬스터가 너무 강해서 후퇴했다.",
+    effects: { hp: -10, fame: -1 }
+  }
+}
+
+    }
+  ]
        }
+     },
+     {
+       text: "무시한다",
+       result: "당신은 이 의뢰에 별로 관심이 없었다.",
      }
    ]
  },
