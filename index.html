@@ -68,7 +68,7 @@ const bosses = {
   dummy_boss: {
     id:"dummy_boss",
     name:"임시 보스",
-    maxHp:100,
+    maxHp:50,
     intro:"테스트용 보스가 앞을 가로막았다. 보스 데이터를 교체해 실제 보스를 설정할 수 있다.",
     attackDamage:12,
     weakAttackDamage:30,
@@ -79,11 +79,22 @@ const bosses = {
     defendReduction:10,
     defendFailReduction:4,
     phases:[
-      {hpThreshold:100,patterns:["claw","roar","fire_breath"]},
-      {hpThreshold:50,patterns:["charge","fire_breath","opening"]},
-      {hpThreshold:20,patterns:["charge","fire_breath"]}
+      {hpThreshold:100,patterns: [
+        {id:"claw", weight:50},
+        {id:"roar", weight:30},
+        {id:"fire_breath", weight:20}
+      ]},
+      {hpThreshold:50,patterns:[
+        {id:"charge", weight:50},
+        {id:"opening", weight:30},
+        {id:"fire_breath", weight:20}
+      ]},
+      {hpThreshold:20,patterns:[
+        {id:"charge", weight:50},
+        {id:"fire_breath", weight:20}
+      ]},
     ],
-    rewards:{asset:2,fame:1}
+    rewards:{asset:10,fame:10}
   }
 };
 
