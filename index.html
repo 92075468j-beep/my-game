@@ -1103,7 +1103,7 @@ function finishEvent(countGeneral=true){
 }
 function showEvent(e,countGeneral=true){
  document.getElementById("bossStatus").classList.add("hidden");
- document.getElementById("eventCategory").textContent=e.category||"사건";document.getElementById("eventTitle").textContent=e.title||"이름 없는 사건";document.document.getElementById("eventText").textContent = (e.text || "").replaceAll("{PLAYER_NAME}", state.name);
+ document.getElementById("eventCategory").textContent=e.category||"사건";document.getElementById("eventTitle").textContent=e.title||"이름 없는 사건";document.getElementById("eventText").textContent = (e.text || "").replaceAll("{PLAYER_NAME}", state.name);
  const c=document.getElementById("choices");c.innerHTML="";
  if(!Array.isArray(e.choices)||e.choices.length===0){
   const effects=e.effects||{};applyEffects(effects);const detail=effectSummary(effects);
