@@ -143,38 +143,58 @@ const userEvents=[
   // 100이면 항상 포함, 10이면 10% 확률로 포함, 0이면 출현하지 않습니다.
   // 포함된 사건들은 무작위 셔플 후 순서대로 진행되며, 이번 순환에서 최대 한 번씩 발생합니다.
   // ------------------------------------------------------------
-  {
-    id:"sample_choices_and_checks",
-    title:"길가의 수상한 상인",
-    category:"조우",
-    text:"길가에서 수상한 상인이 물건을 펼쳐놓고 당신을 부릅니다.",
-    choices:[
-      {text:"값싼 물건을 산다",result:"쓸만한 물건을 구했습니다.",effects:{asset:-2,traitsAdd:"낡은 부적"}},
-      {text:"부적을 보여주며 아는 척한다",traitRequirement:"낡은 부적",result:"상인은 당신을 아는 사람으로 착각하고 물건을 건넵니다.",effects:{asset:2}},
-      {text:"위협해서 돈을 빼앗는다",roll:{stat:"combat",difficulty:12,bonus:0},success:{result:"상인을 제압하고 돈을 빼앗았습니다.",effects:{asset:4,fame:-1}},failure:{result:"상인의 호위에게 역으로 당했습니다.",effects:{hp:-15,fame:-1}}},
-      {text:"도박에 참여한다",randomOutcomes:[{weight:70,result:"돈을 잃었습니다.",effects:{asset:-3}},{weight:20,result:"조금 이겼습니다.",effects:{asset:3}},{weight:10,result:"대박이 났습니다!",effects:{asset:10,fame:1}}]}
-    ]
-  },
-  {
-    id:"sample_dragon_trait_event",
-    title:"혈통의 각성",
-    category:"희귀 사건",
-    spawnChance:10,
-    traitRequirement:"용의 혈통",
-    text:"당신의 혈관 속 용의 피가 반응합니다. 잠들어 있던 힘이 잠시 깨어납니다.",
-    choices:[
-      {text:"힘을 받아들인다",result:"용의 힘을 받아들여 신체가 강화되었습니다.",effects:{combat:2,traitsAdd:"용혈 각성"}},
-      {text:"힘을 억누른다",result:"힘을 억누르며 안정을 되찾았습니다.",effects:{fame:1}}
-    ]
-  },
-  {
-    id:"sample_rare_automatic",
-    title:"별이 떨어진 자리",
-    category:"희귀 사건",
-    spawnChance:5,
-    text:"밤하늘에서 떨어진 빛이 숲속에 작은 흔적을 남겼습니다. 가까이 다가가자 희미한 열기가 느껴집니다.",
-    effects:{hp:5,traitsAdd:"별의 잔향"}
-  }
+ {
+   id: "event_001",
+   title: "부서진 용병단",
+   category: "조우",
+   spawnChance: 100,
+   text: `지쳐 보이는 용병 무리를 만났다.
+   검은 날이 다했고, 방패는 부러졌다.
+   
+   그들 중 하나가 말했다.
+   "보급이 다 떨어졌습니다. 이대로면 귀환하지 못할 겁니다."
+   
+   다른 하나가 말했다.
+   "제발, 저희를 도와주세요. 복귀하면 모험가 협회에 당신의 이름을 알리겠습니다!"`,
+   choices: [
+     {
+       text: "물자를 건내준다.",
+       randomOutcomes: [
+    {
+      weight: 90,
+      result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 간혹 당신의 이름을 알아보는 사람이 생겼다.",
+      effects: { asset: -2 , fame: 3 }
+    },
+    {
+      weight: 10,
+      result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 별다른 일은 없었다.",
+      effects: { asset: -2 }
+    }
+  ]
+       }
+     }
+   ]
+ },
+ 
+ {
+   id: "event_002",
+   title: "사건 제목",
+   category: "사건 분류",
+   spawnChance: 100,
+   text: "사건 설명",
+   choices: [
+     {
+       text: "선택지",
+       result: "선택 결과 설명",
+       effects: {
+         hp: 0,
+         combat: 0,
+         asset: 0,
+         fame: 0
+       }
+     }
+   ]
+ }
 ];
 let state=null, rng=null;
 const statsKeys=["combat","asset","fame"];
