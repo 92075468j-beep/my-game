@@ -68,7 +68,7 @@ const bosses = {
   dummy_boss: {
     id:"dummy_boss",
     name:"임시 보스",
-    maxHp:100,
+    maxHp:50,
     intro:"테스트용 보스가 앞을 가로막았다. 보스 데이터를 교체해 실제 보스를 설정할 수 있다.",
     attackDamage:12,
     weakAttackDamage:30,
@@ -735,10 +735,25 @@ function bossAction(kind,index){
  const f=state.boss,b=bosses[f.id],p=f.pattern||bossPatterns.claw;
  const incomingDamage=Number.isFinite(Number(p.damage))?Math.max(0,Number(p.damage)):0;
  let bossDamage=0,playerDamage=0,msg="",cancel=false;
- if(kind==="attack"){const r=statRoll("combat",b.attackDifficulty??10);bossDamage=r.success?(Number(b.attackDamage??12)+Number(state.stats.combat||0)):0;msg=`공격 판정 ${r.total}/${r.difficulty} ${r.success?"성공":"실패"}`;if(!p.opening)playerDamage=incomingDamage;}
+ if(kind==="attack"){
+  const r=statRoll("combat",b.attackDifficulty??10);
+  const baseDamage=Number(b.attackDamage??12)+Number(state.stats.combat||0);
+  const critical=r.success&&r.roll===10;
+  bossDamage=r.success?(critical?Math.round(baseDamage*1.5):baseDamage):0;
+  msg=`공격 판정 ${r.total}/${r.difficulty} ${r.success?"성공":"실패"}`;
+  if(critical)msg+="\n치명타!";
+  if(!p.opening)playerDamage=incomingDamage;
+ }
  else if(kind==="defend"){const r=statRoll("combat",b.defendDifficulty??8);playerDamage=p.opening?0:Math.max(0,incomingDamage-(r.success?(b.defendReduction??10):(b.defendFailReduction??4)));msg=`방어 판정 ${r.total}/${r.difficulty} ${r.success?"성공":"실패"}`;}
  else if(kind==="dodge"){const r=statRoll("combat",b.dodgeDifficulty??12);playerDamage=p.opening||r.success?0:incomingDamage;msg=`회피 판정 ${r.total}/${r.difficulty} ${r.success?"성공":"실패"}`;}
- else if(kind==="weak"){if(!f.weak)return;const r=statRoll("combat",b.weakAttackDifficulty??13);bossDamage=r.success?(Number(b.weakAttackDamage??30)+Number(state.stats.combat||0)*2):0;playerDamage=p.opening?0:incomingDamage;msg=`약점 공격 ${r.total}/${r.difficulty} ${r.success?"성공":"실패"}`;f.weak=false;}
+ else if(kind==="weak"){
+  if(!f.weak)return;
+  // 약점 공격은 판정 없이 확정 피해를 줍니다.
+  bossDamage=Number(b.weakAttackDamage??30)+Number(state.stats.combat||0)*2;
+  playerDamage=p.opening?0:incomingDamage;
+  msg="약점 공격 성공";
+  f.weak=false;
+ }
  else if(kind==="special"){
   const o=p.special&&p.special[index];if(!o)return;const r=statRoll("combat",Number(o.difficulty??10));msg=`${o.text||"특수 대응"}: ${r.total}/${r.difficulty} ${r.success?"성공":"실패"} · ${r.success?(o.success||"대응 성공"):(o.fail||"대응 실패")}`;
   playerDamage=p.opening?0:Number(r.success?(o.successDamage??0):(o.failDamage??incomingDamage));
