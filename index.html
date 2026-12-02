@@ -162,7 +162,7 @@ const userEvents=[
        text: "물자를 건네준다.",
        randomOutcomes: [
     {
-      weight: 90,
+      weight: 80,
       result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 간혹 당신의 이름을 알아보는 사람이 생겼다.",
       effects: { asset: -2 , fame: 3 }
     },
@@ -222,7 +222,7 @@ const userEvents=[
   id: "event_003",
   title: "정기적 생태 조사",
   category: "의뢰",
-  spawnChance: 90,
+  spawnChance: 80,
   statRequirement: { combat: { max: 5 } },
   text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다. 최근 그 숲에 강한 몬스터가 출몰했다는 뜬소문이 있다.",
   choices: [
@@ -235,7 +235,7 @@ const userEvents=[
       text: "의뢰를 받고 깊이 탐사한다.",
       roll: {
         stat: "combat",
-        difficulty: 10
+        difficulty: 5
       },
       success: {
         result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
@@ -276,12 +276,20 @@ const userEvents=[
     id: "auto_event_001",
     title: "갑작스러운 사고",
     category: "사고",
-    spawnChance: 50,
+    spawnChance: 20,
     text: "이동 중 갑작스러운 사고를 당했습니다.",
     effects: {
       hp: -10,
       traitsAdd: "부상"
     }
+  },
+  {
+    id: "auto_event_002",
+    title: "단련",
+    category: "일상",
+    spawnChance: 40,
+    text: "별다른 일이 없어 신체를 단련하며 하루를 보냈다.",
+    effects: {combat: 1}
   }
 
 ];
