@@ -274,7 +274,7 @@ function checkStatRequirement(requirement){
   if(!requirement) return true;
 
   for(const [stat, condition] of Object.entries(requirement)){
-    const value=state[stat];
+    const value=stat==="hp" ? state.hp : state.stats[stat];
 
     if(value===undefined) return false;
 
@@ -293,7 +293,7 @@ function checkStatExclusion(exclusion){
   if(!exclusion) return true;
 
   for(const [stat, condition] of Object.entries(exclusion)){
-    const value=state[stat];
+    const value=stat==="hp" ? state.hp : state.stats[stat];
 
     if(value===undefined) continue;
 
