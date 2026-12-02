@@ -301,7 +301,7 @@ const userEvents=[
       },
       failure: {
         result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
-        effects: { hp: -10, fame: -1, combat: 1 }
+        effects: { hp: -15, fame: -1, combat: 1 }
       }
     },
     {
@@ -311,21 +311,37 @@ const userEvents=[
   ]
 },
  {
-   id: "event_000",
-   title: "사건 제목",
-   category: "사건 분류",
-   spawnChance: 100,
-   text: "사건 설명",
+   id: "event_006",
+   title: "취객",
+   category: "조우",
+   spawnChance: 20,
+   traitExclusion: "원탁의 기사와 만남",
+   text: `모험 중 방문한 여관에서, 잔뜩 취한 취객을 만났다. 헝클어진 금발의 그녀가 자신의 활을 당신에게 보여준다.
+   
+   "내가, 응? 취한 상태에서도 활솜씨론 져본적이 없거든. 술 한 병 사주면 보여줄 수도 있는데... 헤헤."`,
    choices: [
      {
-       text: "선택지",
-       result: "선택 결과 설명",
-       effects: {
-         hp: 0,
-         combat: 0,
-         asset: 0,
-         fame: 0
-       }
+       text: "술을 한 병 사준다.",
+       result: `"에헤헤, 역시 궁금했지?"
+       
+       그녀는 정말로 취한 상태에서 연달아 세 발을 과녁 중앙에 꽂았다. 화살 위에 화살이 꽂혔다.
+       
+       하지만 당신은 밤을 새도록 그녀의 술주정을 받아줘야 했다.`,
+       effects: {asset: -1, fame: 3, traitsAdd:"원탁의 기사와 만남"}
+     },
+     choices: [
+     {
+       text: "적당히 호응해주고 흘려보낸다.",
+       result: `"아니이, 내가 그래서 그때...!" 
+       그녀는 당신이 대충 맞장구를 쳐주자 쉬지 않고 이야기를 하다가 테이블에서 그대로 잠들었다.`,
+       effects: {traitsAdd:"원탁의 기사와 만남"}
+     },
+     choices: [
+     {
+       text: "관심이 없다고 한다.",
+       result: `"에, 정말?"
+       
+       그녀는 실망한듯 보인다. 하지만 저런 취객은 피하는 게 상책이다.`,
      }
    ]
  },
