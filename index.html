@@ -102,7 +102,7 @@ const bosses = {
     phases:[
       // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
       {hpThreshold:100,patterns:[{id:"sanspattern01",weight:70},{id:"sanspattern02",weight:30}]},
-      {hpThreshold:50,patterns:[{id:"csanspattern01",weight:40},{id:"sanspattern02",weight:20},{id:"sanspattern03",weight:40}]},
+      {hpThreshold:50,patterns:[{id:"sanspattern01",weight:40},{id:"sanspattern02",weight:20},{id:"sanspattern03",weight:40}]},
     ],
     rewards:{asset:20,fame:10}
   }
@@ -846,9 +846,11 @@ const userEvents=[
   {
   id: "hidden_boss_event",
   title: "사자 호명",
-  description: `주변의 공기가 차가워진다. 공기마저 죽은 순간에서 검은 기수가 나타난다.
+  category: "히든 보스",
+  progress: {min:1, max:4},
+  text: `주변의 공기가 차가워진다.
 
-"${state.name}, 명부를 집행한다."`,
+"{PLAYER_NAME}, 명부를 집행한다."`,
   traitRequirement: ["부활자"],
   choices: [
     {
@@ -856,7 +858,7 @@ const userEvents=[
       hiddenBoss: "black_sans"
     }
   ]
-},
+}
  {
     id: "auto_event_001",
     progress: 1,
@@ -999,10 +1001,13 @@ function eligibleEvents(){
       : ((progress.min===undefined || state.progress>=progress.min) &&
          (progress.max===undefined || state.progress<=progress.max));
     return progressMatch &&
-      checkTraitRequirement(e.traitRequirement) &&
-      checkTraitExclusion(e.traitExclusion) &&
-      checkStatRequirement(e.statRequirement) &&
-      checkStatExclusion(e.statExclusion);
+  checkTraitRequirement(e.traitRequirement) &&
+  checkTraitExclusion(e.traitExclusion) &&
+  checkStatRequirement(e.statRequirement) &&
+  checkStatExclusion(e.statExclusion) &&
+  !(e.choices || []).some(
+    choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss)
+  );
   });
 }
 function prepareCycle(){
@@ -1098,7 +1103,7 @@ function finishEvent(countGeneral=true){
 }
 function showEvent(e,countGeneral=true){
  document.getElementById("bossStatus").classList.add("hidden");
- document.getElementById("eventCategory").textContent=e.category||"사건";document.getElementById("eventTitle").textContent=e.title||"이름 없는 사건";document.getElementById("eventText").textContent=e.text||"";
+ document.getElementById("eventCategory").textContent=e.category||"사건";document.getElementById("eventTitle").textContent=e.title||"이름 없는 사건";document.document.getElementById("eventText").textContent = (e.text || "").replaceAll("{PLAYER_NAME}", state.name);
  const c=document.getElementById("choices");c.innerHTML="";
  if(!Array.isArray(e.choices)||e.choices.length===0){
   const effects=e.effects||{};applyEffects(effects);const detail=effectSummary(effects);
