@@ -216,7 +216,7 @@ function startGame(name,seed){
 function allEvents(){return [...defaultEvents,...userEvents]}
 function startBackground(){
  const candidates=startEvents.filter(e=>Number(e.spawnWeight??1)>0);
- const chosen=chooseWeightedEvents(candidates);
+ const chosen=chooseWeighted(candidates);
  if(!chosen){nextEvent();return}
  showEvent(chosen);
 }
