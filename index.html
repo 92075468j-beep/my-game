@@ -315,9 +315,17 @@ function startGame(name,seed){
 }
 function allEvents(){return [...defaultEvents,...userEvents]}
 function startBackground(){
- const candidates=startEvents.filter(e=>Number(e.spawnWeight??1)>0);
+ const candidates=startEvents
+  .filter(e=>Number(e.spawnWeight??1)>0)
+  .map(e=>({...e,weight:Number(e.spawnWeight??1)}));
+
  const chosen=chooseWeighted(candidates);
- if(!chosen){nextEvent();return}
+
+ if(!chosen){
+  nextEvent();
+  return;
+ }
+
  showEvent(chosen);
 }
 function eligibleEvents(){
