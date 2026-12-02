@@ -285,14 +285,36 @@ function showEvent(e){
  }
  const visibleChoices=e.choices.filter(choice=>checkTraitRequirement(choice.traitRequirement));
  if(!visibleChoices.length){c.innerHTML="<p class='muted'>현재 조건으로 선택할 수 있는 선택지가 없습니다.</p>";render();return}
- visibleChoices.forEach(choice=>{
-  const b=document.createElement("button");b.className="choice";
-  let info=choice.result||"선택";
-  if(choice.roll){info+=`\n판정: ${statNames[choice.roll.stat]||choice.roll.stat} · 난이도 ${choice.roll.difficulty}`;if(choice.roll.bonus)info+=` · 보너스 ${choice.roll.bonus>=0?"+":""}${choice.roll.bonus}`}
-  if(choice.traitRequirement)info+=`\n필요 특성: ${(Array.isArray(choice.traitRequirement)?choice.traitRequirement:[choice.traitRequirement]).join(", ")}`;
-  if(choice.randomOutcomes)info+="\n결과가 확률에 따라 결정됩니다.";
-  b.innerHTML=`${escapeHtml(choice.text||"선택")}<small>${escapeHtml(info)}</small>`;b.onclick=()=>resolve(choice,e);c.appendChild(b);
- });render();
+ 
+visibleChoices.forEach(choice=>{
+  const b=document.createElement("button");
+  b.className="choice";
+
+  let info="";
+
+  if(choice.roll){
+    info+=`판정: ${statNames[choice.roll.stat]||choice.roll.stat} · 난이도 ${choice.roll.difficulty}`;
+    if(choice.roll.bonus){
+      info+=` · 보너스 ${choice.roll.bonus>=0?"+":""}${choice.roll.bonus}`;
+    }
+  }
+
+  if(choice.traitRequirement){
+    if(info) info+="\n";
+    info+=`필요 특성: ${(Array.isArray(choice.traitRequirement)?choice.traitRequirement:[choice.traitRequirement]).join(", ")}`;
+  }
+
+  if(choice.randomOutcomes){
+    if(info) info+="\n";
+    info+="결과가 확률에 따라 결정됩니다.";
+  }
+
+  b.innerHTML=`${escapeHtml(choice.text||"선택")}${info?`<small>${escapeHtml(info)}</small>`:""}`;
+  b.onclick=()=>resolve(choice,e);
+  c.appendChild(b);
+});
+render();
+
 }
 function chooseWeighted(outcomes){const valid=outcomes.filter(o=>Number(o.weight)>0);const total=valid.reduce((sum,o)=>sum+Number(o.weight),0);if(!valid.length||total<=0)return null;let pick=randInt(total);for(const outcome of valid){pick-=Number(outcome.weight);if(pick<0)return outcome}return valid[valid.length-1]}
 function resolve(ch,e){
