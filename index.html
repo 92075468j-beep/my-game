@@ -235,7 +235,7 @@ const userEvents=[
       text: "의뢰를 받고 깊이 탐사한다.",
       roll: {
         stat: "combat",
-        difficulty: 5
+        difficulty: 6
       },
       success: {
         result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
@@ -252,9 +252,37 @@ const userEvents=[
     }
   ]
 },
-
+{
+  id: "event_004",
+  title: "마물 소탕",
+  category: "의뢰",
+  spawnChance: 70,
+  statRequirement: { combat: { max: 7 } },
+  text: "마차가 다니는 길에 마물이 둥지를 틀어 통행하는 이들을 습격한다. 이에 모험가 협회에서 소탕 의뢰를 내걸었다.",
+  choices: [
+    {
+      text: "의뢰를 받고 소탕을 나선다.",
+      roll: {
+        stat: "combat",
+        difficulty: 5
+      },
+      success: {
+        result: "마물들을 소탕하고 무역로를 다시 뚫었다. 인근 마을에서 당신을 환영했다.",
+        effects: { asset: 2, fame: 4 }
+      },
+      failure: {
+        result: "둥지를 틀고 점거한 마물들을 몰아내기는 무리였다. 의뢰는 다른 모험가에게 넘어갔다.",
+        effects: { hp: -8, fame: -1 }
+      }
+    },
+    {
+      text: "의뢰를 거절한다.",
+      result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+    }
+  ]
+},
  {
-   id: "event_004",
+   id: "event_005",
    title: "사건 제목",
    category: "사건 분류",
    spawnChance: 100,
