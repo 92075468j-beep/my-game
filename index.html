@@ -281,8 +281,37 @@ const userEvents=[
     }
   ]
 },
+{
+  id: "event_005",
+  title: "로 스트롬 토벌",
+  category: "의뢰",
+  spawnChance: 60,
+  statRequirement: { combat: { max: 7 } },
+  text: "조류형 마물 '로 스트롬'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
+  choices: [
+    {
+      text: "의뢰를 받고 토벌에 나선다.",
+      roll: {
+        stat: "combat",
+        difficulty: 7
+      },
+      success: {
+        result: "둥지를 찾아가 로 스트롬을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
+        effects: { asset: 4, fame: 3, hp : -4 }
+      },
+      failure: {
+        result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
+        effects: { hp: -10, fame: -1, combat: 1 }
+      }
+    },
+    {
+      text: "의뢰를 거절한다.",
+      result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+    }
+  ]
+}
  {
-   id: "event_005",
+   id: "event_000",
    title: "사건 제목",
    category: "사건 분류",
    spawnChance: 100,
