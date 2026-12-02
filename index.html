@@ -48,7 +48,7 @@ textarea{width:100%;min-height:180px;resize:vertical}button{cursor:pointer}butto
 <script>
 const defaultEvents=[];
 // 일반 사건을 몇 개 완료할 때마다 진행도가 1 상승하는지 설정합니다.
-const EVENTS_PER_PROGRESS = 20;
+const EVENTS_PER_PROGRESS = 40;
 const MAX_PROGRESS = 4;
 // 보스 조우까지 필요한 일반 사건 수. 각 보스 조우 사이클마다 MIN~MAX 중 하나를 추첨합니다.
 const BOSS_EVENT_COUNT_MIN = 14;
@@ -712,7 +712,6 @@ const userEvents=[
      },
        {
        text: "그의 머리통을 먹는다.",
-       statRequirement: {asset: 5},
        result: "그 는 어딘가 수상했 만  확실했다.",
        effects: {hp: -40, fame: -15}
      }
