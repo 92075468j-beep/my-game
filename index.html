@@ -199,7 +199,7 @@ const userEvents=[
        randomOutcomes: [
     {
       weight: 60,
-      result: "추적자들은 눈치채지 못하고 당신을 지나첬다. 행인은 곧바로 두둑한 주머니를 건냈다.",
+      result: "추적자들은 눈치채지 못하고 당신을 지나쳤다. 행인은 곧바로 두둑한 주머니를 건넸다.",
       effects: { asset: 4}
     },
     {
@@ -215,53 +215,44 @@ const userEvents=[
        
        행인은 추적자들에게 잡혀가며 나에게서 시선을 떼지 않았다. 별다른 일은 없었다.`,
      }
-     }
    ]
  },
- {
-   id: "event_003",
-   title: "정기적 생태 조사",
-   category: "의뢰",
-   spawnChance: 90,
-   statRequirement: {combat: { max: 5 }}
-   text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다.",
-   choices: [
-     {
-       text: "의뢰를 받는다",
-       randomOutcomes: [
+ 
+{
+  id: "event_003",
+  title: "정기적 생태 조사",
+  category: "의뢰",
+  spawnChance: 90,
+  statRequirement: { combat: { max: 5 } },
+  text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다. 최근 그 숲에 강한 몬스터가 출몰했다는 뜬소문이 있다.",
+  choices: [
     {
-      weight: 70,
-      result: "의뢰는 어렵지 않았고 당신은 적당한 보상을 받았다.",
-      effects: { asset: 2, fame: 2}
+      text: "의뢰를 받고 조심히 탐사한다.",
+      result: "당신은 위험을 피하며 숲의 생태 환경을 조사했다. 무사히 조사를 마친 당신은 길드로부터 적당한 보상을 받았다.",
+      effects: { asset: 2, fame: 2 }
     },
     {
-      {
-  text: "탐사 도중 위협적인 몬스터와 마주쳤다",
-  roll: {
-    stat: "combat",
-    difficulty: 1,
-    bonus: 0
-  },
-  success: {
-    result: "몬스터를 토벌했다. 생태 조사에 더해 위험한 몬스터를 토벌한 보수까지 받았다.",
-    effects: { asset: 3, fame: 3 }
-  },
-  failure: {
-    result: "몬스터가 너무 강해서 후퇴했다.",
-    effects: { hp: -10, fame: -1 }
-  }
-}
-
+      text: "의뢰를 받고 깊이 탐사한다.",
+      roll: {
+        stat: "combat",
+        difficulty: 10
+      },
+      success: {
+        result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
+        effects: { asset: 4, fame: 3 }
+      },
+      failure: {
+        result: "깊은 숲에서 위협적인 몬스터와 마주쳤다. 제대로 대처하지 못한 당신은 부상을 입고 후퇴했다. 조사도 마무리하지 못했다.",
+        effects: { hp: -10, fame: -1 }
+      }
+    },
+    {
+      text: "의뢰를 거절한다.",
+      result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
     }
   ]
-       }
-     },
-     {
-       text: "무시한다",
-       result: "당신은 이 의뢰에 별로 관심이 없었다.",
-     }
-   ]
- },
+},
+
  {
    id: "event_004",
    title: "사건 제목",
