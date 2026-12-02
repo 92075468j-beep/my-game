@@ -411,8 +411,60 @@ const userEvents=[
        result: `"에, 정말?"
        
        그녀는 실망한듯 보인다. 하지만 저런 취객은 피하는 게 상책이다.`,
-       effects: {asset: -1, fame: 3, traitsAdd:"원탁의 기사와 만남"}
      }
+   ]
+ },
+  {
+   id: "event_007",
+    progress: {min:1,max:2},
+   title: "노병",
+   category: "조우",
+   spawnChance: 30,
+   text: `늙은 모험가와 마주쳤다. 행색은 초라하고 검은 무뎌졌지만 눈빛은 여전히 날카롭다.
+   
+   그가 말을 걸었다.
+   "자네, 내 검에 관심이 있나? 술 한 병 사주면 검 맞대는 법 정도는 전수해줄 수도 있다만. 끌끌."`,
+   choices: [
+     {
+       text: "대련을 요청한다.",
+       result: `"딱 살아있는 눈빛이군."
+       
+       그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
+       effects: {asset: -1, combat: 4}
+       },
+       {
+       text: "관심이 없다.",
+       result: `"그거 아쉽구만."
+       
+       노인은 터벅터벅 제 길을 걸어갔다.`,
+     }
+   ]
+ },
+   {
+   id: "event_008",
+  statRequirement: { hp: { max: 65 } },
+   title: "회복",
+   category: "일상",
+   spawnChance: 90,
+   text: "모험을 반복하다 보면 피로와 상처가 누적되어 회복이 필요할 때가 온다.",
+   choices: [
+       {
+       text: "전문 치료원에서 치료를 받는다.",
+       statRequirement: {asset: 15},
+       result: "지갑은 얇아졌어도, 몸에 활기가 돌았다.",
+       effects: {asset: -15, hp: 40, combat: 2}
+       },
+       {
+       text: "효과 좋은 약을 산다.",
+       statRequirement: {asset: 8},
+       result: "비싼 약은 제 값을 했다.",
+       effects: {asset: -8, hp: 25}
+       },
+        {
+       text: "집에서 휴식을 취한다.",
+       result: "좀 자면 나을 것이다.",
+       effects: {hp: 15}
+       }
    ]
  },
  {
@@ -465,7 +517,7 @@ const userEvents=[
 let state=null, rng=null;
 const statsKeys=["combat","asset","fame"];
 const statNames={combat:"무력",asset:"자산",fame:"명성",hp:"HP"};
-const statLimits={combat:{min:0,max:20},asset:{min:0,max:20},fame:{min:0,max:20}};
+const statLimits={combat:{min:0,max:40},asset:{min:0,max:40},fame:{min:0,max:40}};
 function seedHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function makeRng(seed){let x=seedHash(String(seed))||123456789;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
 function randInt(n){return Math.floor(rng()*n)}
