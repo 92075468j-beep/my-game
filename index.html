@@ -116,12 +116,28 @@ const bossPatterns = {
 // ============================================================
 const startEvents=[
   {
-    id:"start_wanderer",
+    id:"start_001",
     title:"새로운 시작",
     category:"시작",
-    spawnWeight:95,
+    spawnWeight:75,
     text:"당신은 특별한 혈통이나 배경 없이, 떠돌이 모험가로서 새로운 여정을 시작했다.",
     effects:{traitsAdd:"떠돌이",combat: 2}
+  },
+  {
+    id:"start_002",
+    title:"새로운 시작",
+    category:"시작",
+    spawnWeight:30,
+    text:"당신은 떠돌이지만 평판이 알려진 모험가다.",
+    effects:{traitsAdd:"떠돌이",traitsAdd:"평판 좋은 모험가",fame:10}
+  },
+  {
+    id:"start_003",
+    title:"새로운 시작",
+    category:"시작",
+    spawnWeight:30,
+    text:"당신은 떠돌이 모험가지만, 손버릇이 조금 나쁘다.",
+    effects:{traitsAdd:"떠돌이",traitsAdd:"도벽",fame: -1, asset: 4}
   },
   {
     id:"start_dragon_blood",
@@ -596,6 +612,106 @@ const userEvents=[
     }
   ]
   },
+     {
+   id: "event_013",
+   progress: {min:1,max:2},
+   statRequirement: { hp: { max: 80 } },
+   title: "수상한 약사",
+   category: "조우",
+   spawnChance: 50,
+   text: "골목에서 수상한 차림의 남성을 만났다. 그는 자신이 약사라고 소개하며 물품들을 보여준다.",
+   choices: [
+     {
+       text: "치료제를 하나 산다.",
+       statRequirement: {asset: 5},
+       result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+       effects: {hp : 12, asset: -5}
+       },
+       {
+       text: "강화제를 하나 산다.",
+       statRequirement: {asset: 5},
+       result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+       effects: {combat: 6, asset: -5}
+     },
+      {
+       text: "거절한다.",
+       result: "그는 아쉽다는 말을 남기고 돌아갔다.",
+     }
+   ]
+  },
+     {
+   id: "event_014",
+   progress: {min:1,max:2},
+   title: "장비 상점",
+   category: "일상",
+   spawnChance: 80,
+   text: "거리에서 발견한 모험가 상점에 진열된 장비들이 눈에 들어온다. 당신은 지금 쥔 장비와 비교해본다.",
+   choices: [
+     {
+       text: "더 고급 장비로 교체한다.",
+       statRequirement: {asset: 15},
+       result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
+       effects: {combat: 15, asset: -15}
+       },
+       {
+       text: "기존 장비를 손본다.",
+       statRequirement: {asset: 9},
+       result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
+       effects: {combat: 7, asset: -9}
+     },
+      {
+       text: "그냥 지나친다.",
+       result: "지금으로도 충분하다.",
+     }
+   ]
+  },
+    {
+   id: "event_015",
+   statRequirement: { hp: { max: 80 } },
+   title: "기도 시간",
+   category: "일상",
+   spawnChance: 77,
+   traitRequirement:"신성교 신도",
+   text: "정기적으로 교회에서 기도하는 시간이다.",
+   choices: [
+     {
+       text: "신성께 기도를 드린다.",
+       result: "마음이 편안해졌다.",
+       effects: {hp : 15, fame: 1}
+       }
+   ]
+  },
+    {
+   id: "event_016",
+   title: "던전과 보상",
+   category: "모험",
+   spawnChance: 65,
+   text: `당신은 대륙의 던전을 탐사했다. 그럭저럭 쓸만한 몬스터 소재를 챙겼지만, 아직 배낭에는 공간이 남는다.
+   
+당신은 더 깊은 곳으로 들어갈까 고민한다.`,
+   choices: [
+     {
+       text: "더 깊은 곳을 탐사한다.",
+       randomOutcomes: [
+    {
+      weight: 50,
+      result: "던전 깊은 곳에서 값비싼 아티펙트를 구했다.",
+      effects: { asset: 12, hp: -4}
+    },
+    {
+      weight: 50,
+      result: "부상만 늘게 됐다.",
+      effects: { asset: 7, hp: -8 }
+    }
+  ]
+       },
+     {
+       text: "만족하고 돌아간다.",
+       result: "위험을 감수할 필요는 없다.",
+       effects: {asset: 5}
+       }
+   ]
+  },
  {
     id: "auto_event_001",
     progress: 1,
@@ -616,6 +732,15 @@ const userEvents=[
     spawnChance: 40,
     text: "별다른 일이 없어 신체를 단련하며 하루를 보냈다.",
     effects: {combat: 1}
+  },
+  {
+    id: "auto_event_003",
+    progress: 1,
+    title: "물가 상승",
+    category: "일상",
+    spawnChance: 40,
+    text: "최근 들어 보급품의 가격이 올랐다.",
+    effects: {asset: -2}
   }
 
   ,{
