@@ -799,19 +799,20 @@ const userEvents=[
    title: "수상한 부적 상인",
    category: "조우",
    spawnChance: 90,
+   eventFlagExclusion: "starngeCharm",
    text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
    choices: [
      {
        text: "달 모양 부적을 산다.",
        statRequirement: {asset: 12},
        result: "그는 웃는지 흐느끼는지 모를 표정으로 부적을 건넸다. 보름달 모양 부적을 받았다.",
-       effects: {asset: -12, traitsAdd: "달의 부적"}
+       effects: {asset: -12, traitsAdd: "달의 부적", eventFlagsAdd : "strangeCharm"}
        },
      {
        text: "해골 모양 부적을 산다.",
        statRequirement: {asset: 12},
        result: "그는 웃는지 흐느끼는지 모를 표정으로 부적을 건넸다. 해골 모양 부적을 받았다.",
-       effects: {asset: -12, traitsAdd: "불사의 부적"}
+       effects: {asset: -12, traitsAdd: "불사의 부적", eventFlagsAdd : "strangeCharm"}
        },
      {
        text: "거절한다.",
