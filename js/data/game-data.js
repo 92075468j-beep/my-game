@@ -930,7 +930,7 @@ export const userEvents = [
         id: "event_019",
         title: "헌터 모집 공고",
         category: "전직",
-        spawnChance: 70,
+        spawnChance: 90,
         factionGroupExclusion: "profession",
         text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
         choices: [
