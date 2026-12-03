@@ -864,7 +864,8 @@ export const userEvents = [
         id: "event_017",
         title: "수상한 부적 상인",
         category: "조우",
-        spawnChance: 90,
+        traitExclusion: ["달의 부적", "불사의 부적"],
+        spawnChance: 30,
         text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
         choices: [
             {
