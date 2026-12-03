@@ -1528,6 +1528,7 @@ function eligibleEvents() {
             checkTraitExclusion(e.traitExclusion) &&
             checkStatRequirement(e.statRequirement) &&
             checkStatExclusion(e.statExclusion) &&
+            checkFactionRequirement(e.checkFactionRequirement) &&
             checkFactionExclusion(e.factionExclusion) &&
             checkFactionGroupExclusion(e.factionGroupExclusion) &&
             !(e.choices || []).some(choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss));
