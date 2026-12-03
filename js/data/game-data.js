@@ -11,17 +11,17 @@ export const bossStages = {
     1: {
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 60, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 35, factionRequirement: "hunter_guild" }
         ]
     },
     2: {
         normalPool: ["dummy_normal_boss"],
         normalConditionalPool: [
-            { id: "dummy_madness_normal_boss", weight: 30, traitRequirement: "광기" }
+            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 60, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
         ]
     },
     3: {
@@ -31,7 +31,7 @@ export const bossStages = {
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 35, factionRequirement: "hunter_guild" }
         ]
     },
     4: {
@@ -41,7 +41,7 @@ export const bossStages = {
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+            { id: "danjanath", weight: 35, factionRequirement: "hunter_guild" }
         ]
     }
 };
@@ -132,13 +132,13 @@ export const bosses = {
     anjanath: {
         id: "anjanath",
         name: "안쟈나프",
-        maxHp: 145,
+        maxHp: 200,
         intro: `긴급 퀘스트 : 안쟈나프 토벌
 
 안쟈나프가 나타나 사람들과 생태를 위협하고 있다. 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
 길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.`,
-        attackDamage: 18,
-        weakAttackDamage: 32,
+        attackDamage: 20,
+        weakAttackDamage: 22,
         attackDifficulty: 11,
         defendDifficulty: 9,
         dodgeDifficulty: 13,
@@ -146,9 +146,8 @@ export const bosses = {
         defendReduction: 10,
         defendFailReduction: 4,
         phases: [
-            { hpThreshold: 100, patterns: [{ id: "claw", weight: 45 }, { id: "roar", weight: 25 }, { id: "fire_breath", weight: 30 }] },
-            { hpThreshold: 50, patterns: [{ id: "charge", weight: 45 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 15 }] },
-            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
+            { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
         rewards: { asset: 22, fame: 12 }
     },
@@ -157,13 +156,13 @@ export const bosses = {
         name: "흑의 기수 볼타제르크",
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
-        attackDamage: 30,
-        weakAttackDamage: 30,
+        attackDamage: 44,
+        weakAttackDamage: 24,
         attackDifficulty: 26,
         defendDifficulty: 30,
         dodgeDifficulty: 34,
         weakAttackDifficulty: 13,
-        defendReduction: 8,
+        defendReduction: 12,
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
@@ -797,13 +796,13 @@ export const userEvents = [
                 text: "더 고급 장비로 교체한다.",
                 statRequirement: { asset: 20 },
                 result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
-                effects: { combat: 10, asset: -20 }
+                effects: { combat: 8, asset: -20 }
             },
             {
                 text: "기존 장비를 손본다.",
                 statRequirement: { asset: 9 },
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-                effects: { combat: 6, asset: -9 }
+                effects: { combat: 4, asset: -9 }
             },
             {
                 text: "그냥 지나친다.",
@@ -956,11 +955,11 @@ export const userEvents = [
     {
         id: "event_022",
         progress: 1,
-        title: "도스쟈그라스 토벌",
+        title: "토벌 퀘스트 : 도스쟈그라스",
         category: "의뢰",
         spawnChance: 70,
         checkFactionRequirement : "hunter_guild",
-        text: `길드에서 중형 몬스터 도스쟈그라스를 토벌하는 의뢰를 내걸었다.
+        text: `길드에서 중형 몬스터 도스쟈그라스를 토벌하는 퀘스트를 내걸었다.
         
 [쟈그라스 무리를 통솔하는 리더. 식욕이 왕성해, 배가 고프면 강한 상대라도 가차없이 덮친다.]`,
         choices: [
@@ -968,7 +967,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 16
+                    difficulty: 12
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1007,11 +1006,43 @@ export const userEvents = [
                 },
                 success: {
                     result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
-                    effects: { asset: 5, combat: 1, hp: -5 }
+                    effects: { asset: 4, combat: 1, hp: -5 }
                 },
                 failure: {
                     result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
-                    effects: { asset: 3, hp: -12 }
+                    effects: { asset: 2, hp: -12 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+     {
+        id: "event_024",
+        progress: { max: 2 },
+        title: "토벌 퀘스트 : 푸케푸케",
+        category: "의뢰",
+        spawnChance: 80,
+        checkFactionRequirement : "hunter_guild",
+        text: `헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.
+        
+[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]`,
+        choices: [
+            {
+                text: "의뢰를 받고 토벌에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 22
+                },
+                success: {
+                    result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
+                    effects: { asset: 5, fame: 1, combat: 1, hp: -7 }
+                },
+                failure: {
+                    result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
+                    effects: { asset: 4, combat: 1, hp: -22 }
                 }
             },
             {
@@ -1024,8 +1055,9 @@ export const userEvents = [
         id: "hidden_boss_event",
         title: "사자 호명",
         category: "히든 보스",
-        progress: { min: 1, max: 4 },
-        text: `주변의 공기가 차가워진다.
+        text: `길을 걷던 중 갑작스러운 한기가 엄습해온다. 당신은 본능적으로 알아챈다. 유예된 죽음이 제 운명을 찾아 돌아왔다는 것을.
+
+안개 속에서 검은 기수가 모습을 드러낸다.
 
 "{PLAYER_NAME}, 명부를 집행한다."`,
         traitRequirement: ["부활자"],
