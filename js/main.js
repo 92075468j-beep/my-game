@@ -366,17 +366,18 @@ function previewEffectText(effects = {}) {
     return parts.join(" · ");
 }
 function choicePreviewText(choice) {
+    // 랜덤 결과 선택지는 개별 결과와 보상을 표시하지 않습니다.
+    if (choice.randomOutcomes) return "";
+
     if (choice.roll) {
         const success = previewEffectText(choice.success?.effects || {});
         const failure = previewEffectText(choice.failure?.effects || {});
-        if (success || failure) return `성공: ${success || "변화 없음"} / 실패: ${failure || "변화 없음"}`;
+
+        if (success || failure) {
+            return `성공: ${success || "변화 없음"} / 실패: ${failure || "변화 없음"}`;
+        }
     }
-    if (choice.randomOutcomes) {
-        return choice.randomOutcomes.map(outcome => {
-            const detail = previewEffectText(outcome.effects || {});
-            return `${outcome.result || "결과"}: ${detail || "변화 없음"} (${outcome.weight} 가중치)`;
-        }).join(" / ");
-    }
+
     return previewEffectText(choice.effects || {});
 }
 
@@ -757,7 +758,7 @@ function showEvent(e, countGeneral = true) {
         if (choice.randomOutcomes) {
             if (info)
                 info += "\n";
-            info += "결과가 확률에 따라 결정됩니다.";
+            info += "결과가 확률적으로 결정됩니다.";
         }
         const preview = choicePreviewText(choice);
         if (preview) {
