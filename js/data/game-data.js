@@ -887,6 +887,7 @@ export const userEvents = [
         category: "조우",
         traitExclusion: ["달의 부적", "불사의 부적"],
         spawnChance: 30,
+        progress: { min: 1, max: 3 },
         text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
         choices: [
             {
