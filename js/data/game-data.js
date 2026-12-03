@@ -910,7 +910,7 @@ export const userEvents = [
         category: "전직",
         spawnChance: 70,
         factionGroupExclusion: "profession",
-        statRequirement: { fame: 10, combat: 10 },
+        statRequirement: { fame: 5, combat: 5 },
         text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
         choices: [
             { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild" } },
@@ -945,7 +945,7 @@ export const userEvents = [
         category: "전직",
         spawnChance: 70,
         factionGroupExclusion: "profession",
-        statRequirement: { fame: 10, combat: 10 },
+        statRequirement: { fame: 5, combat: 5 },
         text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
         choices: [
             { text: "협회를 찾아가 모험가 자격에 지원한다.", result: "당신은 이제 대륙의 협회 공인 전문 모험가가 되었다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer" } },
@@ -1051,15 +1051,142 @@ export const userEvents = [
             }
         ]
     },
+     {
+        id: "event_025",
+        progress: 1,
+        title: "갑작스러운 폭우",
+        category: "돌발",
+        spawnChance: 35,
+        statRequirement: { asset: 6, hp: 15 },
+        text: "먼 곳에서 돌아가던 길, 갑작스럽게 폭우가 내리기 시작한다. 당신은 마차를 빌릴까 하지만, 이런 날씨에 마차는 더 많은 금액을 요구했다.",
+        choices: [
+            {
+                text: "비싼 돈을 들여 마차를 타고 돌아간다.",
+                statRequirement: { asset : 6 },
+                result: "예상 외의 지출을 감수해야 했지만 안전하게 돌아갔다.",
+                effects: { asset: -6 }
+            },
+            {
+                text: "직접 폭우 속을 헤쳐 걸어간다.",
+                result: "지출을 면했지만 돌아가는 길은 험했다. 이후 당신은 며칠간 감기를 앓았다.",
+                effects: { hp: -10 }
+            }
+        ]
+    },
+     {
+        id: "event_026",
+        progress: 1,
+        title: "도적 무리",
+        category: "돌발",
+        spawnChance: 40,
+        statRequirement: { asset: 8, hp: 20 },
+        text: "마을로 돌아가려던 중 도적 무리가 나타났다. 그들은 단순히 아무나 습격한 것이 아니라 당신을 노리고 있던듯하다.",
+        choices: [
+            {
+                text: "돈을 주고 지나간다.",
+                statRequirement: { asset : 8 },
+                result: "도적들은 셈이 빨라서 좋다며 당신의 어깨를 툭 치곤, 킬킬 웃으며 돌아갔다.",
+                effects: { asset: -8 }
+            },
+            {
+                text: "도적을 해치운다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 14
+                },
+                success: {
+                    result: "그들의 우두머리로 보이는 자를 단숨에 쓰러뜨리자 도적들은 혼비백산하며 흩어졌다. 당신은 도적이 떨구고 간 자루를 주웠다.",
+                    effects: { asset: 5, fame: 1}
+                },
+                failure: {
+                    result: "쪽수가 너무 많았다. 당신은 결국 지갑을 내주고 빠져나왔다.",
+                    effects: { asset: -8, hp: -18 }
+                }
+            }
+        ]
+    },
+     {
+        id: "event_027",
+        progress: 2,
+        title: "희귀한 약초",
+        category: "발견",
+        spawnChance: 24,
+        text: "모험 중 희귀한 약초를 발견했다. 건강과 기력에 뛰어난 효과가 있다고 알려진 약초다.",
+        choices: [
+            {
+                text: "약초로 약을 지어 먹는다.",
+                result: "약효에 대한 소문의 내용이 정말이었다. 당신은 몸에 활기가 도는 것을 느꼈다.",
+                effects: { hp: 12, combat: 2 }
+            },
+            {
+                text: "약초를 판다.",
+                result: "희귀한 약초는 그 이름값을 하며 비싸게 팔렸다.",
+                effects: { asset: 8 }
+            }
+        ]
+    },
+     {
+        id: "event_028",
+        progress: 2,
+        title: "언쟁",
+        category: "조우",
+        spawnChance: 50,
+        checkFactionRequirement : "hunter_guild",
+        text: `퀘스트를 마치고 주점에 들어와 자리를 잡은 참에, 건너편에서 고성으로 서로 삿대질을 하는 모습이 보인다.
+"아니, 아니! 자고로 몬스터의 부위를 썰어내는 법이라 하면 태도로 몰아치는 것이 제일이지."
+"모르는 소리! 대검의 모아베기로 몬스터의 머리를 한 번에 노린다면 일격 필살 아닌가!"
+"난 에이즈야."
+
+무언가 심오한 논의를 하는 것 같아, 잠시 멈추어 서서 듣고 있는데...
+그들이 그런 당신을 보고 말을 걸었다.
+
+"그대! 척 보아도 힘 좀 쓰는 헌터군!"
+"답해보게, 가장 우수한 무기가 무엇인가!"`,
+        choices: [
+            {
+                text: "태도가 제일이다.",
+                result: `"현명하군!"
+제일 앞에서 술잔을 들고 목청을 높이던 자가 껄껄 웃는다. 그는 기분이라며 당신에게 술 한 잔을 사주었다.`,
+                effects: { fame: 1, hp: 5 }
+            },
+            {
+                text: "대검이 제일이다.",
+                result: `"뭘 좀 아는군 그래!"
+등에 큼직한 대검을 맨 자가 마음에 든다는 듯 당신을 보고 웃으며 기분이라고 자신이 구해온 희귀한 소재를 건네주었다.`,
+                effects: { fame: 1, asset: 3 }
+            },
+            {
+                text: "랜스가 제일이다.",
+                result: `"인과 관계라고 하죠.. 결과가 있으면 원인이 있는법."
+"길드가 존재하는것도.. 결과가 있었기 때문에 길드라는 원인이 생긴거일수도 있을거에요..."
+"무기도 그렇죠,,, 무기가 왜 나왔느냐는 다들 아실거에요..."
+
+제일 뒤에 있던 자는 당신을 보고 흡족해했다.`,
+                effects: { fame: 3 }
+            },
+            {
+                text: "태도도, 대검도, 모두 쓰임새가 있다.",
+                result: `"흐음."
+세 사람은 불편한 듯 불퉁한 표정을 짓는다.
+"정론이네."
+"정론이지."
+"우리도 그걸 모르는게 아니야..."
+
+
+아무 일도 일어나지 않았다.`
+            }
+
+        ]
+    },
     {
         id: "hidden_boss_event",
         title: "사자 호명",
         category: "히든 보스",
         text: `길을 걷던 중 갑작스러운 한기가 엄습해온다. 당신은 본능적으로 알아챈다. 유예된 죽음이 제 운명을 찾아 돌아왔다는 것을.
 
-안개 속에서 검은 기수가 모습을 드러낸다.
+흐릿한 안개 속에서 검은 기수가 모습을 드러낸다.
 
-"{PLAYER_NAME}, 명부를 집행한다."`,
+"{PLAYER_NAME}, 명부를 집행하러 왔다."`,
         traitRequirement: ["부활자"],
         choices: [
             {
@@ -1072,11 +1199,11 @@ export const userEvents = [
         id: "auto_event_001",
         progress: 1,
         title: "갑작스러운 사고",
-        category: "사고",
+        category: "돌발",
         spawnChance: 20,
-        text: "이동 중 갑작스러운 사고를 당했습니다.",
+        text: "이동 중 갑작스러운 사고를 당했다.",
         effects: {
-            hp: -10
+            hp: -5
         }
     },
     {
@@ -1084,7 +1211,7 @@ export const userEvents = [
         progress: 1,
         title: "단련",
         category: "일상",
-        spawnChance: 20,
+        spawnChance: 25,
         text: "별다른 일이 없어 신체를 단련하며 하루를 보냈다.",
         effects: { combat: 1 }
     },
