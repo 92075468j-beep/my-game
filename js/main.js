@@ -6,10 +6,29 @@ import {
     bossPatterns,
     startEvents,
     defaultEvents,
-    userEvents
+    userEvents,
+    weaponTypes,
+    weaponCatalog
 } from "./data/game-data.js";
 
 let state = null, rng = null;
+
+(function injectWeaponStyles() {
+    if (document.getElementById("weaponSystemStyles")) return;
+    const style = document.createElement("style");
+    style.id = "weaponSystemStyles";
+    style.textContent = `
+        #weaponPanel { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+        #weaponPanel h3 { margin: 8px 0; font-size: 1rem; }
+        #weaponPanel .weapon-row, #weaponPanel .mastery-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); }
+        #weaponPanel small { display:block; color:var(--muted); font-size:.78rem; }
+        #weaponPanel .weapon-equipped { color:var(--good); font-size:.8rem; }
+        #weaponPanel .weapon-equip { padding:4px 9px; font-size:.8rem; }
+        .choice small { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; font-weight:400; white-space:normal; }
+    `;
+    document.head.appendChild(style);
+})();
+
 const statsKeys = ["combat", "asset", "fame"];
 const statNames = { combat: "무력", asset: "자산", fame: "명성", hp: "HP" };
 const statLimits = { combat: { min: 0, max: 80 }, asset: { min: 0, max: 80 }, fame: { min: 0, max: 80 } };
@@ -245,11 +264,129 @@ function resetStageBossProgress() {
     state.gateBossTriggered = false;
     state.eventQueue = [];
 }
+
+const MAX_WEAPONS = 3;
+const masteryLevels = [
+    { name: "초보자", value: 0, bonus: 0 },
+    { name: "숙련자", value: 100, bonus: 1 },
+    { name: "능숙자", value: 300, bonus: 2 },
+    { name: "전문가", value: 600, bonus: 3 },
+    { name: "달인", value: 1000, bonus: 4 }
+];
+function getEquippedWeapon() {
+    return weaponCatalog[state?.equippedWeapon] || weaponCatalog.starter_sword;
+}
+function getWeaponMastery(type) {
+    return Number(state?.weaponMastery?.[type] || 0);
+}
+function getMasteryLevel(type) {
+    return masteryLevels.reduce((current, level) =>
+        getWeaponMastery(type) >= level.value ? level : current, masteryLevels[0]);
+}
+function addWeaponMastery(type, amount) {
+    if (!weaponTypes[type]) return;
+    state.weaponMastery[type] = getWeaponMastery(type) + amount;
+}
+function grantWeapon(id) {
+    const weapon = weaponCatalog[id];
+    if (!weapon) return false;
+    if (state.weapons.includes(id)) return false;
+    if (state.weapons.length >= MAX_WEAPONS) return false;
+    state.weapons.push(id);
+    if (!state.equippedWeapon) state.equippedWeapon = id;
+    return true;
+}
+function renderWeaponPanel() {
+    if (!state) return;
+    let panel = document.getElementById("weaponPanel");
+    if (!panel) {
+        const factionDisplay = document.getElementById("factionsDisplay");
+        if (!factionDisplay) return;
+        panel = document.createElement("section");
+        panel.id = "weaponPanel";
+        panel.className = "card";
+        factionDisplay.insertAdjacentElement("afterend", panel);
+    }
+    const equipped = getEquippedWeapon();
+    const weaponRows = state.weapons.map(id => {
+        const weapon = weaponCatalog[id];
+        if (!weapon) return "";
+        const selected = id === state.equippedWeapon;
+        return `<div class="weapon-row">
+            <div><b>${escapeHtml(weapon.name)}</b> <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small></div>
+            ${selected ? '<span class="weapon-equipped">장착 중</span>' :
+                `<button type="button" class="weapon-equip" data-weapon="${escapeHtml(id)}">장착</button>`}
+        </div>`;
+    }).join("");
+    const masteryRows = Object.entries(weaponTypes).map(([type, label]) => {
+        const value = getWeaponMastery(type);
+        const level = getMasteryLevel(type);
+        const next = masteryLevels.find(item => item.value > value);
+        const progress = next ? `${value}/${next.value}` : `${value} (최대)`;
+        return `<div class="mastery-row"><span>${label} · ${level.name}</span><small>${progress}</small></div>`;
+    }).join("");
+    panel.innerHTML = `<h3>무기</h3>
+        <p class="muted">장착 무기: ${escapeHtml(equipped.name)} · ${escapeHtml(weaponTypes[equipped.type])} · 공격력 +${equipped.attack}</p>
+        <div class="weapon-list">${weaponRows || '<small>보유 무기가 없습니다.</small>'}</div>
+        <h3>무기 숙련도</h3><div class="mastery-list">${masteryRows}</div>`;
+    panel.querySelectorAll("[data-weapon]").forEach(button => {
+        button.addEventListener("click", () => {
+            const id = button.dataset.weapon;
+            if (!state.weapons.includes(id)) return;
+            state.equippedWeapon = id;
+            renderWeaponPanel();
+        });
+    });
+}
+function previewEffectText(effects = {}) {
+    const parts = [];
+    const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
+    for (const [key, label] of Object.entries(labels)) {
+        const amount = Number(effects[key] || 0);
+        if (amount) parts.push(`${label} ${amount > 0 ? "+" : ""}${amount}`);
+    }
+    const added = effects.traitsAdd ? (Array.isArray(effects.traitsAdd) ? effects.traitsAdd : [effects.traitsAdd]) : [];
+    const removed = effects.traitsRemove ? (Array.isArray(effects.traitsRemove) ? effects.traitsRemove : [effects.traitsRemove]) : [];
+    if (added.length) parts.push(`특성 획득: ${added.join(", ")}`);
+    if (removed.length) parts.push(`특성 제거: ${removed.join(", ")}`);
+    const factionAdds = effects.factionsAdd ? (Array.isArray(effects.factionsAdd) ? effects.factionsAdd : [effects.factionsAdd]) : [];
+    const factionRemoves = effects.factionsRemove ? (Array.isArray(effects.factionsRemove) ? effects.factionsRemove : [effects.factionsRemove]) : [];
+    const factionPromotes = effects.factionsPromote ? (Array.isArray(effects.factionsPromote) ? effects.factionsPromote : [effects.factionsPromote]) : [];
+    factionAdds.forEach(item => {
+        const id = typeof item === "string" ? item : item?.id;
+        parts.push(`소속 가입: ${factions[id]?.name || id}`);
+    });
+    factionRemoves.forEach(id => parts.push(`소속 탈퇴: ${factions[id]?.name || id}`));
+    factionPromotes.forEach(item => {
+        const id = typeof item === "string" ? item : item?.id;
+        parts.push(`소속 승급: ${factions[id]?.name || id}`);
+    });
+    const weapons = effects.weaponsAdd ? (Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd]) : [];
+    weapons.forEach(id => parts.push(`무기 획득: ${weaponCatalog[id]?.name || id}`));
+    return parts.join(" · ");
+}
+function choicePreviewText(choice) {
+    if (choice.roll) {
+        const success = previewEffectText(choice.success?.effects || {});
+        const failure = previewEffectText(choice.failure?.effects || {});
+        if (success || failure) return `성공: ${success || "변화 없음"} / 실패: ${failure || "변화 없음"}`;
+    }
+    if (choice.randomOutcomes) {
+        return choice.randomOutcomes.map(outcome => {
+            const detail = previewEffectText(outcome.effects || {});
+            return `${outcome.result || "결과"}: ${detail || "변화 없음"} (${outcome.weight} 가중치)`;
+        }).join(" / ");
+    }
+    return previewEffectText(choice.effects || {});
+}
+
 function startGame(name, seed) {
     rng = makeRng(seed);
     state = {
         name: name || "이름 없는 용병", seed, hp: 100, maxhp: 100,
         stats: { combat: 1, asset: 1, fame: 1 }, traits: [], factions: {},
+        weapons: ["starter_sword"], equippedWeapon: "starter_sword",
+        weaponMastery: { sword: 0, blunt: 0, polearm: 0, ranged: 0, magic: 0 },
         turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
         normalBossTarget: null, gateBossTarget: rollBossTarget("gate"),
         normalBossTriggered: false, gateBossTriggered: false,
@@ -479,6 +616,14 @@ function applyFactionBonuses(event, effects = {}) {
 }
 function applyEffects(effects = {}) {
     const factionChanges = [];
+    if (effects.weaponsAdd) {
+        const additions = Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd];
+        additions.forEach(id => {
+            const weapon = weaponCatalog[id];
+            if (grantWeapon(id)) factionChanges.push(`무기 획득: ${weapon.name}`);
+            else factionChanges.push(`무기 획득 실패: ${weapon?.name || id} (보유 한도 ${MAX_WEAPONS}개 또는 이미 보유)`);
+        });
+    }
     state.hp += Number(effects.hp || 0);
     for (const k of statsKeys) {
         state.stats[k] += Number(effects[k] || 0);
@@ -613,6 +758,11 @@ function showEvent(e, countGeneral = true) {
             if (info)
                 info += "\n";
             info += "결과가 확률에 따라 결정됩니다.";
+        }
+        const preview = choicePreviewText(choice);
+        if (preview) {
+            if (info) info += "\n";
+            info += `예상 효과: ${preview}`;
         }
         b.innerHTML = `${escapeHtml(choice.text || "선택")}${info ? `<small>${escapeHtml(info)}</small>` : ""}`;
         b.onclick = () => {
@@ -778,12 +928,18 @@ function bossAction(kind, index) {
     let bossDamage = 0, playerDamage = 0, msg = "", cancel = false;
     if (kind === "attack") {
         const r = statRoll("combat", b.attackDifficulty ?? 10);
-        const baseDamage = Number(b.attackDamage ?? 12) + Number(state.stats.combat || 0);
+        const weapon = getEquippedWeapon();
+        const mastery = getMasteryLevel(weapon.type);
+        const baseDamage = Number(b.attackDamage ?? 12) + Number(state.stats.combat || 0) +
+            Number(weapon.attack || 0) + Number(mastery.bonus || 0);
         const critical = r.success && r.roll === 10;
         bossDamage = r.success ? (critical ? Math.round(baseDamage * 1.5) : baseDamage) : 0;
         msg = `공격 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
         if (critical)
             msg += "\n치명타!";
+        if (r.success) addWeaponMastery(weapon.type, 5);
+        else addWeaponMastery(weapon.type, 2);
+        msg += `\n사용 무기: ${weapon.name} · 숙련도 ${getWeaponMastery(weapon.type)}`;
         if (!p.opening)
             playerDamage = incomingDamage;
     }
@@ -849,6 +1005,7 @@ function bossAction(kind, index) {
 function bossWin() {
     const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
     applyEffects(reward);
+    if (state.equippedWeapon) addWeaponMastery(getEquippedWeapon().type, 30);
     if (reward.factionPromote) {
     promoteFaction(reward.factionPromote);
 }
@@ -895,7 +1052,7 @@ function render() { if (!state)
             : !state.gateBossTriggered
                 ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
                 : "이번 단계 보스 완료"; const s = document.getElementById("stats"); s.innerHTML = `<div class="stat"><span>HP</span><b>${state.hp}/${state.maxhp}</b></div>` + statsKeys.map(k => `<div class="stat"><span>${statNames[k]}</span><b>${state.stats[k]}</b></div>`).join(""); document.getElementById("traitsDisplay").textContent = "특성: " + (state.traits.length ? state.traits.join(", ") : "없음"); const factionList = Object.keys(state.factions || {}).map(id => { const faction = factions[id]; if (!faction)
-    return null; const rank = faction.ranks.find(r => r.id === state.factions[id].rank); return rank ? `${faction.name} (${rank.name})` : faction.name; }).filter(Boolean); document.getElementById("factionsDisplay").textContent = "소속: " + (factionList.length ? factionList.join(", ") : "없음"); }
+    return null; const rank = faction.ranks.find(r => r.id === state.factions[id].rank); return rank ? `${faction.name} (${rank.name})` : faction.name; }).filter(Boolean); document.getElementById("factionsDisplay").textContent = "소속: " + (factionList.length ? factionList.join(", ") : "없음"); renderWeaponPanel(); }
 function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m])); }
 document.getElementById("startBtn").onclick = () => { let seed = document.getElementById("seedInput").value.trim() || Math.random().toString(36).slice(2, 10); startGame(document.getElementById("playerName").value, seed); };
 document.getElementById("randomSeedBtn").onclick = () => document.getElementById("seedInput").value = Math.random().toString(36).slice(2, 10);
