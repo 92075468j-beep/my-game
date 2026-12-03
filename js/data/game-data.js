@@ -932,7 +932,6 @@ export const userEvents = [
         category: "전직",
         spawnChance: 70,
         factionGroupExclusion: "profession",
-        statRequirement: { fame: 5, combat: 5 },
         text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
         choices: [
             { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild" } },
