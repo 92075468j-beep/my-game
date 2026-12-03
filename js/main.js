@@ -12,7 +12,7 @@ import {
 let state = null, rng = null;
 const statsKeys = ["combat", "asset", "fame"];
 const statNames = { combat: "무력", asset: "자산", fame: "명성", hp: "HP" };
-const statLimits = { combat: { min: 0, max: 40 }, asset: { min: 0, max: 40 }, fame: { min: 0, max: 40 } };
+const statLimits = { combat: { min: 0, max: 80 }, asset: { min: 0, max: 80 }, fame: { min: 0, max: 80 } };
 // 소속 데이터: type이 multiple이면 중복 가입 가능, unique이면 같은 group 내 유일 소속입니다.
 const factions = {
     hunter_guild: {
@@ -843,6 +843,9 @@ function bossAction(kind, index) {
 function bossWin() {
     const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
     applyEffects(reward);
+    if (reward.factionPromote) {
+    promoteFaction(reward.factionPromote);
+}
     state.log.unshift(`${b.name} 격파!\n보상: ${effectSummary(reward) || "없음"}`);
     document.getElementById("log").textContent = state.log.join("\n\n");
     state.boss = null;

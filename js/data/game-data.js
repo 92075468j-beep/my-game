@@ -132,10 +132,10 @@ export const bosses = {
     anjanath: {
         id: "anjanath",
         name: "안쟈나프",
-        maxHp: 200,
+        maxHp: 172,
         intro: `긴급 퀘스트 : 안쟈나프 토벌
 
-안쟈나프가 나타나 사람들과 생태를 위협하고 있다. 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
+안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
 길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.`,
         attackDamage: 20,
         weakAttackDamage: 22,
@@ -149,7 +149,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 22, fame: 12 }
+        rewards: { asset: 22, fame: 10, combat: 2, factionPromote: "hunter_guild" }
     },
     black_sans: {
         id: "black_sans",
