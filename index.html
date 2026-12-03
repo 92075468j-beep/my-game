@@ -424,6 +424,7 @@ const userEvents=[
   title: "로 스트롬 토벌",
   category: "의뢰",
   spawnChance: 60,
+  factionSpawnMultiplier : {hunter_guild : 0.5},
   statRequirement: { combat: 12},
   text: "조류형 마물 '로 스트롬'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
   choices: [
@@ -568,6 +569,7 @@ const userEvents=[
   title: "마물 사냥",
   category: "의뢰",
   spawnChance: 70,
+  factionSpawnMultiplier : {hunter_guild : 0.5},
   text: "모험가 협회에서 내건 마물을 사냥해서 소재를 구해오는 의뢰다.",
   choices: [
     {
@@ -597,6 +599,7 @@ const userEvents=[
   title: "재료 운송",
   category: "의뢰",
   spawnChance: 70,
+  factionSpawnMultiplier : {hunter_guild : 0.5},
   text: "모험가 협회에서 내건 특정 물품을 무사히 운송하는 의뢰다. 운송하는 경로에 산적이 출몰한다는 소문이 있다.",
   choices: [
     {
@@ -631,6 +634,7 @@ const userEvents=[
   title: "약초 채집",
   category: "의뢰",
   spawnChance: 70,
+  factionSpawnMultiplier : {hunter_guild : 0.5},
   text: "모험가 협회에서 내건 특정 지역에서만 나는 약초를 채집하는 의뢰다. 깊은 곳까지 들어가면 약초를 많이 찾을 수 있지만 마물과 마주칠 수 있다고 한다.",
   choices: [
     {
@@ -714,7 +718,6 @@ const userEvents=[
      },
        {
        text: "그의 머리통을 먹는다.",
-       statRequirement: {asset: 5},
        result: "그 는 어딘가 수상했 만  확실했다.",
        effects: {hp: -40, fame: -15}
      }
@@ -846,6 +849,7 @@ const userEvents=[
    category:"전직",
    spawnChance:70,
    statRequirement:{fame:10,combat:10},
+   factionExclusion: "hunter_guild", 
    text:"헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
    choices:[
     {text:"길드의 헌터에 지원한다.",result:"당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.",effects:{fame:1,factionsAdd:"hunter_guild",traitsRemove: "떠돌이"}},
