@@ -496,7 +496,7 @@ const userEvents=[
        result: `"딱 살아있는 눈빛이군."
        
        그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
-       effects: {asset: -1, combat: 4}
+       effects: {asset: -1, combat: 2}
        },
        {
        text: "관심이 없다.",
@@ -681,7 +681,7 @@ const userEvents=[
        text: "강화제를 하나 산다.",
        statRequirement: {asset: 5},
        result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-       effects: {combat: 6, asset: -5}
+       effects: {combat: 3, asset: -5}
      },
       {
        text: "거절한다.",
@@ -730,13 +730,13 @@ const userEvents=[
        text: "더 고급 장비로 교체한다.",
        statRequirement: {asset: 15},
        result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
-       effects: {combat: 12, asset: -15}
+       effects: {combat: 5, asset: -15}
        },
        {
        text: "기존 장비를 손본다.",
        statRequirement: {asset: 9},
        result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-       effects: {combat: 7, asset: -9}
+       effects: {combat: 3, asset: -9}
      },
       {
        text: "그냥 지나친다.",
@@ -796,7 +796,7 @@ const userEvents=[
    id: "event_017",
    title: "수상한 부적 상인",
    category: "조우",
-   spawnChance: 90,
+   spawnChance: 30,
    text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
    choices: [
      {
@@ -827,9 +827,18 @@ const userEvents=[
    choices: [
      {
        text: "목소리를 듣는다.",
-       result: "목소리는 밤새도록 속삭였다. 이제 다른 목소리는 잘 들리지 않는다.",
-       effects: {hp: -10, fame: -5, combat: 7}
+       randomOutcomes: [
+    {
+      weight: 70,
+      result: "목소리는 밤새도록 속삭였다. 이제 다른 목소리는 잘 들리지 않는다.",
+       effects: {hp: -10, fame: -5, combat: 5}
        },
+    {
+      weight: 30,
+      result: "목소리를 거부할 수 없었다.",
+      effects: { hp: 100, combat: 8, traitsRemove:"달의 부적", traitsAdd:"광기"}
+    }
+  ]
      {
        text: "애써 무시한다.",
        result: "당신은 귀를 막았다. 의미는 없었지만.",
@@ -838,7 +847,7 @@ const userEvents=[
      {
        text: "달을 받아들인다.",
        result: "당신은 마침내 달을 받아들였다.",
-       effects: {hp: 100, combat: 15, traitsRemove:"달의 부적", traitsAdd:"광기"}
+       effects: {hp: 100, combat: 8, traitsRemove:"달의 부적", traitsAdd:"광기"}
        }
    ]
   },
@@ -918,6 +927,54 @@ let state=null, rng=null;
 const statsKeys=["combat","asset","fame"];
 const statNames={combat:"무력",asset:"자산",fame:"명성",hp:"HP"};
 const statLimits={combat:{min:0,max:40},asset:{min:0,max:40},fame:{min:0,max:40}};
+const factions = {
+  hunter_guild: {
+    id: "hunter_guild",
+    name: "길드의 헌터",
+    description: "길드의 퀘스트를 수주하여 몬스터의 토벌이나 위험한 지역에 있는 광물과 채집품들을 가져오는 것이 이들의 일이다.",
+
+    ranks: [
+      {
+        id: "apprentice",
+        name: "견습 헌터",
+        effects: {}
+      },
+      {
+        id: "hunter",
+        name: "정식 헌터",
+        effects: {
+          bossWeakDamage: 1.5
+        }
+      },
+      {
+        id: "senior_hunter",
+        name: "상급 헌터",
+        effects: {
+          bossWeakDamage: 1.8
+        }
+      }
+    ]
+  },
+
+  holy_church: {
+    id: "holy_church",
+    name: "신성교 교단",
+    description: "신성력을 숭상하는 종교 조직",
+
+    ranks: [
+      {
+        id: "believer",
+        name: "신도",
+        effects: {}
+      },
+      {
+        id: "priest",
+        name: "사제",
+        effects: {}
+      }
+    ]
+  }
+};
 function seedHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function makeRng(seed){let x=seedHash(String(seed))||123456789;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}}
 function randInt(n){return Math.floor(rng()*n)}
@@ -925,6 +982,122 @@ function randRange(min,max){return min+randInt(max-min+1)}
 function shuffle(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=randInt(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
 function hasTrait(trait){return state.traits.includes(trait)}
 function checkTraitRequirement(requirement){if(!requirement)return true;const required=Array.isArray(requirement)?requirement:[requirement];return required.every(trait=>hasTrait(trait))}
+
+// 소속 보유 여부
+function hasFaction(factionId){
+  return !!state.factions?.[factionId];
+}
+
+// 소속 직급 인덱스 확인
+function getFactionRankIndex(factionId){
+  const faction = factions[factionId];
+  const membership = state.factions?.[factionId];
+
+  if(!faction || !membership) return -1;
+
+  return faction.ranks.findIndex(rank => rank.id === membership.rank);
+}
+
+// 소속 획득
+function addFaction(factionId, rankId=null){
+  const faction = factions[factionId];
+
+  if(!faction || hasFaction(factionId)) return false;
+
+  const rank = rankId || faction.ranks[0]?.id;
+
+  if(!faction.ranks.some(r => r.id === rank)) return false;
+
+  state.factions[factionId] = {
+    rank: rank,
+    questsCompleted: 0
+  };
+
+  return true;
+}
+
+// 소속 제거
+function removeFaction(factionId){
+  if(!hasFaction(factionId)) return false;
+
+  delete state.factions[factionId];
+  return true;
+}
+
+// 특정 직급 이상인지 판정
+function hasFactionRank(factionId, rankId){
+  const faction = factions[factionId];
+
+  if(!faction || !hasFaction(factionId)) return false;
+
+  const currentIndex = getFactionRankIndex(factionId);
+  const requiredIndex = faction.ranks.findIndex(r => r.id === rankId);
+
+  if(currentIndex < 0 || requiredIndex < 0) return false;
+
+  return currentIndex >= requiredIndex;
+}
+
+// 소속 조건 판정
+function checkFactionRequirement(requirement){
+  if(!requirement) return true;
+
+  const requirements = Array.isArray(requirement)
+    ? requirement
+    : [requirement];
+
+  return requirements.every(req => {
+    if(typeof req === "string"){
+      return hasFaction(req);
+    }
+
+    if(!req.id) return false;
+
+    if(!hasFaction(req.id)) return false;
+
+    return req.rank
+      ? hasFactionRank(req.id, req.rank)
+      : true;
+  });
+}
+
+// 소속 제외 조건 판정
+function checkFactionExclusion(exclusion){
+  if(!exclusion) return true;
+
+  const exclusions = Array.isArray(exclusion)
+    ? exclusion
+    : [exclusion];
+
+  return !exclusions.some(req => {
+    if(typeof req === "string"){
+      return hasFaction(req);
+    }
+
+    if(!req.id || !hasFaction(req.id)) return false;
+
+    return req.rank
+      ? hasFactionRank(req.id, req.rank)
+      : true;
+  });
+}
+
+// 직급 승급
+function promoteFaction(factionId, rankId){
+  const faction = factions[factionId];
+
+  if(!faction || !hasFaction(factionId)) return false;
+
+  const currentIndex = getFactionRankIndex(factionId);
+  const newIndex = faction.ranks.findIndex(r => r.id === rankId);
+
+  if(newIndex <= currentIndex || newIndex < 0) return false;
+
+  state.factions[factionId].rank = rankId;
+
+  return true;
+}
+
 function checkTraitExclusion(exclusion){
   if(!exclusion) return true;
 
@@ -974,13 +1147,17 @@ function checkStatExclusion(exclusion){
 function statRoll(stat,difficulty,bonus=0){const roll=randRange(1,10);const statValue=stat==="hp"?state.hp:(state.stats[stat]||0);const total=statValue+roll+bonus;return {roll,statValue,bonus,total,difficulty,success:total>=difficulty}}
 function startGame(name,seed){
  rng=makeRng(seed);
- state={name:name||"이름 없는 용병",seed,hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},traits:[],turn:0,progress:1,completedEvents:0,bossEventCount:0,bossEventTarget:randInt(BOSS_EVENT_COUNT_MAX-BOSS_EVENT_COUNT_MIN+1)+BOSS_EVENT_COUNT_MIN,hiddenBossSeen:[],boss:null,seen:[],eventQueue:[],dead:false,log:[]};
+ state={name:name||"이름 없는 용병",seed,hp:100,maxhp:100,stats:{combat:1,asset:1,fame:1},traits:[],factions:{},turn:0,progress:1,completedEvents:0,bossEventCount:0,bossEventTarget:randInt(BOSS_EVENT_COUNT_MAX-BOSS_EVENT_COUNT_MIN+1)+BOSS_EVENT_COUNT_MIN,hiddenBossSeen:[],boss:null,seen:[],eventQueue:[],dead:false,log:[]};
  document.getElementById("start").classList.add("hidden");document.getElementById("game").classList.remove("hidden");document.getElementById("dead").classList.add("hidden");document.getElementById("choices").classList.remove("hidden");document.getElementById("nameDisplay").textContent=state.name;document.getElementById("seedDisplay").textContent=seed;render();startBackground();
 }
 function allEvents(){return [...defaultEvents,...userEvents]}
 function startBackground(){
  const candidates=startEvents
-  .filter(e=>Number(e.spawnWeight??1)>0)
+  .filter(e=>
+    Number(e.spawnWeight??1)>0 &&
+    checkFactionRequirement(e.factionRequirement) &&
+    checkFactionExclusion(e.factionExclusion)
+  )
   .map(e=>({...e,weight:Number(e.spawnWeight??1)}));
 
  const chosen=chooseWeighted(candidates);
@@ -1004,6 +1181,8 @@ function eligibleEvents(){
   checkTraitExclusion(e.traitExclusion) &&
   checkStatRequirement(e.statRequirement) &&
   checkStatExclusion(e.statExclusion) &&
+  checkFactionRequirement(e.factionRequirement) &&
+  checkFactionExclusion(e.factionExclusion) &&
   !(e.choices || []).some(
     choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss)
   );
@@ -1073,6 +1252,29 @@ function applyEffects(effects={}){
  state.hp=Math.max(0,Math.min(state.maxhp,state.hp));
  if(effects.traitsAdd){const additions=Array.isArray(effects.traitsAdd)?effects.traitsAdd:[effects.traitsAdd];additions.forEach(trait=>{if(!state.traits.includes(trait))state.traits.push(trait)})}
  if(effects.traitsRemove){const removals=Array.isArray(effects.traitsRemove)?effects.traitsRemove:[effects.traitsRemove];removals.forEach(trait=>{state.traits=state.traits.filter(t=>t!==trait)})}
+ // 소속 획득
+if(effects.factionsAdd){
+  const additions = Array.isArray(effects.factionsAdd)
+    ? effects.factionsAdd
+    : [effects.factionsAdd];
+
+  additions.forEach(item => {
+    if(typeof item === "string"){
+      addFaction(item);
+    }else{
+      addFaction(item.id, item.rank);
+    }
+  });
+}
+
+// 소속 제거
+if(effects.factionsRemove){
+  const removals = Array.isArray(effects.factionsRemove)
+    ? effects.factionsRemove
+    : [effects.factionsRemove];
+
+  removals.forEach(removeFaction);
+}
 }
 function effectSummary(effects={}){
  const labels={hp:"HP",combat:"무력",asset:"자산",fame:"명성"};
@@ -1109,7 +1311,14 @@ function showEvent(e,countGeneral=true){
   state.log.unshift(`[${countGeneral?state.turn:"시작"}] ${e.title||"이름 없는 사건"}\n${e.text||""}${detail?`\n${detail}`:""}`);document.getElementById("log").textContent=state.log.join("\n\n");render();
   finishEvent(countGeneral);return;
  }
- const visibleChoices=e.choices.filter(choice=>checkTraitRequirement(choice.traitRequirement)&&checkStatRequirement(choice.statRequirement)&&checkStatExclusion(choice.statExclusion));
+ const visibleChoices=e.choices.filter(choice=>
+  checkTraitRequirement(choice.traitRequirement) &&
+  checkTraitExclusion(choice.traitExclusion) &&
+  checkStatRequirement(choice.statRequirement) &&
+  checkStatExclusion(choice.statExclusion) &&
+  checkFactionRequirement(choice.factionRequirement) &&
+  checkFactionExclusion(choice.factionExclusion)
+);
  visibleChoices.forEach(choice=>{
   const b=document.createElement("button");b.className="choice";
   let info="";
