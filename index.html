@@ -69,7 +69,7 @@ const bosses = {
   dummy_boss: {
     id:"dummy_boss",
     name:"임시 보스",
-    maxHp:50,
+    maxHp:120,
     intro:"테스트용 보스가 앞을 가로막았다. 보스 데이터를 교체해 실제 보스를 설정할 수 있다.",
     attackDamage:12,
     weakAttackDamage:30,
@@ -94,12 +94,12 @@ const bosses = {
     intro:"삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
     attackDamage:15,
     weakAttackDamage:30,
-    attackDifficulty:16,
-    defendDifficulty:10,
-    dodgeDifficulty:14,
+    attackDifficulty:26,
+    defendDifficulty:30,
+    dodgeDifficulty:36,
     weakAttackDifficulty:13,
     defendReduction:10,
-    defendFailReduction:4,
+    defendFailReduction:2,
     phases:[
       // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
       {hpThreshold:100,patterns:[{id:"sanspattern01",weight:70},{id:"sanspattern02",weight:30}]},
