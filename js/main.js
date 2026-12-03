@@ -363,9 +363,11 @@ function previewEffectText(effects = {}) {
     });
     const weapons = effects.weaponsAdd ? (Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd]) : [];
     weapons.forEach(id => parts.push(`무기 획득: ${weaponCatalog[id]?.name || id}`));
+
     if (Number(effects.weaponMastery) > 0) {
-    parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
+        parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
     }
+
     return parts.join(" · ");
 }
 function choicePreviewText(choice) {
