@@ -25,8 +25,32 @@ let state = null, rng = null;
         #weaponPanel .weapon-equipped { color:var(--good); font-size:.8rem; }
         #weaponPanel .weapon-equip { padding:4px 9px; font-size:.8rem; }
         .choice small { display:block; margin-top:4px; color:var(--muted); font-size:.78rem; font-weight:400; white-space:normal; }
-    `;
-    document.head.appendChild(style);
+        #weaponPanel .weapon-layout {
+        display: grid;
+        grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr);
+        gap: 18px;
+        align-items: start;
+        }
+
+        #weaponPanel .mastery-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 5px 0;
+            font-size: 0.82rem;
+        }
+
+        #weaponPanel .mastery-row small {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            #weaponPanel .weapon-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        `;
+        document.head.appendChild(style);
 })();
 
 const statsKeys = ["combat", "asset", "fame"];
@@ -325,10 +349,26 @@ function renderWeaponPanel() {
         const progress = next ? `${value}/${next.value}` : `${value} (최대)`;
         return `<div class="mastery-row"><span>${label} · ${level.name}</span><small>${progress}</small></div>`;
     }).join("");
-    panel.innerHTML = `<h3>무기</h3>
-        <p class="muted">장착 무기: ${escapeHtml(equipped.name)} · ${escapeHtml(weaponTypes[equipped.type])} · 공격력 +${equipped.attack}</p>
-        <div class="weapon-list">${weaponRows || '<small>보유 무기가 없습니다.</small>'}</div>
-        <h3>무기 숙련도</h3><div class="mastery-list">${masteryRows}</div>`;
+    panel.innerHTML = `
+        <div class="weapon-layout">
+            <div class="mastery-section">
+                <h3>무기 숙련도</h3>
+                <div class="mastery-list">${masteryRows}</div>
+            </div>
+
+            <div class="weapon-section">
+                <h3>무기</h3>
+                <p class="muted">
+                    장착 무기: ${escapeHtml(equipped.name)}
+                    · ${escapeHtml(weaponTypes[equipped.type])}
+                    · 공격력 +${equipped.attack}
+                </p>
+                <div class="weapon-list">
+                    ${weaponRows || '<small>보유 무기가 없습니다.</small>'}
+                </div>
+            </div>
+        </div>
+    `;
     panel.querySelectorAll("[data-weapon]").forEach(button => {
         button.addEventListener("click", () => {
             const id = button.dataset.weapon;
