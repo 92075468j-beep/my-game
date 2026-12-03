@@ -268,10 +268,10 @@ function resetStageBossProgress() {
 const MAX_WEAPONS = 3;
 const masteryLevels = [
     { name: "초보자", value: 0, bonus: 0 },
-    { name: "숙련자", value: 100, bonus: 1 },
-    { name: "능숙자", value: 300, bonus: 2 },
-    { name: "전문가", value: 600, bonus: 3 },
-    { name: "달인", value: 1000, bonus: 4 }
+    { name: "숙련자", value: 20, bonus: 1 },
+    { name: "능숙자", value: 40, bonus: 2 },
+    { name: "전문가", value: 60, bonus: 3 },
+    { name: "달인", value: 80, bonus: 4 }
 ];
 function getEquippedWeapon() {
     return weaponCatalog[state?.equippedWeapon] || weaponCatalog.starter_sword;
@@ -363,6 +363,9 @@ function previewEffectText(effects = {}) {
     });
     const weapons = effects.weaponsAdd ? (Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd]) : [];
     weapons.forEach(id => parts.push(`무기 획득: ${weaponCatalog[id]?.name || id}`));
+    if (Number(effects.weaponMastery) > 0) {
+    parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
+    }
     return parts.join(" · ");
 }
 function choicePreviewText(choice) {
@@ -625,6 +628,14 @@ function applyEffects(effects = {}) {
             else factionChanges.push(`무기 획득 실패: ${weapon?.name || id} (보유 한도 ${MAX_WEAPONS}개 또는 이미 보유)`);
         });
     }
+    // 장착 무기 유형의 숙련도 증가
+    if (Number(effects.weaponMastery) > 0) {
+        const weapon = getEquippedWeapon();
+        addWeaponMastery(weapon.type, Number(effects.weaponMastery));
+        factionChanges.push(
+            `${weaponTypes[weapon.type]} 숙련도 +${Number(effects.weaponMastery)}`
+        );
+    }
     state.hp += Number(effects.hp || 0);
     for (const k of statsKeys) {
         state.stats[k] += Number(effects[k] || 0);
@@ -682,6 +693,7 @@ function applyEffects(effects = {}) {
     }
     return factionChanges;
 }
+
 function effectSummary(effects = {}, factionChanges = []) {
     const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
     const changes = Object.entries(labels).filter(([k]) => Number(effects[k] || 0) !== 0).map(([k, label]) => `${label} ${Number(effects[k]) > 0 ? "+" : ""}${Number(effects[k])}`).join(" / ");

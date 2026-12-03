@@ -172,7 +172,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 22, fame: 10, combat: 2, factionPromote: "hunter_guild" }
+        rewards: { asset: 22, fame: 10, combat: 2, weaponMastery: 8, factionPromote: "hunter_guild" }
     },
     ro_strum: {
         id: "ro_strum",
@@ -212,7 +212,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 70 }, { id: "sanspattern02", weight: 30 }] },
             { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] },
         ],
-        rewards: { asset: 20, fame: 10 }
+        rewards: { asset: 20, weaponMastery: 10 }
     }
 };
 // 보스 패턴: damage는 해당 패턴이 플레이어에게 주는 기본 피해입니다.
@@ -604,7 +604,7 @@ export const userEvents = [
                 result: `"딱 살아있는 눈빛이군."
        
        그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
-                effects: { asset: -1, combat: 2 }
+                effects: { asset: -1, combat: 2, weaponMastery: 4 }
             },
             {
                 text: "관심이 없다.",
@@ -685,11 +685,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
-                    effects: { asset: 3, fame: 3, combat: 1 }
+                    effects: { asset: 3, fame: 3, combat: 1, weaponMastery: 2 }
                 },
                 failure: {
                     result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
-                    effects: { hp: -12, fame: 1, asset: 2, combat: 1 }
+                    effects: { hp: -12, fame: 1, asset: 2, combat: 1, weaponMastery: 2 }
                 }
             },
             {
@@ -1018,11 +1018,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
-                    effects: { asset: 4, fame: 1, combat: 1, hp: -5 }
+                    effects: { asset: 4, fame: 1, combat: 1, hp: -5, weaponMastery: 5 }
                 },
                 failure: {
                     result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
-                    effects: { asset: 4, combat: 1, hp: -20 }
+                    effects: { asset: 4, combat: 1, hp: -20, weaponMastery: 5 }
                 }
             },
             {
@@ -1053,7 +1053,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
-                    effects: { asset: 4, combat: 1, hp: -5 }
+                    effects: { asset: 4, combat: 1, hp: -5, weaponMastery: 3 }
                 },
                 failure: {
                     result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
@@ -1085,11 +1085,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
-                    effects: { asset: 5, fame: 1, combat: 1, hp: -7 }
+                    effects: { asset: 5, fame: 1, combat: 1, hp: -7, weaponMastery: 4 }
                 },
                 failure: {
                     result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
-                    effects: { asset: 4, combat: 1, hp: -22 }
+                    effects: { asset: 4, combat: 1, hp: -22, weaponMastery: 4 }
                 }
             },
             {
@@ -1288,6 +1288,15 @@ export const userEvents = [
         spawnChance: 20,
         text: "술집에서 만난 모험가와 친해졌다.",
         effects: { fame: 2 }
+    },
+    {
+        id: "auto_event_006",
+        progress: 1,
+        title: "무기 수련",
+        category: "일상",
+        spawnChance: 25,
+        text: "시간이 남아 혼자 무기를 다루는 것을 수련했다.",
+        effects: { fame: 1, weaponMastery: 3 }
     },
     {
         id: "temp_progress_2",
