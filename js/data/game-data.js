@@ -932,6 +932,7 @@ export const userEvents = [
         category: "전직",
         spawnChance: 90,
         factionGroupExclusion: "profession",
+        progress: { min: 1, max: 4 },
         text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
         choices: [
             { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild" } },
@@ -966,6 +967,7 @@ export const userEvents = [
         category: "전직",
         spawnChance: 70,
         factionGroupExclusion: "profession",
+        progress: { min: 1, max: 4 },
         statRequirement: { fame: 5, combat: 5 },
         text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
         choices: [
@@ -1201,6 +1203,7 @@ export const userEvents = [
     },
     {
         id: "hidden_boss_event",
+        progress: { min: 1, max: 4 },
         title: "사자 호명",
         category: "히든 보스",
         text: `길을 걷던 중 갑작스러운 한기가 엄습해온다. 당신은 본능적으로 알아챈다. 유예된 죽음이 제 운명을 찾아 돌아왔다는 것을.
