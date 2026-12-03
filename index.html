@@ -597,7 +597,7 @@ const userEvents = [
             {
                 text: "의뢰를 받고 조심히 탐사한다.",
                 result: "당신은 위험을 피하며 숲의 생태 환경을 조사했다. 무사히 조사를 마친 당신은 길드로부터 적당한 보상을 받았다.",
-                effects: { asset: 2, fame: 2 }
+                effects: { asset: 2, fame: 1 }
             },
             {
                 text: "의뢰를 받고 깊이 탐사한다.",
@@ -607,7 +607,7 @@ const userEvents = [
                 },
                 success: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
-                    effects: { asset: 4, fame: 3 }
+                    effects: { asset: 3, fame: 2 }
                 },
                 failure: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤다. 제대로 대처하지 못한 당신은 부상을 입고 후퇴했다. 조사도 마무리하지 못했다.",
@@ -637,7 +637,7 @@ const userEvents = [
                 },
                 success: {
                     result: "마물들을 소탕하고 무역로를 다시 뚫었다. 인근 마을에서 당신을 환영했다.",
-                    effects: { asset: 2, fame: 4 }
+                    effects: { asset: 2, fame: 2 }
                 },
                 failure: {
                     result: "둥지를 틀고 점거한 마물들을 몰아내기는 무리였다. 의뢰는 다른 모험가에게 넘어갔다.",
@@ -667,7 +667,7 @@ const userEvents = [
                 },
                 success: {
                     result: "둥지를 찾아가 로 스트롬을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
-                    effects: { asset: 6, fame: 3, hp: -4 }
+                    effects: { asset: 5, fame: 1, hp: -4 }
                 },
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
@@ -730,7 +730,7 @@ const userEvents = [
                 result: `"딱 살아있는 눈빛이군."
        
        그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
-                effects: { asset: -1, combat: 4 }
+                effects: { asset: -1, combat: 2 }
             },
             {
                 text: "관심이 없다.",
@@ -752,7 +752,7 @@ const userEvents = [
                 text: "전문 치료원에서 치료를 받는다.",
                 statRequirement: { asset: 15 },
                 result: "지갑은 얇아졌어도, 몸에 활기가 돌았다.",
-                effects: { asset: -15, hp: 40, combat: 2 }
+                effects: { asset: -15, hp: 40, combat: 1 }
             },
             {
                 text: "효과 좋은 약을 산다.",
@@ -790,7 +790,7 @@ const userEvents = [
                 text: "신성교를 따르고 싶다고 한다.",
                 statRequirement: { fame: 5 },
                 result: "그녀는 기뻐하며 당신을 교회로 데려갔고, 세례를 받았다.",
-                effects: { traitsAdd: "신성교 신도", fame: 5 }
+                effects: { traitsAdd: "신성교 신도", fame: 3 }
             }
         ]
     },
@@ -810,11 +810,11 @@ const userEvents = [
                 },
                 success: {
                     result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
-                    effects: { asset: 4, fame: 3, combat: 1 }
+                    effects: { asset: 3, fame: 3, combat: 1 }
                 },
                 failure: {
                     result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
-                    effects: { hp: -10, fame: 1, asset: 2, combat: 1 }
+                    effects: { hp: -12, fame: 1, asset: 2, combat: 1 }
                 }
             },
             {
@@ -962,15 +962,15 @@ const userEvents = [
         choices: [
             {
                 text: "더 고급 장비로 교체한다.",
-                statRequirement: { asset: 15 },
+                statRequirement: { asset: 20 },
                 result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
-                effects: { combat: 12, asset: -15 }
+                effects: { combat: 10, asset: -20 }
             },
             {
                 text: "기존 장비를 손본다.",
                 statRequirement: { asset: 9 },
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-                effects: { combat: 7, asset: -9 }
+                effects: { combat: 6, asset: -9 }
             },
             {
                 text: "그냥 지나친다.",
@@ -990,7 +990,7 @@ const userEvents = [
             {
                 text: "신성께 기도를 드린다.",
                 result: "마음이 편안해졌다.",
-                effects: { hp: 15, fame: 1 }
+                effects: { hp: 10, fame: 1 }
             }
         ]
     },
@@ -1010,19 +1010,19 @@ const userEvents = [
                     {
                         weight: 50,
                         result: "던전 깊은 곳에서 값비싼 아티펙트를 구했다.",
-                        effects: { asset: 12, hp: -4 }
+                        effects: { asset: 6, hp: -4 }
                     },
                     {
                         weight: 50,
                         result: "부상만 늘게 됐다.",
-                        effects: { asset: 7, hp: -8 }
+                        effects: { asset: 3, hp: -12 }
                     }
                 ]
             },
             {
                 text: "만족하고 돌아간다.",
                 result: "위험을 감수할 필요는 없다.",
-                effects: { asset: 5 }
+                effects: { asset: 2 }
             }
         ]
     },
@@ -1075,6 +1075,7 @@ const userEvents = [
         title: "헌터 모집 공고",
         category: "전직",
         spawnChance: 70,
+        factionExclusion: "hunter_guild",
         statRequirement: { fame: 10, combat: 10 },
         text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
         choices: [
@@ -1106,8 +1107,7 @@ const userEvents = [
         spawnChance: 20,
         text: "이동 중 갑작스러운 사고를 당했습니다.",
         effects: {
-            hp: -10,
-            traitsAdd: "부상"
+            hp: -10
         }
     },
     {
@@ -1115,10 +1115,18 @@ const userEvents = [
         progress: 1,
         title: "단련",
         category: "일상",
-        spawnChance: 40,
+        spawnChance: 20,
         text: "별다른 일이 없어 신체를 단련하며 하루를 보냈다.",
         effects: { combat: 1 }
     },
+    {
+        id: "auto_event_003",
+        title: "휴식",
+        category: "일상",
+        spawnChance: 40,
+        text: "휴식으로 하루를 보냈다.",
+        effects: { hp: 5 }
+    }
     {
         id: "auto_event_003",
         progress: 1,
