@@ -9,9 +9,9 @@ export const BOSS_COUNT_RANGES = {
 // 단계별 일반 보스와 관문 보스 후보
 export const bossStages = {
     1: {
-        gatePool: ["dummy_gate_boss"],
+        gatePool: ["ro_strum"],
         gateConditionalPool: [
-            { id: "anjanath", weight: 35, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 50, factionRequirement: "hunter_guild" }
         ]
     },
     2: {
@@ -72,7 +72,7 @@ export const bosses = {
     dummy_normal_boss: {
         id: "dummy_normal_boss",
         name: "임시 일반 보스",
-        maxHp: 120,
+        maxHp: 150,
         intro: "테스트용 일반 보스가 앞을 가로막았다. 추후 정식 보스로 교체할 수 있다.",
         attackDamage: 16,
         weakAttackDamage: 30,
@@ -151,6 +151,26 @@ export const bosses = {
         ],
         rewards: { asset: 22, fame: 10, combat: 2, factionPromote: "hunter_guild" }
     },
+    dummy_boss: {
+        id: "ro_strum",
+        name: "로 스트룸 : 변이",
+        maxHp: 160,
+        intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
+        attackDamage: 18,
+        weakAttackDamage: 30,
+        attackDifficulty: 12,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit:", weight: 40 }] },
+            { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] },
+        ],
+        rewards: { asset: 20, fame: 10 }
+    },
     black_sans: {
         id: "black_sans",
         name: "흑의 기수 볼타제르크",
@@ -194,7 +214,9 @@ export const bossPatterns = {
     sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
     bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20, expose: true },
-    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 20, opening: true, expose: true },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, opening: true, expose: true },
+    peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18, expose: true },   
+    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 26, expose: true },   
 };
 // ============================================================
 // 시작 사건 추가 구역
@@ -483,10 +505,10 @@ export const userEvents = [
     {
         id: "event_005",
         progress: 1,
-        title: "로 스트롬 토벌",
+        title: "로 스트룸 토벌",
         category: "의뢰",
         spawnChance: 60,
-        text: "조류형 마물 '로 스트롬'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
+        text: "조류형 마물 '로 스트룸'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
         choices: [
             {
                 text: "의뢰를 받고 토벌에 나선다.",
@@ -495,7 +517,7 @@ export const userEvents = [
                     difficulty: 12
                 },
                 success: {
-                    result: "둥지를 찾아가 로 스트롬을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
+                    result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
                     effects: { asset: 5, fame: 1, hp: -4 }
                 },
                 failure: {
@@ -625,7 +647,7 @@ export const userEvents = [
     },
     {
         id: "event_010",
-        progress: 1,
+        progress: { min: 1, max: 2 },
         title: "마물 사냥",
         category: "의뢰",
         spawnChance: 70,
