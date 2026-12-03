@@ -1,0 +1,1103 @@
+export const defaultEvents = [];
+// 단계별 보스 등장 사건 수 범위
+export const MAX_PROGRESS = 4;
+export const BOSS_COUNT_RANGES = {
+    gate: { min: 16, max: 20 },
+    normal: { min: 14, max: 18 },
+    lateGate: { min: 21, max: 25 }
+};
+// 단계별 일반 보스와 관문 보스 후보
+export const bossStages = {
+    1: {
+        gatePool: ["dummy_gate_boss"],
+        gateConditionalPool: [
+            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+        ]
+    },
+    2: {
+        normalPool: ["dummy_normal_boss"],
+        normalConditionalPool: [
+            { id: "dummy_madness_normal_boss", weight: 30, traitRequirement: "광기" }
+        ],
+        gatePool: ["dummy_gate_boss"],
+        gateConditionalPool: [
+            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+        ]
+    },
+    3: {
+        normalPool: ["dummy_normal_boss"],
+        normalConditionalPool: [
+            { id: "dummy_madness_normal_boss", weight: 30, traitRequirement: "광기" }
+        ],
+        gatePool: ["dummy_gate_boss"],
+        gateConditionalPool: [
+            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+        ]
+    },
+    4: {
+        normalPool: ["dummy_normal_boss"],
+        normalConditionalPool: [
+            { id: "dummy_madness_normal_boss", weight: 30, traitRequirement: "광기" }
+        ],
+        gatePool: ["dummy_gate_boss"],
+        gateConditionalPool: [
+            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+        ]
+    }
+};
+// 보스 데이터: 보스별 HP, 플레이어 공격력, 판정 난이도, 보상 등을 여기서 설정합니다.
+// phases의 hpThreshold는 남은 HP 비율(%)의 상한이며, 해당 단계에서 사용할 패턴 목록을 지정합니다.
+export const bosses = {
+    dummy_boss: {
+        id: "dummy_boss",
+        name: "임시 보스",
+        maxHp: 120,
+        intro: "테스트용 보스가 앞을 가로막았다. 보스 데이터를 교체해 실제 보스를 설정할 수 있다.",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
+            { hpThreshold: 50, patterns: [{ id: "charge", weight: 40 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 20 }] },
+            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+        ],
+        rewards: { asset: 20, fame: 10 }
+    },
+    dummy_normal_boss: {
+        id: "dummy_normal_boss",
+        name: "임시 일반 보스",
+        maxHp: 120,
+        intro: "테스트용 일반 보스가 앞을 가로막았다. 추후 정식 보스로 교체할 수 있다.",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
+            { hpThreshold: 50, patterns: [{ id: "charge", weight: 40 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 20 }] },
+            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+        ],
+        rewards: { asset: 10, fame: 5 }
+    },
+    dummy_gate_boss: {
+        id: "dummy_gate_boss",
+        name: "임시 관문 보스",
+        maxHp: 120,
+        intro: "다음 단계로 향하는 길을 가로막는 임시 관문 보스다.",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
+            { hpThreshold: 50, patterns: [{ id: "charge", weight: 40 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 20 }] },
+            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+        ],
+        rewards: { asset: 20, fame: 10 }
+    },
+    dummy_madness_normal_boss: {
+        id: "dummy_madness_normal_boss",
+        name: "임시 광기 특성 전용 보스",
+        maxHp: 125,
+        intro: "광기의 기운을 감지한 존재가 모습을 드러냈다. 광기 특성을 보유한 경우에만 일반 보스 후보에 추가된다.",
+        attackDamage: 17,
+        weakAttackDamage: 31,
+        attackDifficulty: 11,
+        defendDifficulty: 9,
+        dodgeDifficulty: 13,
+        weakAttackDifficulty: 14,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 40 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 30 }] },
+            { hpThreshold: 50, patterns: [{ id: "charge", weight: 45 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 15 }] },
+            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+        ],
+        rewards: { asset: 18, fame: 8 }
+    },
+    dummy_hunter_gate_boss: {
+        id: "dummy_hunter_gate_boss",
+        name: "임시 헌터 전용 관문 보스",
+        maxHp: 135,
+        intro: "헌터 길드의 활동을 주시하던 강력한 마물이 길을 막아섰다. 이 보스는 헌터 길드 소속일 때만 관문 보스 후보에 추가된다.",
+        attackDamage: 18,
+        weakAttackDamage: 32,
+        attackDifficulty: 11,
+        defendDifficulty: 9,
+        dodgeDifficulty: 13,
+        weakAttackDifficulty: 14,
+        defendReduction: 10,
+        defendFailReduction: 4,
+        phases: [
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 45 }, { id: "roar", weight: 25 }, { id: "fire_breath", weight: 30 }] },
+            { hpThreshold: 50, patterns: [{ id: "charge", weight: 45 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 15 }] },
+            { hpThreshold: 20, patterns: [{ id: "charge", weight: 60 }, { id: "fire_breath", weight: 40 }] }
+        ],
+        rewards: { asset: 22, fame: 12 }
+    },
+    black_sans: {
+        id: "black_sans",
+        name: "흑의 기수 볼타제르크",
+        maxHp: 444,
+        intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
+        attackDamage: 30,
+        weakAttackDamage: 30,
+        attackDifficulty: 26,
+        defendDifficulty: 30,
+        dodgeDifficulty: 34,
+        weakAttackDifficulty: 13,
+        defendReduction: 8,
+        defendFailReduction: 4,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 70 }, { id: "sanspattern02", weight: 30 }] },
+            { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] },
+        ],
+        rewards: { asset: 20, fame: 10 }
+    }
+};
+// 보스 패턴: damage는 해당 패턴이 플레이어에게 주는 기본 피해입니다.
+// 보스별 피해량을 다르게 설정하려면 보스 데이터에 patternOverrides:{패턴ID:{damage:수치}}를 추가합니다.
+// special은 해당 패턴에만 표시되는 전용 대응 선택지입니다.
+export const bossPatterns = {
+    claw: { name: "할퀴기", description: "보스가 앞발을 들어 빠르게 할퀴려 한다.", damage: 10 },
+    roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
+    charge: { name: "강습", description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.", damage: 16, expose: true },
+    fire_breath: {
+        name: "브레스",
+        description: "보스가 고개를 치켜들고 입안에 에너지를 모으기 시작한다.",
+        damage: 24,
+        special: [
+            { text: "막는다", difficulty: 15, success: "충격을 버텨냈다.", fail: "방어했지만 충격을 완전히 막지 못했다.", successDamage: 10, failDamage: 20 },
+            { text: "엄폐한다", difficulty: 12, success: "엄폐물 뒤에 숨어 공격을 피했다.", fail: "엄폐물이 부서지며 공격에 휩쓸렸다.", successDamage: 0, failDamage: 24 },
+            { text: "브레스를 뿜기 전에 저지 공격을 한다", difficulty: 16, success: "공격이 적중해 브레스를 저지했다.", fail: "저지 공격이 빗나가 브레스를 맞았다.", successDamage: 0, failDamage: 24, cancel: true, bonusDamage: 18 }
+        ]
+    },
+    opening: { name: "빈틈", description: "보스가 자세를 무너뜨리고 잠시 움직이지 못한다.", damage: 0, opening: true, expose: true },
+    sanspattern01: { name: "사신기-데스사이즈", description: "볼타제르크가 낫을 두 번 휘둘렀다.", damage: 20 },
+    sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
+    sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
+};
+// ============================================================
+// 시작 사건 추가 구역
+// 게임 시작 시 이 목록에서 가중치에 따라 사건 하나만 선택해 자동 처리합니다.
+// 시작 사건은 일반 사건 풀에 들어가지 않으며, 플레이 중 다시 발생하지 않습니다.
+// spawnWeight는 상대 가중치입니다. 아래 예시는 떠돌이 95, 희귀 시작 특성 5입니다.
+// 시작 사건에도 effects / traitsAdd 등을 일반 자동 사건처럼 사용할 수 있습니다.
+// ============================================================
+export const startEvents = [
+    {
+        id: "start_001",
+        title: "새로운 시작",
+        category: "시작",
+        spawnWeight: 75,
+        text: "당신은 특별한 혈통이나 배경 없이, 떠돌이 모험가로서 새로운 여정을 시작했다.",
+        effects: { traitsAdd: "떠돌이", combat: 2 }
+    },
+    {
+        id: "start_002",
+        title: "새로운 시작",
+        category: "시작",
+        spawnWeight: 30,
+        text: "당신은 떠돌이지만 평판이 알려진 모험가다.",
+        effects: { traitsAdd: ["떠돌이", "평판 좋은 모험가"], fame: 10 }
+    },
+    {
+        id: "start_003",
+        title: "새로운 시작",
+        category: "시작",
+        spawnWeight: 30,
+        text: "당신은 떠돌이 모험가지만, 손버릇이 조금 나쁘다.",
+        effects: { traitsAdd: ["떠돌이", "도벽"], fame: -1, asset: 4 }
+    },
+    {
+        id: "start_dragon_blood",
+        title: "새로운 시작",
+        category: "시작",
+        spawnWeight: 5,
+        text: "당신은 용의 혈통으로 태어났다. 평범한 인간과는 다른 힘이 당신의 혈관 속에 흐르고 있다.",
+        effects: { traitsAdd: "용의 혈통", fame: 5 }
+    }
+];
+// ============================================================
+// 사용자 사건 추가 구역
+// 아래 userEvents 배열 안에 사건 객체를 복사해 추가하세요.
+// 사건 객체 사이에는 반드시 쉼표(,)를 넣으세요.
+//
+// [사건 공통 변수]
+// id: 고유 ID (필수, 다른 사건과 중복 금지)
+// title: 사건 제목
+// category: 분류/표시용 문구
+// text: 사건 설명. 여러 줄은 백틱(`...`) 또는 문자열 안의 \n 사용
+// spawnChance: 이번 사건 순환에서 출현할 확률, 0~100% (기본 100)
+//             성공한 사건들만 이번 순환에 포함되고, 포함된 사건은 무작위 셔플 후 순서대로 발생합니다.
+// traitRequirement: 사건 발생 조건 특성. 문자열 또는 배열(배열은 모두 보유해야 함)
+//
+// [선택지 사건]
+// choices: 선택지 배열. 선택지 객체에는 text, result, effects 사용
+// text: 선택지 문구
+// result: 선택 결과 설명
+// effects: 효과 객체
+//
+// [효과 변수 effects]
+// hp: HP 증감 (0~100으로 제한)
+// combat: 무력 증감 (0~20으로 제한)
+// asset: 자산 증감 (0~20으로 제한)
+// fame: 명성 증감 (0~20으로 제한)
+// traitsAdd: 특성 획득 (문자열 또는 배열)
+// traitsRemove: 특성 제거 (문자열 또는 배열)
+// 효과가 없는 변수는 생략 가능
+//
+// [특성 조건 선택지]
+// choice 안에 traitRequirement: "특성명" 또는 ["특성A","특성B"]
+// 조건을 충족하는 경우에만 선택지가 표시됩니다.
+//
+// [능력치 판정 선택지]
+// roll: {stat:"combat"|"asset"|"fame"|"hp", difficulty:난이도, bonus:고정 보너스,
+//        traitBonus:{"특성명":추가 보너스}}
+// 판정: 해당 능력치 + 1~10 랜덤 + bonus + 보유 특성 보너스 >= difficulty
+// 성공 결과는 success:{result:"...",effects:{...}}
+// 실패 결과는 failure:{result:"...",effects:{...}}
+// bonus와 traitBonus는 생략 가능
+//
+// [완전 랜덤 결과 선택지]
+// randomOutcomes:[{weight:가중치,result:"...",effects:{...}}, ...]
+// weight는 상대 가중치. 예: 70/20/10은 70%/20%/10%
+//
+// [자동 사건]
+// choices를 생략하거나 []로 작성하고, 사건 객체에 effects를 직접 작성
+//
+// [히든 보스 선택지]
+// 선택지 객체에 hiddenBoss:"보스ID"를 지정하면 해당 선택지로 히든 보스 조우를 시작합니다.
+// 선택지의 traitRequirement를 함께 지정하면 특정 특성을 가진 경우에만 표시됩니다.
+//
+// [시작 사건]
+// startEvents에 작성. 게임 시작 시 가중치 추첨으로 1개만 자동 처리하며 게임 중 재등장하지 않음.
+// 시작 사건은 spawnWeight를 이용해 시작 배경의 상대 확률을 조정합니다. (일반 사건에는 spawnWeight 사용 안 함)
+// ============================================================
+export const userEvents = [
+    // ============================================================
+    // 사건 작성 가이드 (주석이므로 게임 화면에는 표시되지 않습니다.)
+    // 사건 ID는 고유해야 하며, 객체 사이에 쉼표를 넣으세요.
+    //
+    // 일반 선택지:
+    // {text:"선택 문구", result:"결과 설명", effects:{hp:0,combat:0,asset:0,fame:0}}
+    // 특성 조건: traitRequirement:"특성명" 또는 ["특성A","특성B"] (배열은 모두 필요)
+    // 특성 추가/제거: effects에 traitsAdd / traitsRemove (문자열 또는 배열)
+    // 능력 판정: roll:{stat:"combat"|"asset"|"fame"|"hp",difficulty:난이도,bonus:보너스,
+    //              traitBonus:{"특성명":추가보너스}}
+    // 성공/실패는 success / failure에 result와 effects로 작성.
+    // 판정식: 능력치 + 1~10 랜덤 + 보너스 >= 난이도
+    // 완전 랜덤: randomOutcomes:[{weight:가중치,result:"...",effects:{...}}, ...]
+    // 가중치는 상대값이며 70/20/10이면 각각 70%,20%,10%입니다.
+    // 자동 사건: choices를 생략하거나 []로 두고 사건 자체의 effects 작성.
+    // 출현 빈도: spawnChance (0~100, 기본값 100). 이번 순환에 사건이 포함될 확률입니다.
+    // 100이면 항상 포함, 10이면 10% 확률로 포함, 0이면 출현하지 않습니다.
+    // 포함된 사건들은 무작위 셔플 후 순서대로 진행되며, 이번 순환에서 최대 한 번씩 발생합니다.
+    // ------------------------------------------------------------
+    {
+        id: "event_001",
+        progress: 1,
+        title: "부서진 용병단",
+        category: "조우",
+        spawnChance: 50,
+        statRequirement: { asset: 3 },
+        text: `지쳐 보이는 용병 무리를 만났다.
+  검은 날이 다했고, 방패는 부러졌다.
+   
+  그들 중 하나가 말했다.
+  "보급이 다 떨어졌습니다. 이대로면 귀환하지 못할 겁니다."
+   
+  다른 하나가 말했다.
+  "제발, 저희를 도와주세요. 복귀하면 모험가 협회에 당신의 이름을 알리겠습니다!"`,
+        choices: [
+            {
+                text: "물자를 건네준다.",
+                randomOutcomes: [
+                    {
+                        weight: 80,
+                        result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 간혹 당신의 이름을 알아보는 사람이 생겼다.",
+                        effects: { asset: -2, fame: 3 }
+                    },
+                    {
+                        weight: 10,
+                        result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 별다른 일은 없었다.",
+                        effects: { asset: -2 }
+                    }
+                ]
+            },
+            {
+                text: "무시한다",
+                result: "그들은 그냥 지나갔다.",
+                effects: { fame: -1 }
+            }
+        ]
+    },
+    {
+        id: "event_002",
+        progress: 1,
+        title: "수상한 도망자",
+        category: "조우",
+        spawnChance: 50,
+        text: `숨을 몰아쉬는 행인과 마주쳤다. 두건과 로브로 얼굴과 몸을 가렸으며 남성인지 여성인지도 알 수가 없다.
+   
+  "곤란한 상황에 처해서 말입니다만, 잠시 도와주시겠습니까?"
+   
+  "쫓아오는 이들로부터 잠깐만 숨겨주세요. 바로 사례해드리겠습니다."
+   
+  멀리서 무기를 들고 뒤따라오는 사람들이 보인다.`,
+        choices: [
+            {
+                text: "행인을 숨겨준다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "추적자들은 눈치채지 못하고 당신을 지나쳤다. 행인은 곧바로 두둑한 주머니를 건넸다.",
+                        effects: { asset: 4 }
+                    },
+                    {
+                        weight: 40,
+                        result: "추적자들에게 들켰다. 당신도 의심받았다.",
+                        effects: { fame: -2 }
+                    }
+                ]
+            },
+            {
+                text: "거절한다",
+                result: `"아쉽게 됐습니다."
+       
+       행인은 추적자들에게 잡혀가며 나에게서 시선을 떼지 않았다. 별다른 일은 없었다.`,
+            }
+        ]
+    },
+    {
+        id: "event_002_lunatic",
+        progress: 1,
+        title: "수상한 도망자",
+        category: "조우",
+        spawnChance: 90,
+        traitRequirement: "광기",
+        text: `숨을 몰아 쉬는 행인 과 마 주쳤다. 두건과 로브로 얼  굴과 몸을 가렸으며 남성인지 여성인지도 알 수가 없다.
+   
+  "곤란  한 상  황에 처해    서 말입니다만, 잠시 도와주시   겠습니 까?"
+   
+  "쫓아  오는 이들로 부터 잠 깐만 숨겨주 세요. 바로 사례해  드리겠습 니다."
+   
+  멀 리서 무기를 들고 뒤따라오 는 사람 들이 보인 다.`,
+        choices: [
+            {
+                text: "살해한다.",
+                result: "거리를 피로 적셨다.",
+                effects: { fame: -20, hp: -20 }
+            },
+            {
+                text: "자살한다.",
+                result: "내 가왜살 더 라?.",
+                effects: { hp: -100 }
+            }
+        ]
+    },
+    {
+        id: "event_003",
+        progress: 1,
+        title: "정기적 생태 조사",
+        category: "의뢰",
+        spawnChance: 70,
+        factionSpawnMultiplier: {hunter_guild: 1.2, adventurer: 1.5},
+        statRequirement: { combat: 6 },
+        text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다. 최근 그 숲에 강한 몬스터가 출몰했다는 뜬소문이 있다.",
+        choices: [
+            {
+                text: "의뢰를 받고 조심히 탐사한다.",
+                result: "당신은 위험을 피하며 숲의 생태 환경을 조사했다. 무사히 조사를 마친 당신은 길드로부터 적당한 보상을 받았다.",
+                effects: { asset: 2, fame: 1 }
+            },
+            {
+                text: "의뢰를 받고 깊이 탐사한다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 6
+                },
+                success: {
+                    result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
+                    effects: { asset: 3, fame: 2 }
+                },
+                failure: {
+                    result: "깊은 숲에서 위협적인 몬스터와 마주쳤다. 제대로 대처하지 못한 당신은 부상을 입고 후퇴했다. 조사도 마무리하지 못했다.",
+                    effects: { hp: -10, fame: -1 }
+                }
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_004",
+        progress: 1,
+        title: "마물 소탕",
+        category: "의뢰",
+        spawnChance: 70,
+        text: "마차가 다니는 길에 마물이 둥지를 틀어 통행하는 이들을 습격한다. 이에 모험가 협회에서 소탕 의뢰를 내걸었다.",
+        choices: [
+            {
+                text: "의뢰를 받고 소탕을 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 5
+                },
+                success: {
+                    result: "마물들을 소탕하고 무역로를 다시 뚫었다. 인근 마을에서 당신을 환영했다.",
+                    effects: { asset: 2, fame: 2 }
+                },
+                failure: {
+                    result: "둥지를 틀고 점거한 마물들을 몰아내기는 무리였다. 의뢰는 다른 모험가에게 넘어갔다.",
+                    effects: { hp: -8, fame: -1 }
+                }
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_005",
+        progress: 1,
+        title: "로 스트롬 토벌",
+        category: "의뢰",
+        spawnChance: 60,
+        text: "조류형 마물 '로 스트롬'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
+        choices: [
+            {
+                text: "의뢰를 받고 토벌에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 12
+                },
+                success: {
+                    result: "둥지를 찾아가 로 스트롬을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
+                    effects: { asset: 5, fame: 1, hp: -4 }
+                },
+                failure: {
+                    result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
+                    effects: { hp: -15, fame: -1, combat: 1 }
+                }
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_006",
+        progress: 1,
+        title: "취객",
+        category: "조우",
+        spawnChance: 20,
+        traitExclusion: "원탁의 기사와 만남",
+        text: `모험 중 방문한 여관에서, 잔뜩 취한 취객을 만났다. 헝클어진 금발의 그녀가 자신의 활을 당신에게 보여준다.
+   
+  "내가, 응? 취한 상태에서도 활솜씨론 져본적이 없거든. 술 한 병 사주면 보여줄 수도 있는데... 헤헤."`,
+        choices: [
+            {
+                text: "술을 한 병 사준다.",
+                result: `"에헤헤, 역시 궁금했지?"
+       
+      그녀는 정말로 취한 상태에서 연달아 세 발을 과녁 중앙에 꽂았다. 화살 위에 화살이 꽂혔다.
+       
+      하지만 당신은 밤을 새도록 그녀의 술주정을 받아줘야 했다.`,
+                effects: { asset: -1, fame: 3, traitsAdd: "원탁의 기사와 만남" }
+            },
+            {
+                text: "적당히 호응해주고 흘려보낸다.",
+                result: `"아니이, 내가 그래서 그 때...!" 
+      그녀는 당신이 대충 맞장구를 쳐주자 쉬지 않고 이야기를 하다가 테이블에서 그대로 잠들었다.`,
+                effects: { traitsAdd: "원탁의 기사와 만남" }
+            },
+            {
+                text: "관심이 없다고 한다.",
+                result: `"에, 정말?"
+       
+      그녀는 실망한듯 보인다. 하지만 저런 취객은 피하는 게 상책이다.`,
+            }
+        ]
+    },
+    {
+        id: "event_007",
+        progress: { min: 1, max: 2 },
+        title: "노병",
+        category: "조우",
+        spawnChance: 30,
+        text: `늙은 모험가와 마주쳤다. 행색은 초라하고 검은 무뎌졌지만 눈빛은 여전히 날카롭다.
+   
+  그가 말을 걸었다.
+  "자네, 내 검에 관심이 있나? 술 한 병 사주면 검 맞대는 법 정도는 전수해줄 수도 있다만. 끌끌."`,
+        choices: [
+            {
+                text: "대련을 요청한다.",
+                result: `"딱 살아있는 눈빛이군."
+       
+       그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
+                effects: { asset: -1, combat: 2 }
+            },
+            {
+                text: "관심이 없다.",
+                result: `"그거 아쉽구만."
+       
+       노인은 터벅터벅 제 길을 걸어갔다.`,
+            }
+        ]
+    },
+    {
+        id: "event_008",
+        statRequirement: { hp: { max: 65 } },
+        title: "회복",
+        category: "일상",
+        spawnChance: 90,
+        text: "모험을 반복하다 보면 피로와 상처가 누적되어 회복이 필요할 때가 온다.",
+        choices: [
+            {
+                text: "전문 치료원에서 치료를 받는다.",
+                statRequirement: { asset: 15 },
+                result: "지갑은 얇아졌어도, 몸에 활기가 돌았다.",
+                effects: { asset: -15, hp: 40, combat: 1 }
+            },
+            {
+                text: "효과 좋은 약을 산다.",
+                statRequirement: { asset: 8 },
+                result: "비싼 약은 제 값을 했다.",
+                effects: { asset: -8, hp: 25 }
+            },
+            {
+                text: "집에서 휴식을 취한다.",
+                result: "좀 자면 나을 것이다.",
+                effects: { hp: 15 }
+            }
+        ]
+    },
+    {
+        id: "event_009",
+        progress: { min: 1, max: 2 },
+        title: "신성교의 수녀",
+        category: "조우",
+        spawnChance: 40,
+        traitExclusion: "신성교 신도",
+        text: `모험 중 머물던 마을에서 수녀를 만났다. 그녀는 자신을 신성교의 신도라 소개했다.`,
+        choices: [
+            {
+                text: "봉사에 감사하다고 한다.",
+                result: "그녀는 기뻐하며 신성교에 관한 여러 이야기를 해주었다.",
+                effects: { fame: 3 }
+            },
+            {
+                text: "축복을 받고 싶다고 한다.",
+                result: "그녀는 당신을 축복해주었다. 축복하는데 단검을... 꺼낸 이유는 묻지 말자.",
+                effects: { hp: 15, fame: 1 }
+            },
+            {
+                text: "신성교를 따르고 싶다고 한다.",
+                statRequirement: { fame: 5 },
+                result: "그녀는 기뻐하며 당신을 교회로 데려갔고, 세례를 받았다.",
+                effects: { traitsAdd: "신성교 신도", fame: 3 }
+            }
+        ]
+    },
+    {
+        id: "event_010",
+        progress: 1,
+        title: "마물 사냥",
+        category: "의뢰",
+        spawnChance: 70,
+        factionSpawnMultiplier: {hunter_guild: 0.5},
+        text: "모험가 협회에서 내건 마물을 사냥해서 소재를 구해오는 의뢰다.",
+        choices: [
+            {
+                text: "의뢰를 받고 사냥에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 6
+                },
+                success: {
+                    result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
+                    effects: { asset: 3, fame: 3, combat: 1 }
+                },
+                failure: {
+                    result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
+                    effects: { hp: -12, fame: 1, asset: 2, combat: 1 }
+                }
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_011",
+        progress: 1,
+        title: "재료 운송",
+        category: "의뢰",
+        spawnChance: 70,
+        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5},
+        text: "모험가 협회에서 내건 특정 물품을 무사히 운송하는 의뢰다. 운송하는 경로에 산적이 출몰한다는 소문이 있다.",
+        choices: [
+            {
+                text: "의뢰를 수주한다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "무사히 물품을 운송하고 보수를 받았다.",
+                        effects: { asset: 3, fame: 1 }
+                    },
+                    {
+                        weight: 30,
+                        result: "운송 도중 산적과 마주쳐 싸워야 했다. 시간이 조금 지연됐지만 운송은 마쳤다.",
+                        effects: { asset: 3, hp: -5 }
+                    },
+                    {
+                        weight: 10,
+                        result: "운송 도중 산적과 마주쳐 물품을 빼앗겼다.",
+                        effects: { fame: -3, hp: -5 }
+                    }
+                ]
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_012",
+        progress: 1,
+        title: "약초 채집",
+        category: "의뢰",
+        spawnChance: 70,
+        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5},
+        text: "모험가 협회에서 내건 특정 지역에서만 나는 약초를 채집하는 의뢰다. 깊은 곳까지 들어가면 약초를 많이 찾을 수 있지만 마물과 마주칠 수 있다고 한다.",
+        choices: [
+            {
+                text: "의뢰를 받고 안전한 지역에서 약초를 채집한다.",
+                result: "안전한 지역에서 약초를 채집했다. 많이 구하진 못했지만 적당한 보상을 받았다.",
+                effects: { asset: 2, fame: 1 }
+            },
+            {
+                text: "깊은 곳까지 들어가 많은 약초를 구해온다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "깊은 곳까지 들어가자 정말 약초를 가득 구할 수 있었다. 빠르게 약초를 쓸어담고 복귀했다.",
+                        effects: { asset: 6, fame: 1 }
+                    },
+                    {
+                        weight: 30,
+                        result: "약초를 채집하다가 마물 무리와 만나 전투해야 했다. 그래도 약초는 꽤나 구했다.",
+                        effects: { asset: 4, fame: 1, hp: -8 }
+                    },
+                    {
+                        weight: 10,
+                        result: "강한 마물을 만나 약초를 모으던 자루를 버리고 도망가야 했다.",
+                        effects: { fame: -1, hp: -15 }
+                    }
+                ]
+            },
+            {
+                text: "의뢰를 거절한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_013",
+        progress: { min: 1, max: 2 },
+        statRequirement: { hp: { max: 80 } },
+        title: "수상한 약사",
+        category: "조우",
+        spawnChance: 50,
+        text: "골목에서 수상한 차림의 남성을 만났다. 그는 자신이 약사라고 소개하며 물품들을 보여준다.",
+        choices: [
+            {
+                text: "치료제를 하나 산다.",
+                statRequirement: { asset: 5 },
+                result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+                effects: { hp: 12, asset: -5 }
+            },
+            {
+                text: "강화제를 하나 산다.",
+                statRequirement: { asset: 5 },
+                result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+                effects: { combat: 6, asset: -5 }
+            },
+            {
+                text: "거절한다.",
+                result: "그는 아쉽다는 말을 남기고 돌아갔다.",
+            }
+        ]
+    },
+    {
+        id: "event_013_lunatic",
+        progress: { min: 1, max: 2 },
+        title: "수상한 약사",
+        category: "조우",
+        spawnChance: 90,
+        traitRequirement: "광기",
+        text: "골목 에 서 수상한 차    림의 남성을 만났났났났났났났났다. 그는  자 신이  약사 라고 소 개하며 물품  들을 보여준 다.",
+        choices: [
+            {
+                text: "치료제를 하나 산다.",
+                statRequirement: { asset: 5 },
+                result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+                effects: { hp: 12, asset: -5 }
+            },
+            {
+                text: "강화제를 하나 산다.",
+                statRequirement: { asset: 5 },
+                result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
+                effects: { combat: 6, asset: -5 }
+            },
+            {
+                text: "그의 머리통을 먹는다.",
+                statRequirement: { asset: 5 },
+                result: "그 는 어딘가 수상했 만  확실했다.",
+                effects: { hp: -40, fame: -15 }
+            }
+        ]
+    },
+    {
+        id: "event_014",
+        progress: { min: 1, max: 2 },
+        title: "장비 상점",
+        category: "일상",
+        spawnChance: 80,
+        text: "거리에서 발견한 모험가 상점에 진열된 장비들이 눈에 들어온다. 당신은 지금 쥔 장비와 비교해본다.",
+        choices: [
+            {
+                text: "더 고급 장비로 교체한다.",
+                statRequirement: { asset: 20 },
+                result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
+                effects: { combat: 10, asset: -20 }
+            },
+            {
+                text: "기존 장비를 손본다.",
+                statRequirement: { asset: 9 },
+                result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
+                effects: { combat: 6, asset: -9 }
+            },
+            {
+                text: "그냥 지나친다.",
+                result: "지금으로도 충분하다.",
+            }
+        ]
+    },
+    {
+        id: "event_015",
+        statRequirement: { hp: { max: 80 } },
+        title: "기도 시간",
+        category: "일상",
+        spawnChance: 77,
+        traitRequirement: "신성교 신도",
+        text: "정기적으로 교회에서 기도하는 시간이다.",
+        choices: [
+            {
+                text: "신성께 기도를 드린다.",
+                result: "마음이 편안해졌다.",
+                effects: { hp: 10, fame: 1 }
+            }
+        ]
+    },
+    {
+        id: "event_016",
+        progress: 1,
+        title: "던전과 보상",
+        category: "모험",
+        spawnChance: 65,
+        factionSpawnMultiplier: {adventurer: 1.5},
+        text: `당신은 대륙의 던전을 탐사했다. 그럭저럭 쓸만한 몬스터 소재를 챙겼지만, 아직 배낭에는 공간이 남는다.
+   
+당신은 더 깊은 곳으로 들어갈까 고민한다.`,
+        choices: [
+            {
+                text: "더 깊은 곳을 탐사한다.",
+                randomOutcomes: [
+                    {
+                        weight: 50,
+                        result: "던전 깊은 곳에서 값비싼 아티펙트를 구했다.",
+                        effects: { asset: 6, hp: -4 }
+                    },
+                    {
+                        weight: 50,
+                        result: "부상만 늘게 됐다.",
+                        effects: { asset: 3, hp: -12 }
+                    }
+                ]
+            },
+            {
+                text: "만족하고 돌아간다.",
+                result: "위험을 감수할 필요는 없다.",
+                effects: { asset: 2 }
+            }
+        ]
+    },
+    {
+        id: "event_017",
+        title: "수상한 부적 상인",
+        category: "조우",
+        spawnChance: 90,
+        text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
+        choices: [
+            {
+                text: "달 모양 부적을 산다.",
+                statRequirement: { asset: 12 },
+                result: "그는 웃는지 흐느끼는지 모를 표정으로 부적을 건넸다. 보름달 모양 부적을 받았다.",
+                effects: { asset: -12, traitsAdd: "달의 부적" }
+            },
+            {
+                text: "해골 모양 부적을 산다.",
+                statRequirement: { asset: 12 },
+                result: "그는 웃는지 흐느끼는지 모를 표정으로 부적을 건넸다. 해골 모양 부적을 받았다.",
+                effects: { asset: -12, traitsAdd: "불사의 부적" }
+            },
+            {
+                text: "거절한다.",
+                result: "당신은 그의 수상한 상품에 관심이 없었다.",
+            }
+        ]
+    },
+    {
+        id: "event_018",
+        title: "달의 목소리",
+        category: "특수",
+        traitRequirement: "달의 부적",
+        spawnChance: 100,
+        text: "당신이 전에 구매했던 달 모양 부적에서 자꾸만 목소리가 들려온다. 당신은 그 목소리의 주인을 모르지만 어딘가 그리운 목소리다.",
+        choices: [
+            {
+                text: "목소리를 듣는다.",
+                randomOutcomes: [
+                    { weight: 70, result: "목소리는 밤새도록 속삭였다. 이제 다른 목소리는 잘 들리지 않는다.", effects: { hp: -10, fame: -5, combat: 5 } },
+                    { weight: 30, result: "목소리를 거부할 수 없었다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } }
+                ]
+            },
+            { text: "애써 무시한다.", result: "당신은 귀를 막았다. 의미는 없었지만.", effects: { hp: -5 } },
+            { text: "달을 받아들인다.", result: "당신은 마침내 달을 받아들였다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } }
+        ]
+    },
+    {
+        id: "event_019",
+        title: "헌터 모집 공고",
+        category: "전직",
+        spawnChance: 70,
+        factionGroupExclusion: "profession",
+        statRequirement: { fame: 10, combat: 10 },
+        text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
+        choices: [
+            { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild" } },
+            { text: "무시한다.", result: "당장은 헌터가 될 생각은 없다." }
+        ]
+    },
+    {
+        id: "event_020",
+        progress: 1,
+        title: "길드의 자원 채집 퀘스트",
+        category: "의뢰",
+        spawnChance: 40,
+        factionSpawnMultiplier: {hunter_guild: 1.5, adventurer: 0.5},
+        text: "길드에서 특정 지역의 자원을 모아오는 퀘스트를 내걸었다.",
+        choices: [
+            {
+                text: "의뢰를 받고 채집에 나선다.",
+                randomOutcomes: [
+                    { weight: 70, result: "무사히 의뢰한 채집품을 구해왔다.", effects: {asset: 2, fame: 2 } },
+                    {  weight: 30, result: "자원이 무더기로 가득한 곳을 발견했다. 짐을 가득 채워 돌아왔다.", effects: {asset: 4, fame: 2 } }
+                ]
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_021",
+        title: "대륙의 모험가",
+        category: "전직",
+        spawnChance: 70,
+        factionGroupExclusion: "profession",
+        statRequirement: { fame: 10, combat: 10 },
+        text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
+        choices: [
+            { text: "협회를 찾아가 모험가 자격에 지원한다.", result: "당신은 이제 대륙의 협회 공인 전문 모험가가 되었다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer" } },
+            { text: "무시한다.", result: "당장은 전문 모험가가 될 생각은 없다." }
+        ]
+    },
+    {
+        id: "event_022",
+        progress: 1,
+        title: "도스쟈그라스 토벌",
+        category: "의뢰",
+        spawnChance: 70,
+        checkFactionRequirement : "hunter_guild",
+        text: `길드에서 중형 몬스터 도스쟈그라스를 토벌하는 의뢰를 내걸었다.
+        
+[쟈그라스 무리를 통솔하는 리더. 식욕이 왕성해, 배가 고프면 강한 상대라도 가차없이 덮친다.]`,
+        choices: [
+            {
+                text: "의뢰를 받고 토벌에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 16
+                },
+                success: {
+                    result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
+                    effects: { asset: 4, fame: 1, combat: 1, hp: -5 }
+                },
+                failure: {
+                    result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
+                    effects: { asset: 4, combat: 1, hp: -20 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+     {
+        id: "event_023",
+        progress: 1,
+        title: "몬스터 서식지 정찰",
+        category: "의뢰",
+        spawnChance: 80,
+        checkFactionRequirement : "hunter_guild",
+        text: "헌터 길드에서 몬스터가 서식하는 지역을 정찰하는 의뢰를 내걸었다.",
+        choices: [
+            {
+                text: "의뢰를 받고 가볍게 정찰에 나선다.",
+                result: "당신은 정찰한 내용을 보고했고 길드는 적당한 보수를 줬다.",
+                effects: { asset: 2 }
+            },
+            {
+                text: "의뢰를 받고 깊게 정찰에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 10
+                },
+                success: {
+                    result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
+                    effects: { asset: 5, combat: 1, hp: -5 }
+                },
+                failure: {
+                    result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
+                    effects: { asset: 3, hp: -12 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "hidden_boss_event",
+        title: "사자 호명",
+        category: "히든 보스",
+        progress: { min: 1, max: 4 },
+        text: `주변의 공기가 차가워진다.
+
+"{PLAYER_NAME}, 명부를 집행한다."`,
+        traitRequirement: ["부활자"],
+        choices: [
+            {
+                text: "도망칠 곳은 없다",
+                hiddenBoss: "black_sans"
+            }
+        ]
+    },
+    {
+        id: "auto_event_001",
+        progress: 1,
+        title: "갑작스러운 사고",
+        category: "사고",
+        spawnChance: 20,
+        text: "이동 중 갑작스러운 사고를 당했습니다.",
+        effects: {
+            hp: -10
+        }
+    },
+    {
+        id: "auto_event_002",
+        progress: 1,
+        title: "단련",
+        category: "일상",
+        spawnChance: 20,
+        text: "별다른 일이 없어 신체를 단련하며 하루를 보냈다.",
+        effects: { combat: 1 }
+    },
+    {
+        id: "auto_event_003",
+        title: "휴식",
+        category: "일상",
+        spawnChance: 40,
+        text: "휴식으로 하루를 보냈다.",
+        effects: { hp: 5 }
+    },
+    {
+        id: "auto_event_004",
+        progress: 1,
+        title: "물가 상승",
+        category: "일상",
+        spawnChance: 40,
+        text: "최근 들어 보급품의 가격이 올랐다.",
+        effects: { asset: -2 }
+    },
+    {
+        id: "auto_event_005",
+        progress: 1,
+        title: "친분",
+        category: "일상",
+        spawnChance: 20,
+        text: "술집에서 만난 모험가와 친해졌다.",
+        effects: { fame: 2 }
+    },
+    {
+        id: "temp_progress_2",
+        progress: 2,
+        title: "미정 사건 2",
+        category: "임시",
+        spawnChance: 100,
+        text: "진행도 2에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+    },
+    {
+        id: "temp_progress_3",
+        progress: 3,
+        title: "미정 사건 3",
+        category: "임시",
+        spawnChance: 100,
+        text: "진행도 3에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+    },
+    {
+        id: "temp_progress_4",
+        progress: 4,
+        title: "미정 사건 4",
+        category: "임시",
+        spawnChance: 100,
+        text: "진행도 4에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+    }
+];
