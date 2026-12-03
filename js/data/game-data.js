@@ -11,7 +11,7 @@ export const bossStages = {
     1: {
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+            { id: "dummy_hunter_gate_boss", weight: 60, factionRequirement: "hunter_guild" }
         ]
     },
     2: {
@@ -21,7 +21,7 @@ export const bossStages = {
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "dummy_hunter_gate_boss", weight: 35, factionRequirement: "hunter_guild" }
+            { id: "dummy_hunter_gate_boss", weight: 60, factionRequirement: "hunter_guild" }
         ]
     },
     3: {
@@ -52,7 +52,7 @@ export const bosses = {
         id: "dummy_boss",
         name: "임시 보스",
         maxHp: 120,
-        intro: "테스트용 보스가 앞을 가로막았다. 보스 데이터를 교체해 실제 보스를 설정할 수 있다.",
+        intro: "asdf",
         attackDamage: 16,
         weakAttackDamage: 30,
         attackDifficulty: 10,
@@ -129,11 +129,14 @@ export const bosses = {
         ],
         rewards: { asset: 18, fame: 8 }
     },
-    dummy_hunter_gate_boss: {
-        id: "dummy_hunter_gate_boss",
-        name: "임시 헌터 전용 관문 보스",
-        maxHp: 135,
-        intro: "헌터 길드의 활동을 주시하던 강력한 마물이 길을 막아섰다. 이 보스는 헌터 길드 소속일 때만 관문 보스 후보에 추가된다.",
+    anjanath: {
+        id: "anjanath",
+        name: "안쟈나프",
+        maxHp: 145,
+        intro: `긴급 퀘스트 : 안쟈나프 토벌
+
+안쟈나프가 나타나 사람들과 생태를 위협하고 있다. 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
+길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.`,
         attackDamage: 18,
         weakAttackDamage: 32,
         attackDifficulty: 11,
@@ -191,6 +194,8 @@ export const bossPatterns = {
     sanspattern01: { name: "사신기-데스사이즈", description: "볼타제르크가 낫을 두 번 휘둘렀다.", damage: 20 },
     sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
+    bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20, expose: true },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 20, opening: true, expose: true },
 };
 // ============================================================
 // 시작 사건 추가 구역
