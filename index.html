@@ -769,7 +769,7 @@ const userEvents = [
     {
         id: "event_009",
         progress: { min: 1, max: 2 },
-        title: "분홍 머리의 수녀",
+        title: "신성교의 수녀",
         category: "조우",
         spawnChance: 40,
         traitExclusion: "신성교 신도",
@@ -1179,7 +1179,7 @@ const userEvents = [
                 },
                 failure: {
                     result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
-                    effects: { asset: 3 hp: -12 }
+                    effects: { asset: 3, hp: -12 }
                 }
             },
             {
@@ -1528,6 +1528,7 @@ function eligibleEvents() {
             checkTraitExclusion(e.traitExclusion) &&
             checkStatRequirement(e.statRequirement) &&
             checkStatExclusion(e.statExclusion) &&
+            checkFactionExclusion(e.factionExclusion) &&
             checkFactionGroupExclusion(e.factionGroupExclusion) &&
             !(e.choices || []).some(choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss));
     });
