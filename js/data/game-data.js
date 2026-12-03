@@ -151,7 +151,7 @@ export const bosses = {
         ],
         rewards: { asset: 22, fame: 10, combat: 2, factionPromote: "hunter_guild" }
     },
-    dummy_boss: {
+    ro_strum: {
         id: "ro_strum",
         name: "로 스트룸 : 변이",
         maxHp: 160,
@@ -1288,3 +1288,4 @@ export const userEvents = [
         text: "진행도 4에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
     }
 ];
+
