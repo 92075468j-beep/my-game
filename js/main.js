@@ -1,0 +1,834 @@
+import {
+    MAX_PROGRESS,
+    BOSS_COUNT_RANGES,
+    bossStages,
+    bosses,
+    bossPatterns,
+    startEvents,
+    defaultEvents,
+    userEvents
+} from "./data/game-data.js";
+
+let state = null, rng = null;
+const statsKeys = ["combat", "asset", "fame"];
+const statNames = { combat: "무력", asset: "자산", fame: "명성", hp: "HP" };
+const statLimits = { combat: { min: 0, max: 40 }, asset: { min: 0, max: 40 }, fame: { min: 0, max: 40 } };
+// 소속 데이터: type이 multiple이면 중복 가입 가능, unique이면 같은 group 내 유일 소속입니다.
+const factions = {
+    hunter_guild: {
+        id: "hunter_guild",
+        name: "길드의 헌터",
+        type: "unique",
+        group: "profession",
+        description: "길드의 퀘스트를 수주하여 몬스터 토벌이나 위험 지역의 채집 의뢰를 수행한다.",
+        ranks: [
+            { id: "hunter_rank_1", name: "하위 랭크 헌터", effects: {} },
+            { id: "hunter_rank_2", name: "상위 랭크 헌터", effects: { bossWeakDamage: 1.5 } },
+            { id: "hunter_rank_3", name: "마스터 랭크 헌터", effects: { bossWeakDamage: 1.8 } }
+        ]
+    },
+    adventurer: {
+        id: "adventurer",
+        name: "대륙의 모험가",
+        type: "unique",
+        group: "profession",
+        description: "대륙을 돌아다니며 각지를 탐사하고 모험하는 자들이다.",
+        ranks: [
+            { id: "adventurer_rank_1", name: "4등급 모험가", effects: {questAssetBonusChance: 10} },
+            { id: "adventurer_rank_2", name: "3등급 모험가", effects: { questAssetBonusChance: 30 } },
+            { id: "adventurer_rank_3", name: "2등급 모험가", effects: { questAssetBonusChance: 50 } }
+        ]
+    },
+    holy_church: {
+        id: "holy_church",
+        name: "신성교 교단",
+        type: "unique",
+        group: "religion",
+        description: "신성력을 숭상하는 종교 조직",
+        ranks: [
+            { id: "believer", name: "신도", effects: {} },
+            { id: "priest", name: "사제", effects: {} }
+        ]
+    }
+};
+function getFactionEffect(effectId, defaultValue = 0) {
+    let result = defaultValue;
+    for (const factionId of Object.keys(state.factions || {})) {
+        const faction = factions[factionId];
+        if (!faction)
+            continue;
+        const rankId = state.factions[factionId].rank;
+        const rank = faction.ranks.find(r => r.id === rankId);
+        if (!rank || !rank.effects)
+            continue;
+        const value = Number(rank.effects[effectId]);
+        if (Number.isFinite(value))
+            result = Math.max(result, value);
+    }
+    return result;
+}
+function seedHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+} return h >>> 0; }
+function makeRng(seed) { let x = seedHash(String(seed)) || 123456789; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return (x >>> 0) / 4294967296; }; }
+function randInt(n) { return Math.floor(rng() * n); }
+function randRange(min, max) { return min + randInt(max - min + 1); }
+function shuffle(a) { let b = a.slice(); for (let i = b.length - 1; i > 0; i--) {
+    let j = randInt(i + 1);
+    [b[i], b[j]] = [b[j], b[i]];
+} return b; }
+function hasTrait(trait) { return state.traits.includes(trait); }
+function checkTraitRequirement(requirement) { if (!requirement)
+    return true; const required = Array.isArray(requirement) ? requirement : [requirement]; return required.every(trait => hasTrait(trait)); }
+// ── 소속 관리 ─────────────────────────────────────────────
+function hasFaction(factionId) {
+    return !!state.factions?.[factionId];
+}
+function getFactionRankIndex(factionId) {
+    const faction = factions[factionId];
+    const membership = state.factions?.[factionId];
+    if (!faction || !membership)
+        return -1;
+    return faction.ranks.findIndex(rank => rank.id === membership.rank);
+}
+function canJoinFaction(factionId) {
+    const faction = factions[factionId];
+    if (!faction)
+        return false;
+    if (faction.type !== 'unique')
+        return true;
+    const group = faction.group || '__all_unique__';
+    return !Object.keys(state.factions || {}).some(ownedId => {
+        const owned = factions[ownedId];
+        if (!owned || owned.type !== 'unique')
+            return false;
+        return (owned.group || '__all_unique__') === group;
+    });
+}
+function addFaction(factionId, rankId = null) {
+    const faction = factions[factionId];
+    if (!faction || hasFaction(factionId) || !canJoinFaction(factionId))
+        return false;
+    const rank = rankId || faction.ranks[0]?.id;
+    if (!faction.ranks.some(r => r.id === rank))
+        return false;
+    state.factions[factionId] = { rank, questsCompleted: 0 };
+    return true;
+}
+function removeFaction(factionId) {
+    if (!hasFaction(factionId))
+        return false;
+    delete state.factions[factionId];
+    return true;
+}
+function hasFactionRank(factionId, rankId) {
+    const faction = factions[factionId];
+    if (!faction || !hasFaction(factionId))
+        return false;
+    const currentIndex = getFactionRankIndex(factionId);
+    const requiredIndex = faction.ranks.findIndex(r => r.id === rankId);
+    return currentIndex >= 0 && requiredIndex >= 0 && currentIndex >= requiredIndex;
+}
+function checkFactionRequirement(requirement) {
+    if (!requirement)
+        return true;
+    const requirements = Array.isArray(requirement) ? requirement : [requirement];
+    return requirements.every(req => {
+        if (typeof req === 'string')
+            return hasFaction(req);
+        if (!req?.id || !hasFaction(req.id))
+            return false;
+        return req.rank ? hasFactionRank(req.id, req.rank) : true;
+    });
+}
+function checkFactionExclusion(exclusion) {
+    if (!exclusion)
+        return true;
+    const exclusions = Array.isArray(exclusion) ? exclusion : [exclusion];
+    return !exclusions.some(req => {
+        if (typeof req === 'string')
+            return hasFaction(req);
+        if (!req?.id || !hasFaction(req.id))
+            return false;
+        return req.rank ? hasFactionRank(req.id, req.rank) : true;
+    });
+}
+function promoteFaction(factionId, rankId) {
+    const faction = factions[factionId];
+    if (!faction || !hasFaction(factionId))
+        return false;
+    const currentIndex = getFactionRankIndex(factionId);
+    const newIndex = faction.ranks.findIndex(r => r.id === rankId);
+    if (newIndex <= currentIndex || newIndex < 0)
+        return false;
+    state.factions[factionId].rank = rankId;
+    return true;
+}
+function checkTraitExclusion(exclusion) {
+    if (!exclusion)
+        return true;
+    const excluded = Array.isArray(exclusion)
+        ? exclusion
+        : [exclusion];
+    return !excluded.some(trait => hasTrait(trait));
+}
+function checkStatRequirement(requirement) {
+    if (!requirement)
+        return true;
+    for (const [stat, condition] of Object.entries(requirement)) {
+        const value = stat === "hp" ? state.hp : state.stats[stat];
+        if (value === undefined)
+            return false;
+        if (typeof condition === "number") {
+            if (value < condition)
+                return false;
+        }
+        else {
+            if (condition.min !== undefined && value < condition.min)
+                return false;
+            if (condition.max !== undefined && value > condition.max)
+                return false;
+        }
+    }
+    return true;
+}
+function checkStatExclusion(exclusion) {
+    if (!exclusion)
+        return true;
+
+    for (const [stat, condition] of Object.entries(exclusion)) {
+        const value = stat === "hp" ? state.hp : state.stats[stat];
+        if (value === undefined)
+            continue;
+
+        if (typeof condition === "number") {
+            if (value >= condition)
+                return false;
+            continue;
+        }
+
+        if (!condition || typeof condition !== "object")
+            continue;
+
+        const min = condition.min ?? -Infinity;
+        const max = condition.max ?? Infinity;
+        if (value >= min && value <= max)
+            return false;
+    }
+    return true;
+}
+function checkFactionGroupExclusion(exclusion) {
+    if (!exclusion) return true;
+
+    const excludedGroups = Array.isArray(exclusion)
+        ? exclusion
+        : [exclusion];
+
+    return !Object.keys(state.factions || {}).some(factionId => {
+        const faction = factions[factionId];
+        return faction && excludedGroups.includes(faction.group);
+    });
+}
+function statRoll(stat, difficulty, bonus = 0) { const roll = randRange(1, 10); const statValue = stat === "hp" ? state.hp : (state.stats[stat] || 0); const total = statValue + roll + bonus; return { roll, statValue, bonus, total, difficulty, success: total >= difficulty }; }
+function rollBossTarget(type) {
+    const range = BOSS_COUNT_RANGES[type];
+    return randRange(range.min, range.max);
+}
+function resetStageBossProgress() {
+    state.stageEventCount = 0;
+    state.normalBossTarget = state.progress === 1 ? null : rollBossTarget("normal");
+    state.gateBossTarget = state.progress === 1
+        ? rollBossTarget("gate")
+        : rollBossTarget("lateGate");
+    state.normalBossTriggered = false;
+    state.gateBossTriggered = false;
+    state.eventQueue = [];
+}
+function startGame(name, seed) {
+    rng = makeRng(seed);
+    state = {
+        name: name || "이름 없는 용병", seed, hp: 100, maxhp: 100,
+        stats: { combat: 1, asset: 1, fame: 1 }, traits: [], factions: {},
+        turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
+        normalBossTarget: null, gateBossTarget: rollBossTarget("gate"),
+        normalBossTriggered: false, gateBossTriggered: false,
+        hiddenBossSeen: [], boss: null, seen: [], eventQueue: [],
+        dead: false, runCleared: false, log: []
+    };
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("game").classList.remove("hidden");
+    document.getElementById("dead").classList.add("hidden");
+    document.getElementById("cleared").classList.add("hidden");
+    document.getElementById("choices").classList.remove("hidden");
+    document.getElementById("nameDisplay").textContent = state.name;
+    document.getElementById("seedDisplay").textContent = seed;
+    render();
+    startBackground();
+}
+function allEvents() { return [...defaultEvents, ...userEvents]; }
+function startBackground() {
+    const candidates = startEvents
+        .filter(e => Number(e.spawnWeight ?? 1) > 0)
+        .map(e => ({ ...e, weight: Number(e.spawnWeight ?? 1) }));
+    const chosen = chooseWeighted(candidates);
+    if (!chosen) {
+        nextEvent();
+        return;
+    }
+    showEvent(chosen, false);
+}
+function eligibleEvents() {
+    return allEvents().filter(e => {
+        const progress = e.progress ?? 1;
+        const progressMatch = typeof progress === "number"
+            ? progress === state.progress
+            : ((progress.min === undefined || state.progress >= progress.min) &&
+                (progress.max === undefined || state.progress <= progress.max));
+        return progressMatch &&
+            checkTraitRequirement(e.traitRequirement) &&
+            checkTraitExclusion(e.traitExclusion) &&
+            checkStatRequirement(e.statRequirement) &&
+            checkStatExclusion(e.statExclusion) &&
+            checkFactionRequirement(e.checkFactionRequirement) &&
+            checkFactionExclusion(e.factionExclusion) &&
+            checkFactionGroupExclusion(e.factionGroupExclusion) &&
+            !(e.choices || []).some(choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss));
+    });
+}
+function prepareCycle() {
+    const candidates = eligibleEvents();
+
+    // 사건별 기본 출현 확률에 소속 배율을 적용합니다.
+    const selected = candidates.filter(e => {
+        const chance = getEventSpawnChance(e);
+
+        return chance >= 100 || (chance > 0 && randInt(100) < chance);
+    });
+
+    state.eventQueue = shuffle(selected);
+    state.seen = [];
+}
+// 사건별 소속 출현 확률 배율 적용
+function getEventSpawnChance(event) {
+    let chance = Number(event.spawnChance ?? 100);
+
+    for (const factionId of Object.keys(state.factions || {})) {
+        const multiplier = event.factionSpawnMultiplier?.[factionId];
+
+        if (multiplier !== undefined) {
+            chance *= Number(multiplier);
+        }
+    }
+
+    return Math.max(0, Math.min(100, chance));
+}
+function nextEvent() {
+    if (state.dead || state.runCleared || state.boss)
+        return;
+    if (checkBossTrigger())
+        return;
+    if (!state.eventQueue || state.eventQueue.length === 0)
+        prepareCycle();
+    state.turn++;
+    if (state.eventQueue.length) {
+        const chosen = state.eventQueue.shift();
+        state.seen.push(chosen.id);
+        showEvent(chosen, true);
+        return;
+    }
+    state.log.unshift(`[${state.turn}] 사건 없음\n이번 순환에는 아무 사건도 발생하지 않았습니다.`);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+    document.getElementById("eventCategory").textContent = "사건 없음";
+    document.getElementById("eventTitle").textContent = "조용한 순간";
+    document.getElementById("eventText").textContent = "이번에는 아무 일도 일어나지 않았습니다.";
+    document.getElementById("choices").innerHTML = "";
+    render();
+    setTimeout(() => { if (!state.dead) {
+        state.eventQueue = [];
+        nextEvent();
+    } }, 1000);
+}
+function completeGeneralEvent() {
+    state.completedEvents++;
+    state.stageEventCount++;
+    render();
+}
+function checkBossTrigger() {
+    const stage = bossStages[state.progress];
+    if (!stage)
+        return false;
+
+    // 2~4단계의 일반 보스는 선택적으로 도전할 수 있습니다.
+    if (state.progress >= 2 &&
+        !state.normalBossTriggered &&
+        state.stageEventCount >= state.normalBossTarget) {
+        state.normalBossTriggered = true;
+        const available = (stage.normalPool || []).filter(id => bosses[id]);
+        if (available.length) {
+            const bossId = available[randInt(available.length)];
+            bossEncounter(bossId, "normal");
+            return true;
+        }
+        state.log.unshift("일반 보스 후보가 없어 해당 조우를 건너뜁니다.");
+    }
+
+    // 관문 보스는 필수 전투이며, 승리해야 다음 단계로 진행합니다.
+    if (!state.gateBossTriggered &&
+        state.stageEventCount >= state.gateBossTarget) {
+        state.gateBossTriggered = true;
+        const available = (stage.gatePool || []).filter(id => bosses[id]);
+        if (available.length) {
+            const bossId = available[randInt(available.length)];
+            bossEncounter(bossId, "gate");
+            return true;
+        }
+        state.log.unshift("관문 보스 후보가 없어 진행할 수 없습니다. 보스 데이터를 확인해 주세요.");
+        render();
+        return true;
+    }
+    render();
+    return false;
+}
+// 의뢰 보상 추가 획득
+function applyFactionBonuses(event, effects = {}) {
+    const adjusted = { ...effects };
+    let bonusLog = "";
+
+    const chance = getFactionEffect("questAssetBonusChance");
+
+    if (
+        event?.category === "의뢰" &&
+        Number(adjusted.asset) > 0 &&
+        chance > 0 &&
+        rng() * 100 < chance
+    ) {
+        adjusted.asset = Number(adjusted.asset) + 1;
+        bonusLog = "[모험가 등급] 효과로 추가 보수를 획득했습니다. (자산 +1)";
+    }
+
+    return { effects: adjusted, bonusLog };
+}
+function applyEffects(effects = {}) {
+    const factionChanges = [];
+    state.hp += Number(effects.hp || 0);
+    for (const k of statsKeys) {
+        state.stats[k] += Number(effects[k] || 0);
+        state.stats[k] = Math.max(statLimits[k].min, Math.min(statLimits[k].max, state.stats[k]));
+    }
+    state.hp = Math.max(0, Math.min(state.maxhp, state.hp));
+    if (effects.traitsAdd) {
+        const additions = Array.isArray(effects.traitsAdd) ? effects.traitsAdd : [effects.traitsAdd];
+        additions.forEach(trait => { if (!state.traits.includes(trait))
+            state.traits.push(trait); });
+    }
+    if (effects.traitsRemove) {
+        const removals = Array.isArray(effects.traitsRemove) ? effects.traitsRemove : [effects.traitsRemove];
+        removals.forEach(trait => { state.traits = state.traits.filter(t => t !== trait); });
+    }
+    if (effects.factionsAdd) {
+        const additions = Array.isArray(effects.factionsAdd) ? effects.factionsAdd : [effects.factionsAdd];
+        additions.forEach(item => {
+            const id = typeof item === "string" ? item : item?.id;
+            const rankId = typeof item === "string" ? null : item?.rank;
+            if (addFaction(id, rankId)) {
+                const faction = factions[id], rank = faction.ranks.find(r => r.id === state.factions[id].rank);
+                factionChanges.push(`${faction.name} 가입 (${rank.name})`);
+            }
+            else
+                factionChanges.push(`${factions[id]?.name || id} 가입 실패`);
+        });
+    }
+    if (effects.factionsRemove) {
+        const removals = Array.isArray(effects.factionsRemove) ? effects.factionsRemove : [effects.factionsRemove];
+        removals.forEach(id => { if (removeFaction(id))
+            factionChanges.push(`${factions[id]?.name || id} 탈퇴`); });
+    }
+    if (effects.factionsPromote) {
+        const promotions = Array.isArray(effects.factionsPromote) ? effects.factionsPromote : [effects.factionsPromote];
+        promotions.forEach(item => {
+            const id = typeof item === "string" ? item : item?.id;
+            const faction = factions[id];
+            if (!faction || !hasFaction(id)) {
+                factionChanges.push(`${faction?.name || id} 승급 실패`);
+                return;
+            }
+            let rankId = typeof item === "string" ? null : item?.rank;
+            if (!rankId) {
+                const i = getFactionRankIndex(id);
+                rankId = faction.ranks[i + 1]?.id;
+            }
+            if (promoteFaction(id, rankId)) {
+                const rank = faction.ranks.find(r => r.id === rankId);
+                factionChanges.push(`${faction.name} → ${rank.name} 승급`);
+            }
+            else
+                factionChanges.push(`${faction.name} 승급 실패`);
+        });
+    }
+    return factionChanges;
+}
+function effectSummary(effects = {}, factionChanges = []) {
+    const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
+    const changes = Object.entries(labels).filter(([k]) => Number(effects[k] || 0) !== 0).map(([k, label]) => `${label} ${Number(effects[k]) > 0 ? "+" : ""}${Number(effects[k])}`).join(" / ");
+    const added = effects.traitsAdd ? (Array.isArray(effects.traitsAdd) ? effects.traitsAdd : [effects.traitsAdd]) : [];
+    const removed = effects.traitsRemove ? (Array.isArray(effects.traitsRemove) ? effects.traitsRemove : [effects.traitsRemove]) : [];
+    const traitChanges = [];
+    if (added.length)
+        traitChanges.push("특성 획득: " + added.join(", "));
+    if (removed.length)
+        traitChanges.push("특성 제거: " + removed.join(", "));
+    return [changes, ...traitChanges, ...factionChanges].filter(Boolean).join(" / ");
+}
+function tryRevive() {
+    if (state.hp > 0 || !hasTrait("불사의 부적"))
+        return false;
+    state.traits = state.traits.filter(trait => trait !== "불사의 부적");
+    if (!state.traits.includes("부활자"))
+        state.traits.push("부활자");
+    state.hp = Math.ceil(state.maxhp * 0.5);
+    state.log.unshift(`[${state.turn}] 부활\n불사의 부적이 빛나며 당신을 되살렸다. HP가 최대치의 50%로 회복되었다.`);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+    return true;
+}
+function finishEvent(countGeneral = true) {
+    if (state.hp <= 0) {
+        tryRevive();
+        if (state.hp <= 0) {
+            state.hp = 0;
+            state.dead = true;
+            document.getElementById("choices").classList.add("hidden");
+            document.getElementById("dead").classList.remove("hidden");
+            render();
+            return;
+        }
+    }
+    if (countGeneral)
+        completeGeneralEvent();
+    render();
+    setTimeout(() => { if (!state.dead)
+        nextEvent(); }, countGeneral ? 250 : 900);
+}
+function showEvent(e, countGeneral = true) {
+    document.getElementById("bossStatus").classList.add("hidden");
+    document.getElementById("eventCategory").textContent = e.category || "사건";
+    document.getElementById("eventTitle").textContent = e.title || "이름 없는 사건";
+    document.getElementById("eventText").textContent = (e.text || "").replaceAll("{PLAYER_NAME}", state.name);
+    const c = document.getElementById("choices");
+    c.innerHTML = "";
+    if (!Array.isArray(e.choices) || e.choices.length === 0) {
+        const effects = e.effects || {};
+        const factionChanges = applyEffects(effects);
+        const detail = effectSummary(effects, factionChanges);
+        state.log.unshift(`[${countGeneral ? state.turn : "시작"}] ${e.title || "이름 없는 사건"}\n${e.text || ""}${detail ? `\n${detail}` : ""}`);
+        document.getElementById("log").textContent = state.log.join("\n\n");
+        render();
+        finishEvent(countGeneral);
+        return;
+    }
+    const visibleChoices = e.choices.filter(choice => checkTraitRequirement(choice.traitRequirement) && checkStatRequirement(choice.statRequirement) && checkStatExclusion(choice.statExclusion));
+    visibleChoices.forEach(choice => {
+        const b = document.createElement("button");
+        b.className = "choice";
+        let info = "";
+        if (choice.roll) {
+            info += `판정: ${statNames[choice.roll.stat] || choice.roll.stat} · 난이도 ${choice.roll.difficulty}`;
+            if (choice.roll.bonus)
+                info += ` · 보너스 ${choice.roll.bonus >= 0 ? "+" : ""}${choice.roll.bonus}`;
+        }
+        if (choice.traitRequirement) {
+            if (info)
+                info += "\n";
+            info += `필요 특성: ${(Array.isArray(choice.traitRequirement) ? choice.traitRequirement : [choice.traitRequirement]).join(", ")}`;
+        }
+        if (choice.randomOutcomes) {
+            if (info)
+                info += "\n";
+            info += "결과가 확률에 따라 결정됩니다.";
+        }
+        b.innerHTML = `${escapeHtml(choice.text || "선택")}${info ? `<small>${escapeHtml(info)}</small>` : ""}`;
+        b.onclick = () => {
+            if (choice.hiddenBoss) {
+                const hiddenId = choice.hiddenBoss;
+                if (!bosses[hiddenId] || state.hiddenBossSeen.includes(hiddenId))
+                    return;
+                state.hiddenBossSeen.push(hiddenId);
+                completeGeneralEvent();
+                state.log.unshift(`[${state.turn}] ${e.title || "사건"} — ${choice.text || "숨겨진 선택"}`);
+                document.getElementById("log").textContent = state.log.join("\n\n");
+                bossEncounter(hiddenId, "hidden");
+                return;
+            }
+            resolve(choice, e, countGeneral);
+        };
+        c.appendChild(b);
+    });
+    if (!visibleChoices.length)
+        c.innerHTML = "<p class='muted'>현재 조건으로 선택할 수 있는 선택지가 없습니다.</p>";
+    render();
+}
+function chooseWeighted(outcomes) { const valid = outcomes.filter(o => Number(o.weight) > 0); const total = valid.reduce((sum, o) => sum + Number(o.weight), 0); if (!valid.length || total <= 0)
+    return null; let pick = randInt(total); for (const outcome of valid) {
+    pick -= Number(outcome.weight);
+    if (pick < 0)
+        return outcome;
+} return valid[valid.length - 1]; }
+function resolve(ch, e, countGeneral = true) {
+    if (state.dead)
+        return;
+    let outcome = ch;
+    let rollInfo = "";
+    if (ch.roll) {
+        let bonus = Number(ch.roll.bonus || 0);
+        if (ch.roll.traitBonus) {
+            for (const [trait, value] of Object.entries(ch.roll.traitBonus)) {
+                if (hasTrait(trait))
+                    bonus += Number(value || 0);
+            }
+        }
+        const r = statRoll(ch.roll.stat, ch.roll.difficulty, bonus);
+        outcome = r.success ? ch.success : ch.failure;
+        rollInfo = `판정: ${statNames[ch.roll.stat] || ch.roll.stat} ${r.statValue} + 주사위 ${r.roll} + 보너스 ${r.bonus} = ${r.total} / 난이도 ${r.difficulty} → ${r.success ? "성공" : "실패"}`;
+        if (!outcome)
+            outcome = { result: r.success ? "판정 성공" : "판정 실패", effects: {} };
+    }
+    else if (ch.randomOutcomes) {
+        outcome = chooseWeighted(ch.randomOutcomes);
+        if (!outcome)
+            outcome = { result: "확률 결과 데이터가 올바르지 않습니다.", effects: {} };
+        rollInfo = "확률 결과: " + (outcome.result || "결과");
+    }
+    const bonusResult = applyFactionBonuses(e, outcome.effects || {});
+const effects = bonusResult.effects;
+const factionChanges = applyEffects(effects);
+const detail = effectSummary(effects, factionChanges);
+    state.log.unshift(
+    `[${state.turn}] ${e.title || "사건"} — ${ch.text || "선택"}\n` +
+    `${rollInfo ? rollInfo + "\n" : ""}` +
+    `${outcome.result || ""}` +
+    `${detail ? `\n${detail}` : ""}` +
+    `${bonusResult.bonusLog ? `\n${bonusResult.bonusLog}` : ""}`
+);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+    finishEvent(countGeneral);
+}
+function bossEncounter(id, type = "normal") {
+    const b = bosses[id];
+    if (!b) {
+        nextEvent();
+        return;
+    }
+    if (type === "hidden") {
+        startBoss(id, type);
+        return;
+    }
+    document.getElementById("bossStatus").classList.add("hidden");
+    document.getElementById("eventCategory").textContent =
+        type === "gate" ? "관문 보스 조우" : "일반 보스 조우";
+    document.getElementById("eventTitle").textContent = b.name;
+    document.getElementById("eventText").textContent = b.intro;
+    const c = document.getElementById("choices");
+    c.innerHTML = "";
+    addBossButton("싸운다", `보스전 시작 · 보스 HP ${b.maxHp}`, () => startBoss(id, type));
+    if (type === "normal") {
+        addBossButton("이탈한다", "전투를 피합니다. 이번 단계의 일반 보스 조우 기회는 소모됩니다.", () => {
+            state.log.unshift(`[${state.turn}] ${b.name} 조우 — 이탈`);
+            document.getElementById("log").textContent = state.log.join("\n\n");
+            nextEvent();
+        });
+    }
+}
+function addBossButton(text, info, fn) { const b = document.createElement("button"); b.className = "choice"; b.innerHTML = `${escapeHtml(text)}<small>${escapeHtml(info || "")}</small>`; b.onclick = fn; document.getElementById("choices").appendChild(b); }
+function startBoss(id, type = "normal") { const b = bosses[id]; state.boss = { id, hp: b.maxHp, maxHp: b.maxHp, phase: -1, turn: 0, pattern: null, weak: false, type, hidden: type === "hidden" }; state.log.unshift(`${b.name} 전투 시작`); document.getElementById("log").textContent = state.log.join("\n\n"); bossTurn(); }
+function bossPhase() { const b = bosses[state.boss.id], pct = state.boss.hp / state.boss.maxHp * 100; let idx = 0; for (let i = 0; i < b.phases.length; i++)
+    if (pct <= b.phases[i].hpThreshold)
+        idx = i; return Math.min(idx, b.phases.length - 1); }
+function chooseBossPattern(patternList) {
+    // 문자열 ID는 하위 호환을 위해 가중치 1로 처리합니다.
+    // 객체 형식은 {id:"claw", weight:50}처럼 작성합니다.
+    const candidates = (Array.isArray(patternList) ? patternList : []).map(item => {
+        const id = typeof item === "string" ? item : item?.id;
+        const weight = typeof item === "string" ? 1 : Number(item?.weight ?? 1);
+        return { id, weight };
+    }).filter(item => bossPatterns[item.id] && Number.isFinite(item.weight) && item.weight > 0);
+    const total = candidates.reduce((sum, item) => sum + item.weight, 0);
+    if (!candidates.length || total <= 0)
+        return null;
+    let pick = rng() * total;
+    for (const item of candidates) {
+        pick -= item.weight;
+        if (pick < 0)
+            return item.id;
+    }
+    return candidates[candidates.length - 1].id;
+}
+function bossTurn() {
+    const f = state.boss, b = bosses[f.id];
+    f.turn++;
+    const phase = bossPhase();
+    if (phase !== f.phase) {
+        f.phase = phase;
+        state.log.unshift(`${b.name} 페이즈 ${phase + 1}단계`);
+        document.getElementById("log").textContent = state.log.join("\n\n");
+    }
+    const patterns = b.phases?.[f.phase]?.patterns;
+    let patternId = chooseBossPattern(patterns);
+    if (!patternId) {
+        // 유효한 패턴이 없으면 기본 패턴으로 대체합니다.
+        patternId = "claw";
+        state.log.unshift(`${b.name}: 유효한 보스 패턴이 없어 기본 패턴으로 대체했습니다.`);
+    }
+    f.pattern = { ...(bossPatterns[patternId] || bossPatterns.claw), ...(b.patternOverrides?.[patternId] || {}) };
+    f.pattern.name = f.pattern.name || patternId;
+    f.pattern.description = f.pattern.description || "보스가 공격을 준비하고 있다.";
+    f.pattern.damage = Number.isFinite(Number(f.pattern.damage)) ? Number(f.pattern.damage) : 0;
+    f.weak = !!f.pattern.expose;
+    renderBoss();
+}
+function renderBoss() {
+    const f = state.boss, b = bosses[f.id], p = f.pattern, pct = Math.max(0, f.hp / f.maxHp * 100);
+    document.getElementById("eventCategory").textContent = "보스전";
+    document.getElementById("eventTitle").textContent = b.name;
+    document.getElementById("eventText").textContent = `${p.description}\n예고 행동: ${p.name}`;
+    const panel = document.getElementById("bossStatus");
+    panel.classList.remove("hidden");
+    panel.innerHTML = `<div class="bossbox"><div class="row"><b>${escapeHtml(b.name)}</b><span class="gold">페이즈 ${f.phase + 1}</span></div><div class="bar"><div style="width:${pct}%"></div></div><p class="muted">보스 HP ${f.hp}/${f.maxHp} · 전투 ${f.turn}턴 · 내 HP ${state.hp}/${state.maxhp}</p></div>`;
+    const c = document.getElementById("choices");
+    c.innerHTML = "";
+    addBossButton("공격", "무력 판정. 성공하면 피해를 주지만 보스의 공격도 받습니다.", () => bossAction("attack"));
+    addBossButton("방어", "무력 판정. 성공하면 보스의 피해를 줄입니다.", () => bossAction("defend"));
+    addBossButton("회피", "무력 판정. 성공하면 보스의 공격을 피합니다.", () => bossAction("dodge"));
+    if (f.weak)
+        addBossButton("약점 공격", "약점이 노출된 현재 턴에만 사용할 수 있습니다.", () => bossAction("weak"));
+    if (p.special)
+        p.special.forEach((o, i) => addBossButton(o.text, `보스 전용 대응 · 난이도 ${o.difficulty}`, () => bossAction("special", i)));
+    render();
+}
+function bossAction(kind, index) {
+    const f = state.boss, b = bosses[f.id], p = f.pattern || bossPatterns.claw;
+    const incomingDamage = Number.isFinite(Number(p.damage)) ? Math.max(0, Number(p.damage)) : 0;
+    let bossDamage = 0, playerDamage = 0, msg = "", cancel = false;
+    if (kind === "attack") {
+        const r = statRoll("combat", b.attackDifficulty ?? 10);
+        const baseDamage = Number(b.attackDamage ?? 12) + Number(state.stats.combat || 0);
+        const critical = r.success && r.roll === 10;
+        bossDamage = r.success ? (critical ? Math.round(baseDamage * 1.5) : baseDamage) : 0;
+        msg = `공격 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+        if (critical)
+            msg += "\n치명타!";
+        if (!p.opening)
+            playerDamage = incomingDamage;
+    }
+    else if (kind === "defend") {
+        const r = statRoll("combat", b.defendDifficulty ?? 8);
+        playerDamage = p.opening ? 0 : Math.max(0, incomingDamage - (r.success ? (b.defendReduction ?? 10) : (b.defendFailReduction ?? 4)));
+        msg = `방어 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+    }
+    else if (kind === "dodge") {
+        const r = statRoll("combat", b.dodgeDifficulty ?? 12);
+        playerDamage = p.opening || r.success ? 0 : incomingDamage;
+        msg = `회피 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+    }
+    else if (kind === "weak") {
+        if (!f.weak)
+            return;
+        // 약점 공격은 판정 없이 확정 피해를 주며 소속 직급의 배율을 적용합니다.
+        const multiplier = getFactionEffect("bossWeakDamage", 1);
+        const baseDamage = Number(b.weakAttackDamage ?? 30) + Number(state.stats.combat || 0) * 2;
+        bossDamage = Math.round(baseDamage * multiplier);
+        playerDamage = p.opening ? 0 : incomingDamage;
+        msg = `약점 공격 성공 (피해 배율 x${multiplier})`;
+        f.weak = false;
+    }
+    else if (kind === "special") {
+        const o = p.special && p.special[index];
+        if (!o)
+            return;
+        const r = statRoll("combat", Number(o.difficulty ?? 10));
+        msg = `${o.text || "특수 대응"}: ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"} · ${r.success ? (o.success || "대응 성공") : (o.fail || "대응 실패")}`;
+        playerDamage = p.opening ? 0 : Number(r.success ? (o.successDamage ?? 0) : (o.failDamage ?? incomingDamage));
+        if (r.success) {
+            bossDamage = Number(o.bonusDamage ?? 0);
+            cancel = !!o.cancel;
+            if (cancel)
+                playerDamage = 0;
+        }
+    }
+    if (p.opening)
+        playerDamage = 0;
+    bossDamage = Number.isFinite(bossDamage) ? Math.max(0, bossDamage) : 0;
+    playerDamage = Number.isFinite(playerDamage) ? Math.max(0, playerDamage) : 0;
+    f.hp = Math.max(0, Number(f.hp || 0) - bossDamage);
+    state.hp = Math.max(0, Number(state.hp || 0) - playerDamage);
+    state.log.unshift(`${b.name} ${f.turn}턴 — ${p.name}\n${msg}${bossDamage ? `\n보스 피해 ${bossDamage}` : ""}${playerDamage ? `\n받은 피해 ${playerDamage}` : ""}`);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+    if (f.hp <= 0) {
+        bossWin();
+        return;
+    }
+    if (state.hp <= 0) {
+        state.boss = null;
+        finishEvent(false);
+        return;
+    }
+    bossTurn();
+}
+function bossWin() {
+    const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
+    applyEffects(reward);
+    state.log.unshift(`${b.name} 격파!\n보상: ${effectSummary(reward) || "없음"}`);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+    state.boss = null;
+    document.getElementById("bossStatus").classList.add("hidden");
+    document.getElementById("eventCategory").textContent = "보스 격파";
+    document.getElementById("eventTitle").textContent = b.name + " 격파";
+
+    if (f.type === "gate") {
+        if (state.progress >= MAX_PROGRESS) {
+            state.runCleared = true;
+            document.getElementById("eventText").textContent = "최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
+            document.getElementById("choices").classList.add("hidden");
+            document.getElementById("cleared").classList.remove("hidden");
+            render();
+            return;
+        }
+        state.progress++;
+        resetStageBossProgress();
+        state.log.unshift(`관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`);
+        document.getElementById("eventText").textContent =
+            `관문 보스를 쓰러뜨렸습니다. 진행도가 ${state.progress}단계로 상승했습니다.`;
+    } else {
+        document.getElementById("eventText").textContent = "보스를 쓰러뜨렸다. 전투 보상을 획득했다.";
+    }
+
+    if (state.hp <= 0) {
+        finishEvent(false);
+        return;
+    }
+    render();
+    setTimeout(() => {
+        if (!state.dead && !state.runCleared)
+            nextEvent();
+    }, 700);
+}
+function render() { if (!state)
+    return; document.getElementById("turnDisplay").textContent = state.turn; document.getElementById("progressDisplay").textContent = state.progress; document.getElementById("bossCountDisplay").textContent = state.progress === 1
+        ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
+        : !state.normalBossTriggered
+            ? `${Math.max(0, state.normalBossTarget - state.stageEventCount)}개 (일반)`
+            : !state.gateBossTriggered
+                ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
+                : "이번 단계 보스 완료"; const s = document.getElementById("stats"); s.innerHTML = `<div class="stat"><span>HP</span><b>${state.hp}/${state.maxhp}</b></div>` + statsKeys.map(k => `<div class="stat"><span>${statNames[k]}</span><b>${state.stats[k]}</b></div>`).join(""); document.getElementById("traitsDisplay").textContent = "특성: " + (state.traits.length ? state.traits.join(", ") : "없음"); const factionList = Object.keys(state.factions || {}).map(id => { const faction = factions[id]; if (!faction)
+    return null; const rank = faction.ranks.find(r => r.id === state.factions[id].rank); return rank ? `${faction.name} (${rank.name})` : faction.name; }).filter(Boolean); document.getElementById("factionsDisplay").textContent = "소속: " + (factionList.length ? factionList.join(", ") : "없음"); }
+function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m])); }
+document.getElementById("startBtn").onclick = () => { let seed = document.getElementById("seedInput").value.trim() || Math.random().toString(36).slice(2, 10); startGame(document.getElementById("playerName").value, seed); };
+document.getElementById("randomSeedBtn").onclick = () => document.getElementById("seedInput").value = Math.random().toString(36).slice(2, 10);
+document.getElementById("newRunBtn").onclick = () => { state = null; document.getElementById("game").classList.add("hidden"); document.getElementById("start").classList.remove("hidden"); };
+document.getElementById("restartBtn").onclick = () => { document.getElementById("start").classList.remove("hidden"); document.getElementById("game").classList.add("hidden"); document.getElementById("seedInput").value = ""; };
+
+document.getElementById("clearRestartBtn").onclick = () => {
+    state = null;
+    document.getElementById("game").classList.add("hidden");
+    document.getElementById("start").classList.remove("hidden");
+    document.getElementById("seedInput").value = "";
+};
