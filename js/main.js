@@ -331,11 +331,17 @@ function nextEvent() {
     if (!state.eventQueue || state.eventQueue.length === 0)
         prepareCycle();
     state.turn++;
-    if (state.eventQueue.length) {
-        const chosen = state.eventQueue.shift();
-        state.seen.push(chosen.id);
-        showEvent(chosen, true);
-        return;
+    while (state.eventQueue.length > 0) {
+    const chosen = state.eventQueue.shift();
+
+    // 사건을 표시하기 직전에 현재 조건을 다시 검사합니다.
+    if (!eligibleEvents().some(e => e.id === chosen.id)) {
+        continue;
+    }
+
+    state.seen.push(chosen.id);
+    showEvent(chosen, true);
+    return;
     }
     state.log.unshift(`[${state.turn}] 사건 없음\n이번 순환에는 아무 사건도 발생하지 않았습니다.`);
     document.getElementById("log").textContent = state.log.join("\n\n");
