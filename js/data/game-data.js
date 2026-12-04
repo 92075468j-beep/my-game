@@ -143,7 +143,7 @@ export const weaponCatalog = {
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
     },
-    namelsss_sword: {
+    namelss_sword: {
         id: "nameless_sword",
         name: "이름 없는 유물",
         type: "sword",
@@ -152,7 +152,7 @@ export const weaponCatalog = {
         tier: "legend",
         description: "알 수 없는 기술로 만들어진 무기. 신비한 힘을 가졌다."
     },
-    namelsss_gun: {
+    namelss_gun: {
         id: "nameless_gun",
         name: "이름 없는 유물",
         type: "ranged",
