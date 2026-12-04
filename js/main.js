@@ -610,7 +610,23 @@ function choicePreviewText(choice) {
         }
     }
 
-    return previewEffectText(choice.effects || {});
+    const preview = previewEffectText(choice.effects || {});
+
+    if (choice.effects?.weaponRandom) {
+        const weapon = weaponCatalog[choice._weaponRandomId];
+
+        if (weapon) {
+            return [preview, `무기 획득: ${weapon.name}`]
+                .filter(Boolean)
+                .join(" · ");
+        }
+
+        return [preview, "획득 가능한 무기가 없음"]
+            .filter(Boolean)
+            .join(" · ");
+    }
+
+    return preview;
 }
 
 function startGame(name, seed) {
@@ -990,8 +1006,31 @@ function showEvent(e, countGeneral = true) {
         finishEvent(countGeneral);
         return;
     }
-    const visibleChoices = e.choices.filter(choice => checkTraitRequirement(choice.traitRequirement) && checkStatRequirement(choice.statRequirement) && checkStatExclusion(choice.statExclusion));
-    visibleChoices.forEach(choice => {
+    const visibleChoices = e.choices.filter(choice =>
+    checkTraitRequirement(choice.traitRequirement) &&
+    checkStatRequirement(choice.statRequirement) &&
+    checkStatExclusion(choice.statExclusion)
+);
+
+// 이벤트가 등장하는 시점에 무작위 무기 보상을 결정합니다.
+visibleChoices.forEach(choice => {
+    choice._weaponRandomId = null;
+
+    const pool = choice.effects?.weaponRandom;
+
+    if (!Array.isArray(pool)) return;
+
+    const candidates = pool.filter(id =>
+        weaponCatalog[id] &&
+        !state.weapons.includes(id)
+    );
+
+    if (candidates.length > 0) {
+        choice._weaponRandomId = candidates[randInt(candidates.length)];
+    }
+});
+
+visibleChoices.forEach(choice => {
         const b = document.createElement("button");
         b.className = "choice";
         let info = "";
@@ -1085,25 +1124,22 @@ function resolve(ch, e, countGeneral = true) {
     const effects = { ...bonusResult.effects };
 
     // 무작위 무기 보상 후보 선정
+    // 이벤트 등장 시 미리 결정된 무기 보상 사용
     let weaponLog = "";
     let newWeaponId = null;
-
-    if (effects.weaponRandom) {
-        const pool = Array.isArray(effects.weaponRandom)
-            ? effects.weaponRandom
-            : [];
-
-        const candidates = pool.filter(id =>
-            weaponCatalog[id] &&
-            !state.weapons.includes(id)
-        );
-
-        if (candidates.length > 0) {
-            newWeaponId = candidates[randInt(candidates.length)];
-        } else {
+    
+    if (Array.isArray(effects.weaponRandom)) {
+        newWeaponId = ch._weaponRandomId || null;
+    
+        // 혹시 이미 보유하게 된 무기라면 획득하지 않습니다.
+        if (newWeaponId && state.weapons.includes(newWeaponId)) {
+            newWeaponId = null;
+        }
+    
+        if (!newWeaponId) {
             weaponLog = "무기 획득 실패: 획득 가능한 무기가 없습니다.";
         }
-
+    
         delete effects.weaponRandom;
     }
 
