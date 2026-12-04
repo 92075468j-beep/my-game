@@ -416,13 +416,24 @@ function rollBossTarget(type) {
 }
 function resetStageBossProgress() {
     state.stageEventCount = 0;
-    state.normalBossTarget = state.progress === 1 ? null : rollBossTarget("normal");
+
+    state.normalBossTarget = state.progress === 1
+        ? null
+        : rollBossTarget("normal");
+
     state.gateBossTarget = state.progress === 1
         ? rollBossTarget("gate")
         : rollBossTarget("lateGate");
+
     state.normalBossTriggered = false;
     state.gateBossTriggered = false;
+
+    state.normalBossPreview = null;
+    state.gateBossPreview = null;
+
     state.eventQueue = [];
+
+    prepareBossPreviews();
 }
 
 const MAX_WEAPONS = 3;
@@ -646,11 +657,18 @@ const startingWeaponId =
 equippedWeapon: startingWeaponId,
         weaponMastery: { sword: 0, blunt: 0, polearm: 0, ranged: 0, magic: 0 },
         turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
-        normalBossTarget: null, gateBossTarget: rollBossTarget("gate"),
-        normalBossTriggered: false, gateBossTriggered: false,
+        normalBossTarget: null,
+        gateBossTarget: rollBossTarget("gate"),
+
+        normalBossTriggered: false,
+        gateBossTriggered: false,
+
+        normalBossPreview: null,
+        gateBossPreview: null,
         hiddenBossSeen: [], boss: null, seen: [], eventQueue: [],
         dead: false, runCleared: false, log: []
     };
+    prepareBossPreviews();
     document.getElementById("start").classList.add("hidden");
     document.getElementById("game").classList.remove("hidden");
     document.getElementById("dead").classList.add("hidden");
@@ -764,92 +782,236 @@ function matchesBossCondition(value, required) {
 function getBossPoolCandidates(basePool = [], conditionalPool = []) {
     const candidates = [];
 
-    // 기본 보스는 별도 가중치를 지정하지 않으면 100으로 취급합니다.
+    // 기본 보스 후보
     for (const entry of basePool) {
         const id = typeof entry === "string" ? entry : entry?.id;
-        const weight = typeof entry === "string" ? 100 : Number(entry?.weight ?? 100);
-        if (id && bosses[id] && Number.isFinite(weight) && weight > 0)
+        const weight = typeof entry === "string"
+            ? 100
+            : Number(entry?.weight ?? 100);
+
+        if (
+            id &&
+            bosses[id] &&
+            Number.isFinite(weight) &&
+            weight > 0
+        ) {
             candidates.push({ id, weight });
+        }
     }
 
-    // 조건부 보스는 현재 플레이어가 조건을 충족할 때만 후보에 추가합니다.
+    // 조건부 보스 후보
     for (const entry of conditionalPool) {
         if (!entry || !entry.id || !bosses[entry.id])
             continue;
+
         const factionOk = matchesBossCondition(
             factionId => !!state.factions?.[factionId],
             entry.factionRequirement
         );
+
         const traitOk = matchesBossCondition(
             trait => hasTrait(trait),
             entry.traitRequirement
         );
+
         const factionExcluded = matchesBossCondition(
             factionId => !state.factions?.[factionId],
             entry.factionExclusion
         );
+
         const traitExcluded = matchesBossCondition(
             trait => !hasTrait(trait),
             entry.traitExclusion
         );
+
         const weight = Number(entry.weight ?? 100);
-        if (factionOk && traitOk && factionExcluded && traitExcluded &&
-            Number.isFinite(weight) && weight > 0) {
+
+        if (
+            factionOk &&
+            traitOk &&
+            factionExcluded &&
+            traitExcluded &&
+            Number.isFinite(weight) &&
+            weight > 0
+        ) {
             candidates.push({ id: entry.id, weight });
         }
     }
+
     return candidates;
 }
-function chooseBossFromPool(basePool, conditionalPool) {
-    const candidates = getBossPoolCandidates(basePool, conditionalPool);
-    const totalWeight = candidates.reduce((sum, candidate) => sum + candidate.weight, 0);
+
+// 가중치에 따라 보스 후보 하나를 선택합니다.
+function chooseBossCandidate(basePool, conditionalPool = []) {
+    const candidates = getBossPoolCandidates(
+        basePool,
+        conditionalPool
+    );
+
+    const totalWeight = candidates.reduce(
+        (sum, candidate) => sum + candidate.weight,
+        0
+    );
+
     if (!candidates.length || totalWeight <= 0)
         return null;
+
     let roll = rng() * totalWeight;
+
     for (const candidate of candidates) {
         roll -= candidate.weight;
+
         if (roll < 0)
-            return candidate.id;
+            return candidate;
     }
-    return candidates[candidates.length - 1].id;
+
+    return candidates[candidates.length - 1];
+}
+
+// 기존 코드와의 호환을 위한 ID 반환 함수
+function chooseBossFromPool(basePool, conditionalPool) {
+    return chooseBossCandidate(
+        basePool,
+        conditionalPool
+    )?.id || null;
+}
+function prepareBossPreviews() {
+    const stage = bossStages[state.progress];
+
+    if (!stage) {
+        state.normalBossPreview = null;
+        state.gateBossPreview = null;
+        return;
+    }
+
+    // 일반 보스 기본 후보 추첨
+    state.normalBossPreview = state.progress >= 2
+        ? chooseBossCandidate(stage.normalPool || [])
+        : null;
+
+    // 관문 보스 기본 후보 추첨
+    state.gateBossPreview = chooseBossCandidate(
+        stage.gatePool || []
+    );
+}
+function chooseFinalBoss(previewBoss, conditionalPool) {
+    if (!previewBoss)
+        return null;
+
+    return chooseBossFromPool(
+        [previewBoss],
+        conditionalPool || []
+    );
+}
+function getBossPreviewText() {
+    if (state.boss) {
+        return `현재 보스: ${
+            bosses[state.boss.id]?.name || "알 수 없음"
+        }`;
+    }
+
+    let bossType;
+    let previewBoss;
+    let conditionalPool;
+
+    if (
+        state.progress >= 2 &&
+        !state.normalBossTriggered
+    ) {
+        bossType = "일반";
+        previewBoss = state.normalBossPreview;
+        conditionalPool =
+            bossStages[state.progress]?.normalConditionalPool || [];
+
+    } else if (!state.gateBossTriggered) {
+        bossType = "관문";
+        previewBoss = state.gateBossPreview;
+        conditionalPool =
+            bossStages[state.progress]?.gateConditionalPool || [];
+
+    } else {
+        return "이번 단계 보스 완료";
+    }
+
+    const names = [];
+
+    // 미리 추첨한 기본 보스
+    if (previewBoss && bosses[previewBoss.id]) {
+        names.push(bosses[previewBoss.id].name);
+    }
+
+    // 현재 조건을 만족하는 조건부 보스
+    const conditionalCandidates = getBossPoolCandidates(
+        [],
+        conditionalPool
+    );
+
+    conditionalCandidates.forEach(candidate => {
+        const boss = bosses[candidate.id];
+
+        if (boss && !names.includes(boss.name)) {
+            names.push(boss.name);
+        }
+    });
+
+    if (names.length === 0) {
+        return "예정된 보스가 없습니다.";
+    }
+
+    return `다음 ${bossType} 보스 출현 예정: ${names.join(" 또는 ")}`;
 }
 function checkBossTrigger() {
     const stage = bossStages[state.progress];
+
     if (!stage)
         return false;
 
-    // 2~4단계의 일반 보스는 선택적으로 도전할 수 있습니다.
-    if (state.progress >= 2 &&
+    // 2~4단계의 일반 보스
+    if (
+        state.progress >= 2 &&
         !state.normalBossTriggered &&
-        state.stageEventCount >= state.normalBossTarget) {
+        state.stageEventCount >= state.normalBossTarget
+    ) {
         state.normalBossTriggered = true;
-        const bossId = chooseBossFromPool(
-            stage.normalPool || [],
+
+        const bossId = chooseFinalBoss(
+            state.normalBossPreview,
             stage.normalConditionalPool || []
         );
+
         if (bossId) {
             bossEncounter(bossId, "normal");
             return true;
         }
+
         state.log.unshift("일반 보스 후보가 없어 해당 조우를 건너뜁니다.");
     }
 
-    // 관문 보스는 필수 전투이며, 승리해야 다음 단계로 진행합니다.
-    if (!state.gateBossTriggered &&
-        state.stageEventCount >= state.gateBossTarget) {
+    // 관문 보스
+    if (
+        !state.gateBossTriggered &&
+        state.stageEventCount >= state.gateBossTarget
+    ) {
         state.gateBossTriggered = true;
-        const bossId = chooseBossFromPool(
-            stage.gatePool || [],
+
+        const bossId = chooseFinalBoss(
+            state.gateBossPreview,
             stage.gateConditionalPool || []
         );
+
         if (bossId) {
             bossEncounter(bossId, "gate");
             return true;
         }
-        state.log.unshift("관문 보스 후보가 없어 진행할 수 없습니다. 보스 데이터를 확인해 주세요.");
+
+        state.log.unshift(
+            "관문 보스 후보가 없어 진행할 수 없습니다. 보스 데이터를 확인해 주세요."
+        );
+
         render();
         return true;
     }
+
     render();
     return false;
 }
@@ -1389,24 +1551,62 @@ function playHitEffect(elementId, className) {
     }, { once: true });
 }
 
-function renderBoss() {
-    const f = state.boss, b = bosses[f.id], p = f.pattern, pct = Math.max(0, f.hp / f.maxHp * 100);
-    document.getElementById("eventCategory").textContent = "보스전";
-    document.getElementById("eventTitle").textContent = b.name;
-    document.getElementById("eventText").textContent = `${p.description}\n예고 행동: ${p.name}`;
-    const panel = document.getElementById("bossStatus");
-    panel.classList.remove("hidden");
-    panel.innerHTML = `<div class="bossbox"><div class="row"><b>${escapeHtml(b.name)}</b><span class="gold">페이즈 ${f.phase + 1}</span></div><div class="bar"><div style="width:${pct}%"></div></div><p class="muted">보스 HP ${f.hp}/${f.maxHp} · 전투 ${f.turn}턴 · 내 HP ${state.hp}/${state.maxhp}</p></div>`;
-    const c = document.getElementById("choices");
-    c.innerHTML = "";
-    addBossButton("공격", "무력 판정. 성공하면 피해를 주지만 보스의 공격도 받습니다.", () => bossAction("attack"));
-    addBossButton("방어", "무력 판정. 성공하면 보스의 피해를 줄입니다.", () => bossAction("defend"));
-    addBossButton("회피", "무력 판정. 성공하면 보스의 공격을 피합니다.", () => bossAction("dodge"));
-    if (f.weak)
-        addBossButton("약점 공격", "약점이 노출된 현재 턴에만 사용할 수 있습니다.", () => bossAction("weak"));
-    if (p.special)
-        p.special.forEach((o, i) => addBossButton(o.text, `보스 전용 대응 · 난이도 ${o.difficulty}`, () => bossAction("special", i)));
-    render();
+function render() {
+    if (!state)
+        return;
+
+    document.getElementById("turnDisplay").textContent =
+        state.turn;
+
+    document.getElementById("progressDisplay").textContent =
+        state.progress;
+
+    // 기존 보스 출현 카운트
+    document.getElementById("bossCountDisplay").textContent =
+        state.progress === 1
+            ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
+            : !state.normalBossTriggered
+                ? `${Math.max(0, state.normalBossTarget - state.stageEventCount)}개 (일반)`
+                : !state.gateBossTriggered
+                    ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
+                    : "이번 단계 보스 완료";
+
+    // 보스 예고
+    document.getElementById("bossPreviewDisplay").textContent =
+        getBossPreviewText();
+
+    const s = document.getElementById("stats");
+
+    s.innerHTML =
+        `<div class="stat"><span>HP</span><b>${state.hp}/${state.maxhp}</b></div>` +
+        statsKeys.map(k =>
+            `<div class="stat"><span>${statNames[k]}</span><b>${state.stats[k]}</b></div>`
+        ).join("");
+
+    document.getElementById("traitsDisplay").textContent =
+        "특성: " +
+        (state.traits.length ? state.traits.join(", ") : "없음");
+
+    const factionList = Object.keys(state.factions || {}).map(id => {
+        const faction = factions[id];
+
+        if (!faction)
+            return null;
+
+        const rank = faction.ranks.find(
+            r => r.id === state.factions[id].rank
+        );
+
+        return rank
+            ? `${faction.name} (${rank.name})`
+            : faction.name;
+    }).filter(Boolean);
+
+    document.getElementById("factionsDisplay").textContent =
+        "소속: " +
+        (factionList.length ? factionList.join(", ") : "없음");
+
+    renderWeaponPanel();
 }
 function bossAction(kind, index) {
     const f = state.boss, b = bosses[f.id], p = f.pattern || bossPatterns.claw;
