@@ -24,7 +24,7 @@ export const weaponCatalog = {
         attack: 5,
         effects: {},
         tier: "basic",
-        description: "균형 잡힌 기본적인 검."
+        description: "균형 잡힌 기본적인 검. 인간형 적을 상대하기에 적합하지만 덩치가 큰 적을 상대하거나 중갑을 뚫기는 어렵다."
     },
     war_hammer: {
         id: "war_hammer",
@@ -33,7 +33,7 @@ export const weaponCatalog = {
         attack: 5,
         effects: {},
         tier: "basic",
-        description: "느리지만 강한 타격을 가하는 둔기. 민첩하게 움직이거나 비행하는 적에게는 유효하지 않다."
+        description: "느리지만 강한 타격을 가하는 둔기. 중갑형 적에게 유효한 피해를 입히지만 민첩하게 움직이거나 비행하는 적에게는 유효하지 않다."
     },
     halberd: {
         id: "halberd",
@@ -42,7 +42,7 @@ export const weaponCatalog = {
         attack: 2,
         effects: { dodgeBonus: 2 },
         tier: "basic",
-        description: "긴 사거리와 안정적인 공격을 갖춘 장병기."
+        description: "긴 사거리와 안정적인 공격을 갖춘 장병기. 몸집이 큰 적의 약점을 노리기 쉽지만 작거나 재빠른 적을 노리기 어렵다."
     },
     hunter_bow: {
         id: "hunter_bow",
@@ -51,7 +51,7 @@ export const weaponCatalog = {
         attack: 2,
         effects: { combatBonus: 2 },
         tier: "basic",
-        description: "거리를 유지하며 공격하는 사격 무기. 비행형 적을 상대하기에 적절하다."
+        description: "거리를 유지하며 공격하는 사격 무기. 비행하는 적을 상대하기에 적절하지만 마법으로 방어되기 쉽다."
     },
     arcane_staff: {
         id: "arcane_staff",
@@ -60,7 +60,7 @@ export const weaponCatalog = {
         attack: 5,
         effects: {},
         tier: "basic",
-        description: "마력을 집중해 공격하는 무기."
+        description: "마력을 집중해 공격하는 무기. 격에 따라 마법형 적에게 강하거나 약한다."
     },
     knight_sword: {
         id: "knight_sword",
@@ -257,6 +257,10 @@ export const bosses = {
 
 안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
 길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.`,
+        weaponAffinity: {
+            polearm: 1.5,
+            sword: 0.7
+        },  
         attackDamage: 16,
         weakAttackDamage: 22,
         attackDifficulty: 11,
@@ -283,11 +287,11 @@ export const bosses = {
         name: "로 스트룸 : 변이",
         maxHp: 132,
         intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
-        attackDamage: 14,
         weaponAffinity: {
-             ranged: 1.5,
+            ranged: 1.5,
             blunt: 0.7
         },  
+        attackDamage: 14,
         weakAttackDamage: 30,
         attackDifficulty: 12,
         defendDifficulty: 8,
@@ -307,6 +311,10 @@ export const bosses = {
         name: "흑의 기수 볼타제르크",
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
+        weaponAffinity: {
+            sword: 1.5,
+            blunt: 0.7
+        },  
         attackDamage: 44,
         weakAttackDamage: 24,
         attackDifficulty: 26,
@@ -327,6 +335,11 @@ export const bosses = {
         name: "보팔 래빗",
         maxHp: 263,
         intro: "개빡친 토끼가 당신에게 달려든다.",
+        weaponAffinity: {
+            sword: 1.5,
+            blunt: 0.7,
+            polearm: 0.7
+        },  
         attackDamage: 36,
         weakAttackDamage: 25,
         attackDifficulty: 20,
