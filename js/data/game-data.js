@@ -106,6 +106,15 @@ export const weaponCatalog = {
         effects: {},
         tier: "advanced",
         description: "공격 마법을 증폭하는 마도서."
+    },
+    vorpal_sowrd: {
+        id: "vorpal_sowrd:",
+        name: "보팔 소드",
+        type: "sword",
+        attack: 18,
+        effects: { combatBonus: 8 },
+        tier: "legend",
+        description: "목을 노리는 검."
     }
 };
     
@@ -312,6 +321,25 @@ export const bosses = {
             { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] },
         ],
         rewards: { asset: 20, weaponMastery: 10 }
+    },
+    vorpal_rabbit: {
+        id: "vorpal_rabbit",
+        name: "보팔 래빗",
+        maxHp: 263,
+        intro: "개빡친 토끼가 당신에게 달려든다.",
+        attackDamage: 36,
+        weakAttackDamage: 25,
+        attackDifficulty: 20,
+        defendDifficulty: 20,
+        dodgeDifficulty: 24,
+        weakAttackDifficulty: 13,
+        defendReduction: 15,
+        defendFailReduction: 5,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "claw", weight: 20 }, { id: "charge", weight: 20 }, { id: "biting_neck", weight: 60 }] },
+        ],
+        rewards: { weaponMastery: 8 }
     }
 };
 // 보스 패턴: damage는 해당 패턴이 플레이어에게 주는 기본 피해입니다.
@@ -339,6 +367,7 @@ export const bossPatterns = {
     hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 28, expose: true, cooldown: 2 },
     peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18 },   
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
+    biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
 };
 // ============================================================
 // 시작 사건 추가 구역
@@ -1342,7 +1371,108 @@ export const userEvents = [
         ]
     },
     {
-        id: "hidden_boss_event",
+        id: "event_029",
+        progress: 2,
+        title: "슬라임 던전 소탕",
+        category: "의뢰",
+        spawnChance: 75,
+        checkFactionRequirement : "adventurer",
+        text: "슬라임들이 소굴을 틀어 던전이 형성됐다. 지역의 안전을 위해 던전을 소탕해야 한다.",
+        choices: [
+            {
+                text: "의뢰를 받고 소탕에 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 18
+                },
+                success: {
+                    result: "성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
+                    effects: { asset: 6, fame: 1, combat: 1, hp: -6, weaponMastery: 3 }
+                },
+                failure: {
+                    result: "슬라임들은 예상보다 끈질겼다. 던전을 완전히 소탕하지 못했다.",
+                    effects: { asset: 2, combat: 1, hp: -9, weaponMastery: 1 }
+                }
+            },
+            {
+                text: "파티를 꾸려 소탕에 나선다.",
+                statRequirement: { fame : 11 },
+                roll: {
+                    stat: "combat",
+                    difficulty: 10
+                },
+                success: {
+                    result: "파티를 모집하자 당신의 명성을 들은 모험가들이 모였다. 성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
+                    effects: { asset: 4, fame: 3, combat: 1, hp: -3, weaponMastery: 2 }
+                },
+                failure: {
+                    result: "슬라임들은 예상보다 끈질겼다. 파티를 꾸렸음에도 던전을 완전히 소탕하지 못했다.",
+                    effects: { asset: 1, combat: 1, hp: -7, fame: -2, weaponMastery: 1 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_030",
+        progress: 2,
+        title: "벌레 떼",
+        category: "의뢰",
+        spawnChance: 75,
+        checkFactionRequirement : "adventurer",
+        text: "벌레형 마물 무리가 나타났다. 어마어마한 수로 곡식을 먹어치우고 사람들을 공격하고 다니자 토벌 의뢰가 내걸렸다.",
+        choices: [
+            {
+                text: "의뢰를 받고 퇴치하러 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 12
+                },
+                success: {
+                    result: "벌레 떼를 모조리 물리쳤다. 다시 상대하고 싶지는 않았다.",
+                    effects: { asset: 6, fame: 2, combat: 1, hp: -2, weaponMastery: 2 }
+                },
+                failure: {
+                    result: "벌레들은 수가 너무 많고 질겼다. 당신은 벌레형 마물을 다시 상대할 생각은 접었다.",
+                    effects: { combat: 1, hp: -8 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+        {
+        id: "event_031",
+        progress: 2,
+        title: "덫에 걸린 토끼",
+        category: "조우",
+        spawnChance: 60,
+        eventSeenExclusion: "event_031",
+        text: "숲에서 덫에 다리가 걸린 토끼를 발견했다.",
+        choices: [
+            {
+                text: "덫에서 풀어준다.",
+                result: "토끼를 덫에서 풀어주자 토끼는 잠시간 당신을 올려다보더니 이내 절뚝거리는 다리로 뛰어 숲 속으로 사라졌다.",
+                effects: { eventFlagsAdd: "rabbit01"}
+            },
+            {
+                text: "숨을 끊어 잡아간다.",
+                result: "토끼는 질 좋은 가죽과 고기로 팔렸다.",
+                effects: { asset: 2, eventFlagsAdd: "rabbit02"}
+            },
+            {
+                text: "무시한다.",
+                result: "당신은 별다른 관심을 가지지 않았다.",
+            }
+        ]
+    },
+    {
+        id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
         title: "사자 호명",
         category: "히든 보스",
@@ -1351,11 +1481,26 @@ export const userEvents = [
 흐릿한 안개 속에서 검은 기수가 모습을 드러낸다.
 
 "{PLAYER_NAME}, 명부를 집행하러 왔다."`,
-        traitRequirement: ["부활자"],
         choices: [
             {
                 text: "도망칠 곳은 없다",
                 hiddenBoss: "black_sans"
+            }
+        ]
+    },
+    {
+        id: "hidden_boss_event_02",
+        progress: { min: 1, max: 4 },
+        spawnChance: 70,
+        eventSeenExclusion: "hidden_boss_event_02",
+        eventSeenRequirement: "rabbit02",
+        title: "토끼굴",
+        category: "히든 보스",
+        text: "당신은 숲을 모험하던 중 잠시 쉬어간다. 그런데 옆에 있는 굴 속에서 무언가 다가오는 것이 보인다.",
+        choices: [
+            {
+                text: "목을 내놓아라!",
+                hiddenBoss: "vorpal_rabbit"
             }
         ]
     },
