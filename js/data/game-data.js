@@ -1531,6 +1531,8 @@ export const userEvents = [
         progress: { min: 1, max: 4 },
         title: "사자 호명",
         category: "히든 보스",
+        traitRequirement : "부활자",
+        spawnChance : 44,
         text: `길을 걷던 중 갑작스러운 한기가 엄습해온다. 당신은 본능적으로 알아챈다. 유예된 죽음이 제 운명을 찾아 돌아왔다는 것을.
 
 흐릿한 안개 속에서 검은 기수가 모습을 드러낸다.
