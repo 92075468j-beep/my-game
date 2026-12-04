@@ -1932,6 +1932,7 @@ export const userEvents = [
     },
     {
         id: "auto_event_009",
+        checkFactionRequirement : "tetra",
         progress: {min:1, max:3},
         title: "서류 처리",
         category: "일상",
