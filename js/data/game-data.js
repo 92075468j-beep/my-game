@@ -329,9 +329,9 @@ export const bossPatterns = {
     sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true},
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
     bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20 },
-    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, expose: true, cooldown: 2 },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 28, expose: true, cooldown: 2 },
     peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18 },   
-    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 26 },   
+    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
 };
 // ============================================================
 // 시작 사건 추가 구역
@@ -1123,7 +1123,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 12
+                    difficulty: 10
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1158,7 +1158,7 @@ export const userEvents = [
                 text: "의뢰를 받고 깊게 정찰에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 10
+                    difficulty: 8
                 },
                 success: {
                     result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
@@ -1190,7 +1190,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 22
+                    difficulty: 14
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1248,7 +1248,7 @@ export const userEvents = [
                 text: "도적을 해치운다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 14
+                    difficulty: 8
                 },
                 success: {
                     result: "그들의 우두머리로 보이는 자를 단숨에 쓰러뜨리자 도적들은 혼비백산하며 흩어졌다. 당신은 도적이 떨구고 간 자루를 주웠다.",
