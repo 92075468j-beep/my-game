@@ -265,7 +265,7 @@ export const bosses = {
         weakAttackDamage: 22,
         attackDifficulty: 11,
         defendDifficulty: 9,
-        dodgeDifficulty: 13,
+        dodgeDifficulty: 18,
         weakAttackDifficulty: 14,
         defendReduction: 10,
         defendFailReduction: 4,
@@ -295,7 +295,7 @@ export const bosses = {
         weakAttackDamage: 30,
         attackDifficulty: 12,
         defendDifficulty: 8,
-        dodgeDifficulty: 15,
+        dodgeDifficulty: 18,
         weakAttackDifficulty: 13,
         defendReduction: 11,
         defendFailReduction: 4,
@@ -309,29 +309,29 @@ export const bosses = {
     trapper: {
         id: "trapper",
         name: "덫사냥꾼",
-        maxHp: 148,
+        maxHp: 176,
         intro: `콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.
 
 그는 미소지으며 자리에서 일어나 당신에게 걸어온다.
         
 "너의 가죽도 상등품이 되겠구만."`,
         weaponAffinity: {
-            sword: 1.5,
+            sword: 1.3,
             blunt: 0.7
         },  
-        attackDamage: 24,
-        weakAttackDamage: 28,
-        attackDifficulty: 14,
-        defendDifficulty: 8,
-        dodgeDifficulty: 18,
-        weakAttackDifficulty: 13,
+        attackDamage: 28,
+        weakAttackDamage: 35,
+        attackDifficulty: 26,
+        defendDifficulty: 18,
+        dodgeDifficulty: 38,
+        weakAttackDifficulty: 18,
         defendReduction: 11,
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 50 }, { id: "slam", weight: 50 }] }
         ],
-        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
+        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 10 }
     },
     black_sans: {
         id: "black_sans",
@@ -344,9 +344,9 @@ export const bosses = {
         },  
         attackDamage: 44,
         weakAttackDamage: 24,
-        attackDifficulty: 26,
+        attackDifficulty: 30,
         defendDifficulty: 30,
-        dodgeDifficulty: 34,
+        dodgeDifficulty: 45,
         weakAttackDifficulty: 13,
         defendReduction: 12,
         defendFailReduction: 4,

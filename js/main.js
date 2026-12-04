@@ -489,17 +489,23 @@ function resetStageBossProgress() {
 const MAX_WEAPONS = 3;
 const masteryLevels = [
     { name: "초보자", value: 0, bonus: 0 },
-    { name: "숙련자", value: 20, bonus: 1 },
-    { name: "능숙자", value: 40, bonus: 2 },
-    { name: "전문가", value: 60, bonus: 3 },
-    { name: "달인", value: 80, bonus: 4 }
+    { name: "숙련자", value: 20, bonus: 4 },
+    { name: "능숙자", value: 40, bonus: 8 },
+    { name: "전문가", value: 60, bonus: 12 },
+    { name: "달인", value: 80, bonus: 16 }
 ];
 function getEquippedWeapon() {
-    return weaponCatalog[state?.equippedWeapon] || weaponCatalog.starter_sword;
+    const ownedWeapons = state?.weapons || [];
+
+    const equippedId = ownedWeapons.includes(state?.equippedWeapon)
+        ? state.equippedWeapon
+        : ownedWeapons[0];
+
+    return weaponCatalog[equippedId] || null;
 }
 function getWeaponEffect(effectName) {
     const weapon = getEquippedWeapon();
-    return Number(weapon.effects?.[effectName] || 0);
+    return Number(weapon?.effects?.[effectName] || 0);
 }
 function getWeaponMastery(type) {
     return Number(state?.weaponMastery?.[type] || 0);
@@ -572,7 +578,7 @@ function renderWeaponPanel() {
             <div class="mastery-row">
                 <div>
                     <b>${label} · 달인</b>
-                    <small>${value} · 최대 등급</small>
+                    <small>숙련도 ${value} · 전투 보너스 +${level.bonus} · 최대 등급</small>
                 </div>
                 <div class="mastery-bar">
                     <div style="width:100%"></div>
@@ -589,7 +595,10 @@ function renderWeaponPanel() {
         <div class="mastery-row">
             <div>
                 <b>${label} · ${level.name}</b>
-                <small>${current} / ${required} · 총 ${value}</small>
+                <small>
+                    ${current} / ${required} · 총 ${value}
+                    · 전투 보너스 +${level.bonus}
+                </small>
             </div>
             <div class="mastery-bar">
                 <div style="width:${percent}%"></div>
@@ -1415,11 +1424,20 @@ let weaponLog = "";
 let newWeaponId = null;
 
 if (Array.isArray(effects.weaponRandom)) {
-    newWeaponId = ch._weaponRandomId || null;
+    const candidates = effects.weaponRandom.filter(id =>
+        weaponCatalog[id] &&
+        !state.weapons.includes(id)
+    );
 
-    // 혹시 이미 보유하게 된 무기라면 획득하지 않습니다.
-    if (newWeaponId && state.weapons.includes(newWeaponId)) {
-        newWeaponId = null;
+    // 일반 선택지는 미리 결정한 무기를 우선 사용
+    if (
+        ch._weaponRandomId &&
+        candidates.includes(ch._weaponRandomId)
+    ) {
+        newWeaponId = ch._weaponRandomId;
+    } else if (candidates.length > 0) {
+        // randomOutcomes 내부의 무기 보상은 여기서 추첨
+        newWeaponId = candidates[randInt(candidates.length)];
     }
 
     if (!newWeaponId) {
