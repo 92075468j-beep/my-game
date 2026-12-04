@@ -8,17 +8,17 @@ export const weaponTypes = {
     magic: "마법"
 };
 export const weaponCatalog = {
-    starter_sword: { id: "starter_sword", name: "낡은 장검", type: "sword", attack: 2, description: "모험가가 처음 지급받는 기본 무기." },
-    iron_sword: { id: "iron_sword", name: "철제 장검", type: "sword", attack: 5, effects: {}, tier: "basic",description: "균형 잡힌 기본적인 검." },
-    war_hammer: { id: "war_hammer", name: "전투 망치", type: "blunt", attack: 7, effects: {}, tier: "basic",description: "느리지만 강한 타격을 가하는 둔기." },
-    halberd: { id: "halberd", name: "철제 할버드", type: "polearm", attack: 6, effects: {}, tier: "basic",description: "긴 사거리와 안정적인 공격을 갖춘 장병기." },
-    hunter_bow: { id: "hunter_bow", name: "사냥꾼의 활", type: "ranged", attack: 5, effects: {}, tier: "basic",description: "거리를 유지하며 공격하는 사격 무기." },
-    arcane_staff: { id: "arcane_staff", name: "마력 지팡이", type: "magic", attack: 6, effects: {}, tier: "basic",description: "마력을 집중해 공격하는 무기." },
+    starter_sword: { id: "starter_sword", name: "낡은 장검", type: "sword", attack: 3, effects: {}, tier: "basic", description: "모험가가 처음 지급받는 기본 무기." },
+    iron_sword: { id: "iron_sword", name: "철제 장검", type: "sword", attack: 5, effects: {}, tier: "basic", description: "균형 잡힌 기본적인 검." },
+    war_hammer: { id: "war_hammer", name: "전투 망치", type: "blunt", attack: 5, effects: {}, tier: "basic", description: "느리지만 강한 타격을 가하는 둔기." },
+    halberd: { id: "halberd", name: "철제 할버드", type: "polearm", attack: 2, effects: {dodgeBonus: 2}, tier: "basic", : "긴 사거리와 안정적인 공격을 갖춘 장병기." },
+    hunter_bow: { id: "hunter_bow", name: "사냥꾼의 활", type: "ranged", attack: 2, effects: {combatBonus: 2}, tier: "basic", description: "거리를 유지하며 공격하는 사격 무기." },
+    arcane_staff: { id: "arcane_staff", name: "마력 지팡이", type: "magic", attack: 5, effects: {}, tier: "basic", description: "마력을 집중해 공격하는 무기." },
     knight_sword: { id: "knight_sword", name: "기사의 장검", type: "sword", attack: 9, effects: {}, tier: "advanced", description: "숙련된 기사를 위해 제작된 장검." },
-    heavy_mace: { id: "heavy_mace", name: "중량 철퇴", type: "blunt", attack: 11, effects: {}, tier: "advanced", description: "무거운 일격에 특화된 철퇴." },
-    long_spear: { id: "long_spear", name: "강철 장창", type: "polearm", attack: 10, effects: {}, tier: "advanced", description: "긴 리치와 관통력을 갖춘 장창." },
-    enchanted_rifle: { id: "enchanted_rifle", name: "마도 소총", type: "ranged", attack: 10, effects: {}, tier: "advanced", description: "마력 장치를 결합한 소총." },
-    grimoire: { id: "grimoire", name: "전투 마도서", type: "magic", attack: 12, effects: {}, tier: "advanced", description: "공격 마법을 증폭하는 마도서." }
+    heavy_mace: { id: "heavy_mace", name: "중량 철퇴", type: "blunt", attack: 9, effects: {}, tier: "advanced", description: "무거운 일격에 특화된 철퇴." },
+    long_spear: { id: "long_spear", name: "강철 장창", type: "polearm", attack: 7, effects: {dodgeBonus: 2}, tier: "advanced",  description: "긴 리치와 관통력을 갖춘 장창." },
+    enchanted_rifle: { id: "enchanted_rifle", name: "마도 소총", type: "ranged", attack: 9, effects: {}, tier: "advanced",  description: "마력 장치를 결합한 소총." },
+    grimoire: { id: "grimoire", name: "전투 마도서", type: "magic", attack: 9, effects: {}, description: "공격 마법을 증폭하는 마도서." }
 };
 
 export const defaultEvents = [];
