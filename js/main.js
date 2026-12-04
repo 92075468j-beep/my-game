@@ -213,9 +213,9 @@ const factions = {
         group: "profession",
         description: "대륙을 돌아다니며 각지를 탐사하고 모험하는 자들이다.",
         ranks: [
-            { id: "adventurer_rank_1", name: "4등급 모험가", effects: {questAssetBonusChance: 10} },
-            { id: "adventurer_rank_2", name: "3등급 모험가", effects: { questAssetBonusChance: 30 } },
-            { id: "adventurer_rank_3", name: "2등급 모험가", effects: { questAssetBonusChance: 50 } }
+            { id: "adventurer_rank_1", name: "5등급 모험가", effects: {questAssetBonusChance: 10} },
+            { id: "adventurer_rank_2", name: "4등급 모험가", effects: { questAssetBonusChance: 30 } },
+            { id: "adventurer_rank_3", name: "3등급 모험가", effects: { questAssetBonusChance: 50 } }
         ]
     },
     holy_church: {
@@ -1125,23 +1125,23 @@ function resolve(ch, e, countGeneral = true) {
 
     // 무작위 무기 보상 후보 선정
     // 이벤트 등장 시 미리 결정된 무기 보상 사용
-    let weaponLog = "";
-    let newWeaponId = null;
-    
-    if (Array.isArray(effects.weaponRandom)) {
-        newWeaponId = ch._weaponRandomId || null;
-    
-        // 혹시 이미 보유하게 된 무기라면 획득하지 않습니다.
-        if (newWeaponId && state.weapons.includes(newWeaponId)) {
-            newWeaponId = null;
-        }
-    
-        if (!newWeaponId) {
-            weaponLog = "무기 획득 실패: 획득 가능한 무기가 없습니다.";
-        }
-    
-        delete effects.weaponRandom;
+let weaponLog = "";
+let newWeaponId = null;
+
+if (Array.isArray(effects.weaponRandom)) {
+    newWeaponId = ch._weaponRandomId || null;
+
+    // 혹시 이미 보유하게 된 무기라면 획득하지 않습니다.
+    if (newWeaponId && state.weapons.includes(newWeaponId)) {
+        newWeaponId = null;
     }
+
+    if (!newWeaponId) {
+        weaponLog = "무기 획득 실패: 획득 가능한 무기가 없습니다.";
+    }
+
+    delete effects.weaponRandom;
+}
 
     // 나머지 효과와 결과 기록
     const finishResolution = () => {
