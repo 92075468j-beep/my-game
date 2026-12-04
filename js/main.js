@@ -912,38 +912,117 @@ function bossEncounter(id, type = "normal") {
     }
 }
 function addBossButton(text, info, fn) { const b = document.createElement("button"); b.className = "choice"; b.innerHTML = `${escapeHtml(text)}<small>${escapeHtml(info || "")}</small>`; b.onclick = fn; document.getElementById("choices").appendChild(b); }
-function startBoss(id, type = "normal") { const b = bosses[id]; state.boss = { id, hp: b.maxHp, maxHp: b.maxHp, phase: -1, turn: 0, pattern: null, weak: false, type, hidden: type === "hidden" }; state.log.unshift(`${b.name} 전투 시작`); document.getElementById("log").textContent = state.log.join("\n\n"); bossTurn(); }
+function startBoss(id, type = "normal") {
+    const b = bosses[id];
+
+    state.boss = {
+        id,
+        hp: b.maxHp,
+        maxHp: b.maxHp,
+        phase: -1,
+        turn: 0,
+        pattern: null,
+        weak: false,
+        type,
+        hidden: type === "hidden",
+
+        // 패턴별 재사용 가능 턴
+        patternReadyAt: {}
+    };
+
+    state.log.unshift(`${b.name} 전투 시작`);
+    document.getElementById("log").textContent = state.log.join("\n\n");
+
+    bossTurn();
+}
 function bossPhase() { const b = bosses[state.boss.id], pct = state.boss.hp / state.boss.maxHp * 100; let idx = 0; for (let i = 0; i < b.phases.length; i++)
     if (pct <= b.phases[i].hpThreshold)
         idx = i; return Math.min(idx, b.phases.length - 1); }
-function chooseBossPattern(patternList) {
-    // 문자열 ID는 하위 호환을 위해 가중치 1로 처리합니다.
-    // 객체 형식은 {id:"claw", weight:50}처럼 작성합니다.
-    const candidates = (Array.isArray(patternList) ? patternList : []).map(item => {
-        const id = typeof item === "string" ? item : item?.id;
-        const weight = typeof item === "string" ? 1 : Number(item?.weight ?? 1);
-        return { id, weight };
-    }).filter(item => bossPatterns[item.id] && Number.isFinite(item.weight) && item.weight > 0);
+function chooseBossPattern(patternList, readyAt = {}, currentTurn = 0) {
+    const candidates = (Array.isArray(patternList) ? patternList : [])
+        .map(item => {
+            const id = typeof item === "string" ? item : item?.id;
+            const weight = typeof item === "string"
+                ? 1
+                : Number(item?.weight ?? 1);
+
+            return { id, weight };
+        })
+        .filter(item =>
+            bossPatterns[item.id] &&
+            Number.isFinite(item.weight) &&
+            item.weight > 0 &&
+            currentTurn >= (readyAt[item.id] || 0)
+        );
+
     const total = candidates.reduce((sum, item) => sum + item.weight, 0);
+
     if (!candidates.length || total <= 0)
         return null;
+
     let pick = rng() * total;
+
     for (const item of candidates) {
         pick -= item.weight;
+
         if (pick < 0)
             return item.id;
     }
+
     return candidates[candidates.length - 1].id;
 }
 function bossTurn() {
     const f = state.boss, b = bosses[f.id];
+
     f.turn++;
+
     const phase = bossPhase();
+
     if (phase !== f.phase) {
         f.phase = phase;
         state.log.unshift(`${b.name} 페이즈 ${phase + 1}단계`);
         document.getElementById("log").textContent = state.log.join("\n\n");
     }
+
+    const patterns = b.phases?.[f.phase]?.patterns;
+
+    let patternId = chooseBossPattern(
+        patterns,
+        f.patternReadyAt,
+        f.turn
+    );
+
+    if (!patternId) {
+        // 사용 가능한 패턴이 없으면 기본 패턴으로 대체합니다.
+        patternId = "claw";
+
+        state.log.unshift(
+            `${b.name}: 사용 가능한 패턴이 없어 기본 패턴을 사용합니다.`
+        );
+    }
+
+    f.pattern = {
+        ...(bossPatterns[patternId] || bossPatterns.claw),
+        ...(b.patternOverrides?.[patternId] || {})
+    };
+
+    f.pattern.name = f.pattern.name || patternId;
+    f.pattern.description = f.pattern.description || "보스가 공격을 준비하고 있다.";
+    f.pattern.damage = Number.isFinite(Number(f.pattern.damage))
+        ? Number(f.pattern.damage)
+        : 0;
+
+    // 패턴 쿨다운 등록
+    const cooldown = Math.max(0, Math.floor(Number(f.pattern.cooldown) || 0));
+
+    if (cooldown > 0) {
+        f.patternReadyAt[patternId] = f.turn + cooldown + 1;
+    }
+
+    f.weak = !!f.pattern.expose;
+
+    renderBoss();
+}
     const patterns = b.phases?.[f.phase]?.patterns;
     let patternId = chooseBossPattern(patterns);
     if (!patternId) {

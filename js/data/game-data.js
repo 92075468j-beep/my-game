@@ -220,7 +220,7 @@ export const bosses = {
 // special은 해당 패턴에만 표시되는 전용 대응 선택지입니다.
 export const bossPatterns = {
     claw: { name: "할퀴기", description: "보스가 앞발을 들어 빠르게 할퀴려 한다.", damage: 10 },
-    roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
+    roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     charge: { name: "강습", description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.", damage: 16, expose: true },
     fire_breath: {
         name: "브레스",
@@ -232,12 +232,12 @@ export const bossPatterns = {
             { text: "브레스를 뿜기 전에 저지 공격을 한다", difficulty: 16, success: "공격이 적중해 브레스를 저지했다.", fail: "저지 공격이 빗나가 브레스를 맞았다.", successDamage: 0, failDamage: 24, cancel: true, bonusDamage: 18 }
         ]
     },
-    opening: { name: "빈틈", description: "보스가 자세를 무너뜨리고 잠시 움직이지 못한다.", damage: 0, opening: true, expose: true },
+    opening: { name: "빈틈", description: "보스가 자세를 무너뜨리고 잠시 움직이지 못한다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     sanspattern01: { name: "사신기-데스사이즈", description: "볼타제르크가 낫을 두 번 휘둘렀다.", damage: 20 },
     sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
     bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20, expose: true },
-    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, opening: true, expose: true },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, opening: true, expose: true, cooldown: 2 },
     peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18, expose: true },   
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 26, expose: true },   
 };
