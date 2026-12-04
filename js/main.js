@@ -260,6 +260,56 @@ function shuffle(a) { let b = a.slice(); for (let i = b.length - 1; i > 0; i--) 
 function hasTrait(trait) { return state.traits.includes(trait); }
 function checkTraitRequirement(requirement) { if (!requirement)
     return true; const required = Array.isArray(requirement) ? requirement : [requirement]; return required.every(trait => hasTrait(trait)); }
+// 특정 이벤트를 만났는지 검사
+function checkEventSeenRequirement(requirement) {
+    if (!requirement) return true;
+
+    const required = Array.isArray(requirement)
+        ? requirement
+        : [requirement];
+
+    return required.every(id =>
+        state.eventFlags.includes(`event:${id}`)
+    );
+}
+
+// 특정 이벤트를 만나지 않았는지 검사
+function checkEventSeenExclusion(exclusion) {
+    if (!exclusion) return true;
+
+    const excluded = Array.isArray(exclusion)
+        ? exclusion
+        : [exclusion];
+
+    return excluded.every(id =>
+        !state.eventFlags.includes(`event:${id}`)
+    );
+}
+
+// 사용자 정의 플래그 검사
+function checkEventFlagRequirement(requirement) {
+    if (!requirement) return true;
+
+    const required = Array.isArray(requirement)
+        ? requirement
+        : [requirement];
+
+    return required.every(flag =>
+        state.eventFlags.includes(flag)
+    );
+}
+
+function checkEventFlagExclusion(exclusion) {
+    if (!exclusion) return true;
+
+    const excluded = Array.isArray(exclusion)
+        ? exclusion
+        : [exclusion];
+
+    return excluded.every(flag =>
+        !state.eventFlags.includes(flag)
+    );
+}
 // ── 소속 관리 ─────────────────────────────────────────────
 function hasFaction(factionId) {
     return !!state.factions?.[factionId];
@@ -665,8 +715,14 @@ equippedWeapon: startingWeaponId,
 
         normalBossPreview: null,
         gateBossPreview: null,
-        hiddenBossSeen: [], boss: null, seen: [], eventQueue: [],
-        dead: false, runCleared: false, log: []
+        hiddenBossSeen: [],
+        eventFlags: [],
+        boss: null,
+        seen: [],
+        eventQueue: [],
+        dead: false,
+        runCleared: false,
+        log: []
     };
     prepareBossPreviews();
     document.getElementById("start").classList.add("hidden");
@@ -699,15 +755,22 @@ function eligibleEvents() {
             : ((progress.min === undefined || state.progress >= progress.min) &&
                 (progress.max === undefined || state.progress <= progress.max));
         return progressMatch &&
-            checkTraitRequirement(e.traitRequirement) &&
-            checkTraitExclusion(e.traitExclusion) &&
-            checkStatRequirement(e.statRequirement) &&
-            checkStatExclusion(e.statExclusion) &&
-            checkFactionRequirement(e.checkFactionRequirement) &&
-            checkFactionExclusion(e.factionExclusion) &&
-            checkFactionGroupExclusion(e.factionGroupExclusion) &&
-            !(e.choices || []).some(choice => choice.hiddenBoss && state.hiddenBossSeen.includes(choice.hiddenBoss));
-    });
+        checkTraitRequirement(e.traitRequirement) &&
+        checkTraitExclusion(e.traitExclusion) &&
+        checkEventSeenRequirement(e.eventSeenRequirement) &&
+        checkEventSeenExclusion(e.eventSeenExclusion) &&
+        checkEventFlagRequirement(e.eventFlagRequirement) &&
+        checkEventFlagExclusion(e.eventFlagExclusion) &&
+        checkStatRequirement(e.statRequirement) &&
+        checkStatExclusion(e.statExclusion) &&
+        checkFactionRequirement(e.checkFactionRequirement) &&
+        checkFactionExclusion(e.factionExclusion) &&
+        checkFactionGroupExclusion(e.factionGroupExclusion) &&
+        !(e.choices || []).some(choice =>
+            choice.hiddenBoss &&
+            state.hiddenBossSeen.includes(choice.hiddenBoss)
+        );
+      });
 }
 function prepareCycle() {
     const candidates = eligibleEvents();
@@ -1067,6 +1130,39 @@ function applyEffects(effects = {}) {
         const removals = Array.isArray(effects.traitsRemove) ? effects.traitsRemove : [effects.traitsRemove];
         removals.forEach(trait => { state.traits = state.traits.filter(t => t !== trait); });
     }
+        // 이벤트 플래그 추가
+    if (effects.eventFlagsAdd) {
+        const additions = Array.isArray(effects.eventFlagsAdd)
+            ? effects.eventFlagsAdd
+            : [effects.eventFlagsAdd];
+
+        additions.forEach(flag => {
+            if (
+                typeof flag === "string" &&
+                flag.length > 0 &&
+                !state.eventFlags.includes(flag)
+            ) {
+                state.eventFlags.push(flag);
+                factionChanges.push(`이벤트 플래그 획득: ${flag}`);
+            }
+        });
+    }
+
+    // 이벤트 플래그 제거
+    if (effects.eventFlagsRemove) {
+        const removals = Array.isArray(effects.eventFlagsRemove)
+            ? effects.eventFlagsRemove
+            : [effects.eventFlagsRemove];
+
+        removals.forEach(flag => {
+            const index = state.eventFlags.indexOf(flag);
+
+            if (index !== -1) {
+                state.eventFlags.splice(index, 1);
+                factionChanges.push(`이벤트 플래그 제거: ${flag}`);
+            }
+        });
+    }
     if (effects.factionsAdd) {
         const additions = Array.isArray(effects.factionsAdd) ? effects.factionsAdd : [effects.factionsAdd];
         additions.forEach(item => {
@@ -1175,6 +1271,12 @@ function finishEvent(countGeneral = true) {
         nextEvent(); }, countGeneral ? 250 : 900);
 }
 function showEvent(e, countGeneral = true) {
+    // 이벤트를 만난 기록 저장
+    const eventIdFlag = `event:${e.id}`;
+
+    if (!state.eventFlags.includes(eventIdFlag)) {
+        state.eventFlags.push(eventIdFlag);
+    }
     document.getElementById("bossStatus").classList.add("hidden");
     document.getElementById("eventCategory").textContent = e.category || "사건";
     document.getElementById("eventTitle").textContent = e.title || "이름 없는 사건";
