@@ -64,6 +64,33 @@ function renderStartWeaponChoices() {
     const style = document.createElement("style");
     style.id = "weaponSystemStyles";
     style.textContent = `
+            /* 보스 피격 효과 */
+        @keyframes bossHit {
+            0% { transform: translateX(0); border-color: var(--line); }
+            20% { transform: translateX(-3px); border-color: white; }
+            40% { transform: translateX(3px); border-color: white; }
+            60% { transform: translateX(-2px); border-color: white; }
+            80% { transform: translateX(2px); border-color: var(--line); }
+            100% { transform: translateX(0); border-color: var(--line); }
+        }
+        
+        /* 플레이어 피격 효과 */
+        @keyframes playerHit {
+            0% { transform: translateX(0); border-color: var(--line); }
+            20% { transform: translateX(-3px); border-color: #ff4444; }
+            40% { transform: translateX(3px); border-color: #ff4444; }
+            60% { transform: translateX(-2px); border-color: #ff7777; }
+            80% { transform: translateX(2px); border-color: var(--line); }
+            100% { transform: translateX(0); border-color: var(--line); }
+        }
+        
+        .boss-hit-effect {
+            animation: bossHit 0.3s ease;
+        }
+        
+        .player-hit-effect {
+            animation: playerHit 0.3s ease;
+        }
         #weaponPanel { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
         #weaponPanel h3 { margin: 8px 0; font-size: 1rem; }
         #weaponPanel .weapon-row, #weaponPanel .mastery-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); }
@@ -1162,6 +1189,22 @@ function bossTurn() {
     renderBoss();
 }
 
+function playHitEffect(elementId, className) {
+    const element = document.getElementById(elementId);
+    if (!element) return;
+
+    element.classList.remove(className);
+
+    // 기존 애니메이션을 초기화하고 다시 실행
+    void element.offsetWidth;
+
+    element.classList.add(className);
+
+    element.addEventListener("animationend", () => {
+        element.classList.remove(className);
+    }, { once: true });
+}
+
 function renderBoss() {
     const f = state.boss, b = bosses[f.id], p = f.pattern, pct = Math.max(0, f.hp / f.maxHp * 100);
     document.getElementById("eventCategory").textContent = "보스전";
@@ -1207,13 +1250,14 @@ bossDamage = r.success
     ? Math.round(modifiedDamage * affinity)
     : 0;
 
+msg = `공격 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+
 if (affinity > 1) {
     msg += `\n무기 약점 적중! 피해 배율 x${affinity}`;
 }
 else if (affinity < 1) {
     msg += `\n무기 내성! 피해 배율 x${affinity}`;
 }
-        msg = `공격 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
         if (critical)
             msg += "\n치명타!";
         if (r.success) addWeaponMastery(weapon.type, 5);
@@ -1263,6 +1307,15 @@ else if (affinity < 1) {
     playerDamage = Number.isFinite(playerDamage) ? Math.max(0, playerDamage) : 0;
     f.hp = Math.max(0, Number(f.hp || 0) - bossDamage);
     state.hp = Math.max(0, Number(state.hp || 0) - playerDamage);
+    // 보스가 피해를 받았을 때
+if (bossDamage > 0) {
+    playHitEffect("bossStatus", "boss-hit-effect");
+}
+
+// 플레이어가 피해를 받았을 때
+if (playerDamage > 0) {
+    playHitEffect("stats", "player-hit-effect");
+}
     state.log.unshift(`${b.name} ${f.turn}턴 — ${p.name}\n${msg}${bossDamage ? `\n보스 피해 ${bossDamage}` : ""}${playerDamage ? `\n받은 피해 ${playerDamage}` : ""}`);
     document.getElementById("log").textContent = state.log.join("\n\n");
     if (f.hp <= 0) {

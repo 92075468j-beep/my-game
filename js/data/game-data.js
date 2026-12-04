@@ -238,12 +238,12 @@ export const bossPatterns = {
     },
     opening: { name: "빈틈", description: "보스가 자세를 무너뜨리고 잠시 움직이지 못한다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     sanspattern01: { name: "사신기-데스사이즈", description: "볼타제르크가 낫을 두 번 휘둘렀다.", damage: 20 },
-    sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true },
+    sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true},
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
-    bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20, expose: true },
-    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, opening: true, expose: true, cooldown: 2 },
-    peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18, expose: true },   
-    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 26, expose: true },   
+    bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20 },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 32, expose: true, cooldown: 2 },
+    peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18 },   
+    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 26 },   
 };
 // ============================================================
 // 시작 사건 추가 구역
