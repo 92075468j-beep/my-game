@@ -926,20 +926,37 @@ export const userEvents = [
         progress: { min: 1, max: 2 },
         title: "장비 상점",
         category: "일상",
-        spawnChance: 80,
+        spawnChance: 75,
         text: "거리에서 발견한 모험가 상점에 진열된 장비들이 눈에 들어온다. 당신은 지금 쥔 장비와 비교해본다.",
         choices: [
             {
-                text: "더 고급 장비로 교체한다.",
-                statRequirement: { asset: 20 },
-                result: "비싼 새 장비는 금방 손에 익었고 제 값을 했다.",
-                effects: { combat: 8, asset: -20 }
+                text: "고급 무기를 구매한다.",
+                statRequirement: { asset: 21 },
+                result: "비싼 무기를 구매했다.",
+                effects: { asset: -21, weaponRandom: [
+                    "heavy_mace",
+                    "long_spear",
+                    "enchanted_rifle",
+                    "grimoire"
+                ] }
             },
             {
-                text: "기존 장비를 손본다.",
-                statRequirement: { asset: 9 },
+                text: "일반 무기를 구매한다.",
+                statRequirement: { asset: 12 },
+                result: "새로운 무기를 구매했다..",
+                effects: { asset: -12, weaponRandom: [
+                    "iron_sword",
+                    "war_hammer",
+                    "halberd",
+                    "hunter_bow",
+                    "arcane_staff"
+                ] }
+            },
+            {
+                text: "지금 장비를 손본다.",
+                statRequirement: { asset: 7 },
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-                effects: { combat: 4, asset: -9 }
+                effects: { combat: 4, asset: -7 }
             },
             {
                 text: "그냥 지나친다.",
