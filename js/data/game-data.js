@@ -120,8 +120,8 @@ export const weaponCatalog = {
         id: "hunter_long_sword",
         name: "태도",
         type: "sword",
-        attack: 10,
-        effects: { dodgeBonus: 1 },
+        attack: 8,
+        effects: { dodgeBonus: 2 },
         tier: "advanced",
         description: "기동성이 좋아 빠르게 몰아칠 수 있는 장검."
     },
@@ -129,7 +129,7 @@ export const weaponCatalog = {
         id: "hunter_hammer",
         name: "해머",
         type: "blunt",
-        attack: 14,
+        attack: 12,
         effects: { dodgeBonus: -4 },
         tier: "advanced",
         description: "기동성을 희생하지만 강한 일격을 낼 수 있는 둔기."
@@ -138,7 +138,7 @@ export const weaponCatalog = {
         id: "hunter_lance",
         name: "랜스",
         type: "polearm",
-        attack: 8,
+        attack: 7,
         effects: { defendReduction: 4 },
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
@@ -307,7 +307,7 @@ export const bosses = {
             polearm: 1.5,
             sword: 0.7
         },  
-        attackDamage: 16,
+        attackDamage: 7,
         weakAttackDamage: 22,
         attackDifficulty: 8,
         defendDifficulty: 9,
@@ -338,7 +338,7 @@ export const bosses = {
             ranged: 1.5,
             blunt: 0.7
         },  
-        attackDamage: 10,
+        attackDamage: 7,
         weakAttackDamage: 30,
         attackDifficulty: 10,
         defendDifficulty: 8,
@@ -365,7 +365,7 @@ export const bosses = {
             sword: 0.5,
             ranged: 0.8
         },  
-        attackDamage: 12,
+        attackDamage: 1,
         weakAttackDamage: 30,
         attackDifficulty: 6,
         defendDifficulty: 6,
@@ -394,7 +394,7 @@ export const bosses = {
             sword: 1.3,
             blunt: 0.7
         },  
-        attackDamage: 28,
+        attackDamage: 10,
         weakAttackDamage: 35,
         attackDifficulty: 18,
         defendDifficulty: 18,
@@ -442,7 +442,7 @@ export const bosses = {
             blunt: 0.7,
             polearm: 0.7
         },  
-        attackDamage: 36,
+        attackDamage: 10,
         weakAttackDamage: 25,
         attackDifficulty: 20,
         defendDifficulty: 20,

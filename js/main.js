@@ -284,8 +284,8 @@ const factions = {
         description: "길드의 퀘스트를 수주하여 몬스터 토벌이나 위험 지역의 채집 의뢰를 수행한다.",
         ranks: [
             { id: "hunter_rank_1", name: "하위 랭크 헌터", effects: {} },
-            { id: "hunter_rank_2", name: "상위 랭크 헌터", effects: { bossWeakDamage: 1.5 } },
-            { id: "hunter_rank_3", name: "마스터 랭크 헌터", effects: { bossWeakDamage: 1.8 } }
+            { id: "hunter_rank_2", name: "상위 랭크 헌터", effects: { bossWeakDamage: 1.3 } },
+            { id: "hunter_rank_3", name: "마스터 랭크 헌터", effects: { bossWeakDamage: 1.6 } }
         ]
     },
     adventurer: {
@@ -571,10 +571,10 @@ function resetStageBossProgress() {
 const MAX_WEAPONS = 3;
 const masteryLevels = [
     { name: "초보자", value: 0, bonus: 0 },
-    { name: "숙련자", value: 20, bonus: 6 },
-    { name: "능숙자", value: 40, bonus: 10 },
-    { name: "전문가", value: 60, bonus: 14 },
-    { name: "달인", value: 80, bonus: 20 }
+    { name: "숙련자", value: 20, bonus: 4 },
+    { name: "능숙자", value: 60, bonus: 8 },
+    { name: "전문가", value: 100, bonus: 14 },
+    { name: "달인", value: 200, bonus: 24 }
 ];
 function getEquippedWeapon() {
     const ownedWeapons = state?.weapons || [];
@@ -1971,9 +1971,9 @@ function bossAction(kind, index) {
         const weapon = getEquippedWeapon();
         const mastery = getMasteryLevel(weapon.type);
         const baseDamage = Number(b.attackDamage ?? 12) +
-    Number(state.stats.combat || 0) +
-    Number(weapon.attack || 0) +
-    Number(mastery.bonus || 0);
+            Math.floor(Number(state.stats.combat || 0) / 2) +
+            Number(weapon.attack || 0) +
+            Number(mastery.bonus || 0);
 
 // 보스별 무기 상성 배율
 const affinity = Number(b.weaponAffinity?.[weapon.type] ?? 1);
@@ -2033,7 +2033,7 @@ else if (affinity < 1) {
             return;
         // 약점 공격은 판정 없이 확정 피해를 주며 소속 직급의 배율을 적용합니다.
         const multiplier = getFactionEffect("bossWeakDamage", 1);
-        const baseDamage = Number(b.weakAttackDamage ?? 30) + Number(state.stats.combat || 0) * 2;
+        const baseDamage = Number(b.weakAttackDamage ?? 30) + Number(state.stats.combat || 0);
         bossDamage = Math.round(baseDamage * multiplier);
         playerDamage = p.opening ? 0 : incomingDamage;
         msg = `약점 공격 성공 (피해 배율 x${multiplier})`;
