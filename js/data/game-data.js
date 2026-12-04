@@ -1706,7 +1706,7 @@ export const userEvents = [
                 text: "건물을 탐사해본다.",
                 randomOutcomes: [
                     { weight: 50, result: "건물에는 그다지 살펴볼 것이 없었다," },
-                    { weight: 50, result: "건물에서 버려진 무기를 발견했다. 알 수 없는 기술로 만들어진 신비한 무기였다.", effects: { weaponRandom:["nameless_sowrd","nameless_gun"], traitsAdd:"이름 없는 일족의 유물을 발견함" } }
+                    { weight: 50, result: "건물에서 버려진 무기를 발견했다. 알 수 없는 기술로 만들어진 신비한 무기였다.", effects: { weaponRandom:["nameless_sword","nameless_gun"], traitsAdd:"이름 없는 일족의 유물을 발견함" } }
                 ]
             },
             {
@@ -1716,7 +1716,7 @@ export const userEvents = [
         ]
     },
     {
-        id: "event_034",
+        id: "event_037",
         progress: 2,
         title: "토벌 퀘스트 : 디아블로스",
         category: "의뢰",
