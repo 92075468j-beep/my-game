@@ -332,13 +332,13 @@ export const bosses = {
         id: "ro_strum",
         name: "로 스트룸 : 변이",
         bgm:"assets/bgm/rostrum.mp3",
-        maxHp: 132,
+        maxHp: 102,
         intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
         weaponAffinity: {
             ranged: 1.5,
             blunt: 0.7
         },  
-        attackDamage: 14,
+        attackDamage: 10,
         weakAttackDamage: 30,
         attackDifficulty: 12,
         defendDifficulty: 8,
@@ -348,7 +348,7 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit", weight: 40 }] },
+            { hpThreshold: 100, patterns: [{ id: "peck", weight: 30 },  {id: "claw", weight: 30 }, { id: "roar", weight: 20 }, { id: "hit", weight: 20 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
@@ -357,7 +357,7 @@ export const bosses = {
         id: "snake",
         name: "갑각뱀 바실리스크",
         bgm:"assets/bgm/snake.mp3",
-        maxHp: 141,
+        maxHp: 114,
         intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.",
         weaponAffinity: {
             blunt: 1.7,
@@ -375,7 +375,7 @@ export const bosses = {
         defendFailReduction: 8,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 40 }, { id: "slam", weight: 40 }, { id: "check", weight: 20 }] },
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 40 }, { id: "slam", weight: 30 }, { id: "check", weight: 30 }] },
             { hpThreshold: 50, patterns: [{ id: "opening", weight: 10 }, { id: "slam", weight: 30 }, { id: "constrict", weight: 60 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
@@ -462,7 +462,7 @@ export const bosses = {
 // 보스별 피해량을 다르게 설정하려면 보스 데이터에 patternOverrides:{패턴ID:{damage:수치}}를 추가합니다.
 // special은 해당 패턴에만 표시되는 전용 대응 선택지입니다.
 export const bossPatterns = {
-    claw: { name: "할퀴기", description: "보스가 앞발을 들어 빠르게 할퀴려 한다.", damage: 10 },
+    claw: { name: "할퀴기", description: "보스가 발톱으로 빠르게 할퀴려 한다.", damage: 10 },
     roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     charge: { name: "강습", description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.", damage: 16, expose: true },
     fire_breath: {
@@ -479,9 +479,9 @@ export const bossPatterns = {
     sanspattern01: { name: "사신기-데스사이즈", description: "볼타제르크가 낫을 두 번 휘둘렀다.", damage: 20 },
     sanspattern02: { name: "말발굽", description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.", damage: 0, opening: true},
     sanspattern03: { name: "명부집행", description: `"안식에 들 생각은 말도록."`, damage: 44, expose: true },
-    bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 20 },
-    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 28, expose: true, cooldown: 2 },
-    peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18 },   
+    bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 15 },
+    hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 20, expose: true, cooldown: 2 },
+    peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 14 },   
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
     biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
     crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 26 },   
@@ -489,7 +489,7 @@ export const bossPatterns = {
     constrict: {
         name: "옥죄기",
         description: "보스가 커다란 몸집으로 당신을 천천히 감싸며 조여온다.",
-        damage: 10,
+        damage: 0,
         cooldown: 2,
         special: [
             { text: "빠져나간다", difficulty: 13, success: "보스가 완전히 조여오기 전에 탈출해냈다.", fail: "탈출에 실패했다.", successDamage: 5, failDamage: 28 },
