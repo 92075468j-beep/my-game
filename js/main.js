@@ -489,10 +489,10 @@ function resetStageBossProgress() {
 const MAX_WEAPONS = 3;
 const masteryLevels = [
     { name: "초보자", value: 0, bonus: 0 },
-    { name: "숙련자", value: 20, bonus: 4 },
-    { name: "능숙자", value: 40, bonus: 8 },
-    { name: "전문가", value: 60, bonus: 12 },
-    { name: "달인", value: 80, bonus: 16 }
+    { name: "숙련자", value: 20, bonus: 6 },
+    { name: "능숙자", value: 40, bonus: 10 },
+    { name: "전문가", value: 60, bonus: 14 },
+    { name: "달인", value: 80, bonus: 20 }
 ];
 function getEquippedWeapon() {
     const ownedWeapons = state?.weapons || [];
