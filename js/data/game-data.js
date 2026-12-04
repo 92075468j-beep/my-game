@@ -19,8 +19,7 @@ export const weaponCatalog = {
     long_spear: { id: "long_spear", name: "강철 장창", type: "polearm", attack: 7, effects: {dodgeBonus: 2}, tier: "advanced",  description: "긴 리치와 관통력을 갖춘 장창." },
     enchanted_rifle: { id: "enchanted_rifle", name: "마도 소총", type: "ranged", attack: 9, effects: {}, tier: "advanced",  description: "마력 장치를 결합한 소총." },
     grimoire: { id: "grimoire", name: "전투 마도서", type: "magic", attack: 9, effects: {}, tier: "advanced", description: "공격 마법을 증폭하는 마도서." }
-};
-
+    
 export const defaultEvents = [];
 // 단계별 보스 등장 사건 수 범위
 export const MAX_PROGRESS = 4;
