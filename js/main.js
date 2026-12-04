@@ -1109,7 +1109,30 @@ function applyEffects(effects = {}) {
     }
     return factionChanges;
 }
+// 보스 처치 시 세력별 추가 보상 처리
+function applyBossFactionRewards(rewards = []) {
+    const changes = [];
 
+    rewards.forEach(reward => {
+        const factionId = reward.faction;
+
+        // 해당 세력에 가입한 경우에만 보상 적용
+        if (reward.condition === "member" && !hasFaction(factionId)) {
+            return;
+        }
+
+        // 승급 효과
+        if (reward.effect === "promote") {
+            const result = applyEffects({
+                factionsPromote: factionId
+            });
+
+            changes.push(...result);
+        }
+    });
+
+    return changes;
+}
 function effectSummary(effects = {}, factionChanges = []) {
     const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
     const changes = Object.entries(labels).filter(([k]) => Number(effects[k] || 0) !== 0).map(([k, label]) => `${label} ${Number(effects[k]) > 0 ? "+" : ""}${Number(effects[k])}`).join(" / ");
@@ -1742,12 +1765,26 @@ if (playerDamage > 0) {
 }
 function bossWin() {
     const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
-    applyEffects(reward);
-    if (state.equippedWeapon) addWeaponMastery(getEquippedWeapon().type, 30);
-    if (reward.factionPromote) {
-    promoteFaction(reward.factionPromote);
-}
-    state.log.unshift(`${b.name} 격파!\n보상: ${effectSummary(reward) || "없음"}`);
+
+    const rewardChanges = applyEffects(reward);
+    const factionRewardChanges = applyBossFactionRewards(
+        b.factionRewards || []
+    );
+
+    if (state.equippedWeapon) {
+        addWeaponMastery(getEquippedWeapon().type, 30);
+    }
+
+    state.log.unshift(
+        `${b.name} 격파!\n보상: ${
+            [
+                effectSummary(reward, rewardChanges),
+                ...factionRewardChanges
+            ].filter(Boolean).join(" / ") || "없음"
+        }`
+    );
+
+    // 이하 나머지 기존 코드 유지
     document.getElementById("log").textContent = state.log.join("\n\n");
     state.boss = null;
     document.getElementById("bossStatus").classList.add("hidden");
@@ -1804,3 +1841,27 @@ document.getElementById("clearRestartBtn").onclick = () => {
     document.getElementById("start").classList.remove("hidden");
     document.getElementById("seedInput").value = "";
 };
+function applyFactionRewards(rewards = []) {
+    const changes = [];
+
+    rewards.forEach(reward => {
+        const factionId = reward.faction;
+
+        if (reward.condition === "member" && !hasFaction(factionId)) {
+            return;
+        }
+
+        if (reward.effect === "promote") {
+            if (promoteFaction(factionId)) {
+                const faction = factions[factionId];
+                const rank = faction.ranks.find(
+                    r => r.id === state.factions[factionId].rank
+                );
+
+                changes.push(`${faction.name} → ${rank.name} 승급`);
+            }
+        }
+    });
+
+    return changes;
+}
