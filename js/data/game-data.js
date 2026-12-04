@@ -260,7 +260,14 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 28, fame: 10, combat: 4, weaponMastery: 8, factionPromote: "hunter_guild", hp: 30 }
+        rewards: { asset: 28, fame: 10, combat: 4, weaponMastery: 8, hp: 30 },
+            factionRewards: [
+                {
+                    faction: "hunter_guild",
+                    condition: "member",
+                    effect: "promote"
+                }
+            ]
     },
     ro_strum: {
         id: "ro_strum",
