@@ -108,13 +108,58 @@ export const weaponCatalog = {
         description: "공격 마법을 증폭하는 마도서."
     },
     vorpal_sowrd: {
-        id: "vorpal_sowrd:",
+        id: "vorpal_sowrd",
         name: "보팔 소드",
         type: "sword",
         attack: 18,
         effects: { combatBonus: 8 },
         tier: "legend",
         description: "목을 노리는 검."
+    },
+    hunter_long_sword: {
+        id: "hunter_long_sword",
+        name: "태도",
+        type: "sword",
+        attack: 10,
+        effects: { dodgeBonus: 1 },
+        tier: "advanced",
+        description: "기동성이 좋아 빠르게 몰아칠 수 있는 장검."
+    },
+    hunter_hammer: {
+        id: "hunter_hammer",
+        name: "해머",
+        type: "blunt",
+        attack: 14,
+        effects: { dodgeBonus: -4 },
+        tier: "advanced",
+        description: "기동성을 희생하지만 강한 일격을 낼 수 있는 둔기."
+    },
+    hunter_lance: {
+        id: "hunter_lance",
+        name: "랜스",
+        type: "polearm",
+        attack: 8,
+        effects: { defendReduction: 4 },
+        tier: "advanced",
+        description: "가드와 운용하기 좋은 장병기."
+    },
+    namelsss_sword: {
+        id: "nameless_sword",
+        name: "이름 없는 유물",
+        type: "sword",
+        attack: 30,
+        effects: { defendReduction: 6, combatBonus: 4 },
+        tier: "legend",
+        description: "알 수 없는 기술로 만들어진 무기. 신비한 힘을 가졌다."
+    },
+    namelsss_gun: {
+        id: "nameless_gun",
+        name: "이름 없는 유물",
+        type: "ranged",
+        attack: 28,
+        effects: { dodgeBonus: 8, combatBonus: 1 },
+        tier: "legend",
+        description: "알 수 없는 기술로 만들어진 무기. 신비한 힘을 가졌다."
     }
 };
     
@@ -252,6 +297,7 @@ export const bosses = {
     anjanath: {
         id: "anjanath",
         name: "안쟈나프",
+        bgm:"assets/bgm/anjanath.mp3",
         maxHp: 154,
         intro: `긴급 퀘스트 : 안쟈나프 토벌
 
@@ -309,6 +355,7 @@ export const bosses = {
     trapper: {
         id: "trapper",
         name: "덫사냥꾼",
+        bgm:"assets/bgm/trapper.mp3",
         maxHp: 176,
         intro: `콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.
 
@@ -1139,15 +1186,17 @@ export const userEvents = [
     },
     {
         id: "event_019",
-        title: "헌터 모집 공고",
+        title: "정식 자격",
         category: "전직",
-        spawnChance: 55,
+        spawnChance: 80,
+        traitRequirement: "떠돌이",
         factionGroupExclusion: "profession",
-        progress: { min: 1, max: 4 },
-        text: "헌터 길드의 공고가 눈에 들어왔다. 정식 헌터가 된다면 길드에서 보다 전문적인 퀘스트를 수주하게 될 것이다.",
+        progress: { min: 1, max: 3 },
+        text: "떠돌이로 모험을 계속하던 중, 길드와 모험가의 모집 공고가 눈에 들어왔다. 어느 쪽이든 기관에서 정식 자격을 얻는다면 보다 전문적인 의뢰를 받게될 것이다.",
         choices: [
-            { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild" } },
-            { text: "무시한다.", result: "당장은 헌터가 될 생각은 없다." }
+            { text: "길드의 헌터에 지원한다.", result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.", effects: { fame: 1, factionsAdd: "hunter_guild", traitsRemove: "떠돌이" } },
+            { text: "협희의 모험가에 지원한다.", result: "당신은 모험가에 가입했다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer", traitsRemove: "떠돌이"  } },
+            { text: "무시한다.", result: "당장은 어딘가에 속할 생각은 없다." }
         ]
     },
     {
@@ -1172,20 +1221,20 @@ export const userEvents = [
             }
         ]
     },
-    {
-        id: "event_021",
-        title: "대륙의 모험가",
-        category: "전직",
-        spawnChance: 70,
-        factionGroupExclusion: "profession",
-        progress: { min: 1, max: 4 },
-        statRequirement: { fame: 5, combat: 5 },
-        text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
-        choices: [
-            { text: "협회를 찾아가 모험가 자격에 지원한다.", result: "당신은 이제 대륙의 협회 공인 전문 모험가가 되었다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer" } },
-            { text: "무시한다.", result: "당장은 전문 모험가가 될 생각은 없다." }
-        ]
-    },
+    // {
+    //     id: "event_021",
+    //     title: "대륙의 모험가",
+    //     category: "전직",
+    //     spawnChance: 70,
+    //     factionGroupExclusion: "profession",
+    //     progress: { min: 1, max: 4 },
+    //     statRequirement: { fame: 5, combat: 5 },
+    //     text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
+    //     choices: [
+    //         { text: "협회를 찾아가 모험가 자격에 지원한다.", result: "당신은 이제 대륙의 협회 공인 전문 모험가가 되었다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer" } },
+    //         { text: "무시한다.", result: "당장은 전문 모험가가 될 생각은 없다." }
+    //     ]
+    // },
     {
         id: "event_022",
         progress: 1,
@@ -1555,6 +1604,150 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_033",
+        progress: 2,
+        title: "토벌 퀘스트 : 도스기르오스",
+        category: "의뢰",
+        spawnChance: 75,
+        checkFactionRequirement : "hunter_guild",
+        text: `독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.
+
+[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]`,
+        choices: [
+            {
+                text: "의뢰를 받고 토벌하러 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 30
+                },
+                success: {
+                    result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
+                    effects: { asset: 7, fame: 2, combat: 2, hp: -6, weaponMastery: 4 }
+                },
+                failure: {
+                    result: "도스기르오스를 토벌했지만 중독으로 적지 않은 피해를 입었다.",
+                    effects: { asset: 7, combat: 1, hp: -12, weaponMastery: 2 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_034",
+        progress: { min: 1, max: 2 },
+        title: "헌터의 장비",
+        category: "일상",
+        spawnChance: 60,
+        statRequirement: { asset: 24 },
+        checkFactionRequirement : "hunter_guild",
+        text: "헌터로 생활하다보면 하나의 무기만이 아니라 다양한 무기를 쓸 상황이 온다. 당신은 새로운 무기의 구매를 고민한다.",
+        choices: [
+            {
+                text: "헌터식 태도를 구매한다.",
+                statRequirement: { asset: 24 },
+                result: "헌터들이 사용하는 태도를 구매했다.",
+                effects: { asset: -24, weaponsAdd: "hunter_long_sword" }
+            },
+            {
+                text: "헌터식 해머를 구매한다.",
+                statRequirement: { asset: 24 },
+                result: "헌터들이 사용하는 해머를 구매했다.",
+                effects: { asset: -24, weaponsAdd: "hunter_hammer" }
+            },
+            {
+                text: "헌터식 랜스를 구매한다.",
+                statRequirement: { asset: 24 },
+                result: "헌터들이 사용하는 랜스를 구매했다.",
+                effects: { asset: -24, weaponsAdd: "hunter_lance" }
+            },
+            {
+                text: "그냥 지나친다.",
+                result: "지금으로도 충분하다.",
+            }
+        ]
+    },
+    {
+        id: "event_035",
+        progress: 2,
+        title: "수련하는 헌터들",
+        category: "조우",
+        spawnChance: 40,
+        text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
+        choices: [
+            {
+                text: "함께 수련한다.",
+                result: "서로의 무기를 맞대고 노하우를 공유하며 오래도록 무기술을 단련했다.",
+                effects: { weaponMastery : 8, combat: 4, fame: 1 }
+            },
+            {
+                text: "헌터들과 친목을 다진다.",
+                result: "헌터들과 서로의 무기에 대한 이야기를 늘여놓으며 친목을 다졌다.",
+                effects: { fame : 5 }
+            },
+            {
+                text: "거절한다.",
+                result: "당신은 바쁘다며 정중히 사양했다.",
+            }
+        ]
+    },
+    {
+        id: "event_036",
+        progress: { min: 2, max: 3 },
+        title: "이름 없는 유적",
+        category: "발견",
+        spawnChance: 5,
+        factionSpawnMultiplier: {hunter_guild: 2.0},
+        text: "야생 구역을 탐사하던 도중 정체불명의 버려진 건물을 발견했다.",
+        choices: [
+            {
+                text: "건물을 탐사해본다.",
+                randomOutcomes: [
+                    { weight: 50, result: "건물에는 그다지 살펴볼 것이 없었다," },
+                    { weight: 50, result: "건물에서 버려진 무기를 발견했다. 알 수 없는 기술로 만들어진 신비한 무기였다.", effects: { weaponRandom:["nameless_sowrd","nameless_gun"], traitsAdd:"이름 없는 일족의 유물을 발견함" } }
+                ]
+            },
+            {
+                text: "지나친다.",
+                result: "당신은 버려진 건물에 그다지 관심을 가지지 않았다.",
+            }
+        ]
+    },
+    {
+        id: "event_034",
+        progress: 2,
+        title: "토벌 퀘스트 : 디아블로스",
+        category: "의뢰",
+        spawnChance: 75,
+        checkFactionRequirement : "hunter_guild",
+        text: `디아블로스를 토벌하는 퀘스트가 내걸렸다.
+
+[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]`,
+        choices: [
+            {
+                text: "의뢰를 받고 토벌하러 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 29
+                },
+                success: {
+                    result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
+                    effects: { asset: 8, fame: 1, combat: 2, hp: -7, weaponMastery: 3 }
+                },
+                failure: {
+                    result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
+                    effects: { asset: 8, combat: 1, hp: -14, weaponMastery: 3 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
         title: "사자 호명",
@@ -1645,12 +1838,17 @@ export const userEvents = [
         effects: { fame: 1, weaponMastery: 3 }
     },
     {
-        id: "temp_progress_2",
+        id: "auto_event_007",
         progress: 2,
-        title: "미정 사건 2",
-        category: "임시",
+        checkFactionRequirement: {
+            id: "guild",
+            rank: "hunter_rank_1"
+        },
+        title: "헌터 랭크 승급",
+        category: "전직",
         spawnChance: 100,
-        text: "진행도 2에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+        text: "길드에서 당신의 활약을 눈여겨봤다. 당신의 랭크가 올랐다.",
+        effects: {factionsPromote: "guild"}
     },
     {
         id: "temp_progress_3",

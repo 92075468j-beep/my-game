@@ -12,6 +12,88 @@ import {
 } from "./data/game-data.js";
 
 let state = null, rng = null;
+// 보스전 BGM 시스템
+const bossBgm = new Audio();
+bossBgm.loop = true;
+bossBgm.volume = 0.15;
+
+let currentBgm = "";
+
+function playBossBgm(path) {
+    if (!path) {
+        stopBossBgm();
+        return;
+    }
+
+    // 이미 같은 음악이 재생 중이면 유지
+    if (currentBgm === path && !bossBgm.paused)
+        return;
+
+    currentBgm = path;
+    bossBgm.src = path;
+    bossBgm.volume = Number(document.getElementById("bgmVolume")?.value ?? 15) / 100;
+
+    bossBgm.play().catch(error => {
+        console.warn("BGM 재생 실패:", error);
+    });
+}
+
+function stopBossBgm() {
+    bossBgm.pause();
+    bossBgm.currentTime = 0;
+    bossBgm.removeAttribute("src");
+    bossBgm.load();
+    currentBgm = "";
+}
+
+// BGM 음량 조절 UI
+function createBgmControl() {
+    if (document.getElementById("bgmControl"))
+        return;
+
+    const control = document.createElement("div");
+    control.id = "bgmControl";
+    control.innerHTML = `
+        <label for="bgmVolume">BGM 음량</label>
+        <input
+            id="bgmVolume"
+            type="range"
+            min="0"
+            max="30"
+            value="15"
+        >
+        <span id="bgmVolumeText">15%</span>
+    `;
+
+    control.style.cssText = `
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid #555;
+        border-radius: 8px;
+        background: #222;
+        color: white;
+        font-size: 13px;
+    `;
+
+    document.body.appendChild(control);
+
+    const slider = control.querySelector("#bgmVolume");
+    const volumeText = control.querySelector("#bgmVolumeText");
+
+    slider.addEventListener("input", () => {
+        const volume = Number(slider.value);
+        bossBgm.volume = volume / 100;
+        volumeText.textContent = `${volume}%`;
+    });
+}
+
+createBgmControl();
 let selectedStartWeapon = "random";
 
 function renderStartWeaponChoices() {
@@ -1607,6 +1689,7 @@ function bossEncounter(id, type = "normal") {
 function addBossButton(text, info, fn) { const b = document.createElement("button"); b.className = "choice"; b.innerHTML = `${escapeHtml(text)}<small>${escapeHtml(info || "")}</small>`; b.onclick = fn; document.getElementById("choices").appendChild(b); }
 function startBoss(id, type = "normal") {
     const b = bosses[id];
+    playBossBgm(b.bgm);
 
     state.boss = {
         id,
@@ -2003,6 +2086,7 @@ if (playerDamage > 0) {
             bossTurn();
             return;
         }
+        stopBossBgm();
         state.boss = null;
         finishEvent(false);
         return;
@@ -2010,6 +2094,7 @@ if (playerDamage > 0) {
     bossTurn();
 }
 function bossWin() {
+    stopBossBgm();
     const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
 
     const rewardChanges = applyEffects(reward);
