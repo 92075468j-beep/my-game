@@ -1557,7 +1557,90 @@ function bossTurn() {
 
     renderBoss();
 }
+function renderBoss() {
+    const f = state.boss;
+    if (!f) return;
 
+    const b = bosses[f.id];
+    const status = document.getElementById("bossStatus");
+    const choices = document.getElementById("choices");
+
+    // 보스 정보 표시
+    status.classList.remove("hidden");
+
+    const hpPercent = Math.max(
+        0,
+        Math.min(100, f.hp / f.maxHp * 100)
+    );
+
+    status.innerHTML = `
+        <div class="bossbox">
+            <h3>${escapeHtml(b.name)}</h3>
+
+            <p>
+                HP: ${f.hp} / ${f.maxHp}
+            </p>
+
+            <div class="bar">
+                <div style="width:${hpPercent}%"></div>
+            </div>
+
+            <p>
+                ${escapeHtml(f.pattern.name)}
+            </p>
+
+            <p>
+                ${escapeHtml(f.pattern.description)}
+            </p>
+
+            ${f.weak
+                ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
+                : ""}
+        </div>
+    `;
+
+    // 기존 선택지 초기화
+    choices.innerHTML = "";
+    choices.classList.remove("hidden");
+
+    // 플레이어 행동
+    addBossButton(
+        "공격한다",
+        "무기로 보스를 공격합니다.",
+        () => bossAction("attack")
+    );
+
+    addBossButton(
+        "방어한다",
+        "보스의 공격 피해를 줄입니다.",
+        () => bossAction("defend")
+    );
+
+    addBossButton(
+        "회피한다",
+        "보스의 공격을 피합니다.",
+        () => bossAction("dodge")
+    );
+
+    if (f.weak) {
+        addBossButton(
+            "약점을 공격한다",
+            "노출된 약점을 공격합니다.",
+            () => bossAction("weak")
+        );
+    }
+
+    // 패턴별 특수 대응
+    if (Array.isArray(f.pattern.special)) {
+        f.pattern.special.forEach((option, index) => {
+            addBossButton(
+                option.text,
+                "특수 대응",
+                () => bossAction("special", index)
+            );
+        });
+    }
+}
 function playHitEffect(elementId, className) {
     const element = document.getElementById(elementId);
     if (!element) return;
