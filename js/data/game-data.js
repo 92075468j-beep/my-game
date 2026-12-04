@@ -492,8 +492,8 @@ export const bossPatterns = {
         damage: 0,
         cooldown: 2,
         special: [
-            { text: "빠져나간다", difficulty: 13, success: "보스가 완전히 조여오기 전에 탈출해냈다.", fail: "탈출에 실패했다.", successDamage: 5, failDamage: 28 },
-            { text: "틈을 봐서 보스의 머리를 노린다", difficulty: 17, success: "보스가 조여오는 틈을 노려 보스의 머리를 노려 잠시 기절시켰다.", fail: "공격이 먹히지 않았다.", successDamage: 0, failDamage: 30, cancel: true, bonusDamage: 12 }
+            { text: "빠져나간다", difficulty: 10, success: "보스가 완전히 조여오기 전에 탈출해냈다.", fail: "탈출에 실패했다.", successDamage: 5, failDamage: 28 },
+            { text: "틈을 봐서 보스의 머리를 노린다", difficulty: 15, success: "보스가 조여오는 틈을 노려 보스의 머리를 노려 잠시 기절시켰다.", fail: "공격이 먹히지 않았다.", successDamage: 0, failDamage: 30, cancel: true, bonusDamage: 12 }
         ]
     },
 };
