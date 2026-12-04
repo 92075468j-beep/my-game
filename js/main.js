@@ -300,6 +300,17 @@ const factions = {
             { id: "adventurer_rank_3", name: "3등급 모험가", effects: { questAssetBonusChance: 50 } }
         ]
     },
+    tetra: {
+        id: "tetra",
+        name: "테트라재단 관리직",
+        type: "unique",
+        group: "profession",
+        description: "이변관리재단 테트라의 실무를 처리한다.",
+        ranks: [
+            { id: "adventurer_rank_1", name: "신입 사원" },
+            { id: "adventurer_rank_2", name: "전문 직원"},
+        ]
+    },
     holy_church: {
         id: "holy_church",
         name: "신성교 교단",
@@ -1387,7 +1398,8 @@ function showEvent(e, countGeneral = true) {
     const visibleChoices = e.choices.filter(choice =>
     checkTraitRequirement(choice.traitRequirement) &&
     checkStatRequirement(choice.statRequirement) &&
-    checkStatExclusion(choice.statExclusion)
+    checkStatExclusion(choice.statExclusion) &&
+    checkFactionRequirement(choice.factionRequirement)
 );
 
 // 이벤트가 등장하는 시점에 무작위 무기 보상을 결정합니다.

@@ -960,7 +960,7 @@ export const userEvents = [
         title: "재료 운송",
         category: "의뢰",
         spawnChance: 70,
-        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5},
+        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5, tetra: 0.5},
         text: "모험가 협회에서 내건 특정 물품을 무사히 운송하는 의뢰다. 운송하는 경로에 산적이 출몰한다는 소문이 있다.",
         choices: [
             {
@@ -995,7 +995,7 @@ export const userEvents = [
         title: "약초 채집",
         category: "의뢰",
         spawnChance: 70,
-        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5},
+        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5, tetra: 0.5},
         text: "모험가 협회에서 내건 특정 지역에서만 나는 약초를 채집하는 의뢰다. 깊은 곳까지 들어가면 약초를 많이 찾을 수 있지만 마물과 마주칠 수 있다고 한다.",
         choices: [
             {
@@ -1150,7 +1150,7 @@ export const userEvents = [
         title: "던전과 보상",
         category: "모험",
         spawnChance: 65,
-        factionSpawnMultiplier: {adventurer: 1.5},
+        factionSpawnMultiplier: {adventurer: 1.5, tetra: 0.5},
         text: `당신은 대륙의 던전을 탐사했다. 그럭저럭 쓸만한 몬스터 소재를 챙겼지만, 아직 배낭에는 공간이 남는다.
    
 당신은 더 깊은 곳으로 들어갈까 고민한다.`,
@@ -1199,6 +1199,12 @@ export const userEvents = [
                 effects: { asset: -12, traitsAdd: "불사의 부적" }
             },
             {
+                text: "재단에 보고한다.",
+                factionRequirement:"tetra",
+                result: "당신은 일단 거절한 후 그를 추적하여 재단에 보고했다. 얼마 후 재단에서 그의 물품들을 수거해갔다는 답변이 돌아왔다.",
+                effects: { asset:10, fame:3 }
+            },
+            {
                 text: "거절한다.",
                 result: "당신은 그의 수상한 상품에 관심이 없었다.",
             }
@@ -1220,7 +1226,13 @@ export const userEvents = [
                 ]
             },
             { text: "애써 무시한다.", result: "당신은 귀를 막았다. 의미는 없었지만.", effects: { hp: -5 } },
-            { text: "달을 받아들인다.", result: "당신은 마침내 달을 받아들였다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } }
+            { text: "달을 받아들인다.", result: "당신은 마침내 달을 받아들였다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } },
+            {
+                text: "재단에 현상을 보고한다.",
+                factionRequirement:"tetra",
+                result: "재단은 부적을 당신으로부터 격리한 후 한동안 안정을 취하라는 지시를 내렸다.",
+                effects: { traitsRemove: "달의 부적" }
+            },
         ]
     },
     {
@@ -1244,7 +1256,7 @@ export const userEvents = [
         title: "길드의 자원 채집 퀘스트",
         category: "의뢰",
         spawnChance: 40,
-        factionSpawnMultiplier: {hunter_guild: 1.5, adventurer: 0.5},
+        factionSpawnMultiplier: {hunter_guild: 1.5, adventurer: 0.5, tetra: 0.5},
         text: "길드에서 특정 지역의 자원을 모아오는 퀘스트를 내걸었다.",
         choices: [
             {
@@ -1260,20 +1272,20 @@ export const userEvents = [
             }
         ]
     },
-    // {
-    //     id: "event_021",
-    //     title: "대륙의 모험가",
-    //     category: "전직",
-    //     spawnChance: 70,
-    //     factionGroupExclusion: "profession",
-    //     progress: { min: 1, max: 4 },
-    //     statRequirement: { fame: 5, combat: 5 },
-    //     text: "모험가 협회의 공고가 눈에 들어왔다. 모험가가 된다면 본격적으로 대륙 각지를 모험하며 전문적인 의뢰를 받을 것이다.",
-    //     choices: [
-    //         { text: "협회를 찾아가 모험가 자격에 지원한다.", result: "당신은 이제 대륙의 협회 공인 전문 모험가가 되었다. 수많은 모험이 당신을 기다릴 것이다.", effects: { fame: 1, factionsAdd: "adventurer" } },
-    //         { text: "무시한다.", result: "당장은 전문 모험가가 될 생각은 없다." }
-    //     ]
-    // },
+    {
+        id: "event_021",
+        title: "테트라 채용 공고",
+        category: "전직",
+        spawnChance: 50,
+        factionGroupExclusion: "profession",
+        progress: { min: 1, max: 4 },
+        statRequirement: { fame: 5, combat: 5 },
+        text: "이변관리재단 테트라에서 공개채용중이라는 전단지가 눈에 들어온다.",
+        choices: [
+            { text: "테트라재단 입사 지원서를 넣는다.", result: "며칠 뒤 합격 통지가 돌아왔다. 당신은 이제 테트라재단 관리직이라 적힌 사원증을 챙겨다니게 됐다.", effects: { fame: 1, factionsAdd: "tetra" } },
+            { text: "무시한다.", result: "당장은 이런 곳에는 관심이 없었다." }
+        ]
+    },
     {
         id: "event_022",
         progress: 1,
@@ -1400,7 +1412,7 @@ export const userEvents = [
         progress: 1,
         title: "도적 무리",
         category: "돌발",
-        spawnChance: 40,
+        spawnChance: 30,
         statRequirement: { asset: 8, hp: 20 },
         text: "마을로 돌아가려던 중 도적 무리가 나타났다. 그들은 단순히 아무나 습격한 것이 아니라 당신을 노리고 있던듯하다.",
         choices: [
@@ -1433,6 +1445,7 @@ export const userEvents = [
         title: "희귀한 약초",
         category: "발견",
         spawnChance: 24,
+        factionSpawnMultiplier: {tetra: 0.5},
         text: "모험 중 희귀한 약초를 발견했다. 건강과 기력에 뛰어난 효과가 있다고 알려진 약초다.",
         choices: [
             {
@@ -1786,6 +1799,34 @@ export const userEvents = [
             }
         ]
     },
+        {
+        id: "event_038",
+        progress: 1,
+        title: "기이한 마을 조사",
+        category: "의뢰",
+        spawnChance: 50,
+        text: "집단적으로 같은 환각을 보는 마을이 있다는 보고에 재단에서 당신을 조사원으로 파견했다.",
+        choices: [
+            {
+                text: "마을을 조사한다.",
+                randomOutcomes: [
+                {weight: 50, result: "마을에선 별다른 이상을 발견하지 못했다. 상부는 일단 사건을 보류했다.",
+                effects: { asset: 2 }},
+                {weight: 50,result: "마을의 우물에서 기이한 우상을 발견했다. 상부는 물품을 수거했고 이후 이 건은 당신의 실적으로 들어갔다.",
+                effects: { asset: 5, fame: 3 }}
+                ]
+            },
+            {
+                text: "사람들을 조사한다.",
+                randomOutcomes: [
+                {weight: 70,result: "사람들에게선 별다른 이상을 발견하지 못했다. 상부는 일단 사건을 보류했다.",
+                effects: { asset: 2 }},
+                {weight: 30,result: "사람들은 공통적으로 마을의 우물에 대해 이야기했다. 우물을 조사하자 우물 속에서 기이한 우상을 발견했다. 상부는 물품을 수거했고 이후 이 건은 당신의 실적으로 들어갔다.",
+                effects: { asset: 8, fame: 3 }}
+                ]
+            }
+        ]
+    },
     {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
@@ -1888,6 +1929,14 @@ export const userEvents = [
         spawnChance: 100,
         text: "길드에서 당신의 활약을 눈여겨봤다. 당신의 랭크가 올랐다.",
         effects: {factionsPromote: "guild"}
+    },
+    {
+        id: "auto_event_009",
+        progress: {min:1, max:3},
+        title: "서류 처리",
+        category: "일상",
+        spawnChance: 40,
+        text: "이변 개체에 관한 산더미같은 서류를 처리하느라 하루를 보냈다.",
     },
     {
         id: "temp_progress_3",
