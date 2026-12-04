@@ -180,6 +180,10 @@ export const bosses = {
         maxHp: 160,
         intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
         attackDamage: 18,
+        weaponAffinity: {
+             ranged: 1.5,
+            blunt: 0.7
+        },  
         weakAttackDamage: 30,
         attackDifficulty: 12,
         defendDifficulty: 8,
