@@ -143,7 +143,7 @@ export const weaponCatalog = {
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
     },
-    namelss_sword: {
+    nameless_sword: {
         id: "nameless_sword",
         name: "이름 없는 유물",
         type: "sword",
@@ -152,7 +152,7 @@ export const weaponCatalog = {
         tier: "legend",
         description: "알 수 없는 기술로 만들어진 무기. 신비한 힘을 가졌다."
     },
-    namelss_gun: {
+    nameless_gun: {
         id: "nameless_gun",
         name: "이름 없는 유물",
         type: "ranged",
@@ -417,11 +417,11 @@ export const bosses = {
             sword: 1.5,
             blunt: 0.7
         },  
-        attackDamage: 44,
+        attackDamage: 10,
         weakAttackDamage: 24,
-        attackDifficulty: 30,
-        defendDifficulty: 30,
-        dodgeDifficulty: 45,
+        attackDifficulty: 36,
+        defendDifficulty: 36,
+        dodgeDifficulty: 54,
         weakAttackDifficulty: 13,
         defendReduction: 12,
         defendFailReduction: 4,
@@ -1752,8 +1752,8 @@ export const userEvents = [
         progress: { min: 2, max: 3 },
         title: "이름 없는 유적",
         category: "발견",
-        spawnChance: 5,
-        factionSpawnMultiplier: {hunter_guild: 2.0},
+        spawnChance: 3,
+        factionSpawnMultiplier: {hunter_guild: 1.5},
         text: "야생 구역을 탐사하던 도중 정체불명의 버려진 건물을 발견했다.",
         choices: [
             {
