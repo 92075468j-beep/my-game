@@ -495,7 +495,7 @@ function renderWeaponPanel() {
                 <b>${escapeHtml(weapon.name)}</b>
                 <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small>
                 <small class="weapon-description">${escapeHtml(weapon.description || "설명 없음")}</small>
-                    ${effectText ? `<small class="weapon-effects">${escapeHtml(effectText)}</small>` : ""}
+                ${effectText ? `<small class="weapon-effects">${escapeHtml(effectText)}</small>` : ""}
             </div>
             ${selected ? '<span class="weapon-equipped">장착 중</span>'
                 : `<button type="button" class="weapon-equip" data-weapon="${escapeHtml(id)}">장착</button>`}
@@ -1043,43 +1043,158 @@ function chooseWeighted(outcomes) { const valid = outcomes.filter(o => Number(o.
         return outcome;
 } return valid[valid.length - 1]; }
 function resolve(ch, e, countGeneral = true) {
-    if (state.dead)
-        return;
+    if (state.dead) return;
+
     let outcome = ch;
     let rollInfo = "";
+
     if (ch.roll) {
         let bonus = Number(ch.roll.bonus || 0);
+
         if (ch.roll.traitBonus) {
             for (const [trait, value] of Object.entries(ch.roll.traitBonus)) {
-                if (hasTrait(trait))
-                    bonus += Number(value || 0);
+                if (hasTrait(trait)) bonus += Number(value || 0);
             }
         }
+
         const r = statRoll(ch.roll.stat, ch.roll.difficulty, bonus);
         outcome = r.success ? ch.success : ch.failure;
+
         rollInfo = `판정: ${statNames[ch.roll.stat] || ch.roll.stat} ${r.statValue} + 주사위 ${r.roll} + 보너스 ${r.bonus} = ${r.total} / 난이도 ${r.difficulty} → ${r.success ? "성공" : "실패"}`;
-        if (!outcome)
-            outcome = { result: r.success ? "판정 성공" : "판정 실패", effects: {} };
-    }
-    else if (ch.randomOutcomes) {
+
+        if (!outcome) {
+            outcome = {
+                result: r.success ? "판정 성공" : "판정 실패",
+                effects: {}
+            };
+        }
+    } else if (ch.randomOutcomes) {
         outcome = chooseWeighted(ch.randomOutcomes);
-        if (!outcome)
-            outcome = { result: "확률 결과 데이터가 올바르지 않습니다.", effects: {} };
+
+        if (!outcome) {
+            outcome = {
+                result: "확률 결과 데이터가 올바르지 않습니다.",
+                effects: {}
+            };
+        }
+
         rollInfo = "확률 결과: " + (outcome.result || "결과");
     }
+
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
-const effects = bonusResult.effects;
-const factionChanges = applyEffects(effects);
-const detail = effectSummary(effects, factionChanges);
-    state.log.unshift(
-    `[${state.turn}] ${e.title || "사건"} — ${ch.text || "선택"}\n` +
-    `${rollInfo ? rollInfo + "\n" : ""}` +
-    `${outcome.result || ""}` +
-    `${detail ? `\n${detail}` : ""}` +
-    `${bonusResult.bonusLog ? `\n${bonusResult.bonusLog}` : ""}`
-);
-    document.getElementById("log").textContent = state.log.join("\n\n");
-    finishEvent(countGeneral);
+    const effects = { ...bonusResult.effects };
+
+    // 무작위 무기 보상 후보 선정
+    let weaponLog = "";
+    let newWeaponId = null;
+
+    if (effects.weaponRandom) {
+        const pool = Array.isArray(effects.weaponRandom)
+            ? effects.weaponRandom
+            : [];
+
+        const candidates = pool.filter(id =>
+            weaponCatalog[id] &&
+            !state.weapons.includes(id)
+        );
+
+        if (candidates.length > 0) {
+            newWeaponId = candidates[randInt(candidates.length)];
+        } else {
+            weaponLog = "무기 획득 실패: 획득 가능한 무기가 없습니다.";
+        }
+
+        delete effects.weaponRandom;
+    }
+
+    // 나머지 효과와 결과 기록
+    const finishResolution = () => {
+        const factionChanges = applyEffects(effects);
+
+        if (weaponLog) factionChanges.push(weaponLog);
+
+        const detail = effectSummary(effects, factionChanges);
+
+        state.log.unshift(
+            `[${state.turn}] ${e.title || "사건"} — ${ch.text || "선택"}\n` +
+            `${rollInfo ? rollInfo + "\n" : ""}` +
+            `${outcome.result || ""}` +
+            `${detail ? `\n${detail}` : ""}` +
+            `${bonusResult.bonusLog ? `\n${bonusResult.bonusLog}` : ""}`
+        );
+
+        document.getElementById("log").textContent = state.log.join("\n\n");
+
+        render();
+        finishEvent(countGeneral);
+    };
+
+    if (!newWeaponId) {
+        finishResolution();
+        return;
+    }
+
+    const newWeapon = weaponCatalog[newWeaponId];
+
+    // 보유 공간이 남아 있으면 바로 획득
+    if (state.weapons.length < MAX_WEAPONS) {
+        effects.weaponsAdd = [
+            ...(Array.isArray(effects.weaponsAdd)
+                ? effects.weaponsAdd
+                : effects.weaponsAdd ? [effects.weaponsAdd] : []),
+            newWeaponId
+        ];
+
+        finishResolution();
+        return;
+    }
+
+    // 보유 한도에 도달했다면 교체 선택지 표시
+    const choices = document.getElementById("choices");
+    choices.innerHTML = "";
+
+    const title = document.createElement("p");
+    title.textContent = `새 무기 [${newWeapon.name}]를 발견했습니다. 교체할 무기를 선택하세요.`;
+    choices.appendChild(title);
+
+    state.weapons.forEach((oldId, index) => {
+        const oldWeapon = weaponCatalog[oldId];
+        if (!oldWeapon) return;
+
+        const button = document.createElement("button");
+        button.className = "choice";
+
+        button.innerHTML =
+            `${escapeHtml(oldWeapon.name)} 버리고 획득` +
+            `<small>기존 무기를 버리고 ${escapeHtml(newWeapon.name)}을(를) 획득합니다.</small>`;
+
+        button.onclick = () => {
+            const wasEquipped = state.equippedWeapon === oldId;
+
+            state.weapons[index] = newWeaponId;
+
+            if (wasEquipped) {
+                state.equippedWeapon = newWeaponId;
+            }
+
+            weaponLog = `무기 교체: ${oldWeapon.name} → ${newWeapon.name}`;
+
+            finishResolution();
+        };
+
+        choices.appendChild(button);
+    });
+
+    const declineButton = document.createElement("button");
+    declineButton.className = "choice";
+    declineButton.textContent = "무기 획득 포기";
+
+    declineButton.onclick = () => {
+        weaponLog = `무기 획득 포기: ${newWeapon.name}`;
+        finishResolution();
+    };
+
+    choices.appendChild(declineButton);
 }
 function bossEncounter(id, type = "normal") {
     const b = bosses[id];
