@@ -20,7 +20,7 @@ body {
   line-height:1.55
 }
 main {
-  max-width:1000px;
+  max-width:1500px;
   margin:auto;
   padding:20px
 }
@@ -180,4 +180,112 @@ code {
     font-size: 0.85rem;
     color: #aaa;
     margin: 4px 0 0;
+}
+/* 게임 3단 레이아웃 */
+.game-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr) 300px;
+  gap: 12px;
+  align-items: start;
+}
+
+/* 좌측 캐릭터 정보 */
+.character-sidebar,
+.weapon-sidebar {
+  min-width: 0;
+  position: sticky;
+  top: 12px;
+}
+
+/* 중앙 사건 영역 */
+.game-main {
+  min-width: 0;
+}
+
+.game-main > .card {
+  margin-top: 0;
+}
+
+/* 캐릭터 정보 헤더 */
+.character-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.character-header button {
+  align-self: flex-start;
+}
+
+/* 능력치 배치 */
+.character-sidebar .statgrid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* 무기 패널 */
+.weapon-sidebar .card {
+  margin-top: 0;
+}
+
+.weapon-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.weapon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.weapon-row > div {
+  min-width: 0;
+}
+
+.weapon-row small {
+  display: block;
+}
+
+.weapon-row button {
+  flex-shrink: 0;
+}
+
+/* 태블릿 및 좁은 화면 */
+@media (max-width: 1000px) {
+  .game-layout {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .weapon-sidebar {
+    grid-column: 1 / -1;
+    position: static;
+  }
+
+  .weapon-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .character-sidebar,
+  .weapon-sidebar {
+    position: static;
+    grid-column: auto;
+  }
+
+  .weapon-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .character-sidebar .statgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

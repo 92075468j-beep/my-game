@@ -530,14 +530,15 @@ function grantWeapon(id) {
 function renderWeaponPanel() {
     if (!state) return;
     let panel = document.getElementById("weaponPanel");
-    if (!panel) {
-        const factionDisplay = document.getElementById("factionsDisplay");
-        if (!factionDisplay) return;
-        panel = document.createElement("section");
-        panel.id = "weaponPanel";
-        panel.className = "card";
-        factionDisplay.insertAdjacentElement("afterend", panel);
-    }
+        if (!panel) {
+            const weaponSidebar = document.getElementById("weaponSidebar");
+            if (!weaponSidebar) return;
+
+            panel = document.createElement("section");
+            panel.id = "weaponPanel";
+            panel.className = "card";
+            weaponSidebar.appendChild(panel);
+        }
     const equipped = getEquippedWeapon();
     const weaponRows = state.weapons.map(id => {
         const weapon = weaponCatalog[id];

@@ -41,82 +41,70 @@
     </div>
    </section>
    <section class="hidden" id="game">
-    <div class="card">
-     <div class="row">
-      <div>
-       <b id="nameDisplay">
-       </b>
-       <p class="muted">
-        시드:
-        <span id="seedDisplay">
-        </span>
-        · 진행 사건:
-        <span id="turnDisplay">
-         0
-        </span>
-        · 진행도:
-        <span id="progressDisplay">
-         1
-        </span>
-        · 다음 보스 조우까지:
-        <span id="bossCountDisplay">
-         -
-        </span>
-       </p>
-      </div>
-      <div>
-       <button class="danger" id="newRunBtn">
-        새 플레이
-       </button>
-      </div>
-     </div>
-     <div class="statgrid" id="stats">
-     </div>
-     <p class="muted" id="traitsDisplay">
-     </p>
-     <p class="muted" id="factionsDisplay">
-     </p>
-     <p class="boss-preview" id="bossPreviewDisplay">
-    다음 보스 출현 예정
-     </p> 
+    <div class="game-layout">
+
+        <!-- 좌측: 캐릭터 정보 -->
+        <aside class="character-sidebar">
+            <div class="card">
+                <div class="character-header">
+                    <div>
+                        <b id="nameDisplay"></b>
+                        <p class="muted">
+                            시드: <span id="seedDisplay"></span>
+                            · 진행 사건: <span id="turnDisplay">0</span>
+                            · 진행도: <span id="progressDisplay">1</span>
+                            · 다음 보스 조우까지:
+                            <span id="bossCountDisplay">-</span>
+                        </p>
+                    </div>
+                    <button class="danger" id="newRunBtn">새 플레이</button>
+                </div>
+
+                <div class="statgrid" id="stats"></div>
+                <p class="muted" id="traitsDisplay"></p>
+                <p class="muted" id="factionsDisplay"></p>
+                <p class="boss-preview" id="bossPreviewDisplay">
+                    다음 보스 출현 예정
+                </p>
+            </div>
+        </aside>
+
+        <!-- 중앙: 사건 및 기록 -->
+        <div class="game-main">
+            <div class="card">
+                <div class="pill" id="eventCategory"></div>
+                <h2 id="eventTitle">사건</h2>
+                <div id="eventText"></div>
+
+                <div class="hidden" id="bossStatus"></div>
+                <div class="choices" id="choices"></div>
+
+                <div class="hidden" id="cleared">
+                    <h2>플레이 클리어</h2>
+                    <p>최종 관문을 돌파했습니다. 이번 플레이를 완료했습니다.</p>
+                    <button class="primary" id="clearRestartBtn">새 플레이</button>
+                </div>
+
+                <div class="hidden" id="dead">
+                    <h2>플레이 종료</h2>
+                    <p>사망으로 이번 플레이가 종료되었습니다.</p>
+                    <button class="primary" id="restartBtn">
+                        새 시드로 다시 시작
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>사건 기록</h2>
+                <div id="log"></div>
+            </div>
+        </div>
+
+        <!-- 우측: 무기 정보 -->
+        <aside class="weapon-sidebar" id="weaponSidebar"></aside>
+
     </div>
-    <div class="card">
-     <div class="pill" id="eventCategory">
-     </div>
-     <h2 id="eventTitle">
-      사건
-     </h2>
-     <div id="eventText">
-     </div>
-     <div class="hidden" id="bossStatus">
-     </div>
-     <div class="choices" id="choices">
-     </div>
-     <div class="hidden" id="cleared">
-      <h2>플레이 클리어</h2>
-      <p>최종 관문을 돌파했습니다. 이번 플레이를 완료했습니다.</p>
-      <button class="primary" id="clearRestartBtn">새 플레이</button>
-     </div>
-     <div class="hidden" id="dead">
-      <h2>
-       플레이 종료
-      </h2>
-      <p>
-       사망으로 이번 플레이가 종료되었습니다.
-      </p>
-      <button class="primary" id="restartBtn">
-       새 시드로 다시 시작
-      </button>
-     </div>
-    </div>
-    <div class="card">
-     <h2>
-      사건 기록
-     </h2>
-     <div id="log">
-     </div>
-    </div>
-   </section>
+</section>
   </main>
   <script type="module" src="./js/main.js"></script>
  </body>
