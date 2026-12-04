@@ -20,7 +20,7 @@ body {
   line-height:1.55
 }
 main {
-  max-width:1000px;
+  max-width:1500px;
   margin:auto;
   padding:20px
 }
@@ -184,8 +184,8 @@ code {
 /* 게임 3단 레이아웃 */
 .game-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr) 300px;
-  gap: 12px;
+  grid-template-columns: 280px minmax(500px, 1fr) 380px;
+  gap: 16px;
   align-items: start;
 }
 
