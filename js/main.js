@@ -18,7 +18,9 @@ function renderStartWeaponChoices() {
     const panel = document.getElementById("startWeaponChoices");
     if (!panel) return;
 
-    const weaponRows = Object.entries(weaponCatalog).map(([id, weapon]) => {
+    const weaponRows = Object.entries(weaponCatalog)
+    .filter(([id, weapon]) => weapon.tier === "basic")
+    .map(([id, weapon]) => {
         const selected = selectedStartWeapon === id;
 
         return `
@@ -428,6 +430,10 @@ const masteryLevels = [
 function getEquippedWeapon() {
     return weaponCatalog[state?.equippedWeapon] || weaponCatalog.starter_sword;
 }
+function getWeaponEffect(effectName) {
+    const weapon = getEquippedWeapon();
+    return Number(weapon.effects?.[effectName] || 0);
+}
 function getWeaponMastery(type) {
     return Number(state?.weaponMastery?.[type] || 0);
 }
@@ -584,7 +590,9 @@ function choicePreviewText(choice) {
 
 function startGame(name, seed) {
     rng = makeRng(seed);
-    const weaponIds = Object.keys(weaponCatalog);
+    const weaponIds = Object.entries(weaponCatalog)
+    .filter(([id, weapon]) => weapon.tier === "basic")
+    .map(([id]) => id);
 
 const startingWeaponId =
     selectedStartWeapon !== "random" && weaponCatalog[selectedStartWeapon]
@@ -1229,7 +1237,11 @@ function bossAction(kind, index) {
     const incomingDamage = Number.isFinite(Number(p.damage)) ? Math.max(0, Number(p.damage)) : 0;
     let bossDamage = 0, playerDamage = 0, msg = "", cancel = false;
     if (kind === "attack") {
-        const r = statRoll("combat", b.attackDifficulty ?? 10);
+        const r = statRoll(
+            "combat",
+            b.attackDifficulty ?? 10,
+            getWeaponEffect("combatBonus")
+        );
         const weapon = getEquippedWeapon();
         const mastery = getMasteryLevel(weapon.type);
         const baseDamage = Number(b.attackDamage ?? 12) +
@@ -1267,12 +1279,26 @@ else if (affinity < 1) {
             playerDamage = incomingDamage;
     }
     else if (kind === "defend") {
-        const r = statRoll("combat", b.defendDifficulty ?? 8);
-        playerDamage = p.opening ? 0 : Math.max(0, incomingDamage - (r.success ? (b.defendReduction ?? 10) : (b.defendFailReduction ?? 4)));
+        const r = statRoll(
+            "combat",
+            b.defendDifficulty ?? 8,
+            getWeaponEffect("combatBonus")
+        );
+        const reduction = r.success ?
+            (b.defendReduction ?? 10) + getWeaponEffect("defendReduction") :
+            (b.defendFailReduction ?? 4);
+        
+        playerDamage = p.opening ?
+            0 :
+            Math.max(0, incomingDamage - reduction);
         msg = `방어 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
     }
     else if (kind === "dodge") {
-        const r = statRoll("combat", b.dodgeDifficulty ?? 12);
+        const r = statRoll(
+            "combat",
+            b.dodgeDifficulty ?? 12,
+            getWeaponEffect("combatBonus") + getWeaponEffect("dodgeBonus")
+        );
         playerDamage = p.opening || r.success ? 0 : incomingDamage;
         msg = `회피 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
     }
@@ -1291,7 +1317,11 @@ else if (affinity < 1) {
         const o = p.special && p.special[index];
         if (!o)
             return;
-        const r = statRoll("combat", Number(o.difficulty ?? 10));
+        const r = statRoll(
+            "combat",
+            Number(o.difficulty ?? 10),
+            getWeaponEffect("combatBonus")
+        );
         msg = `${o.text || "특수 대응"}: ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"} · ${r.success ? (o.success || "대응 성공") : (o.fail || "대응 실패")}`;
         playerDamage = p.opening ? 0 : Number(r.success ? (o.successDamage ?? 0) : (o.failDamage ?? incomingDamage));
         if (r.success) {
