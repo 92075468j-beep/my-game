@@ -1437,7 +1437,7 @@ export const userEvents = [
         category: "의뢰",
         spawnChance: 75,
         checkFactionRequirement : "adventurer",
-        text: "벌레형 마물 무리가 나타났다. 어마어마한 수로 곡식을 먹어치우고 사람들을 공격하고 다니자 토벌 의뢰가 내걸렸다.",
+        text: "벌레형 마물 무리가 나타났다. 어마어마한 수로 곡식을 먹어치우고 사람들을 공격하고 다니자 모험가 협회에 의해 토벌 의뢰가 내걸렸다.",
         choices: [
             {
                 text: "의뢰를 받고 퇴치하러 나선다.",
@@ -1485,6 +1485,47 @@ export const userEvents = [
             }
         ]
     },
+        {
+        id: "event_032",
+        progress: 2,
+        title: "떠밀려온 상자",
+        category: "발견",
+        spawnChance: 40,
+        text: "해변을 걷던 중, 해변가에서 따개비 붙은 상자를 발견했다. 어디선다 파도에 떠밀려온듯하다.",
+        choices: [
+            {
+                text: "상자를 열어본다.",
+                randomOutcomes: [
+                    {
+                        weight: 45,
+                        result: "상자를 까보자 값진 패물들이 제법 있었다.",
+                        effects: { asset: 8 }
+                    },
+                    {
+                        weight: 45,
+                        result: "상자에는 사용할 수 있는 무기가 들어있었다.",
+                        effects: {weaponRandom: [
+                                    "iron_sword",
+                                    "war_hammer",
+                                    "halberd",
+                                    "hunter_bow",
+                                    "arcane_staff",
+                                    "enchanted_rifle",
+                                    "polearm"
+                                ] }
+                    },
+                    {
+                        weight: 45,
+                        result: "썩은 생선뿐이었다.",
+                    }
+                ]
+            },
+            {
+                text: "무시한다.",
+                result: "당신은 모르는 물건은 건드리지 않기로 했다.",
+            }
+        ]
+    },
     {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
@@ -1505,7 +1546,7 @@ export const userEvents = [
     {
         id: "hidden_boss_event_02",
         progress: { min: 1, max: 4 },
-        spawnChance: 70,
+        spawnChance: 40,
         eventSeenExclusion: "hidden_boss_event_02",
         eventSeenRequirement: "rabbit02",
         title: "토끼굴",
