@@ -302,7 +302,7 @@ export const bosses = {
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit", weight: 40 }] },
-            { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] },
+            { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
     },
@@ -326,7 +326,7 @@ export const bosses = {
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 70 }, { id: "sanspattern02", weight: 30 }] },
-            { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] },
+            { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] }
         ],
         rewards: { asset: 20, weaponMastery: 10 }
     },
@@ -350,9 +350,10 @@ export const bosses = {
         defendFailReduction: 5,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "claw", weight: 20 }, { id: "charge", weight: 20 }, { id: "biting_neck", weight: 60 }] },
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "charge", weight: 20 }, { id: "biting_neck", weight: 60 }] },
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 10 }, { id: "charge", weight: 10 }, { id: "biting_neck", weight: 80 }] }
         ],
-        rewards: { weaponMastery: 8 }
+        rewards: { weaponMastery: 8, weaponsAdd: "vorpal_sword" }
     }
 };
 // 보스 패턴: damage는 해당 패턴이 플레이어에게 주는 기본 피해입니다.
