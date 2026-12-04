@@ -1274,6 +1274,7 @@ export const userEvents = [
     },
     {
         id: "event_021",
+        progress: { min:1, max:3 },
         title: "테트라 채용 공고",
         category: "전직",
         spawnChance: 50,
@@ -1727,6 +1728,7 @@ export const userEvents = [
         title: "수련하는 헌터들",
         category: "조우",
         spawnChance: 40,
+        checkFactionRequirement : "hunter_guild",
         text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
         choices: [
             {
