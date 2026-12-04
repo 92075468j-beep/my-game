@@ -1421,36 +1421,53 @@ function resolve(ch, e, countGeneral = true) {
 
     // 무작위 무기 보상 후보 선정
     // 이벤트 등장 시 미리 결정된 무기 보상 사용
-let weaponLog = "";
-let newWeaponId = null;
+    // 무기 보상 처리
+    let weaponLog = "";
+    const weaponLogs = [];
+    let newWeaponId = null;
 
-if (Array.isArray(effects.weaponRandom)) {
-    const candidates = effects.weaponRandom.filter(id =>
-        weaponCatalog[id] &&
-        !state.weapons.includes(id)
-    );
+    // 무작위 무기 보상 후보 선정
+    if (Array.isArray(effects.weaponRandom)) {
+        const candidates = effects.weaponRandom.filter(id =>
+            weaponCatalog[id] &&
+            !state.weapons.includes(id)
+        );
 
-    // 일반 선택지는 미리 결정한 무기를 우선 사용
-    if (
-        ch._weaponRandomId &&
-        candidates.includes(ch._weaponRandomId)
-    ) {
-        newWeaponId = ch._weaponRandomId;
-    } else if (candidates.length > 0) {
-        // randomOutcomes 내부의 무기 보상은 여기서 추첨
-        newWeaponId = candidates[randInt(candidates.length)];
+        if (
+            ch._weaponRandomId &&
+            candidates.includes(ch._weaponRandomId)
+        ) {
+            newWeaponId = ch._weaponRandomId;
+        } else if (candidates.length > 0) {
+            newWeaponId = candidates[randInt(candidates.length)];
+        }
+
+        if (!newWeaponId) {
+            weaponLogs.push("무기 획득 실패: 획득 가능한 무기가 없습니다.");
+        }
+
+        delete effects.weaponRandom;
     }
 
-    if (!newWeaponId) {
-        weaponLog = "무기 획득 실패: 획득 가능한 무기가 없습니다.";
+    // 일반 무기 보상과 랜덤 무기 보상을 하나의 목록으로 통합
+    const weaponQueue = effects.weaponsAdd
+        ? (Array.isArray(effects.weaponsAdd)
+            ? [...effects.weaponsAdd]
+            : [effects.weaponsAdd])
+        : [];
+
+    if (newWeaponId) {
+        weaponQueue.push(newWeaponId);
     }
 
-    delete effects.weaponRandom;
-}
+    // 무기 보상은 아래의 공통 처리에서 직접 지급
+    delete effects.weaponsAdd;
 
     // 나머지 효과와 결과 기록
     const finishResolution = () => {
         const factionChanges = applyEffects(effects);
+
+        factionChanges.push(...weaponLogs);
 
         if (weaponLog) factionChanges.push(weaponLog);
 
@@ -1470,72 +1487,96 @@ if (Array.isArray(effects.weaponRandom)) {
         finishEvent(countGeneral);
     };
 
-    if (!newWeaponId) {
-        finishResolution();
-        return;
-    }
+    // 무기 보상을 순서대로 처리
+    const processWeaponQueue = (queueIndex = 0) => {
+        if (queueIndex >= weaponQueue.length) {
+            finishResolution();
+            return;
+        }
 
-    const newWeapon = weaponCatalog[newWeaponId];
+        const weaponId = weaponQueue[queueIndex];
+        const newWeapon = weaponCatalog[weaponId];
 
-    // 보유 공간이 남아 있으면 바로 획득
-    if (state.weapons.length < MAX_WEAPONS) {
-        effects.weaponsAdd = [
-            ...(Array.isArray(effects.weaponsAdd)
-                ? effects.weaponsAdd
-                : effects.weaponsAdd ? [effects.weaponsAdd] : []),
-            newWeaponId
-        ];
+        if (!newWeapon) {
+            weaponLogs.push(`무기 획득 실패: 알 수 없는 무기 (${weaponId})`);
+            processWeaponQueue(queueIndex + 1);
+            return;
+        }
 
-        finishResolution();
-        return;
-    }
+        if (state.weapons.includes(weaponId)) {
+            weaponLogs.push(`무기 획득 실패: 이미 보유 중인 무기 (${newWeapon.name})`);
+            processWeaponQueue(queueIndex + 1);
+            return;
+        }
 
-    // 보유 한도에 도달했다면 교체 선택지 표시
-    const choices = document.getElementById("choices");
-    choices.innerHTML = "";
-
-    const title = document.createElement("p");
-    title.textContent = `새 무기 [${newWeapon.name}]를 발견했습니다. 교체할 무기를 선택하세요.`;
-    choices.appendChild(title);
-
-    state.weapons.forEach((oldId, index) => {
-        const oldWeapon = weaponCatalog[oldId];
-        if (!oldWeapon) return;
-
-        const button = document.createElement("button");
-        button.className = "choice";
-
-        button.innerHTML =
-            `${escapeHtml(oldWeapon.name)} 버리고 획득` +
-            `<small>기존 무기를 버리고 ${escapeHtml(newWeapon.name)}을(를) 획득합니다.</small>`;
-
-        button.onclick = () => {
-            const wasEquipped = state.equippedWeapon === oldId;
-
-            state.weapons[index] = newWeaponId;
-
-            if (wasEquipped) {
-                state.equippedWeapon = newWeaponId;
+        // 빈 슬롯이 있으면 바로 획득
+        if (state.weapons.length < MAX_WEAPONS) {
+            if (grantWeapon(weaponId)) {
+                weaponLogs.push(`무기 획득: ${newWeapon.name}`);
             }
 
-            weaponLog = `무기 교체: ${oldWeapon.name} → ${newWeapon.name}`;
+            processWeaponQueue(queueIndex + 1);
+            return;
+        }
 
-            finishResolution();
+        // 슬롯이 가득 찼으면 교체 선택지 표시
+        const choices = document.getElementById("choices");
+        choices.innerHTML = "";
+
+        const title = document.createElement("p");
+        title.textContent =
+            `새 무기 [${newWeapon.name}]를 발견했습니다. 교체할 무기를 선택하세요.`;
+        choices.appendChild(title);
+
+        state.weapons.forEach((oldId, index) => {
+            const oldWeapon = weaponCatalog[oldId];
+            if (!oldWeapon) return;
+
+            const button = document.createElement("button");
+            button.className = "choice";
+
+            button.innerHTML =
+                `${escapeHtml(oldWeapon.name)} 버리고 획득` +
+                `<small>기존 무기를 버리고 ${escapeHtml(newWeapon.name)}을(를) 획득합니다.</small>`;
+
+            button.onclick = () => {
+                const wasEquipped = state.equippedWeapon === oldId;
+
+                state.weapons[index] = weaponId;
+
+                if (wasEquipped) {
+                    state.equippedWeapon = weaponId;
+                }
+
+                weaponLogs.push(
+                    `무기 교체: ${oldWeapon.name} → ${newWeapon.name}`
+                );
+
+                processWeaponQueue(queueIndex + 1);
+            };
+
+            choices.appendChild(button);
+        });
+
+        // 무기 획득 포기
+        const declineButton = document.createElement("button");
+        declineButton.className = "choice";
+        declineButton.textContent = "무기 획득 포기";
+
+        declineButton.onclick = () => {
+            weaponLogs.push(`무기 획득 포기: ${newWeapon.name}`);
+            processWeaponQueue(queueIndex + 1);
         };
 
-        choices.appendChild(button);
-    });
-
-    const declineButton = document.createElement("button");
-    declineButton.className = "choice";
-    declineButton.textContent = "무기 획득 포기";
-
-    declineButton.onclick = () => {
-        weaponLog = `무기 획득 포기: ${newWeapon.name}`;
-        finishResolution();
+        choices.appendChild(declineButton);
     };
 
-    choices.appendChild(declineButton);
+    // 무기 보상이 없다면 바로 결과 처리
+    if (weaponQueue.length > 0) {
+        processWeaponQueue();
+    } else {
+        finishResolution();
+    }
 }
 function bossEncounter(id, type = "normal") {
     const b = bosses[id];
