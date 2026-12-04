@@ -204,7 +204,7 @@ code {
 }
 
 .game-main > .card {
-  margin-top: 0;
+  margin-top: 12;
 }
 
 /* 캐릭터 정보 헤더 */
