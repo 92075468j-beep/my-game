@@ -341,10 +341,10 @@ export const bosses = {
         attackDamage: 7,
         weakAttackDamage: 30,
         attackDifficulty: 10,
-        defendDifficulty: 8,
-        dodgeDifficulty: 16,
+        defendDifficulty: 10,
+        dodgeDifficulty: 18,
         weakAttackDifficulty: 13,
-        defendReduction: 11,
+        defendReduction: 13,
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
@@ -394,11 +394,11 @@ export const bosses = {
             sword: 1.3,
             blunt: 0.7
         },  
-        attackDamage: 10,
+        attackDamage: 4,
         weakAttackDamage: 35,
-        attackDifficulty: 18,
+        attackDifficulty: 13,
         defendDifficulty: 18,
-        dodgeDifficulty: 27,
+        dodgeDifficulty: 30,
         weakAttackDifficulty: 18,
         defendReduction: 11,
         defendFailReduction: 4,
