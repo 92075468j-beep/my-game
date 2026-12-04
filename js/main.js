@@ -1921,6 +1921,8 @@ else if (affinity < 1) {
     playerDamage = Number.isFinite(playerDamage) ? Math.max(0, playerDamage) : 0;
     f.hp = Math.max(0, Number(f.hp || 0) - bossDamage);
     state.hp = Math.max(0, Number(state.hp || 0) - playerDamage);
+
+    render();
     // 보스가 피해를 받았을 때
 if (bossDamage > 0) {
     playHitEffect("bossStatus", "boss-hit-effect");
