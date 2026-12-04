@@ -1143,7 +1143,6 @@ function applyEffects(effects = {}) {
                 !state.eventFlags.includes(flag)
             ) {
                 state.eventFlags.push(flag);
-                factionChanges.push(`이벤트 플래그 획득: ${flag}`);
             }
         });
     }
