@@ -1819,15 +1819,7 @@ function bossWin() {
             nextEvent();
     }, 700);
 }
-function render() { if (!state)
-    return; document.getElementById("turnDisplay").textContent = state.turn; document.getElementById("progressDisplay").textContent = state.progress; document.getElementById("bossCountDisplay").textContent = state.progress === 1
-        ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
-        : !state.normalBossTriggered
-            ? `${Math.max(0, state.normalBossTarget - state.stageEventCount)}개 (일반)`
-            : !state.gateBossTriggered
-                ? `${Math.max(0, state.gateBossTarget - state.stageEventCount)}개 (관문)`
-                : "이번 단계 보스 완료"; const s = document.getElementById("stats"); s.innerHTML = `<div class="stat"><span>HP</span><b>${state.hp}/${state.maxhp}</b></div>` + statsKeys.map(k => `<div class="stat"><span>${statNames[k]}</span><b>${state.stats[k]}</b></div>`).join(""); document.getElementById("traitsDisplay").textContent = "특성: " + (state.traits.length ? state.traits.join(", ") : "없음"); const factionList = Object.keys(state.factions || {}).map(id => { const faction = factions[id]; if (!faction)
-    return null; const rank = faction.ranks.find(r => r.id === state.factions[id].rank); return rank ? `${faction.name} (${rank.name})` : faction.name; }).filter(Boolean); document.getElementById("factionsDisplay").textContent = "소속: " + (factionList.length ? factionList.join(", ") : "없음"); renderWeaponPanel(); }
+
 function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m])); }
 renderStartWeaponChoices();
 document.getElementById("startBtn").onclick = () => { let seed = document.getElementById("seedInput").value.trim() || Math.random().toString(36).slice(2, 10); startGame(document.getElementById("playerName").value, seed); };
