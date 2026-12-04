@@ -1595,7 +1595,7 @@ export const userEvents = [
         progress: 2,
         title: "덫에 걸린 토끼",
         category: "조우",
-        spawnChance: 60,
+        spawnChance: 30,
         eventSeenExclusion: "event_031",
         text: "숲에서 덫에 다리가 걸린 토끼를 발견했다.",
         choices: [
@@ -1807,6 +1807,7 @@ export const userEvents = [
         title: "기이한 마을 조사",
         category: "의뢰",
         spawnChance: 50,
+        checkFactionRequirement : "tetra",
         text: "집단적으로 같은 환각을 보는 마을이 있다는 보고에 재단에서 당신을 조사원으로 파견했다.",
         choices: [
             {
