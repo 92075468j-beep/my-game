@@ -316,8 +316,8 @@ export const bosses = {
         defendReduction: 10,
         defendFailReduction: 4,
         phases: [
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 40 }, { id: "hit", weight: 30 }, { id: "check", weight: 30 }] },
-            { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 20 }] }
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 30 }, { id: "check", weight: 40 }] },
+            { hpThreshold: 50, patterns: [{ id: "bite", weight: 25 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 40 }] }
         ],
         rewards: { asset: 28, fame: 12, combat: 5, weaponMastery: 10, hp: 30 },
             factionRewards: [
@@ -348,8 +348,8 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "peck", weight: 20 },  {id: "claw", weight: 20 }, { id: "roar", weight: 20 }, { id: "hit", weight: 20 }, { id: "check", weight: 20 }] },
-            { hpThreshold: 50, patterns: [{ id: "peck", weight: 30 }, { id: "slam", weight: 30 }, { id: "hit", weight: 20 }, { id: "check", weight: 20 }] }
+            { hpThreshold: 100, patterns: [{ id: "peck", weight: 20 },  {id: "claw", weight: 20 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 30 }] },
+            { hpThreshold: 50, patterns: [{ id: "peck", weight: 30 }, { id: "claw", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 40 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
     },
@@ -375,8 +375,8 @@ export const bosses = {
         defendFailReduction: 8,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "slam", weight: 30 }, { id: "check", weight: 40 }] },
-            { hpThreshold: 50, patterns: [{ id: "opening", weight: 10 }, { id: "slam", weight: 30 }, { id: "constrict", weight: 60 }] }
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "slam", weight: 20 }, { id: "check", weight: 50 }] },
+            { hpThreshold: 50, patterns: [{ id: "opening", weight: 40 }, { id: "slam", weight: 20 }, { id: "constrict", weight: 40 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
     },
@@ -404,7 +404,7 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 50 }, { id: "slam", weight: 50 }] }
+            { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 30 }, { id: "slam", weight: 30 }, { id: "check", weight: 40 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 10 }
     },
@@ -427,8 +427,8 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 70 }, { id: "sanspattern02", weight: 30 }] },
-            { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 40 }, { id: "sanspattern02", weight: 20 }, { id: "sanspattern03", weight: 40 }] }
+            { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 60 }, { id: "sanspattern02", weight: 40 }] },
+            { hpThreshold: 50, patterns: [{ id: "sanspattern01", weight: 30 }, { id: "sanspattern02", weight: 30 }, { id: "sanspattern03", weight: 40 }] }
         ],
         rewards: { asset: 20, weaponMastery: 10 }
     },
@@ -452,8 +452,8 @@ export const bosses = {
         defendFailReduction: 5,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "charge", weight: 20 }, { id: "biting_neck", weight: 60 }] },
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 10 }, { id: "charge", weight: 10 }, { id: "biting_neck", weight: 80 }] }
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "charge", weight: 40 }, { id: "biting_neck", weight: 40 }] },
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 10 }, { id: "charge", weight: 30 }, { id: "biting_neck", weight: 60 }] }
         ],
         rewards: { weaponMastery: 8, weaponsAdd: "vorpal_sword" }
     }
