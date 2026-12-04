@@ -93,6 +93,12 @@ function renderStartWeaponChoices() {
         .player-hit-effect {
             animation: playerHit 0.3s ease;
         }
+        #weaponPanel .weapon-description {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: .8rem;
+            line-height: 1.5;
+        }
         #weaponPanel { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
         #weaponPanel h3 { margin: 8px 0; font-size: 1rem; }
         #weaponPanel .weapon-row, #weaponPanel .mastery-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--line); }
@@ -470,10 +476,29 @@ function renderWeaponPanel() {
         const weapon = weaponCatalog[id];
         if (!weapon) return "";
         const selected = id === state.equippedWeapon;
+        const effects = weapon.effects || {};
+        const effectTexts = [];
+        
+        if (effects.dodgeBonus) {
+            effectTexts.push(`회피 +${effects.dodgeBonus}`);
+        }
+        if (effects.combatBonus) {
+            effectTexts.push(`무력 판정 +${effects.combatBonus}`);
+        }
+        if (effects.defendReduction) {
+            effectTexts.push(`방어 피해 감소 +${effects.defendReduction}`);
+        }
+        
+        const effectText = effectTexts.join(" · ");
         return `<div class="weapon-row">
-            <div><b>${escapeHtml(weapon.name)}</b> <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small></div>
-            ${selected ? '<span class="weapon-equipped">장착 중</span>' :
-                `<button type="button" class="weapon-equip" data-weapon="${escapeHtml(id)}">장착</button>`}
+            <div>
+                <b>${escapeHtml(weapon.name)}</b>
+                <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small>
+                <small class="weapon-description">${escapeHtml(weapon.description || "설명 없음")}</small>
+                    ${effectText ? `<small class="weapon-effects">${escapeHtml(effectText)}</small>` : ""}
+            </div>
+            ${selected ? '<span class="weapon-equipped">장착 중</span>'
+                : `<button type="button" class="weapon-equip" data-weapon="${escapeHtml(id)}">장착</button>`}
         </div>`;
     }).join("");
     const masteryRows = Object.entries(weaponTypes).map(([type, label]) => {
