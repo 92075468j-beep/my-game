@@ -260,7 +260,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 22, fame: 10, combat: 2, weaponMastery: 8, factionPromote: "hunter_guild" }
+        rewards: { asset: 28, fame: 10, combat: 4, weaponMastery: 8, factionPromote: "hunter_guild", hp: 30 }
     },
     ro_strum: {
         id: "ro_strum",
@@ -284,7 +284,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] },
         ],
-        rewards: { asset: 25, fame: 10 }
+        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
     },
     black_sans: {
         id: "black_sans",
@@ -633,7 +633,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
-                    effects: { asset: 5, fame: 1, hp: -3 }
+                    effects: { asset: 5, fame: 1, hp: -3, weaponMastery: 3 }
                 },
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
@@ -1018,7 +1018,7 @@ export const userEvents = [
         title: "수상한 부적 상인",
         category: "조우",
         traitExclusion: ["달의 부적", "불사의 부적"],
-        spawnChance: 30,
+        spawnChance: 20,
         progress: { min: 1, max: 3 },
         text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
         choices: [
