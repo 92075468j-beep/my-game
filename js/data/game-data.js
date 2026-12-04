@@ -33,7 +33,7 @@ export const weaponCatalog = {
         attack: 5,
         effects: {},
         tier: "basic",
-        description: "느리지만 강한 타격을 가하는 둔기."
+        description: "느리지만 강한 타격을 가하는 둔기. 민첩하게 움직이거나 비행하는 적에게는 유효하지 않다."
     },
     halberd: {
         id: "halberd",
@@ -51,7 +51,7 @@ export const weaponCatalog = {
         attack: 2,
         effects: { combatBonus: 2 },
         tier: "basic",
-        description: "거리를 유지하며 공격하는 사격 무기."
+        description: "거리를 유지하며 공격하는 사격 무기. 비행형 적을 상대하기에 적절하다."
     },
     arcane_staff: {
         id: "arcane_staff",
