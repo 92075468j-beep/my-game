@@ -267,7 +267,7 @@ export const bosses = {
         name: "로 스트룸 : 변이",
         maxHp: 160,
         intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
-        attackDamage: 18,
+        attackDamage: 14,
         weaponAffinity: {
              ranged: 1.5,
             blunt: 0.7
@@ -281,7 +281,7 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit:", weight: 40 }] },
+            { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] },
         ],
         rewards: { asset: 20, fame: 10 }
