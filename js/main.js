@@ -608,25 +608,25 @@ function renderWeaponPanel() {
     `;
 }).join("");
     panel.innerHTML = `
-        <div class="weapon-layout">
-            <div class="mastery-section">
-                <h3>무기 숙련도</h3>
-                <div class="mastery-list">${masteryRows}</div>
-            </div>
-
-            <div class="weapon-section">
-                <h3>무기</h3>
-                <p class="muted">
-                    장착 무기: ${escapeHtml(equipped.name)}
-                    · ${escapeHtml(weaponTypes[equipped.type])}
-                    · 공격력 +${equipped.attack}
-                </p>
-                <div class="weapon-list">
-                    ${weaponRows || '<small>보유 무기가 없습니다.</small>'}
-                </div>
+    <div class="weapon-layout">
+        <div class="weapon-section">
+            <h3>무기</h3>
+            <p class="muted">
+                장착 무기: ${escapeHtml(equipped.name)}
+                · ${escapeHtml(weaponTypes[equipped.type])}
+                · 공격력 +${equipped.attack}
+            </p>
+            <div class="weapon-list">
+                ${weaponRows || '<small>보유 무기가 없습니다.</small>'}
             </div>
         </div>
-    `;
+
+        <div class="mastery-section">
+            <h3>무기 숙련도</h3>
+            <div class="mastery-list">${masteryRows}</div>
+        </div>
+    </div>
+`;
     panel.querySelectorAll("[data-weapon]").forEach(button => {
         button.addEventListener("click", () => {
             const id = button.dataset.weapon;

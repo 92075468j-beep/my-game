@@ -290,15 +290,3 @@ code {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* 무기 숙련도와 무기 목록 세로 배치 강제 */
-.weapon-layout {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 16px;
-}
-
-.mastery-section,
-.weapon-section {
-    width: 100%;
-    min-width: 0;
-}
