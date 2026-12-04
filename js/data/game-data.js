@@ -135,7 +135,7 @@ export const bossStages = {
         ]
     },
     2: {
-        normalPool: ["dummy_normal_boss"],
+        normalPool: ["trapper"],
         normalConditionalPool: [
             { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
         ],
@@ -306,6 +306,29 @@ export const bosses = {
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
     },
+    trapper: {
+        id: "trapper",
+        name: "덫사냥꾼",
+        maxHp: 148,
+        intro: "사람 가죽을 벗기는 사냥꾼이 당신을 노리고 찾아왔다.",
+        weaponAffinity: {
+            sword: 1.5,
+            blunt: 0.7
+        },  
+        attackDamage: 24,
+        weakAttackDamage: 28,
+        attackDifficulty: 14,
+        defendDifficulty: 8,
+        dodgeDifficulty: 18,
+        weakAttackDifficulty: 13,
+        defendReduction: 11,
+        defendFailReduction: 4,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 50 }, { id: "slam", weight: 50 }] }
+        ],
+        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
+    },
     black_sans: {
         id: "black_sans",
         name: "흑의 기수 볼타제르크",
@@ -382,6 +405,7 @@ export const bossPatterns = {
     peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 18 },   
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
     biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
+    crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 26 },   
 };
 // ============================================================
 // 시작 사건 추가 구역

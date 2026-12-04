@@ -1404,7 +1404,7 @@ function resolve(ch, e, countGeneral = true) {
             };
         }
 
-        rollInfo = "확률 결과: " + (outcome.result || "결과");
+        rollInfo = "확률 결과: ";
     }
 
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
