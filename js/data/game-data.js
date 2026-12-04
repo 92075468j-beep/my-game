@@ -174,9 +174,9 @@ export const BOSS_COUNT_RANGES = {
 // 단계별 일반 보스와 관문 보스 후보
 export const bossStages = {
     1: {
-        gatePool: ["ro_strum"],
+        gatePool: ["ro_strum","snake"],
         gateConditionalPool: [
-            { id: "anjanath", weight: 50, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 60, factionRequirement: "hunter_guild" }
         ]
     },
     2: {
@@ -311,7 +311,7 @@ export const bosses = {
         weakAttackDamage: 22,
         attackDifficulty: 11,
         defendDifficulty: 9,
-        dodgeDifficulty: 18,
+        dodgeDifficulty: 16,
         weakAttackDifficulty: 14,
         defendReduction: 10,
         defendFailReduction: 4,
@@ -319,7 +319,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 60 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 45 }, { id: "fire_breath", weight: 35 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 28, fame: 10, combat: 4, weaponMastery: 8, hp: 30 },
+        rewards: { asset: 28, fame: 12, combat: 5, weaponMastery: 10, hp: 30 },
             factionRewards: [
                 {
                     faction: "hunter_guild",
@@ -331,6 +331,7 @@ export const bosses = {
     ro_strum: {
         id: "ro_strum",
         name: "로 스트룸 : 변이",
+        bgm:"assets/bgm/rostrum.mp3",
         maxHp: 132,
         intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
         weaponAffinity: {
@@ -341,7 +342,7 @@ export const bosses = {
         weakAttackDamage: 30,
         attackDifficulty: 12,
         defendDifficulty: 8,
-        dodgeDifficulty: 18,
+        dodgeDifficulty: 16,
         weakAttackDifficulty: 13,
         defendReduction: 11,
         defendFailReduction: 4,
@@ -350,7 +351,34 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 50 }, { id: "roar", weight: 10 }, { id: "hit", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 40 }, { id: "slam", weight: 40 }, { id: "hit", weight: 20 }] }
         ],
-        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 30 }
+        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
+    },
+    snake: {
+        id: "snake",
+        name: "갑각뱀 바실리스크",
+        bgm:"assets/bgm/snake.mp3",
+        maxHp: 141,
+        intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.",
+        weaponAffinity: {
+            blunt: 1.7,
+            polearm: 1.7,
+            sword: 0.5,
+            ranged: 0.8
+        },  
+        attackDamage: 12,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 6,
+        dodgeDifficulty: 15,
+        weakAttackDifficulty: 13,
+        defendReduction: 13,
+        defendFailReduction: 8,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 40 }, { id: "slam", weight: 40 }, { id: "check", weight: 20 }] },
+            { hpThreshold: 50, patterns: [{ id: "opening", weight: 10 }, { id: "slam", weight: 30 }, { id: "constrict", weight: 60 }] }
+        ],
+        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
     },
     trapper: {
         id: "trapper",
@@ -457,6 +485,17 @@ export const bossPatterns = {
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
     biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
     crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 26 },   
+    check: { name: "견제", description: "보스는 상황을 지켜보고 있다.", damage: 0, opening: true, cooldown: 3 },
+    constrict: {
+        name: "옥죄기",
+        description: "보스가 커다란 몸집으로 당신을 천천히 감싸며 조여온다.",
+        damage: 10,
+        cooldown: 2,
+        special: [
+            { text: "빠져나간다", difficulty: 13, success: "보스가 완전히 조여오기 전에 탈출해냈다.", fail: "탈출에 실패했다.", successDamage: 5, failDamage: 28 },
+            { text: "틈을 봐서 보스의 머리를 노린다", difficulty: 17, success: "보스가 조여오는 틈을 노려 보스의 머리를 노려 잠시 기절시켰다.", fail: "공격이 먹히지 않았다.", successDamage: 0, failDamage: 30, cancel: true, bonusDamage: 12 }
+        ]
+    },
 };
 // ============================================================
 // 시작 사건 추가 구역
