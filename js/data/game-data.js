@@ -14,7 +14,7 @@ export const weaponCatalog = {
         type: "sword",
         attack: 3,
         effects: {},
-        tier: "basic",
+        tier: "common",
         description: "모험가가 처음 지급받는 기본 무기."
     },
     iron_sword: {
@@ -345,7 +345,7 @@ export const bosses = {
         defendReduction: 10,
         defendFailReduction: 5,
         phases: [
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 30 }, { id: "check", weight: 40 }] },
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 20 }, { id: "check", weight: 40 }, { id: "opening", weight: 10}] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 25 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 40 }] }
         ],
         rewards: { asset: 28, fame: 12, combat: 5, weaponMastery: 10, hp: 30 },
@@ -408,8 +408,8 @@ export const bosses = {
         defendFailReduction: 2,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "slam", weight: 20 }, { id: "check", weight: 50 }] },
-            { hpThreshold: 50, patterns: [{ id: "opening", weight: 40 }, { id: "slam", weight: 20 }, { id: "constrict", weight: 40 }] }
+            { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] },
+            { hpThreshold: 50, patterns: [{ id: "opening", weight: 40 }, { id: "slam", weight: 30 }, { id: "constrict", weight: 30 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
     },
@@ -440,7 +440,7 @@ export const bosses = {
         defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 30 }, { id: "slam", weight: 30 }, { id: "check", weight: 40 }] }
+            { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 10 }
     },
