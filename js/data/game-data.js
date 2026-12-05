@@ -851,6 +851,7 @@ export const userEvents = [
         progress: 1,
         title: "취객",
         category: "조우",
+        eventSeenExclusion: "event_006",
         spawnChance: 20,
         traitExclusion: "원탁의 기사와 만남",
         text: `모험 중 방문한 여관에서, 잔뜩 취한 취객을 만났다. 헝클어진 금발의 그녀가 자신의 활을 당신에게 보여준다.
@@ -1128,6 +1129,7 @@ export const userEvents = [
         title: "장비 상점",
         category: "일상",
         spawnChance: 75,
+        statRequirement: { asset: 18 },
         text: "거리에서 발견한 모험가 상점에 진열된 장비들이 눈에 들어온다. 당신은 지금 쥔 장비와 비교해본다.",
         choices: [
             {
@@ -1219,6 +1221,7 @@ export const userEvents = [
         title: "수상한 부적 상인",
         category: "조우",
         traitExclusion: ["달의 부적", "불사의 부적"],
+        statRequirement: { asset: 12 },
         spawnChance: 20,
         progress: { min: 1, max: 3 },
         text: "당신은 수상한 모습의 상인을 만났다. 상인은 진귀한 부적을 판다고 한다. 그는 제발 물품을 사 달라고 간청한다.",
@@ -1871,6 +1874,7 @@ export const userEvents = [
         title: "떠돌이 상인",
         category: "조우",
         spawnChance: 25,
+        eventSeenExclusion: "event_039",
         statRequirement: { asset: 20 },
         factionSpawnMultiplier: {adventurer: 1.5},
         text: `길에서 두꺼운 코트를 쓴 자를 마주쳤다. 특이한 모자를 쓴 그자는 자신을 행상인이라 소개했다.
@@ -2080,12 +2084,43 @@ export const userEvents = [
             {
                 text: "무기술을 단련한다.",
                 result: "당신은 무기를 다루는 법을 전문적으로 단련했다.",
-                effects: { combat: 4 }
+                effects: { weaponMastery: 6  }
             },
             {
                 text: "전투 감각을 익힌다.",
                 result: "당신은 훈련장의 사람들과 함께 전투 감각을 익히는 훈련을 했다.",
-                effects: { weaponMastery: 8 }
+                effects: { combat: 3 }
+            }
+        ]
+    },
+        {
+        id: "event_045",
+        progress: 1,
+        title: "숙련된 헌터의 조언",
+        category: "일상",
+        spawnChance: 45,
+        eventSeenExclusion: "event_045",
+        checkFactionRequirement : "hunter_guild",
+        text: "퀘스트에 나섰다가 한 헌터를 만났다. 숙련자로 보이는 그는 당신의 싸움을 보고 솜씨를 눈여겨봤다며 자신에게 배워볼 것을 제안한다.",
+        choices: [
+            {
+                text: "무기술을 알려달라고 한다.",
+                result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 기초적인 노하우를 전수해주었다.",
+                effects: { weaponMastery: 12, traitsAdd: "숙련된 헌터에게 배움" }
+            },
+            {
+                text: "전투 감각을 전수해달라고 한다.",
+                result: "그는 몇가지 이론을 이야기해주더니 당신을 퀘스트에 데려가 실전에서 대응하는 법을 전수해주었다.",
+                effects: { combat: 6, traitsAdd: "숙련된 헌터에게 배움" }
+            },
+            {
+                text: "몬스터의 대응법을 알려달라고 한다.",
+                result: "그는 몬스터에 대한 이론과 자신만이 아는 유용한 정보들을 전수해주었다.",
+                effects: { bossAttackBonus: 4, bossDefenseBonus: 4, traitsAdd: "숙련된 헌터에게 배움" }
+            },
+            {
+                text: "사양한다.",
+                result: "당신은 바쁜 일이 있어 정중히 사양했다."
             }
         ]
     },
