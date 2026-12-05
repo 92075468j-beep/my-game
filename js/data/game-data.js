@@ -873,7 +873,8 @@ export const userEvents = [
     },
     {
         id: "event_007",
-        progress: { min: 1, max: 2 },
+        progress: 1,
+        eventSeenExclusion : "event_007",
         title: "노병",
         category: "조우",
         spawnChance: 30,
@@ -1147,7 +1148,7 @@ export const userEvents = [
                 text: "지금 장비를 손본다.",
                 statRequirement: { asset: 7 },
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-                effects: { combat: 4, asset: -7 }
+                effects: { combat: 2, asset: -7 }
             },
             {
                 text: "그냥 지나친다.",
