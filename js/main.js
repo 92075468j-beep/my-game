@@ -769,6 +769,22 @@ function previewEffectText(effects = {}) {
     if (Number(effects.weaponMastery) > 0) {
         parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
     }
+    // 다음 보스전 준비 효과 표시
+    if (effects.bossAttackBonus) {
+        parts.push(`다음 보스전 공격 판정 +${effects.bossAttackBonus}`);
+    }
+
+    if (effects.bossDefenseBonus) {
+        parts.push(`다음 보스전 방어·회피 판정 +${effects.bossDefenseBonus}`);
+    }
+
+    if (effects.bossDamageBonus) {
+        parts.push(`다음 보스전 피해 +${effects.bossDamageBonus}`);
+    }
+
+    if (effects.bossDamageReduction) {
+        parts.push(`다음 보스전 받는 피해 -${effects.bossDamageReduction}`);
+    }
 
     return parts.join(" · ");
 }
@@ -831,6 +847,15 @@ equippedWeapon: startingWeaponId,
         gateBossPreview: null,
         hiddenBossSeen: [],
         eventFlags: [],
+
+        // 다음 보스전 준비 효과
+        bossPreparation: {
+            bossAttackBonus: 0,
+            bossDefenseBonus: 0,
+            bossDamageBonus: 0,
+            bossDamageReduction: 0
+        },
+
         boss: null,
         seen: [],
         eventQueue: [],
@@ -1230,6 +1255,26 @@ function applyEffects(effects = {}) {
         );
     }
     state.hp += Number(effects.hp || 0);
+        // 다음 보스전 준비 효과 누적
+    if (effects.bossAttackBonus) {
+        state.bossPreparation.bossAttackBonus +=
+            Number(effects.bossAttackBonus);
+    }
+
+    if (effects.bossDefenseBonus) {
+        state.bossPreparation.bossDefenseBonus +=
+            Number(effects.bossDefenseBonus);
+    }
+
+    if (effects.bossDamageBonus) {
+        state.bossPreparation.bossDamageBonus +=
+            Number(effects.bossDamageBonus);
+    }
+
+    if (effects.bossDamageReduction) {
+        state.bossPreparation.bossDamageReduction +=
+            Number(effects.bossDamageReduction);
+    }
     for (const k of statsKeys) {
         state.stats[k] += Number(effects[k] || 0);
         state.stats[k] = Math.max(statLimits[k].min, Math.min(statLimits[k].max, state.stats[k]));
@@ -1344,6 +1389,18 @@ function applyBossFactionRewards(rewards = []) {
 }
 function effectSummary(effects = {}, factionChanges = []) {
     const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
+    const prepLabels = {
+        bossAttackBonus: "다음 보스전 공격 판정",
+        bossDefenseBonus: "다음 보스전 방어·회피 판정",
+        bossDamageBonus: "다음 보스전 피해",
+        bossDamageReduction: "다음 보스전 받는 피해 감소"
+    };
+
+    const prepChanges = Object.entries(prepLabels)
+        .filter(([key]) => Number(effects[key] || 0) !== 0)
+        .map(([key, label]) =>
+            `${label} +${Number(effects[key])}`
+        );
     const changes = Object.entries(labels).filter(([k]) => Number(effects[k] || 0) !== 0).map(([k, label]) => `${label} ${Number(effects[k]) > 0 ? "+" : ""}${Number(effects[k])}`).join(" / ");
     const added = effects.traitsAdd ? (Array.isArray(effects.traitsAdd) ? effects.traitsAdd : [effects.traitsAdd]) : [];
     const removed = effects.traitsRemove ? (Array.isArray(effects.traitsRemove) ? effects.traitsRemove : [effects.traitsRemove]) : [];
@@ -1352,7 +1409,12 @@ function effectSummary(effects = {}, factionChanges = []) {
         traitChanges.push("특성 획득: " + added.join(", "));
     if (removed.length)
         traitChanges.push("특성 제거: " + removed.join(", "));
-    return [changes, ...traitChanges, ...factionChanges].filter(Boolean).join(" / ");
+    return [
+        changes,
+        ...prepChanges,
+        ...traitChanges,
+        ...factionChanges
+    ].filter(Boolean).join(" / ");
 }
 function tryRevive() {
     if (state.hp > 0 || !hasTrait("불사의 부적"))
@@ -1714,10 +1776,23 @@ function startBoss(id, type = "normal") {
     const b = bosses[id];
     playBossBgm(b.bgm);
 
+        // 다음 보스전 준비 효과를 이번 전투에 적용
+    const preparation = { ...state.bossPreparation };
+
+    // 사용한 준비 효과 초기화
+    state.bossPreparation = {
+        bossAttackBonus: 0,
+        bossDefenseBonus: 0,
+        bossDamageBonus: 0,
+        bossDamageReduction: 0
+    };
+
     state.boss = {
         id,
         hp: b.maxHp,
         maxHp: b.maxHp,
+
+        preparation,
         phase: -1,
         turn: 0,
         pattern: null,
@@ -1730,6 +1805,26 @@ function startBoss(id, type = "normal") {
     };
 
     state.log.unshift(`${b.name} 전투 시작`);
+    const prep = preparation;
+    const prepLogs = [];
+
+    if (prep.bossAttackBonus)
+        prepLogs.push(`공격 판정 +${prep.bossAttackBonus}`);
+
+    if (prep.bossDefenseBonus)
+        prepLogs.push(`방어·회피 판정 +${prep.bossDefenseBonus}`);
+
+    if (prep.bossDamageBonus)
+        prepLogs.push(`보스 공격 피해 +${prep.bossDamageBonus}`);
+
+    if (prep.bossDamageReduction)
+        prepLogs.push(`받는 피해 -${prep.bossDamageReduction}`);
+
+    if (prepLogs.length > 0) {
+        state.log.unshift(
+            `사전 준비 효과 적용: ${prepLogs.join(" / ")}`
+        );
+    }
     document.getElementById("log").textContent = state.log.join("\n\n");
 
     bossTurn();
@@ -1989,7 +2084,8 @@ function bossAction(kind, index) {
         const r = statRoll(
             "combat",
             b.attackDifficulty ?? 10,
-            getWeaponEffect("combatBonus")
+            getWeaponEffect("combatBonus") +
+        Number(f.preparation?.bossAttackBonus || 0)
         );
         const weapon = getEquippedWeapon();
         const mastery = getMasteryLevel(weapon.type);
@@ -2032,7 +2128,8 @@ else if (affinity < 1) {
         const r = statRoll(
             "combat",
             b.defendDifficulty ?? 8,
-            getWeaponEffect("combatBonus")
+            getWeaponEffect("combatBonus") +
+            Number(f.preparation?.bossDefenseBonus || 0)
         );
         const reduction = r.success ?
             (b.defendReduction ?? 10) + getWeaponEffect("defendReduction") :
@@ -2047,7 +2144,9 @@ else if (affinity < 1) {
         const r = statRoll(
             "combat",
             b.dodgeDifficulty ?? 12,
-            getWeaponEffect("combatBonus") + getWeaponEffect("dodgeBonus")
+            getWeaponEffect("combatBonus") +
+                getWeaponEffect("dodgeBonus") +
+                Number(f.preparation?.bossDefenseBonus || 0)
         );
         playerDamage = p.opening || r.success ? 0 : incomingDamage;
         msg = `회피 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
@@ -2073,7 +2172,8 @@ else if (affinity < 1) {
         const r = statRoll(
             "combat",
             Number(o.difficulty ?? 10),
-            getWeaponEffect("combatBonus")
+            ggetWeaponEffect("combatBonus") +
+               Number(f.preparation?.bossDefenseBonus || 0)
         );
         msg = `${o.text || "특수 대응"}: ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"} · ${r.success ? (o.success || "대응 성공") : (o.fail || "대응 실패")}`;
         playerDamage = p.opening ? 0 : Number(r.success ? (o.successDamage ?? 0) : (o.failDamage ?? incomingDamage));
@@ -2086,8 +2186,30 @@ else if (affinity < 1) {
     }
     if (p.opening)
         playerDamage = 0;
-    bossDamage = Number.isFinite(bossDamage) ? Math.max(0, bossDamage) : 0;
-    playerDamage = Number.isFinite(playerDamage) ? Math.max(0, playerDamage) : 0;
+
+    // 보스에게 주는 피해 증가
+    if (bossDamage > 0) {
+        bossDamage += Number(
+            f.preparation?.bossDamageBonus || 0
+        );
+    }
+
+    // 보스에게 받는 피해 감소
+    if (playerDamage > 0) {
+        playerDamage = Math.max(
+            0,
+            playerDamage -
+            Number(f.preparation?.bossDamageReduction || 0)
+        );
+    }
+
+    bossDamage = Number.isFinite(bossDamage)
+        ? Math.max(0, bossDamage)
+        : 0;
+
+    playerDamage = Number.isFinite(playerDamage)
+        ? Math.max(0, playerDamage)
+        : 0;
     f.hp = Math.max(0, Number(f.hp || 0) - bossDamage);
     state.hp = Math.max(0, Number(state.hp || 0) - playerDamage);
 

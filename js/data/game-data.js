@@ -325,21 +325,23 @@ export const bosses = {
         id: "anjanath",
         name: "안쟈나프",
         bgm:"assets/bgm/anjanath.mp3",
-        maxHp: 154,
+        maxHp: 144,
         intro: `긴급 퀘스트 : 안쟈나프 토벌
 
 안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.
-길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.`,
+길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.
+
+[포식 대상인 초식종이 서식하는 고대수의 숲을 영역으로 하는 몬스터. 매우 호전적이기에 다른 몬스터들에게도 주저 없이 덤벼든다.]`,
         weaponAffinity: {
             polearm: 1.5,
             sword: 0.7
         },  
         attackDamage: 7,
         weakAttackDamage: 22,
-        attackDifficulty: 8,
-        defendDifficulty: 9,
-        dodgeDifficulty: 16,
-        weakAttackDifficulty: 14,
+        attackDifficulty: 10,
+        defendDifficulty: 16,
+        dodgeDifficulty: 18,
+        weakAttackDifficulty: 0,
         defendReduction: 10,
         defendFailReduction: 5,
         phases: [
@@ -360,23 +362,25 @@ export const bosses = {
         name: "로 스트룸 : 변이",
         bgm:"assets/bgm/rostrum.mp3",
         maxHp: 102,
-        intro: "조류형 마물 로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.",
+        intro: `로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.
+        
+[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 거리를 두려는 시도보다는 정면으로 받아내는 편이 적절할 것이다.]`,
         weaponAffinity: {
             ranged: 1.5,
             blunt: 0.7
         },  
-        attackDamage: 7,
+        attackDamage: 10,
         weakAttackDamage: 30,
         attackDifficulty: 10,
         defendDifficulty: 10,
-        dodgeDifficulty: 18,
-        weakAttackDifficulty: 13,
-        defendReduction: 13,
-        defendFailReduction: 4,
+        dodgeDifficulty: 20,
+        weakAttackDifficulty: 0,
+        defendReduction: 12,
+        defendFailReduction: 7,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 20 },  {id: "claw", weight: 20 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 30 }] },
-            { hpThreshold: 50, patterns: [{ id: "peck", weight: 30 }, { id: "claw", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 40 }] }
+            { hpThreshold: 50, patterns: [{ id: "peck", weight: 25 }, { id: "claw", weight: 15 }, { id: "hit", weight: 10 }, { id: "check", weight: 50 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
     },
@@ -384,8 +388,10 @@ export const bosses = {
         id: "snake",
         name: "갑각뱀 바실리스크",
         bgm:"assets/bgm/snake.mp3",
-        maxHp: 114,
-        intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.",
+        maxHp: 124,
+        intro: `당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.
+        
+[갑각과도 같은 비늘을 두른 거대한 뱀. 그 덩치로 찍어누르는 공격은 정면에서 받아내기보다 흘려내는 것이 적절하다.]`,
         weaponAffinity: {
             blunt: 1.7,
             polearm: 1.7,
@@ -394,10 +400,10 @@ export const bosses = {
         },  
         attackDamage: 1,
         weakAttackDamage: 30,
-        attackDifficulty: 6,
-        defendDifficulty: 10,
-        dodgeDifficulty: 15,
-        weakAttackDifficulty: 13,
+        attackDifficulty: 9,
+        defendDifficulty: 18,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 0,
         defendReduction: 8,
         defendFailReduction: 3,
         phases: [
@@ -416,17 +422,20 @@ export const bosses = {
 
 그는 미소지으며 자리에서 일어나 당신에게 걸어온다.
         
-"너의 가죽도 상등품이 되겠구만."`,
+"너의 가죽도 상등품이 되겠구만."
+
+[사람과 짐승을 가리지 않고 가죽을 벗기는 사냥꾼. 그의 가죽 코트 소재는 관통형 공격을 효과적으로 막아준다.]`,
         weaponAffinity: {
             sword: 1.3,
-            blunt: 0.7
+            blunt: 0.6,
+            polearm: 0.6
         },  
         attackDamage: 4,
         weakAttackDamage: 28,
-        attackDifficulty: 13,
-        defendDifficulty: 18,
-        dodgeDifficulty: 40,
-        weakAttackDifficulty: 18,
+        attackDifficulty: 30,
+        defendDifficulty: 30,
+        dodgeDifficulty: 34,
+        weakAttackDifficulty: 0,
         defendReduction: 11,
         defendFailReduction: 4,
         phases: [
@@ -762,7 +771,7 @@ export const userEvents = [
                 text: "의뢰를 받고 깊이 탐사한다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 6
+                    difficulty: 10
                 },
                 success: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
@@ -791,7 +800,7 @@ export const userEvents = [
                 text: "의뢰를 받고 소탕을 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 5
+                    difficulty: 9
                 },
                 success: {
                     result: "마물들을 소탕하고 무역로를 다시 뚫었다. 인근 마을에서 당신을 환영했다.",
@@ -820,7 +829,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 12
+                    difficulty: 14
                 },
                 success: {
                     result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
@@ -954,7 +963,7 @@ export const userEvents = [
     },
     {
         id: "event_010",
-        progress: { min: 1, max: 2 },
+        progress: 1,
         title: "마물 사냥",
         category: "의뢰",
         spawnChance: 70,
@@ -965,7 +974,7 @@ export const userEvents = [
                 text: "의뢰를 받고 사냥에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 6
+                    difficulty: 12
                 },
                 success: {
                     result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
@@ -1330,7 +1339,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 10
+                    difficulty: 13
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1365,7 +1374,7 @@ export const userEvents = [
                 text: "의뢰를 받고 깊게 정찰에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 8
+                    difficulty: 11
                 },
                 success: {
                     result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
@@ -1397,7 +1406,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 14
+                    difficulty: 16
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1455,7 +1464,7 @@ export const userEvents = [
                 text: "도적을 해치운다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 8
+                    difficulty: 12
                 },
                 success: {
                     result: "그들의 우두머리로 보이는 자를 단숨에 쓰러뜨리자 도적들은 혼비백산하며 흩어졌다. 당신은 도적이 떨구고 간 자루를 주웠다.",
@@ -1555,7 +1564,7 @@ export const userEvents = [
                 text: "의뢰를 받고 소탕에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 18
+                    difficulty: 33
                 },
                 success: {
                     result: "성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
@@ -1571,7 +1580,7 @@ export const userEvents = [
                 statRequirement: { fame : 11 },
                 roll: {
                     stat: "combat",
-                    difficulty: 10
+                    difficulty: 28
                 },
                 success: {
                     result: "파티를 모집하자 당신의 명성을 들은 모험가들이 모였다. 성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
@@ -1601,7 +1610,7 @@ export const userEvents = [
                 text: "의뢰를 받고 퇴치하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 12
+                    difficulty: 30
                 },
                 success: {
                     result: "벌레 떼를 모조리 물리쳤다. 다시 상대하고 싶지는 않았다.",
@@ -1699,7 +1708,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 30
+                    difficulty: 33
                 },
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
@@ -1810,7 +1819,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 29
+                    difficulty: 33
                 },
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
@@ -1958,7 +1967,7 @@ export const userEvents = [
                 text: "몬스터와 정면으로 맞선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 21
+                    difficulty: 36
                 },
                 success: {
                     result: "몬스터와 정면으로 싸워서 캠프를 지켰다. 이후 길드에는 정당방위로 보고됐다.",
@@ -1998,7 +2007,7 @@ export const userEvents = [
                 text: "몬스터를 수렵해 소재를 팔고, 길드에는 정당방위로 보고한다.",
                 roll: {
                     stat: "fame",
-                    difficulty: 43
+                    difficulty: 34
                 },
                 success: {
                     result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 비싸게 팔렸다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
@@ -2013,7 +2022,7 @@ export const userEvents = [
                 text: "몬스터를 수렵해 소재로 장비를 강화하고, 길드에는 정당방위로 보고한다.",
                 roll: {
                     stat: "fame",
-                    difficulty: 43
+                    difficulty: 34
                 },
                 success: {
                     result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 장비의 성능을 크게 올려줬다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
@@ -2043,7 +2052,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 28
+                    difficulty: 30
                 },
                 success: {
                     result: "골렘의 단단한 몸체를 상대하기는 쉽지 않았지만, 당신은 무사히 해냈다.",
