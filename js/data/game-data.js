@@ -498,7 +498,7 @@ export const bosses = {
 // 보스별 피해량을 다르게 설정하려면 보스 데이터에 patternOverrides:{패턴ID:{damage:수치}}를 추가합니다.
 // special은 해당 패턴에만 표시되는 전용 대응 선택지입니다.
 export const bossPatterns = {
-    claw: { name: "할퀴기", description: "보스가 발톱으로 빠르게 할퀴려 한다.", damage: 10 },
+    claw: { name: "할퀴기", description: "보스가 발톱으로 빠르게 할퀴려 한다.", damage: 12 },
     roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     charge: { name: "강습", description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.", damage: 16, expose: true },
     fire_breath: {
