@@ -209,7 +209,7 @@ export const bossStages = {
     2: {
         normalPool: ["trapper"],
         normalConditionalPool: [
-            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
+            { }
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
@@ -223,7 +223,7 @@ export const bossStages = {
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "anjanath", weight: 35, factionRequirement: "hunter_guild" }
+            { }
         ]
     },
     4: {
@@ -233,7 +233,7 @@ export const bossStages = {
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "danjanath", weight: 35, factionRequirement: "hunter_guild" }
+            { }
         ]
     }
 };
@@ -375,8 +375,8 @@ export const bosses = {
         defendDifficulty: 10,
         dodgeDifficulty: 20,
         weakAttackDifficulty: 0,
-        defendReduction: 12,
-        defendFailReduction: 7,
+        defendReduction: 10,
+        defendFailReduction: 5,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 20 },  {id: "claw", weight: 20 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 30 }] },
@@ -391,7 +391,7 @@ export const bosses = {
         maxHp: 124,
         intro: `당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.
         
-[갑각과도 같은 비늘을 두른 거대한 뱀. 그 덩치로 찍어누르는 공격은 정면에서 받아내기보다 흘려내는 것이 적절하다.]`,
+[갑각과도 같은 비늘을 두른 거대한 뱀. 그 덩치로 천천히 찍어누르는 공격은 정면에서 받아내기보다 흘려내는 것이 적절하다.]`,
         weaponAffinity: {
             blunt: 1.7,
             polearm: 1.7,
@@ -400,12 +400,12 @@ export const bosses = {
         },  
         attackDamage: 1,
         weakAttackDamage: 30,
-        attackDifficulty: 9,
-        defendDifficulty: 18,
-        dodgeDifficulty: 12,
+        attackDifficulty: 13,
+        defendDifficulty: 16,
+        dodgeDifficulty: 14,
         weakAttackDifficulty: 0,
-        defendReduction: 8,
-        defendFailReduction: 3,
+        defendReduction: 7,
+        defendFailReduction: 2,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "slam", weight: 20 }, { id: "check", weight: 50 }] },
