@@ -793,7 +793,7 @@ export const userEvents = [
         progress: 1,
         title: "마물 소탕",
         category: "의뢰",
-        spawnChance: 70,
+        spawnChance: 50,
         text: "마차가 다니는 길에 마물이 둥지를 틀어 통행하는 이들을 습격한다. 이에 모험가 협회에서 소탕 의뢰를 내걸었다.",
         choices: [
             {
@@ -1051,7 +1051,7 @@ export const userEvents = [
                     {
                         weight: 30,
                         result: "약초를 채집하다가 마물 무리와 만나 전투해야 했다. 그래도 약초는 꽤나 구했다.",
-                        effects: { asset: 3, fame: 1, hp: -5 }
+                        effects: { asset: 3, fame: 1, combat: 1, hp: -5 }
                     },
                     {
                         weight: 10,
@@ -1132,9 +1132,9 @@ export const userEvents = [
         choices: [
             {
                 text: "고급 무기를 구매한다.",
-                statRequirement: { asset: 21 },
+                statRequirement: { asset: 18 },
                 result: "비싼 무기를 구매했다.",
-                effects: { asset: -21, weaponRandom: [
+                effects: { asset: -18, weaponRandom: [
                     "heavy_mace",
                     "long_spear",
                     "enchanted_rifle",
@@ -1143,9 +1143,9 @@ export const userEvents = [
             },
             {
                 text: "일반 무기를 구매한다.",
-                statRequirement: { asset: 12 },
+                statRequirement: { asset: 10 },
                 result: "새로운 무기를 구매했다..",
-                effects: { asset: -12, weaponRandom: [
+                effects: { asset: -10, weaponRandom: [
                     "iron_sword",
                     "war_hammer",
                     "halberd",
@@ -1428,7 +1428,7 @@ export const userEvents = [
         progress: 1,
         title: "갑작스러운 폭우",
         category: "돌발",
-        spawnChance: 35,
+        spawnChance: 25,
         statRequirement: { asset: 6, hp: 15 },
         text: "먼 곳에서 돌아가던 길, 갑작스럽게 폭우가 내리기 시작한다. 당신은 마차를 빌릴까 하지만, 이런 날씨에 마차는 더 많은 금액을 요구했다.",
         choices: [
