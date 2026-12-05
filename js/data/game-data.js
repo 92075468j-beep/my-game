@@ -2069,6 +2069,26 @@ export const userEvents = [
             }
         ]
     },
+        {
+        id: "event_044",
+        progress: { min: 1, max: 2 },
+        title: "훈련장",
+        category: "일상",
+        spawnChance: 70,
+        text: "전투 훈련장에 방문했다. 어떤 훈련을 할까?",
+        choices: [
+            {
+                text: "무기술을 단련한다.",
+                result: "당신은 무기를 다루는 법을 전문적으로 단련했다.",
+                effects: { combat: 4 }
+            },
+            {
+                text: "전투 감각을 익힌다.",
+                result: "당신은 훈련장의 사람들과 함께 전투 감각을 익히는 훈련을 했다.",
+                effects: { weaponMastery: 8 }
+            }
+        ]
+    },
     {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
