@@ -649,6 +649,17 @@ function renderWeaponPanel() {
         if (effects.defendReduction) {
             effectTexts.push(`방어 피해 감소 +${effects.defendReduction}`);
         }
+        if (effects.attackDamageBonus) {
+            effectTexts.push(`일반 공격 피해 +${effects.attackDamageBonus}`);
+        }
+
+        if (effects.weakAttackBonus) {
+            effectTexts.push(`약점 공격 피해 +${effects.weakAttackBonus}`);
+        }
+
+        if (effects.bossVictoryHeal) {
+            effectTexts.push(`보스 격파 후 HP +${effects.bossVictoryHeal}`);
+        }
         
         const effectText = effectTexts.join(" · ");
         return `<div class="weapon-row">
@@ -1985,7 +1996,8 @@ function bossAction(kind, index) {
         const baseDamage = Number(b.attackDamage ?? 12) +
             Math.floor(Number(state.stats.combat || 0) / 2) +
             Number(weapon.attack || 0) +
-            Number(mastery.bonus || 0);
+            Number(mastery.bonus || 0) +
+            getWeaponEffect("attackDamageBonus");
 
 // 보스별 무기 상성 배율
 const affinity = Number(b.weaponAffinity?.[weapon.type] ?? 1);
@@ -2045,7 +2057,10 @@ else if (affinity < 1) {
             return;
         // 약점 공격은 판정 없이 확정 피해를 주며 소속 직급의 배율을 적용합니다.
         const multiplier = getFactionEffect("bossWeakDamage", 1);
-        const baseDamage = Number(b.weakAttackDamage ?? 30) + Number(state.stats.combat || 0);
+        const baseDamage = Number(b.weakAttackDamage ?? 30) +
+            Number(state.stats.combat || 0) +
+            getWeaponEffect("weakAttackBonus");
+
         bossDamage = Math.round(baseDamage * multiplier);
         playerDamage = p.opening ? 0 : incomingDamage;
         msg = `약점 공격 성공 (피해 배율 x${multiplier})`;
@@ -2113,16 +2128,31 @@ function bossWin() {
     const factionRewardChanges = applyBossFactionRewards(
         b.factionRewards || []
     );
+    // 장착 무기의 보스 격파 후 회복 효과
+    const victoryHeal = getWeaponEffect("bossVictoryHeal");
+    let weaponHealText = "";
+
+    if (victoryHeal > 0) {
+        const beforeHp = state.hp;
+        state.hp = Math.min(state.maxhp, state.hp + victoryHeal);
+
+        const healed = state.hp - beforeHp;
+
+        if (healed > 0) {
+            weaponHealText = `무기 효과: HP ${healed} 회복`;
+        }
+    }
 
     if (state.equippedWeapon) {
         addWeaponMastery(getEquippedWeapon().type, 30);
     }
 
     state.log.unshift(
-        `${b.name} 격파!\n보상: ${
-            [
+      `${b.name} 격파!\n보상: ${
+           [
                 effectSummary(reward, rewardChanges),
-                ...factionRewardChanges
+                ...factionRewardChanges,
+                weaponHealText
             ].filter(Boolean).join(" / ") || "없음"
         }`
     );

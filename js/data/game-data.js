@@ -143,6 +143,33 @@ export const weaponCatalog = {
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
     },
+    broken_paladin_hammer: {
+        id: "broken_paladin_hammer",
+        name: "부서진 팔라딘의 망치",
+        type: "blunt",
+        attack: 10,
+        effects: { defendReduction: 5 },
+        tier: "rare",
+        description: "수호의 힘이 깃든 망치. 하지만 그 힘이 손상됐다."
+    },
+    tentacle_sword: {
+        id: "tentacle_sword",
+        name: "기이한 촉수검",
+        type: "sword",
+        attack: 15,
+        effects: { },
+        tier: "rare",
+        description: "촉수로 감싸인 듯한 장식의 검. 꽤 오래된 것으로 보인다."
+    },
+    necronomicon_replica: {
+        id: "necronomicon_replica",
+        name: "네크로노미콘 사본",
+        type: "magic",
+        attack: 26,
+        effects: {combatBonus: -12 },
+        tier: "rare",
+        description: "기이한 마도서의 일부분만을 복제한 사본. 글자를 읽는 것 만으로도 정신을 붙잡기 어렵다."
+    },
     nameless_sword: {
         id: "nameless_sword",
         name: "이름 없는 유물",
@@ -872,7 +899,7 @@ export const userEvents = [
     },
     {
         id: "event_008",
-        statRequirement: { hp: { max: 65 } },
+        statRequirement: { hp: { max: 75 } },
         title: "회복",
         category: "일상",
         spawnChance: 90,
@@ -1048,7 +1075,7 @@ export const userEvents = [
                 text: "강화제를 하나 산다.",
                 statRequirement: { asset: 5 },
                 result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-                effects: { combat: 6, asset: -5 }
+                effects: { combat: 4, asset: -5 }
             },
             {
                 text: "거절한다.",
@@ -1069,19 +1096,19 @@ export const userEvents = [
                 text: "치료제를 하나 산다.",
                 statRequirement: { asset: 5 },
                 result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-                effects: { hp: 12, asset: -5 }
+                effects: { hp: 4, asset: -5 }
             },
             {
                 text: "강화제를 하나 산다.",
                 statRequirement: { asset: 5 },
                 result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-                effects: { combat: 6, asset: -5 }
+                effects: { combat: 1, asset: -5 }
             },
             {
                 text: "그의 머리통을 먹는다.",
                 statRequirement: { asset: 5 },
                 result: "그 는 어딘가 수상했 만  확실했다.",
-                effects: { hp: -40, fame: -15 }
+                effects: { hp: -10, fame: -15 }
             }
         ]
     },
@@ -1200,7 +1227,7 @@ export const userEvents = [
             },
             {
                 text: "재단에 보고한다.",
-                factionRequirement:"tetra",
+                checkfactionRequirement:"tetra",
                 result: "당신은 일단 거절한 후 그를 추적하여 재단에 보고했다. 얼마 후 재단에서 그의 물품들을 수거해갔다는 답변이 돌아왔다.",
                 effects: { asset:10, fame:3 }
             },
@@ -1229,7 +1256,7 @@ export const userEvents = [
             { text: "달을 받아들인다.", result: "당신은 마침내 달을 받아들였다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } },
             {
                 text: "재단에 현상을 보고한다.",
-                factionRequirement:"tetra",
+                checkfactionRequirement:"tetra",
                 result: "재단은 부적을 당신으로부터 격리한 후 한동안 안정을 취하라는 지시를 내렸다.",
                 effects: { traitsRemove: "달의 부적" }
             },
@@ -1693,28 +1720,28 @@ export const userEvents = [
         progress: { min: 1, max: 2 },
         title: "헌터의 장비",
         category: "일상",
-        spawnChance: 60,
-        statRequirement: { asset: 24 },
+        spawnChance: 40,
+        statRequirement: { asset: 26 },
         checkFactionRequirement : "hunter_guild",
         text: "헌터로 생활하다보면 하나의 무기만이 아니라 다양한 무기를 쓸 상황이 온다. 당신은 새로운 무기의 구매를 고민한다.",
         choices: [
             {
                 text: "헌터식 태도를 구매한다.",
-                statRequirement: { asset: 24 },
+                statRequirement: { asset: 26 },
                 result: "헌터들이 사용하는 태도를 구매했다.",
-                effects: { asset: -24, weaponsAdd: "hunter_long_sword" }
+                effects: { asset: -26, weaponsAdd: "hunter_long_sword" }
             },
             {
                 text: "헌터식 해머를 구매한다.",
-                statRequirement: { asset: 24 },
+                statRequirement: { asset: 26 },
                 result: "헌터들이 사용하는 해머를 구매했다.",
-                effects: { asset: -24, weaponsAdd: "hunter_hammer" }
+                effects: { asset: -26, weaponsAdd: "hunter_hammer" }
             },
             {
                 text: "헌터식 랜스를 구매한다.",
-                statRequirement: { asset: 24 },
+                statRequirement: { asset: 26 },
                 result: "헌터들이 사용하는 랜스를 구매했다.",
-                effects: { asset: -24, weaponsAdd: "hunter_lance" }
+                effects: { asset: -26, weaponsAdd: "hunter_lance" }
             },
             {
                 text: "그냥 지나친다.",
@@ -1727,19 +1754,20 @@ export const userEvents = [
         progress: 2,
         title: "수련하는 헌터들",
         category: "조우",
-        spawnChance: 40,
+        spawnChance: 30,
+        statRequirement: { fame: 18 },
         checkFactionRequirement : "hunter_guild",
         text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
         choices: [
             {
                 text: "함께 수련한다.",
                 result: "서로의 무기를 맞대고 노하우를 공유하며 오래도록 무기술을 단련했다.",
-                effects: { weaponMastery : 8, combat: 4, fame: 1 }
+                effects: { weaponMastery : 5, combat: 2, fame: 1 }
             },
             {
                 text: "헌터들과 친목을 다진다.",
                 result: "헌터들과 서로의 무기에 대한 이야기를 늘여놓으며 친목을 다졌다.",
-                effects: { fame : 5 }
+                effects: { fame : 4 }
             },
             {
                 text: "거절한다.",
@@ -1752,7 +1780,7 @@ export const userEvents = [
         progress: { min: 2, max: 3 },
         title: "이름 없는 유적",
         category: "발견",
-        spawnChance: 2,
+        spawnChance: 1,
         factionSpawnMultiplier: {hunter_guild: 1.5},
         text: "야생 구역을 탐사하던 도중 정체불명의 버려진 건물을 발견했다.",
         choices: [
@@ -1785,7 +1813,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: { asset: 8, fame: 1, combat: 2, hp: -7, weaponMastery: 3 }
+                    effects: { asset: 8, fame: 1, combat: 2, hp: -7, weaponMastery: 2 }
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
@@ -1813,7 +1841,7 @@ export const userEvents = [
                 {weight: 50, result: "마을에선 별다른 이상을 발견하지 못했다. 상부는 일단 사건을 보류했다.",
                 effects: { asset: 2 }},
                 {weight: 50,result: "마을의 우물에서 기이한 우상을 발견했다. 상부는 물품을 수거했고 이후 이 건은 당신의 실적으로 들어갔다.",
-                effects: { asset: 5, fame: 3 }}
+                effects: { asset: 4, fame: 2 }}
                 ]
             },
             {
@@ -1824,6 +1852,207 @@ export const userEvents = [
                 {weight: 30,result: "사람들은 공통적으로 마을의 우물에 대해 이야기했다. 우물을 조사하자 우물 속에서 기이한 우상을 발견했다. 상부는 물품을 수거했고 이후 이 건은 당신의 실적으로 들어갔다.",
                 effects: { asset: 8, fame: 3 }}
                 ]
+            }
+        ]
+    },
+    {
+        id: "event_039",
+        progress: { min: 2, max: 3 },
+        title: "떠돌이 상인",
+        category: "조우",
+        spawnChance: 25,
+        statRequirement: { asset: 20 },
+        factionSpawnMultiplier: {adventurer: 1.5},
+        text: `길에서 두꺼운 코트를 쓴 자를 마주쳤다. 특이한 모자를 쓴 그자는 자신을 행상인이라 소개했다.
+        
+"어디서도 못 구하는 것들이지. 그렇고말고. 하나 사겠어? 진귀한 걸로."
+
+그자는 허리춤의 열쇠들을 짤랑이며 특이하게 생긴 물건들을 들여놓았다.`,
+        choices: [
+            {
+                text: "허리춤의 열쇠를 달라고 한다.",
+                statRequirement: { asset: 70 },
+                result: `"...이걸 사겠다고? 정말로 이것을."
+                
+상인은 잠시간 고민하더니 이내 거래를 결정했다.
+
+"잘 써보라고. 보는 눈이 좋아."`,
+                effects: { asset: -70, traitsAdd:"관문열쇠를 얻음" }
+            },
+            {
+                text: "진귀한 무기를 구매한다.",
+                statRequirement: { asset: 40 },
+                result: `특이하게 생긴 무기를 구매했다. 상인은 표정이 변하지 않았지만 거래에 만족스러운듯 보인다.
+"잘 쓰도록 해. 아깝지 않게."`,
+                effects: { asset: -40, weaponRandom: [
+                    "necronomicon_replica",
+                    "tentacle_sword",
+                    "broken_paladin_hammer"
+                ] }
+            },
+            {
+                text: "진귀한 기력 포션을 구매한다.",
+                statRequirement: { asset: 20 },
+                result: `특이한 색상의 포션을 구매했다. 상인은 흥얼거리며 돈을 받아갔다.
+"잘 선택했어. 그렇고말고."`,
+                effects: { asset: -20, hp: 40 }
+            },
+            {
+                text: "보물지도를 구매한다.",
+                statRequirement: { asset: 20 },
+                result: `상인에게서 알 수 없는 보물지도를 구매했다.
+                
+"모험은 즐거운 법이지. 그렇고말고."`,
+                effects: { asset: -20, traitsAdd:"보물지도를 얻음" }
+            },
+            {
+                text: "사양하고 지나친다.",
+                result: `당신은 정중히 사양하고 그자를 지나쳤다. 그자는 입맛을 다시듯 아쉬워한다.`,
+            }
+        ]
+    },
+    {
+        id: "event_040",
+        title: "고기 굽기",
+        category: "모험",
+        spawnChance: 45,
+        checkFactionRequirement : "hunter_guild",
+        text: "헌터들과 협동으로 퀘스트를 완료한 후 캠프에서 고기를 굽기로 했다. 그런데 고기를 구우려는 헌터의 실력이 영 못미덥다.",
+        choices: [
+            {
+                text: "대신 굽겠다고 나선다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "당신이 고기를 완벽하게 굽자 모두가 만족하며 당신의 실력을 칭찬했다.",
+                        effects: { hp: 12, fame: 3 }
+                    },
+                    {
+                        weight: 40,
+                        result: "고기를 태워버렸다. 다른 헌터들이 당신을 못미덥게 바라봤다.",
+                        effects: { fame: -2 }
+                    }
+                ]
+            },
+            {
+                text: "그냥 구워준 고기를 먹는다.",
+                result: "조금... 탔지만 못 먹을 건 아니었다.",
+                effects: {
+                    hp: 5,
+                }
+            }
+        ]
+    },
+    {
+        id: "event_041",
+        title: "캠프에서의 야습",
+        category: "돌발",
+        spawnChance: 35,
+        checkFactionRequirement : "hunter_guild",
+        text: "퀘스트에 나갔다가 날이 저물어 캠프에서 휴식하던 중, 밖에서 위험한 몬스터가 접근한듯한 소리가 들려온다.",
+        choices: [
+            {
+                text: "몬스터와 정면으로 맞선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 21
+                },
+                success: {
+                    result: "몬스터와 정면으로 싸워서 캠프를 지켰다. 이후 길드에는 정당방위로 보고됐다.",
+                    effects: { weaponMastery: 2 }
+                },
+                failure: {
+                    result: "몬스터와 정면으로 싸워서 캠프를 지켰지만, 부상을 입어 퀘스트는 지연됐다. 이후 길드에서 몬스터에 대응한 것은 정당방위로 보고됐다.",
+                    effects: { hp: -12 }
+                }
+            },
+            {
+                text: "몬스터의 주의를 돌리고 빠져나간다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "몬스터가 다른 곳에 주의를 돌린 사이 빠져나갔다."
+                    },
+                    {
+                        weight: 40,
+                        result: "빠져나가다가 몬스터에게 발각되어 공격받았다.",
+                        effects: { hp: -8 }
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        id: "event_042",
+        title: "진귀한 소재의 몬스터",
+        category: "모험",
+        spawnChance: 40,
+        checkFactionRequirement : "hunter_guild",
+        text: "자원 채집 퀘스트를 수행하던 중, 고급 소재를 가진 희귀 몬스터를 발견했다. 소재를 얻는다면 꽤나 비싼 값에 팔거나 장비를 강화하는데 쓸 수 있겠지만, 길드의 허가 없이 사적으로 몬스터를 수렵하는 것은 규정에 위반된다.",
+        choices: [
+            {
+                text: "몬스터를 수렵해 소재를 팔고, 길드에는 정당방위로 보고한다.",
+                roll: {
+                    stat: "fame",
+                    difficulty: 43
+                },
+                success: {
+                    result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 비싸게 팔렸다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
+                    effects: { asset: 18, fame: -2 }
+                },
+                failure: {
+                    result: "길드는 당신의 변명을 믿지 않았다.",
+                    effects: { fame: -12, traitsAdd: "길드의 경고를 받음" }
+                }
+            },
+            {
+                text: "몬스터를 수렵해 소재로 장비를 강화하고, 길드에는 정당방위로 보고한다.",
+                roll: {
+                    stat: "fame",
+                    difficulty: 43
+                },
+                success: {
+                    result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 장비의 성능을 크게 올려줬다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
+                    effects: { combat: 10, fame: -2 }
+                },
+                failure: {
+                    result: "길드는 당신의 변명을 믿지 않았다.",
+                    effects: { fame: -12, traitsAdd: "길드의 경고를 받음" }
+                }
+            },
+            {
+                text: "길드의 규정과 헌터의 신념이 더욱 중요하다.",
+                result:"몬스터가 떠나갈 때까지 기다렸다가 자원을 채집했다."
+            }
+        ]
+    },
+        {
+        id: "event_043",
+        progress: 2,
+        title: "골렘 토벌 의뢰",
+        category: "의뢰",
+        spawnChance: 70,
+        checkFactionRequirement : "adventurer",
+        text: "골렘형 마물이 나타나 사람들을 위협하자 모험가 협회에서 토벌 의뢰를 내걸었다.",
+        choices: [
+            {
+                text: "의뢰를 받고 토벌하러 나선다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 28
+                },
+                success: {
+                    result: "골렘의 단단한 몸체를 상대하기는 쉽지 않았지만, 당신은 무사히 해냈다.",
+                    effects: { asset: 6, fame: 1, combat: 2, hp: -4, weaponMastery: 4 }
+                },
+                failure: {
+                    result: "골렘을 토벌했지만 골렘의 육중한 공격에 꽤나 부상을 입었다.",
+                    effects: { asset: 6, combat: 1, hp: -10, weaponMastery: 2 }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
             }
         ]
     },
