@@ -139,7 +139,7 @@ export const weaponCatalog = {
         name: "랜스",
         type: "polearm",
         attack: 7,
-        effects: { defendReduction: 4 },
+        effects: { defendReductionRate: 0.05 },
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
     },
@@ -148,7 +148,7 @@ export const weaponCatalog = {
         name: "부서진 팔라딘의 망치",
         type: "blunt",
         attack: 10,
-        effects: { defendReduction: 5 },
+        effects: { defendReductionRate: 0.1 },
         tier: "rare",
         description: "수호의 힘이 깃든 망치. 하지만 그 힘이 손상됐다."
     },
@@ -175,7 +175,7 @@ export const weaponCatalog = {
         name: "이름 없는 유물",
         type: "sword",
         attack: 30,
-        effects: { defendReduction: 6, combatBonus: 4 },
+        effects: { defendReductionRate: 0.15, combatBonus: 4 },
         tier: "legend",
         description: "알 수 없는 기술로 만들어진 무기. 신비한 힘을 가졌다."
     },
@@ -251,8 +251,6 @@ export const bosses = {
         defendDifficulty: 8,
         dodgeDifficulty: 12,
         weakAttackDifficulty: 13,
-        defendReduction: 10,
-        defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
@@ -272,8 +270,6 @@ export const bosses = {
         defendDifficulty: 8,
         dodgeDifficulty: 12,
         weakAttackDifficulty: 13,
-        defendReduction: 10,
-        defendFailReduction: 4,
         phases: [
             { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
             { hpThreshold: 50, patterns: [{ id: "charge", weight: 40 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 20 }] },
@@ -292,8 +288,6 @@ export const bosses = {
         defendDifficulty: 8,
         dodgeDifficulty: 12,
         weakAttackDifficulty: 13,
-        defendReduction: 10,
-        defendFailReduction: 4,
         phases: [
             { hpThreshold: 100, patterns: [{ id: "claw", weight: 50 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 20 }] },
             { hpThreshold: 50, patterns: [{ id: "charge", weight: 40 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 20 }] },
@@ -312,8 +306,6 @@ export const bosses = {
         defendDifficulty: 9,
         dodgeDifficulty: 13,
         weakAttackDifficulty: 14,
-        defendReduction: 10,
-        defendFailReduction: 4,
         phases: [
             { hpThreshold: 100, patterns: [{ id: "claw", weight: 40 }, { id: "roar", weight: 30 }, { id: "fire_breath", weight: 30 }] },
             { hpThreshold: 50, patterns: [{ id: "charge", weight: 45 }, { id: "fire_breath", weight: 40 }, { id: "opening", weight: 15 }] },
@@ -342,8 +334,6 @@ export const bosses = {
         defendDifficulty: 16,
         dodgeDifficulty: 18,
         weakAttackDifficulty: 0,
-        defendReduction: 10,
-        defendFailReduction: 5,
         phases: [
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 20 }, { id: "check", weight: 40 }, { id: "opening", weight: 10}] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 25 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 40 }] }
@@ -375,8 +365,6 @@ export const bosses = {
         defendDifficulty: 13,
         dodgeDifficulty: 20,
         weakAttackDifficulty: 0,
-        defendReduction: 12,
-        defendFailReduction: 7,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 15 },  {id: "claw", weight: 15 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 40 }] },
@@ -404,8 +392,6 @@ export const bosses = {
         defendDifficulty: 16,
         dodgeDifficulty: 14,
         weakAttackDifficulty: 0,
-        defendReduction: 7,
-        defendFailReduction: 2,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] },
@@ -436,8 +422,6 @@ export const bosses = {
         defendDifficulty: 30,
         dodgeDifficulty: 34,
         weakAttackDifficulty: 0,
-        defendReduction: 13,
-        defendFailReduction: 6,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] }
@@ -459,8 +443,6 @@ export const bosses = {
         defendDifficulty: 36,
         dodgeDifficulty: 54,
         weakAttackDifficulty: 13,
-        defendReduction: 12,
-        defendFailReduction: 4,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "sanspattern01", weight: 60 }, { id: "sanspattern02", weight: 40 }] },
@@ -484,8 +466,6 @@ export const bosses = {
         defendDifficulty: 20,
         dodgeDifficulty: 24,
         weakAttackDifficulty: 13,
-        defendReduction: 15,
-        defendFailReduction: 5,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "charge", weight: 40 }, { id: "biting_neck", weight: 40 }] },

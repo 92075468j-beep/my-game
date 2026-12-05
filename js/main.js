@@ -2131,14 +2131,19 @@ else if (affinity < 1) {
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
-        const reduction = r.success ?
-            (b.defendReduction ?? 10) + getWeaponEffect("defendReduction") :
-            (b.defendFailReduction ?? 4);
         
-        playerDamage = p.opening ?
-            0 :
-            Math.max(0, incomingDamage - reduction);
-        msg = `방어 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+    const reductionRate = r.success ? 0.8 : 0.4;
+    const weaponReductionRate = getWeaponEffect("defendReductionRate");
+
+    playerDamage = p.opening ?
+        0 :
+        Math.max(
+            0,
+            Math.round(incomingDamage * (1 - reductionRate - weaponReductionRate))
+        );
+
+    msg = `방어 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+
     }
     else if (kind === "dodge") {
         const r = statRoll(
