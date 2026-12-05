@@ -203,7 +203,7 @@ export const bossStages = {
     1: {
         gatePool: ["ro_strum","snake"],
         gateConditionalPool: [
-            { id: "anjanath", weight: 60, factionRequirement: "hunter_guild" }
+            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
         ]
     },
     2: {
@@ -2078,18 +2078,18 @@ export const userEvents = [
         progress: { min: 1, max: 2 },
         title: "훈련장",
         category: "일상",
-        spawnChance: 70,
+        spawnChance: 50,
         text: "전투 훈련장에 방문했다. 어떤 훈련을 할까?",
         choices: [
             {
                 text: "무기술을 단련한다.",
                 result: "당신은 무기를 다루는 법을 전문적으로 단련했다.",
-                effects: { weaponMastery: 6  }
+                effects: { weaponMastery: 4  }
             },
             {
                 text: "전투 감각을 익힌다.",
                 result: "당신은 훈련장의 사람들과 함께 전투 감각을 익히는 훈련을 했다.",
-                effects: { combat: 3 }
+                effects: { combat: 2 }
             }
         ]
     },
@@ -2098,20 +2098,20 @@ export const userEvents = [
         progress: 1,
         title: "숙련된 헌터의 조언",
         category: "일상",
-        spawnChance: 45,
+        spawnChance: 35,
         eventSeenExclusion: "event_045",
         checkFactionRequirement : "hunter_guild",
-        text: "퀘스트에 나섰다가 한 헌터를 만났다. 숙련자로 보이는 그는 당신의 싸움을 보고 솜씨를 눈여겨봤다며 자신에게 배워볼 것을 제안한다.",
+        text: "퀘스트에 나섰다가 한 헌터를 만났다. 숙련자로 보이는 그는 당신의 싸움을 보고 솜씨를 눈여겨봤다며 자신에게 더 많은 것을 배워볼 것을 제안한다.",
         choices: [
             {
                 text: "무기술을 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 기초적인 노하우를 전수해주었다.",
-                effects: { weaponMastery: 12, traitsAdd: "숙련된 헌터에게 배움" }
+                effects: { weaponMastery: 10, traitsAdd: "숙련된 헌터에게 배움" }
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
                 result: "그는 몇가지 이론을 이야기해주더니 당신을 퀘스트에 데려가 실전에서 대응하는 법을 전수해주었다.",
-                effects: { combat: 6, traitsAdd: "숙련된 헌터에게 배움" }
+                effects: { combat: 5, traitsAdd: "숙련된 헌터에게 배움" }
             },
             {
                 text: "몬스터의 대응법을 알려달라고 한다.",
