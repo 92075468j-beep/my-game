@@ -2172,7 +2172,7 @@ else if (affinity < 1) {
         const r = statRoll(
             "combat",
             Number(o.difficulty ?? 10),
-            ggetWeaponEffect("combatBonus") +
+            getWeaponEffect("combatBonus") +
                Number(f.preparation?.bossDefenseBonus || 0)
         );
         msg = `${o.text || "특수 대응"}: ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"} · ${r.success ? (o.success || "대응 성공") : (o.fail || "대응 실패")}`;
