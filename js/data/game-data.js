@@ -1227,7 +1227,7 @@ export const userEvents = [
             },
             {
                 text: "재단에 보고한다.",
-                checkfactionRequirement:"tetra",
+                factionRequirement:"tetra",
                 result: "당신은 일단 거절한 후 그를 추적하여 재단에 보고했다. 얼마 후 재단에서 그의 물품들을 수거해갔다는 답변이 돌아왔다.",
                 effects: { asset:10, fame:3 }
             },
@@ -1256,7 +1256,7 @@ export const userEvents = [
             { text: "달을 받아들인다.", result: "당신은 마침내 달을 받아들였다.", effects: { hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기" } },
             {
                 text: "재단에 현상을 보고한다.",
-                checkfactionRequirement:"tetra",
+                factionRequirement:"tetra",
                 result: "재단은 부적을 당신으로부터 격리한 후 한동안 안정을 취하라는 지시를 내렸다.",
                 effects: { traitsRemove: "달의 부적" }
             },
