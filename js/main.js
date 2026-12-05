@@ -584,8 +584,8 @@ const masteryLevels = [
     { name: "초보자", value: 0, bonus: 0 },
     { name: "숙련자", value: 20, bonus: 4 },
     { name: "능숙자", value: 60, bonus: 8 },
-    { name: "전문가", value: 100, bonus: 14 },
-    { name: "달인", value: 200, bonus: 24 }
+    { name: "전문가", value: 120, bonus: 14 },
+    { name: "달인", value: 250, bonus: 24 }
 ];
 function getEquippedWeapon() {
     const ownedWeapons = state?.weapons || [];
