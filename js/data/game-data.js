@@ -426,9 +426,9 @@ export const bosses = {
 
 [사람과 짐승을 가리지 않고 가죽을 벗기는 사냥꾼. 그의 가죽 코트 소재는 관통형 공격을 효과적으로 막아준다.]`,
         weaponAffinity: {
-            sword: 1.3,
-            blunt: 0.6,
-            polearm: 0.6
+            sword: 1.4,
+            ranged: 0.7,
+            polearm: 0.7
         },  
         attackDamage: 4,
         weakAttackDamage: 28,
