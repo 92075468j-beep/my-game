@@ -663,7 +663,7 @@ export const userEvents = [
                     {
                         weight: 80,
                         result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 간혹 당신의 이름을 알아보는 사람이 생겼다.",
-                        effects: { asset: -2, fame: 3 }
+                        effects: { asset: -2, fame: 2 }
                     },
                     {
                         weight: 10,
@@ -699,7 +699,7 @@ export const userEvents = [
                     {
                         weight: 60,
                         result: "추적자들은 눈치채지 못하고 당신을 지나쳤다. 행인은 곧바로 두둑한 주머니를 건넸다.",
-                        effects: { asset: 4 }
+                        effects: { asset: 3 }
                     },
                     {
                         weight: 40,
@@ -756,7 +756,7 @@ export const userEvents = [
             {
                 text: "의뢰를 받고 조심히 탐사한다.",
                 result: "당신은 위험을 피하며 숲의 생태 환경을 조사했다. 무사히 조사를 마친 당신은 길드로부터 적당한 보상을 받았다.",
-                effects: { asset: 2, fame: 1 }
+                effects: { asset: 1, fame: 1 }
             },
             {
                 text: "의뢰를 받고 깊이 탐사한다.",
@@ -766,7 +766,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
-                    effects: { asset: 3, fame: 2 }
+                    effects: { asset: 2, fame: 2 }
                 },
                 failure: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤다. 제대로 대처하지 못한 당신은 부상을 입고 후퇴했다. 조사도 마무리하지 못했다.",
@@ -824,7 +824,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
-                    effects: { asset: 5, fame: 1, hp: -3, weaponMastery: 3 }
+                    effects: { asset: 3, fame: 1, hp: -3, weaponMastery: 3 }
                 },
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
@@ -855,7 +855,7 @@ export const userEvents = [
       그녀는 정말로 취한 상태에서 연달아 세 발을 과녁 중앙에 꽂았다. 화살 위에 화살이 꽂혔다.
        
       하지만 당신은 밤을 새도록 그녀의 술주정을 받아줘야 했다.`,
-                effects: { asset: -1, fame: 3, traitsAdd: "원탁의 기사와 만남" }
+                effects: { asset: -1, fame: 1, traitsAdd: "원탁의 기사와 만남" }
             },
             {
                 text: "적당히 호응해주고 흘려보낸다.",
@@ -887,7 +887,7 @@ export const userEvents = [
                 result: `"딱 살아있는 눈빛이군."
        
        그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.`,
-                effects: { asset: -1, combat: 2, weaponMastery: 4 }
+                effects: { asset: -1, combat: 2, weaponMastery: 3 }
             },
             {
                 text: "관심이 없다.",
@@ -907,15 +907,15 @@ export const userEvents = [
         choices: [
             {
                 text: "전문 치료원에서 치료를 받는다.",
-                statRequirement: { asset: 15 },
+                statRequirement: { asset: 20 },
                 result: "지갑은 얇아졌어도, 몸에 활기가 돌았다.",
-                effects: { asset: -15, hp: 40, combat: 1 }
+                effects: { asset: -20, hp: 40, combat: 1 }
             },
             {
                 text: "효과 좋은 약을 산다.",
-                statRequirement: { asset: 8 },
+                statRequirement: { asset: 12 },
                 result: "비싼 약은 제 값을 했다.",
-                effects: { asset: -8, hp: 25 }
+                effects: { asset: -12, hp: 25 }
             },
             {
                 text: "집에서 휴식을 취한다.",
@@ -936,18 +936,18 @@ export const userEvents = [
             {
                 text: "봉사에 감사하다고 한다.",
                 result: "그녀는 기뻐하며 신성교에 관한 여러 이야기를 해주었다.",
-                effects: { fame: 3 }
+                effects: { fame: 1 }
             },
             {
                 text: "축복을 받고 싶다고 한다.",
                 result: "그녀는 당신을 축복해주었다. 축복하는데 단검을... 꺼낸 이유는 묻지 말자.",
-                effects: { hp: 15, fame: 1 }
+                effects: { hp: 15 }
             },
             {
                 text: "신성교를 따르고 싶다고 한다.",
                 statRequirement: { fame: 5 },
                 result: "그녀는 기뻐하며 당신을 교회로 데려갔고, 세례를 받았다.",
-                effects: { traitsAdd: "신성교 신도", fame: 3 }
+                effects: { traitsAdd: "신성교 신도", fame: 2 }
             }
         ]
     },
@@ -968,7 +968,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
-                    effects: { asset: 3, fame: 3, combat: 1, weaponMastery: 2 }
+                    effects: { asset: 2, fame: 2, combat: 1, weaponMastery: 2 }
                 },
                 failure: {
                     result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
@@ -996,12 +996,12 @@ export const userEvents = [
                     {
                         weight: 60,
                         result: "무사히 물품을 운송하고 보수를 받았다.",
-                        effects: { asset: 3, fame: 1 }
+                        effects: { asset: 1, fame: 1 }
                     },
                     {
                         weight: 30,
                         result: "운송 도중 산적과 마주쳐 싸워야 했다. 시간이 조금 지연됐지만 운송은 마쳤다.",
-                        effects: { asset: 3, hp: -3 }
+                        effects: { asset: 1, hp: -3 }
                     },
                     {
                         weight: 10,
@@ -1036,12 +1036,12 @@ export const userEvents = [
                     {
                         weight: 60,
                         result: "깊은 곳까지 들어가자 정말 약초를 가득 구할 수 있었다. 빠르게 약초를 쓸어담고 복귀했다.",
-                        effects: { asset: 6, fame: 1 }
+                        effects: { asset: 4, fame: 1 }
                     },
                     {
                         weight: 30,
                         result: "약초를 채집하다가 마물 무리와 만나 전투해야 했다. 그래도 약초는 꽤나 구했다.",
-                        effects: { asset: 4, fame: 1, hp: -5 }
+                        effects: { asset: 3, fame: 1, hp: -5 }
                     },
                     {
                         weight: 10,
@@ -1333,11 +1333,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
-                    effects: { asset: 4, fame: 1, combat: 1, hp: -4, weaponMastery: 5 }
+                    effects: { asset: 2, fame: 1, combat: 1, hp: -4, weaponMastery: 5 }
                 },
                 failure: {
                     result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
-                    effects: { asset: 4, combat: 1, hp: -10, weaponMastery: 5 }
+                    effects: { asset: 2, combat: 1, hp: -10, weaponMastery: 5 }
                 }
             },
             {
@@ -1368,7 +1368,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "정찰 중 위험한 몬스터를 만났다. 몬스터를 토벌하고 추가 수익이 있었다.",
-                    effects: { asset: 4, combat: 1, hp: -4, weaponMastery: 3 }
+                    effects: { asset: 3, combat: 1, hp: -4, weaponMastery: 3 }
                 },
                 failure: {
                     result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
@@ -1400,7 +1400,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
-                    effects: { asset: 5, fame: 1, combat: 1, hp: -5, weaponMastery: 4 }
+                    effects: { asset: 4, fame: 1, combat: 1, hp: -5, weaponMastery: 4 }
                 },
                 failure: {
                     result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
@@ -1426,12 +1426,12 @@ export const userEvents = [
                 text: "비싼 돈을 들여 마차를 타고 돌아간다.",
                 statRequirement: { asset : 6 },
                 result: "예상 외의 지출을 감수해야 했지만 안전하게 돌아갔다.",
-                effects: { asset: -6 }
+                effects: { asset: -5 }
             },
             {
                 text: "직접 폭우 속을 헤쳐 걸어간다.",
                 result: "지출을 면했지만 돌아가는 길은 험했다. 이후 당신은 며칠간 감기를 앓았다.",
-                effects: { hp: -6 }
+                effects: { hp: -5 }
             }
         ]
     },
@@ -1458,7 +1458,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "그들의 우두머리로 보이는 자를 단숨에 쓰러뜨리자 도적들은 혼비백산하며 흩어졌다. 당신은 도적이 떨구고 간 자루를 주웠다.",
-                    effects: { asset: 5, fame: 1}
+                    effects: { asset: 3, fame: 1 }
                 },
                 failure: {
                     result: "쪽수가 너무 많았다. 당신은 결국 지갑을 내주고 빠져나왔다.",
@@ -1558,7 +1558,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
-                    effects: { asset: 6, fame: 1, combat: 1, hp: -6, weaponMastery: 3 }
+                    effects: { asset: 5, fame: 1, combat: 1, hp: -6, weaponMastery: 3 }
                 },
                 failure: {
                     result: "슬라임들은 예상보다 끈질겼다. 던전을 완전히 소탕하지 못했다.",
@@ -1574,7 +1574,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "파티를 모집하자 당신의 명성을 들은 모험가들이 모였다. 성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
-                    effects: { asset: 4, fame: 3, combat: 1, hp: -3, weaponMastery: 2 }
+                    effects: { asset: 3, fame: 3, combat: 1, hp: -3, weaponMastery: 2 }
                 },
                 failure: {
                     result: "슬라임들은 예상보다 끈질겼다. 파티를 꾸렸음에도 던전을 완전히 소탕하지 못했다.",
@@ -1604,7 +1604,7 @@ export const userEvents = [
                 },
                 success: {
                     result: "벌레 떼를 모조리 물리쳤다. 다시 상대하고 싶지는 않았다.",
-                    effects: { asset: 6, fame: 2, combat: 1, hp: -2, weaponMastery: 2 }
+                    effects: { asset: 5, fame: 2, combat: 1, hp: -2, weaponMastery: 2 }
                 },
                 failure: {
                     result: "벌레들은 수가 너무 많고 질겼다. 당신은 벌레형 마물을 다시 상대할 생각은 접었다.",
@@ -1702,11 +1702,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
-                    effects: { asset: 7, fame: 2, combat: 2, hp: -6, weaponMastery: 4 }
+                    effects: { asset: 6, fame: 2, combat: 2, hp: -6, weaponMastery: 4 }
                 },
                 failure: {
                     result: "도스기르오스를 토벌했지만 중독으로 적지 않은 피해를 입었다.",
-                    effects: { asset: 7, combat: 1, hp: -12, weaponMastery: 2 }
+                    effects: { asset: 6, combat: 1, hp: -12, weaponMastery: 2 }
                 }
             },
             {
@@ -1813,11 +1813,11 @@ export const userEvents = [
                 },
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: { asset: 8, fame: 1, combat: 2, hp: -7, weaponMastery: 2 }
+                    effects: { asset: 7, fame: 1, combat: 2, hp: -7, weaponMastery: 2 }
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
-                    effects: { asset: 8, combat: 1, hp: -14, weaponMastery: 3 }
+                    effects: { asset: 7, combat: 1, hp: -14, weaponMastery: 3 }
                 }
             },
             {
@@ -1913,6 +1913,7 @@ export const userEvents = [
     },
     {
         id: "event_040",
+        progress: { min: 2, max: 3 },
         title: "고기 굽기",
         category: "모험",
         spawnChance: 45,
@@ -1945,6 +1946,7 @@ export const userEvents = [
     },
     {
         id: "event_041",
+        progress: 2,
         title: "캠프에서의 야습",
         category: "돌발",
         spawnChance: 35,
@@ -1984,6 +1986,7 @@ export const userEvents = [
     },
     {
         id: "event_042",
+        progress: 2,
         title: "진귀한 소재의 몬스터",
         category: "모험",
         spawnChance: 40,
