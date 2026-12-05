@@ -372,14 +372,14 @@ export const bosses = {
         attackDamage: 10,
         weakAttackDamage: 30,
         attackDifficulty: 10,
-        defendDifficulty: 10,
+        defendDifficulty: 13,
         dodgeDifficulty: 20,
         weakAttackDifficulty: 0,
-        defendReduction: 10,
-        defendFailReduction: 5,
+        defendReduction: 12,
+        defendFailReduction: 7,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
-            { hpThreshold: 100, patterns: [{ id: "peck", weight: 20 },  {id: "claw", weight: 20 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 30 }] },
+            { hpThreshold: 100, patterns: [{ id: "peck", weight: 15 },  {id: "claw", weight: 15 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 25 }, { id: "claw", weight: 15 }, { id: "hit", weight: 10 }, { id: "check", weight: 50 }] }
         ],
         rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
