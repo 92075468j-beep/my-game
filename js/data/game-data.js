@@ -436,8 +436,8 @@ export const bosses = {
         defendDifficulty: 30,
         dodgeDifficulty: 34,
         weakAttackDifficulty: 0,
-        defendReduction: 11,
-        defendFailReduction: 4,
+        defendReduction: 13,
+        defendFailReduction: 6,
         phases: [
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] }
@@ -518,9 +518,9 @@ export const bossPatterns = {
     bite: { name: "물기", description: "보스가 이빨로 물어뜯어 공격한다.", damage: 15 },
     hit: { name: "들이받기", description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.", damage: 20, expose: true, cooldown: 2 },
     peck: { name: "쪼기", description: "보스가 강하하며 부리로 타격한다.", damage: 14 },   
-    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 20 },   
+    slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 16 },   
     biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
-    crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 26 },   
+    crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 20 },   
     check: { name: "견제", description: "보스는 상황을 지켜보고 있다.", damage: 0, opening: true, cooldown: 3 },
     constrict: {
         name: "옥죄기",
