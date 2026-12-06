@@ -2629,7 +2629,7 @@ else if (affinity < 1) {
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
-    const reductionRate = r.success ? 0.8 : 0.4;
+    const reductionRate = r.success ? 0.7 : 0.4;
     const weaponReductionRate = getWeaponEffect("defendReductionRate");
 
     playerDamage = p.opening ?
