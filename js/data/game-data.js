@@ -143,6 +143,41 @@ export const weaponCatalog = {
         tier: "advanced",
         description: "가드와 운용하기 좋은 장병기."
     },
+    anjanath_dual_blade: {
+        id: "anjanath_dual_blade",
+        name: "블레이즈해체트",
+        type: "sword",
+        attack: 13,
+        tier: "advanced",
+        description: "안쟈나프의 쌍검. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
+    },
+    anjanath_gunlance: {
+        id: "anjanath_gunlance",
+        name: "블레이즈건랜스",
+        type: "polearm",
+        attack: 10,
+        effects: { defendReductionRate: 0.08 },
+        tier: "advanced",
+        description: "안쟈나프의 건랜스. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
+    },
+    anjanath_light_bowgun: {
+        id: "anjanath_light_bowgun",
+        name: "블레이즈라이플",
+        type: "ranged",
+        attack: 13,
+        effects: { },
+        tier: "advanced",
+        description: "안쟈나프의 라이트보우건. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
+    },
+    anjanath_hammer: {
+        id: "anjanath_hammer",
+        name: "블레이즈해머",
+        type: "ranged",
+        attack: 16,
+        effects: { combatBonus: -3 },
+        tier: "advanced",
+        description: "안쟈나프의 해머. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
+    },
     broken_paladin_hammer: {
         id: "broken_paladin_hammer",
         name: "부서진 팔라딘의 망치",
@@ -338,7 +373,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 20 }, { id: "check", weight: 40 }, { id: "opening", weight: 10}] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 25 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 40 }] }
         ],
-        rewards: { asset: 15, fame: 5, combat: 5, weaponMastery: 7, hp: 30 },
+        rewards: { asset: 15, fame: 5, combat: 5, weaponMastery: 7, hp: 30, traitsAdd:"안쟈나프의 소재를 보유" },
             factionRewards: [
                 {
                     faction: "hunter_guild",
@@ -432,7 +467,7 @@ export const bosses = {
         id: "seregios",
         name: "변이된 셀레기오스",
         bgm:"assets/bgm/trapper.mp3",
-        maxHp: 165,
+        maxHp: 172,
         intro: `색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.
 
 셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다..
@@ -2241,6 +2276,79 @@ export const userEvents = [
             {
                 text: "무엇이 있을지 모르니 들어가지 않는다.",
                 result: "당장은 직접 뛰어들기보단 안전하게 보고만 하고 복귀했다."
+            }
+        ]
+    },
+    {
+        id: "event_049",
+        progress: { min: 1, max: 4 },
+        title: "안쟈나프의 소재",
+        category: "일상",
+        spawnChance: 100,
+        traitRequirement: "안쟈나프의 소재를 보유",
+        checkFactionRequirement : "hunter_guild",
+        text: "당신은 안쟈나프를 처치하고 얻은 소재를 어떻게 사용할지 고민한다.",
+        choices: [
+            {
+                text: "소재로 쌍검을 제작한다.",
+                result: "안쟈나프의 소재로 쌍검을 제작했다.",
+                effects: { asset: -10, traitsRemove: "안쟈나프의 소재를 보유", weaponsAdd: "anjanath_dual_blade" }
+            },
+            {
+                text: "소재로 건랜스를 제작한다.",
+                result: "안쟈나프의 소재로 건랜스를 제작했다.",
+                effects: { asset: -10, traitsRemove: "안쟈나프의 소재를 보유", weaponsAdd: "anjanath_gunlance" }
+            },
+            {
+                text: "소재로 해머를 제작한다.",
+                result: "안쟈나프의 소재로 해머를 제작했다.",
+                effects: { asset: -10, traitsRemove: "안쟈나프의 소재를 보유", weaponsAdd: "anjanath_hammer" }
+            },
+            {
+                text: "소재로 라이트보우건을 제작한다.",
+                result: "안쟈나프의 소재로 라이트보우건을 제작했다.",
+                effects: { asset: -10, traitsRemove: "안쟈나프의 소재를 보유", weaponsAdd: "anjanath_light_bowgun" }
+            },
+            {
+                text: "판매한다.",
+                result: "소재를 판매했다.",
+                effects: { asset: 16 }
+            },
+        ]
+    },
+    {
+        id: "event_050",
+        progress: 3,
+        title: "색채에 변이된 얀가루루가",
+        category: "의뢰",
+        spawnChance: 60,
+        eventSeenExclusion: "event_050",
+        checkFactionRequirement : "hunter_guild",
+        questRequirement: {
+            id: "색채 추적",
+            active: true,
+            min: 2
+        },
+        text: "색채 현상을 계속해서 추적하던 도중 변이가 강하게 일어난 얀가루루가를 조우했다. 본래의 얀가루루가보다 더욱 위험한 개체로 확인된다.",
+        choices: [
+            {
+                text: "길드에 보고 후 토벌한다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 58
+                },
+                success: {
+                    result: "변이가 발생한 얀가루루가를 토벌했다. 아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
+                    effects: { fame: 1, combat: 4, hp: -6, weaponMastery: 7, questProgress: {"색채 추적": 1} }
+                },
+                failure: {
+                    result: "변이가 발생한 얀가루루가는 본래와는 다른 행동패턴에 더 날렵하고 공격적인 모습을 보여 힘들게 토벌했다.  아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
+                    effects: {  fame: 1, combat: 4, hp: -16, weaponMastery: 7, questProgress: {"색채 추적": 1} }
+                }
+            },
+            {
+                text: "멀리서 살펴보기만 하고 돌아간다.",
+                result: "당장은 직접 뛰어들기보단 안전하게 조사만 하고 복귀했다."
             }
         ]
     },
