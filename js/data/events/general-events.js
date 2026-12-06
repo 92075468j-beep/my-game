@@ -2368,7 +2368,7 @@ export const userEvents = [
                 text: "길드에 보고 후 토벌한다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 27
+                    difficulty: 26
                 },
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
