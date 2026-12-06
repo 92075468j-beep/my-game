@@ -1906,7 +1906,7 @@ function showEvent(e, countGeneral = true) {
         state.log.unshift(logEntry);
         document.getElementById("log").textContent = state.log.join("\n\n");
         render();
-        finishEvent(countGeneral, countGeneral ? 2500 : null);
+        finishEvent(countGeneral, countGeneral ? 1500 : null);
         return;
     }
 
