@@ -107,7 +107,7 @@ export const weaponCatalog = {
         tier: "advanced",
         description: "공격 마법을 증폭하는 마도서."
     },
-    vorpal_sowrd: {
+    vorpal_sword: {
         id: "vorpal_sowrd",
         name: "보팔 소드",
         type: "sword",
@@ -1729,7 +1729,7 @@ export const userEvents = [
                                     "hunter_bow",
                                     "arcane_staff",
                                     "enchanted_rifle",
-                                    "polearm"
+                                    "long_spear"
                                 ] }
                     },
                     {
