@@ -1839,7 +1839,7 @@ function tryRevive() {
     document.getElementById("log").textContent = state.log.join("\n\n");
     return true;
 }
-function finishEvent(countGeneral = true) {
+function finishEvent(countGeneral = true, delayMs = null) {
     if (state.hp <= 0) {
         tryRevive();
 
@@ -1876,7 +1876,7 @@ function finishEvent(countGeneral = true) {
         // 대기 중인 인연 이벤트가 없으면 일반 이벤트 진행
         nextEvent();
 
-    }, wasBondEvent ? 250 : (countGeneral ? 250 : 900));
+    }, delayMs ?? (wasBondEvent ? 250 : (countGeneral ? 250 : 900)));
 }
 function showEvent(e, countGeneral = true) {
     // 이벤트를 만난 기록 저장
@@ -1906,7 +1906,7 @@ function showEvent(e, countGeneral = true) {
         state.log.unshift(logEntry);
         document.getElementById("log").textContent = state.log.join("\n\n");
         render();
-        finishEvent(countGeneral);
+        finishEvent(countGeneral, countGeneral ? 2500 : null);
         return;
     }
 

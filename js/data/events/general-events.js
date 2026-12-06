@@ -1956,7 +1956,8 @@ export const userEvents = [
                     result: "길드는 당신의 변명을 믿지 않았다.",
                     effects: {
                         fame: -12,
-                        traitsAdd: "길드의 경고를 받음"
+                        traitsAdd: "길드의 경고를 받음",
+                        stacks: { guild_admonition : 1 }
                     }
                 }
             },
@@ -1978,7 +1979,8 @@ export const userEvents = [
                     result: "길드는 당신의 변명을 믿지 않았다.",
                     effects: {
                         fame: -12,
-                        traitsAdd: "길드의 경고를 받음"
+                        traitsAdd: "길드의 경고를 받음",
+                        stacks: { guild_admonition : 1 }
                     }
                 }
             },
