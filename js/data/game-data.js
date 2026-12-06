@@ -457,7 +457,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "claw02", weight: 20 }, { id: "scales", weight: 30 }, { id: "check", weight: 40 }, { id: "opening", weight: 10 }] },
             { hpThreshold: 40, patterns: [{ id: "claw02", weight: 10 }, { id: "scales", weight: 50 }, { id: "check", weight: 30 }, { id: "opening", weight: 10 }] }
         ],
-        rewards: { asset: 20, fame: 2, combat: 4, weaponMastery: 10, hp: 15, questProgress:{"색채 추적": 2} }
+        rewards: { asset: 20, fame: 2, combat: 4, weaponMastery: 10, hp: 15, questProgress:{"색채 추적": 1} }
     },
     black_sans: {
         id: "black_sans",
