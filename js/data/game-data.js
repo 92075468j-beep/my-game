@@ -209,11 +209,11 @@ export const bossStages = {
     2: {
         normalPool: ["trapper"],
         normalConditionalPool: [
-            { }
+            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild"}
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild" }
+            { id: "seregios", weight: 150, questRequirement: { id: "색채 추적", active: true, min: 0} }
         ]
     },
     3: {
@@ -338,7 +338,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 30 }, { id: "hit", weight: 20 }, { id: "check", weight: 40 }, { id: "opening", weight: 10}] },
             { hpThreshold: 50, patterns: [{ id: "bite", weight: 25 }, { id: "fire_breath", weight: 35 }, { id: "roar", weight: 40 }] }
         ],
-        rewards: { asset: 28, fame: 12, combat: 5, weaponMastery: 10, hp: 30 },
+        rewards: { asset: 15, fame: 5, combat: 5, weaponMastery: 7, hp: 30 },
             factionRewards: [
                 {
                     faction: "hunter_guild",
@@ -370,7 +370,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "peck", weight: 15 },  {id: "claw", weight: 15 }, { id: "roar", weight: 20 }, { id: "hit", weight: 10 }, { id: "check", weight: 40 }] },
             { hpThreshold: 50, patterns: [{ id: "peck", weight: 25 }, { id: "claw", weight: 15 }, { id: "hit", weight: 10 }, { id: "check", weight: 50 }] }
         ],
-        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
+        rewards: { asset: 12, fame: 3, combat: 4, weaponMastery: 6, hp: 30 }
     },
     snake: {
         id: "snake",
@@ -397,7 +397,7 @@ export const bosses = {
             { hpThreshold: 100, patterns: [{ id: "bite", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] },
             { hpThreshold: 50, patterns: [{ id: "opening", weight: 40 }, { id: "slam", weight: 30 }, { id: "constrict", weight: 30 }] }
         ],
-        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 6, hp: 30 }
+        rewards: { asset: 12, fame: 3, combat: 4, weaponMastery: 6, hp: 30 }
     },
     trapper: {
         id: "trapper",
@@ -426,7 +426,38 @@ export const bosses = {
             // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
             { hpThreshold: 100, patterns: [{ id: "crossbow", weight: 20 }, { id: "slam", weight: 20 }, { id: "check", weight: 60 }] }
         ],
-        rewards: { asset: 25, fame: 10, combat: 4, weaponMastery: 8, hp: 10 }
+        rewards: { asset: 18, fame: 2, combat: 4, weaponMastery: 8, hp: 15 }
+    },
+    seregios: {
+        id: "seregios",
+        name: "변이된 셀레기오스",
+        bgm:"assets/bgm/trapper.mp3",
+        maxHp: 165,
+        intro: `색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.
+
+셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다..
+        
+길드는 즉시 토벌 퀘스트를 내걸었다.
+
+[황금빛으로 빛나는 무수한 비늘을 솔방울처럼 곤두세워서 나이프처럼 던지거나 사냥감을 베어 공격해서 천인룡이라고도 불린다.
+강인한 악력과 날카로운 발톱을 지닌 다리로 공중에서 사냥감에 달려드는 등 높은 공격력을 가지고 있다.]`,
+        weaponAffinity: {
+            ranged: 1.6,
+            blunt: 0.6,
+            magic: 1.3
+        },  
+        attackDamage: 4,
+        weakAttackDamage: 20,
+        attackDifficulty: 34,
+        defendDifficulty: 27,
+        dodgeDifficulty: 40,
+        weakAttackDifficulty: 0,
+        phases: [
+            // 패턴 weight는 상대 가중치입니다. 예: 50/30/20은 50%/30%/20% 확률
+            { hpThreshold: 100, patterns: [{ id: "claw02", weight: 20 }, { id: "scales", weight: 30 }, { id: "check", weight: 40 }, { id: "opening", weight: 10 }] },
+            { hpThreshold: 40, patterns: [{ id: "claw02", weight: 10 }, { id: "scales", weight: 50 }, { id: "check", weight: 30 }, { id: "opening", weight: 10 }] }
+        ],
+        rewards: { asset: 20, fame: 2, combat: 4, weaponMastery: 10, hp: 15, questProgress:{"색채 추적": 2} }
     },
     black_sans: {
         id: "black_sans",
@@ -479,6 +510,7 @@ export const bosses = {
 // special은 해당 패턴에만 표시되는 전용 대응 선택지입니다.
 export const bossPatterns = {
     claw: { name: "할퀴기", description: "보스가 발톱으로 빠르게 할퀴려 한다.", damage: 12 },
+    claw02: { name: "할퀴기", description: "보스가 발톱으로 매우 빠르게 할퀴려 한다.", damage: 17 },
     roar: { name: "포효", description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.", damage: 0, opening: true, expose: true, cooldown: 2 },
     charge: { name: "강습", description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.", damage: 16, expose: true },
     fire_breath: {
@@ -501,6 +533,7 @@ export const bossPatterns = {
     slam: { name: "내려찍기", description: "보스가 강하게 내려쳐 공격한다.", damage: 16 },   
     biting_neck: { name: "목 물어뜯기", description: "보스가 당신의 목을 물어뜯는다.", damage: 48 },   
     crossbow: { name: "쇠뇌 사격", description: "보스가 쇠뇌로 사격한다.", damage: 20 },   
+    scales: { name: "비늘 날리기", description: "보스가 날카로운 비늘을 날려 공격한다.", damage: 22 },   
     check: { name: "견제", description: "보스는 상황을 지켜보고 있다.", damage: 0, opening: true, cooldown: 3 },
     constrict: {
         name: "옥죄기",
@@ -2122,14 +2155,14 @@ export const userEvents = [
                     {
                         weight: 70,
                         result: "색채 현상의 흔적을 찾아 조사했지만 별다른 단서는 발견하지 못했다. 당신은 지속해서 조사해보기로 한다.",
-                        effects: { traitsAdd: "색채 추적에 참여" }
+                        effects: { questAccept: "색채 추적" }
                     },
                     {
                         weight: 30,
                         result: `색채 현상의 흔적을 찾아 조사하다가 신체 조직의 일부가 기이하게 변이된 몬스터와 조우했다. 몬스터는 비정상적으로 높은 공격성을 보였고 길드의 판단 하에 즉시 토벌 퀘스트가 발령됐다.
                         
 몬스터는 무사히 토벌했지만 아직 색채 현상에 대한 단서는 부족하다.`,
-                        effects: { asset: 3, fame: 1, weaponMastery: 3}
+                        effects: { asset: 3, fame: 1, weaponMastery: 3, questAccept: "색채 추적"}
                     }
                 ]
             },
@@ -2147,29 +2180,31 @@ export const userEvents = [
         spawnChance: 60,
         eventSeenExclusion: "event_047",
         checkFactionRequirement : "hunter_guild",
-        traitRequirement: "색채 추적에 참여",
+        questRequirement: {
+            id: "색채 추적",
+            active: true,
+            min: 0
+        },
         text: "색채 현상을 계속해서 추적하던 도중 변이가 강하게 일어난 라도발킨과 조우했다. 본래의 라도발킨과 다르게 매우 공격적인 행동 양상을 보였다.",
         choices: [
             {
                 text: "길드에 보고 후 토벌한다.",
-                randomOutcomes: [
-                    {
-                        weight: 70,
-                        result: "색채 현상의 흔적을 찾아 조사했지만 별다른 단서는 발견하지 못했다. 당신은 지속해서 조사해보기로 한다.",
-                        effects: { traitsAdd: "색채 추적에 참여" }
-                    },
-                    {
-                        weight: 30,
-                        result: `색채 현상의 흔적을 찾아 조사하다가 신체 조직의 일부가 기이하게 변이된 몬스터와 조우했다. 몬스터는 비정상적으로 높은 공격성을 보였고 길드의 판단 하에 즉시 토벌 퀘스트가 발령됐다.
-                        
-몬스터는 무사히 토벌했지만 아직 색채 현상에 대한 단서는 부족하다.`,
-                        effects: { asset: 3, fame: 1, weaponMastery: 3, traitsAdd: "색채 추적에 참여" }
-                    }
-                ]
+                roll: {
+                    stat: "combat",
+                    difficulty: 36
+                },
+                success: {
+                    result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상도 달랐다. 라도발킨을 무사히 토벌했지만 더 조사가 필요할듯하다.",
+                    effects: { fame: 1, combat: 2, hp: -4, weaponMastery: 6, questProgress: {"색채 추적": 1} }
+                },
+                failure: {
+                    result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상이 달라 전투가 까다로웠다. 라도발킨을 겨우 토벌했지만 더 조사가 필요할듯하다.",
+                    effects: {  fame: 1, combat: 2, hp: -10, weaponMastery: 5, questProgress: {"색채 추적": 1} }
+                }
             },
             {
                 text: "멀리서 살펴보기만 하고 돌아간다.",
-                result: "당장은 직접 뛰어들기보단 안전하게 "
+                result: "당장은 직접 뛰어들기보단 안전하게 조사만 하고 복귀했다."
             }
         ]
     },
