@@ -403,6 +403,49 @@ function checkEventFlagExclusion(exclusion) {
         !state.eventFlags.includes(flag)
     );
 }
+// 퀘스트 조건 검사
+function checkQuestRequirement(requirement) {
+    if (!requirement) return true;
+
+    const requirements = Array.isArray(requirement)
+        ? requirement
+        : [requirement];
+
+    return requirements.every(req => {
+        if (!req?.id) return false;
+
+        const quest = state.quests?.[req.id];
+
+        // 해당 퀘스트가 존재하지 않으면 조건 불충족
+        if (!quest) return false;
+
+        // 진행 중 여부
+        if (
+            req.active !== undefined &&
+            quest.active !== req.active
+        ) return false;
+
+        // 완료 여부
+        if (
+            req.completed !== undefined &&
+            quest.completed !== req.completed
+        ) return false;
+
+        // 최소 진행도
+        if (
+            req.min !== undefined &&
+            quest.progress < req.min
+        ) return false;
+
+        // 최대 진행도
+        if (
+            req.max !== undefined &&
+            quest.progress > req.max
+        ) return false;
+
+        return true;
+    });
+}
 // ── 소속 관리 ─────────────────────────────────────────────
 function hasFaction(factionId) {
     return !!state.factions?.[factionId];
@@ -848,6 +891,8 @@ equippedWeapon: startingWeaponId,
         hiddenBossSeen: [],
         eventFlags: [],
 
+        quests: {},
+
         // 다음 보스전 준비 효과
         bossPreparation: {
             bossAttackBonus: 0,
@@ -901,6 +946,7 @@ function eligibleEvents() {
         checkEventFlagRequirement(e.eventFlagRequirement) &&
         checkEventFlagExclusion(e.eventFlagExclusion) &&
         checkStatRequirement(e.statRequirement) &&
+        checkQuestRequirement(e.questRequirement) &&
         checkStatExclusion(e.statExclusion) &&
         checkFactionRequirement(e.checkFactionRequirement) &&
         checkFactionExclusion(e.factionExclusion) &&
@@ -1016,6 +1062,10 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             entry.traitRequirement
         );
 
+        const questOk = checkQuestRequirement(
+            entry.questRequirement
+        );
+
         const factionExcluded = matchesBossCondition(
             factionId => !state.factions?.[factionId],
             entry.factionExclusion
@@ -1031,6 +1081,7 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
         if (
             factionOk &&
             traitOk &&
+            questOk &&
             factionExcluded &&
             traitExcluded &&
             Number.isFinite(weight) &&
@@ -1361,6 +1412,66 @@ function applyEffects(effects = {}) {
                 factionChanges.push(`${faction.name} 승급 실패`);
         });
     }
+    // 퀘스트 수락
+if (effects.questAccept) {
+    const quests = Array.isArray(effects.questAccept)
+        ? effects.questAccept
+        : [effects.questAccept];
+
+    quests.forEach(id => {
+        if (typeof id !== "string" || !id) return;
+
+        const existing = state.quests[id];
+
+        // 이미 진행 중이거나 완료한 퀘스트는 다시 수락하지 않음
+        if (existing?.active || existing?.completed) return;
+
+        state.quests[id] = {
+            active: true,
+            progress: 0,
+            completed: false
+        };
+
+        factionChanges.push(`퀘스트 수락: ${id}`);
+    });
+}
+
+// 퀘스트 진행도 증가
+if (effects.questProgress) {
+    for (const [id, amount] of Object.entries(effects.questProgress)) {
+        const quest = state.quests[id];
+
+        if (!quest || !quest.active || quest.completed) continue;
+
+        const value = Number(amount);
+
+        if (!Number.isFinite(value)) continue;
+
+        quest.progress = Math.max(0, quest.progress + value);
+
+        factionChanges.push(
+            `퀘스트 진행도 증가: ${id} (${quest.progress})`
+        );
+    }
+}
+
+// 퀘스트 완료
+if (effects.questComplete) {
+    const quests = Array.isArray(effects.questComplete)
+        ? effects.questComplete
+        : [effects.questComplete];
+
+    quests.forEach(id => {
+        const quest = state.quests[id];
+
+        if (!quest || !quest.active || quest.completed) return;
+
+        quest.active = false;
+        quest.completed = true;
+
+        factionChanges.push(`퀘스트 완료: ${id}`);
+    });
+}
     return factionChanges;
 }
 // 보스 처치 시 세력별 추가 보상 처리

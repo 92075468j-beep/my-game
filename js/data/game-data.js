@@ -2104,6 +2104,75 @@ export const userEvents = [
             }
         ]
     },
+        {
+        id: "event_046",
+        progress: 2,
+        title: "색채 추적",
+        category: "의뢰",
+        spawnChance: 25,
+        eventSeenExclusion: "event_046",
+        checkFactionRequirement : "hunter_guild",
+        text: `알 수 없는 색채에 휩싸인 동식물이 기이하게 변이된다는 소문이 있다. 몬스터들도 예외는 아니다.
+        
+조사가 필요한 현상이지만 알려진 정보가 너무 적다. 조사에 참여한다면 불확실한 위험이 따를 것이다.`,
+        choices: [
+            {
+                text: "색채 현상 조사에 참여하기로 한다.",
+                randomOutcomes: [
+                    {
+                        weight: 70,
+                        result: "색채 현상의 흔적을 찾아 조사했지만 별다른 단서는 발견하지 못했다. 당신은 지속해서 조사해보기로 한다.",
+                        effects: { traitsAdd: "색채 추적에 참여" }
+                    },
+                    {
+                        weight: 30,
+                        result: `색채 현상의 흔적을 찾아 조사하다가 신체 조직의 일부가 기이하게 변이된 몬스터와 조우했다. 몬스터는 비정상적으로 높은 공격성을 보였고 길드의 판단 하에 즉시 토벌 퀘스트가 발령됐다.
+                        
+몬스터는 무사히 토벌했지만 아직 색채 현상에 대한 단서는 부족하다.`,
+                        effects: { asset: 3, fame: 1, weaponMastery: 3}
+                    }
+                ]
+            },
+            {
+                text: "조사에 참여하지 않는다.",
+                result: "당신은 불확실한 미스터리에 참여하지 않기로 했다."
+            }
+        ]
+    },
+        {
+        id: "event_047",
+        progress: 2,
+        title: "색채에 변이된 라도발킨",
+        category: "의뢰",
+        spawnChance: 60,
+        eventSeenExclusion: "event_047",
+        checkFactionRequirement : "hunter_guild",
+        traitRequirement: "색채 추적에 참여",
+        text: "색채 현상을 계속해서 추적하던 도중 변이가 강하게 일어난 라도발킨과 조우했다. 본래의 라도발킨과 다르게 매우 공격적인 행동 양상을 보였다.",
+        choices: [
+            {
+                text: "길드에 보고 후 토벌한다.",
+                randomOutcomes: [
+                    {
+                        weight: 70,
+                        result: "색채 현상의 흔적을 찾아 조사했지만 별다른 단서는 발견하지 못했다. 당신은 지속해서 조사해보기로 한다.",
+                        effects: { traitsAdd: "색채 추적에 참여" }
+                    },
+                    {
+                        weight: 30,
+                        result: `색채 현상의 흔적을 찾아 조사하다가 신체 조직의 일부가 기이하게 변이된 몬스터와 조우했다. 몬스터는 비정상적으로 높은 공격성을 보였고 길드의 판단 하에 즉시 토벌 퀘스트가 발령됐다.
+                        
+몬스터는 무사히 토벌했지만 아직 색채 현상에 대한 단서는 부족하다.`,
+                        effects: { asset: 3, fame: 1, weaponMastery: 3, traitsAdd: "색채 추적에 참여" }
+                    }
+                ]
+            },
+            {
+                text: "멀리서 살펴보기만 하고 돌아간다.",
+                result: "당장은 직접 뛰어들기보단 안전하게 "
+            }
+        ]
+    },
     {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
