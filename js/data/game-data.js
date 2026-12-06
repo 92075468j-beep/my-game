@@ -244,11 +244,11 @@ export const bossStages = {
     2: {
         normalPool: ["trapper"],
         normalConditionalPool: [
-            { id: "anjanath", weight: 70, factionRequirement: "hunter_guild"}
+            { id: "seregios", weight: 150, questRequirement: { id: "색채 추적", active: true, min: 0} }
         ],
         gatePool: ["dummy_gate_boss"],
         gateConditionalPool: [
-            { id: "seregios", weight: 150, questRequirement: { id: "색채 추적", active: true, min: 0} }
+            { }
         ]
     },
     3: {
