@@ -16,6 +16,7 @@ let state = null, rng = null;
 const bossBgm = new Audio();
 bossBgm.loop = true;
 bossBgm.volume = 0.15;
+const MAX_CYCLE_EVENTS = 15;
 
 let currentBgm = "";
 
@@ -445,6 +446,25 @@ function checkQuestRequirement(requirement) {
 
         return true;
     });
+}
+// 숨겨진 스택 조건 검사
+function checkStackRequirement(requirement) {
+    if (!requirement) return true;
+
+    for (const [stackId, condition] of Object.entries(requirement)) {
+        const value = Number(state.stacks?.[stackId] ?? 0);
+
+        if (condition.min !== undefined && value < condition.min)
+            return false;
+
+        if (condition.max !== undefined && value > condition.max)
+            return false;
+
+        if (condition.equal !== undefined && value !== condition.equal)
+            return false;
+    }
+
+    return true;
 }
 // ── 소속 관리 ─────────────────────────────────────────────
 function hasFaction(factionId) {
@@ -880,6 +900,7 @@ const startingWeaponId =
 equippedWeapon: startingWeaponId,
         weaponMastery: { sword: 0, blunt: 0, polearm: 0, ranged: 0, magic: 0 },
         turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
+        cycleEventCount: 0,
         normalBossTarget: null,
         gateBossTarget: rollBossTarget("gate"),
 
@@ -892,6 +913,10 @@ equippedWeapon: startingWeaponId,
         eventFlags: [],
 
         quests: {},
+        // 숨겨진 누적 스택
+        stacks: {
+            karma: 0
+        },
 
         // 다음 보스전 준비 효과
         bossPreparation: {
@@ -931,14 +956,20 @@ function startBackground() {
     }
     showEvent(chosen, false);
 }
+function eventProgressMatches(e) {
+    const progress = e.progress ?? 1;
+
+    return typeof progress === "number"
+        ? progress === state.progress
+        : (
+            (progress.min === undefined || state.progress >= progress.min) &&
+            (progress.max === undefined || state.progress <= progress.max)
+        );
+}
+
 function eligibleEvents() {
     return allEvents().filter(e => {
-        const progress = e.progress ?? 1;
-        const progressMatch = typeof progress === "number"
-            ? progress === state.progress
-            : ((progress.min === undefined || state.progress >= progress.min) &&
-                (progress.max === undefined || state.progress <= progress.max));
-        return progressMatch &&
+        return eventProgressMatches(e) &&
         checkTraitRequirement(e.traitRequirement) &&
         checkTraitExclusion(e.traitExclusion) &&
         checkEventSeenRequirement(e.eventSeenRequirement) &&
@@ -947,6 +978,7 @@ function eligibleEvents() {
         checkEventFlagExclusion(e.eventFlagExclusion) &&
         checkStatRequirement(e.statRequirement) &&
         checkQuestRequirement(e.questRequirement) &&
+        checkStackRequirement(e.stackRequirement) &&
         checkStatExclusion(e.statExclusion) &&
         checkFactionRequirement(e.checkFactionRequirement) &&
         checkFactionExclusion(e.factionExclusion) &&
@@ -958,16 +990,22 @@ function eligibleEvents() {
       });
 }
 function prepareCycle() {
-    const candidates = eligibleEvents();
+    // 현재 진행도에 해당하는 모든 이벤트를 추첨 대상으로 삼습니다.
+    // 특성, 퀘스트, 플래그 등의 조건은 여기서 검사하지 않습니다.
+    const candidates = allEvents().filter(eventProgressMatches);
 
-    // 사건별 기본 출현 확률에 소속 배율을 적용합니다.
+    // 이벤트별 출현 확률 판정
     const selected = candidates.filter(e => {
         const chance = getEventSpawnChance(e);
 
         return chance >= 100 || (chance > 0 && randInt(100) < chance);
     });
 
+    // 선정된 이벤트를 무작위 순서로 배치
     state.eventQueue = shuffle(selected);
+
+    // 새로운 사이클의 출현 횟수 초기화
+    state.cycleEventCount = 0;
     state.seen = [];
 }
 // 사건별 소속 출현 확률 배율 적용
@@ -987,34 +1025,65 @@ function getEventSpawnChance(event) {
 function nextEvent() {
     if (state.dead || state.runCleared || state.boss)
         return;
+
     if (checkBossTrigger())
         return;
-    if (!state.eventQueue || state.eventQueue.length === 0)
-        prepareCycle();
-    state.turn++;
-    while (state.eventQueue.length > 0) {
-    const chosen = state.eventQueue.shift();
 
-    // 사건을 표시하기 직전에 현재 조건을 다시 검사합니다.
-    if (!eligibleEvents().some(e => e.id === chosen.id)) {
-        continue;
+    // 사이클이 없거나 최대 출현 횟수에 도달하면 새 사이클 시작
+    if (
+        !state.eventQueue ||
+        state.eventQueue.length === 0 ||
+        state.cycleEventCount >= MAX_CYCLE_EVENTS
+    ) {
+        prepareCycle();
     }
+
+    state.turn++;
+
+    // 현재 조건을 충족하는 이벤트 중 가장 먼저 배치된 이벤트 탐색
+    const eligible = eligibleEvents();
+
+    const eligibleIndex = state.eventQueue.findIndex(chosen =>
+        eligible.some(event => event.id === chosen.id)
+    );
+
+    // 현재 출현 가능한 이벤트가 하나도 없는 경우
+    if (eligibleIndex === -1) {
+        state.log.unshift(
+            `[${state.turn}] 사건 없음\n이번 순환에는 출현 가능한 사건이 없습니다.`
+        );
+
+        document.getElementById("log").textContent =
+            state.log.join("\n\n");
+
+        document.getElementById("eventCategory").textContent = "사건 없음";
+        document.getElementById("eventTitle").textContent = "조용한 순간";
+        document.getElementById("eventText").textContent =
+            "이번에는 아무 일도 일어나지 않았습니다.";
+
+        document.getElementById("choices").innerHTML = "";
+
+        render();
+
+        setTimeout(() => {
+            if (!state.dead && !state.runCleared) {
+                state.eventQueue = [];
+                nextEvent();
+            }
+        }, 1000);
+
+        return;
+    }
+
+    // 출현 가능한 이벤트를 큐에서 제거
+    const [chosen] = state.eventQueue.splice(eligibleIndex, 1);
+
+    // 실제 출현 횟수 증가
+    state.cycleEventCount++;
 
     state.seen.push(chosen.id);
+
     showEvent(chosen, true);
-    return;
-    }
-    state.log.unshift(`[${state.turn}] 사건 없음\n이번 순환에는 아무 사건도 발생하지 않았습니다.`);
-    document.getElementById("log").textContent = state.log.join("\n\n");
-    document.getElementById("eventCategory").textContent = "사건 없음";
-    document.getElementById("eventTitle").textContent = "조용한 순간";
-    document.getElementById("eventText").textContent = "이번에는 아무 일도 일어나지 않았습니다.";
-    document.getElementById("choices").innerHTML = "";
-    render();
-    setTimeout(() => { if (!state.dead) {
-        state.eventQueue = [];
-        nextEvent();
-    } }, 1000);
 }
 function completeGeneralEvent() {
     state.completedEvents++;
@@ -1289,6 +1358,17 @@ function applyFactionBonuses(event, effects = {}) {
 }
 function applyEffects(effects = {}) {
     const factionChanges = [];
+    // 숨겨진 스택 증감
+    if (effects.stacks) {
+        for (const [stackId, amount] of Object.entries(effects.stacks)) {
+            const value = Number(amount);
+
+            if (!Number.isFinite(value)) continue;
+
+            state.stacks[stackId] =
+                Number(state.stacks[stackId] ?? 0) + value;
+        }
+    }
     if (effects.weaponsAdd) {
         const additions = Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd];
         additions.forEach(id => {
@@ -1582,6 +1662,7 @@ function showEvent(e, countGeneral = true) {
     const visibleChoices = e.choices.filter(choice =>
     checkTraitRequirement(choice.traitRequirement) &&
     checkStatRequirement(choice.statRequirement) &&
+    checkStackRequirement(choice.stackRequirement) &&
     checkStatExclusion(choice.statExclusion) &&
     checkFactionRequirement(choice.factionRequirement)
 );
