@@ -7,11 +7,21 @@ import {
     startEvents,
     defaultEvents,
     userEvents,
+    bondEvents,
     weaponTypes,
     weaponCatalog
 } from "./data/game-data.js";
 
 let state = null, rng = null;
+// 인연 캐릭터별 설정
+const bondCharacters = {
+    alice: {
+        max: 5
+    },
+    bob: {
+        max: 3
+    }
+};
 // 보스전 BGM 시스템
 const bossBgm = new Audio();
 bossBgm.loop = true;
@@ -466,6 +476,74 @@ function checkStackRequirement(requirement) {
 
     return true;
 }
+// 인연 스택 조건 검사
+function checkBondRequirement(requirement) {
+    if (!requirement) return true;
+
+    for (const [characterId, condition] of Object.entries(requirement)) {
+        const value = Number(state.bonds?.[characterId]?.points ?? 0);
+
+        if (condition.min !== undefined && value < condition.min)
+            return false;
+
+        if (condition.max !== undefined && value > condition.max)
+            return false;
+
+        if (condition.equal !== undefined && value !== condition.equal)
+            return false;
+    }
+
+    return true;
+}
+// 인연 이벤트 해금 여부 확인
+function checkAvailableBondEvents() {
+    for (const event of bondEvents) {
+        const characterId = event.characterId;
+        const bond = state.bonds[characterId];
+
+        // 해당 캐릭터의 인연 상태가 없으면 건너뜀
+        if (!bond) continue;
+
+        // 인연이 끊겼거나 엔딩을 본 캐릭터는 제외
+        if (bond.broken || bond.ended) continue;
+
+        // 이미 실행했거나 대기 중인 이벤트는 제외
+        if (state.bondEventsSeen.includes(event.id)) continue;
+        if (state.bondEventQueue.includes(event.id)) continue;
+        if (state.currentBondEventId === event.id) continue;
+
+        // 인연 스택 조건 검사
+        if (!checkBondRequirement(event.bondRequirement)) continue;
+
+        // 조건을 만족하면 대기열에 추가
+        state.bondEventQueue.push(event.id);
+    }
+}
+// 대기 중인 인연 이벤트 실행
+function nextBondEvent() {
+    if (state.dead || state.runCleared || state.boss) return false;
+
+    while (state.bondEventQueue.length > 0) {
+        const eventId = state.bondEventQueue.shift();
+
+        const event = bondEvents.find(e => e.id === eventId);
+
+        if (!event) continue;
+
+        const bond = state.bonds[event.characterId];
+
+        // 실행 전에 인연 상태 재검사
+        if (!bond || bond.broken || bond.ended) continue;
+
+        state.currentBondEventId = event.id;
+        state.bondEventsSeen.push(event.id);
+
+        showEvent(event, false);
+        return true;
+    }
+
+    return false;
+}
 // ── 소속 관리 ─────────────────────────────────────────────
 function hasFaction(factionId) {
     return !!state.factions?.[factionId];
@@ -911,6 +989,11 @@ equippedWeapon: startingWeaponId,
         gateBossPreview: null,
         hiddenBossSeen: [],
         eventFlags: [],
+        // 인연 시스템
+        bonds: {},
+        bondEventQueue: [],
+        bondEventsSeen: [],
+        currentBondEventId: null,
 
         quests: {},
         // 숨겨진 누적 스택
@@ -1358,6 +1441,94 @@ function applyFactionBonuses(event, effects = {}) {
 }
 function applyEffects(effects = {}) {
     const factionChanges = [];
+        // 인연 만남 횟수 증가
+    if (effects.bondMeet) {
+        const ids = Array.isArray(effects.bondMeet)
+            ? effects.bondMeet
+            : [effects.bondMeet];
+
+        ids.forEach(characterId => {
+            if (!bondCharacters[characterId]) return;
+
+            if (!state.bonds[characterId]) {
+                state.bonds[characterId] = {
+                    meetCount: 0,
+                    points: 0,
+                    broken: false,
+                    ended: false
+                };
+            }
+
+            state.bonds[characterId].meetCount++;
+        });
+    }
+
+    // 인연 스택 증가 및 감소
+    if (effects.bondAdd) {
+        for (const [characterId, amount] of Object.entries(effects.bondAdd)) {
+            const config = bondCharacters[characterId];
+
+            if (!config) continue;
+
+            if (!state.bonds[characterId]) {
+                state.bonds[characterId] = {
+                    meetCount: 0,
+                    points: 0,
+                    broken: false,
+                    ended: false
+                };
+            }
+
+            const bond = state.bonds[characterId];
+
+            // 두 번 이상 만났고, 인연이 유지 중일 때만 증가
+            if (bond.meetCount < 2 || bond.broken || bond.ended)
+                continue;
+
+            const value = Number(amount);
+
+            if (!Number.isFinite(value)) continue;
+
+            bond.points = Math.max(
+                0,
+                Math.min(config.max, bond.points + value)
+            );
+        }
+
+        checkAvailableBondEvents();
+    }
+
+    // 인연 단절
+    if (effects.bondBreak) {
+        const ids = Array.isArray(effects.bondBreak)
+            ? effects.bondBreak
+            : [effects.bondBreak];
+
+        ids.forEach(characterId => {
+            if (!state.bonds[characterId]) return;
+
+            state.bonds[characterId].broken = true;
+
+            // 해당 캐릭터의 대기 이벤트 제거
+            state.bondEventQueue = state.bondEventQueue.filter(eventId => {
+                const event = bondEvents.find(e => e.id === eventId);
+                return event?.characterId !== characterId;
+            });
+        });
+    }
+
+    // 인연 엔딩
+    if (effects.bondEnd) {
+        const ids = Array.isArray(effects.bondEnd)
+            ? effects.bondEnd
+            : [effects.bondEnd];
+
+        ids.forEach(characterId => {
+            if (!state.bonds[characterId]) return;
+
+            state.bonds[characterId].ended = true;
+        });
+    }
     // 숨겨진 스택 증감
     if (effects.stacks) {
         for (const [stackId, amount] of Object.entries(effects.stacks)) {
@@ -1621,6 +1792,7 @@ function tryRevive() {
 function finishEvent(countGeneral = true) {
     if (state.hp <= 0) {
         tryRevive();
+
         if (state.hp <= 0) {
             state.hp = 0;
             state.dead = true;
@@ -1630,11 +1802,31 @@ function finishEvent(countGeneral = true) {
             return;
         }
     }
-    if (countGeneral)
+
+    // 현재 실행한 이벤트가 인연 이벤트인지 확인
+    const wasBondEvent = !!state.currentBondEventId;
+
+    if (wasBondEvent) {
+        state.currentBondEventId = null;
+    }
+
+    // 일반 이벤트만 진행도에 반영
+    if (countGeneral) {
         completeGeneralEvent();
+    }
+
     render();
-    setTimeout(() => { if (!state.dead)
-        nextEvent(); }, countGeneral ? 250 : 900);
+
+    setTimeout(() => {
+        if (state.dead || state.runCleared) return;
+
+        // 인연 이벤트가 대기 중이면 먼저 실행
+        if (nextBondEvent()) return;
+
+        // 대기 중인 인연 이벤트가 없으면 일반 이벤트 진행
+        nextEvent();
+
+    }, wasBondEvent ? 250 : (countGeneral ? 250 : 900));
 }
 function showEvent(e, countGeneral = true) {
     // 이벤트를 만난 기록 저장
