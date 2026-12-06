@@ -2208,6 +2208,42 @@ export const userEvents = [
             }
         ]
     },
+        {
+        id: "event_048",
+        progress: { min: 2, max: 3 },
+        title: "색채에 변이된 숲",
+        category: "모험",
+        spawnChance: 60,
+        eventSeenExclusion: "event_048",
+        checkFactionRequirement : "hunter_guild",
+        questRequirement: {
+            id: "색채 추적",
+            active: true,
+            max: 2
+        },
+        text: "색채 현상을 계속해서 추적하던 도중 광범위하게 식물들이 색채에 변이된 숲을 발견했다.",
+        choices: [
+            {
+                text: "숲에 들어가 조사해본다.",
+                 randomOutcomes: [
+                    {
+                        weight: 50,
+                        result: "색채에 변이된 식물들을 조사했다. 조사 결과 식물들은 이미 모두 죽어있었다.",
+                        effects: { questProgress: {"색채 추적": 1} }
+                    },
+                    {
+                        weight: 50,
+                        result: "이상 행동을 보이는 동물들을 조사했다. 살펴본 결과 본래의 습성을 거의 잃어버린듯했다.",
+                        effects: { questProgress: {"색채 추적": 1} }
+                    }
+                ]
+            },
+            {
+                text: "무엇이 있을지 모르니 들어가지 않는다.",
+                result: "당장은 직접 뛰어들기보단 안전하게 보고만 하고 복귀했다."
+            }
+        ]
+    },
     {
         id: "hidden_boss_event_01",
         progress: { min: 1, max: 4 },
