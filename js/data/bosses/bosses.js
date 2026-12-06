@@ -350,7 +350,7 @@ export const bosses = {
             "        \n" +
             "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 거리를 두려는 시도보다는 정면으로 받아내는 편이 적절할 것이다.]",
         weaponAffinity: {
-            ranged: 1.5,
+            ranged: 1.6,
             blunt: 0.7
         },
         attackDamage: 10,
@@ -425,9 +425,9 @@ export const bosses = {
             "        \n" +
             "[갑각과도 같은 비늘을 두른 거대한 뱀. 그 덩치로 천천히 찍어누르는 공격은 정면에서 받아내기보다 흘려내는 것이 적절하다.]",
         weaponAffinity: {
-            blunt: 1.7,
-            polearm: 1.7,
-            sword: 0.5,
+            blunt: 1.5,
+            polearm: 1.5,
+            sword: 0.8,
             ranged: 0.8
         },
         attackDamage: 1,
