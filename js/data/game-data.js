@@ -466,7 +466,7 @@ export const bosses = {
     seregios: {
         id: "seregios",
         name: "변이된 셀레기오스",
-        bgm:"assets/bgm/trapper.mp3",
+        bgm:"assets/bgm/seregios.mp3",
         maxHp: 172,
         intro: `색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.
 
