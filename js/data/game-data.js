@@ -172,7 +172,7 @@ export const weaponCatalog = {
     anjanath_hammer: {
         id: "anjanath_hammer",
         name: "블레이즈해머",
-        type: "ranged",
+        type: "blunt",
         attack: 16,
         effects: { combatBonus: -3 },
         tier: "advanced",
