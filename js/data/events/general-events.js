@@ -32,7 +32,7 @@ export const userEvents = [
         progress: 1,
         title: "부서진 용병단",
         category: "조우",
-        spawnChance: 50,
+        spawnChance: 40,
         statRequirement: {
             asset: 3
         },
@@ -222,7 +222,7 @@ export const userEvents = [
                 failure: {
                     result: "둥지를 틀고 점거한 마물들을 몰아내기는 무리였다. 의뢰는 다른 모험가에게 넘어갔다.",
                     effects: {
-                        hp: -6,
+                        hp: -5,
                         fame: -1
                     }
                 }
@@ -259,7 +259,7 @@ export const userEvents = [
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
                     effects: {
-                        hp: -10,
+                        hp: -8,
                         fame: -1,
                         combat: 1
                     }
@@ -293,7 +293,8 @@ export const userEvents = [
                 effects: {
                     asset: -1,
                     fame: 1,
-                    traitsAdd: "원탁의 기사와 만남"
+                    traitsAdd: "원탁의 기사와 만남",
+                    eventFlagsAdd: "취객"
                 }
             },
             {
@@ -301,7 +302,8 @@ export const userEvents = [
                 result: "\"아니이, 내가 그래서 그 때...!\" \n" +
                     "그녀는 당신이 대충 맞장구를 쳐주자 쉬지 않고 이야기를 하다가 테이블에서 그대로 잠들었다.",
                 effects: {
-                    traitsAdd: "원탁의 기사와 만남"
+                    traitsAdd: "원탁의 기사와 만남",
+                    eventFlagsAdd: "취객"
                 }
             },
             {
@@ -498,7 +500,7 @@ export const userEvents = [
                         result: "운송 도중 산적과 마주쳐 싸워야 했다. 시간이 조금 지연됐지만 운송은 마쳤다.",
                         effects: {
                             asset: 1,
-                            hp: -3
+                            hp: -2
                         }
                     },
                     {
@@ -556,7 +558,7 @@ export const userEvents = [
                             asset: 3,
                             fame: 1,
                             combat: 1,
-                            hp: -5
+                            hp: -4
                         }
                     },
                     {
@@ -564,7 +566,7 @@ export const userEvents = [
                         result: "강한 마물을 만나 약초를 모으던 자루를 버리고 도망가야 했다.",
                         effects: {
                             fame: -1,
-                            hp: -10
+                            hp: -8
                         }
                     }
                 ]
@@ -716,12 +718,12 @@ export const userEvents = [
             {
                 text: "지금 장비를 손본다.",
                 statRequirement: {
-                    asset: 7
+                    asset: 8
                 },
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
                 effects: {
                     combat: 2,
-                    asset: -7
+                    asset: -8
                 }
             },
             {
@@ -775,7 +777,7 @@ export const userEvents = [
                         result: "던전 깊은 곳에서 값비싼 아티펙트를 구했다.",
                         effects: {
                             asset: 6,
-                            hp: -3
+                            hp: -2
                         }
                     },
                     {
@@ -783,7 +785,7 @@ export const userEvents = [
                         result: "부상만 늘게 됐다.",
                         effects: {
                             asset: 3,
-                            hp: -7
+                            hp: -6
                         }
                     }
                 ]
@@ -1041,7 +1043,7 @@ export const userEvents = [
                         asset: 2,
                         fame: 1,
                         combat: 1,
-                        hp: -4,
+                        hp: -3,
                         weaponMastery: 5
                     }
                 },
@@ -1050,7 +1052,7 @@ export const userEvents = [
                     effects: {
                         asset: 2,
                         combat: 1,
-                        hp: -10,
+                        hp: -8,
                         weaponMastery: 5
                     }
                 }
@@ -1088,7 +1090,7 @@ export const userEvents = [
                     effects: {
                         asset: 3,
                         combat: 1,
-                        hp: -4,
+                        hp: -2,
                         weaponMastery: 3
                     }
                 },
@@ -1096,7 +1098,7 @@ export const userEvents = [
                     result: "정찰 중 몬스터에게 기습당해 빠져나왔다. 그래도 정찰한 내용을 보고하여 보수를 받았다.",
                     effects: {
                         asset: 2,
-                        hp: -8
+                        hp: -6
                     }
                 }
             },
@@ -1131,7 +1133,7 @@ export const userEvents = [
                         asset: 4,
                         fame: 1,
                         combat: 1,
-                        hp: -5,
+                        hp: -3,
                         weaponMastery: 4
                     }
                 },
@@ -1140,7 +1142,7 @@ export const userEvents = [
                     effects: {
                         asset: 4,
                         combat: 1,
-                        hp: -13,
+                        hp: -9,
                         weaponMastery: 4
                     }
                 }
@@ -1170,14 +1172,14 @@ export const userEvents = [
                 },
                 result: "예상 외의 지출을 감수해야 했지만 안전하게 돌아갔다.",
                 effects: {
-                    asset: -5
+                    asset: -4
                 }
             },
             {
                 text: "직접 폭우 속을 헤쳐 걸어간다.",
                 result: "지출을 면했지만 돌아가는 길은 험했다. 이후 당신은 며칠간 감기를 앓았다.",
                 effects: {
-                    hp: -5
+                    hp: -3
                 }
             }
         ]
@@ -1221,7 +1223,7 @@ export const userEvents = [
                     result: "쪽수가 너무 많았다. 당신은 결국 지갑을 내주고 빠져나왔다.",
                     effects: {
                         asset: -8,
-                        hp: -11
+                        hp: -9
                     }
                 }
             }
@@ -1336,7 +1338,7 @@ export const userEvents = [
                         asset: 5,
                         fame: 1,
                         combat: 1,
-                        hp: -6,
+                        hp: -3,
                         weaponMastery: 3
                     }
                 },
@@ -1345,7 +1347,7 @@ export const userEvents = [
                     effects: {
                         asset: 2,
                         combat: 1,
-                        hp: -9,
+                        hp: -8,
                         weaponMastery: 1
                     }
                 }
@@ -1365,7 +1367,7 @@ export const userEvents = [
                         asset: 3,
                         fame: 3,
                         combat: 1,
-                        hp: -3,
+                        hp: -1,
                         weaponMastery: 2
                     }
                 },
@@ -1374,7 +1376,7 @@ export const userEvents = [
                     effects: {
                         asset: 1,
                         combat: 1,
-                        hp: -7,
+                        hp: -6,
                         fame: -2,
                         weaponMastery: 1
                     }
@@ -1415,7 +1417,7 @@ export const userEvents = [
                     result: "벌레들은 수가 너무 많고 질겼다. 당신은 벌레형 마물을 다시 상대할 생각은 접었다.",
                     effects: {
                         combat: 1,
-                        hp: -8
+                        hp: -6
                     }
                 }
             },
@@ -1523,7 +1525,7 @@ export const userEvents = [
                         asset: 6,
                         fame: 2,
                         combat: 2,
-                        hp: -6,
+                        hp: -3,
                         weaponMastery: 4
                     }
                 },
@@ -1532,7 +1534,7 @@ export const userEvents = [
                     effects: {
                         asset: 6,
                         combat: 1,
-                        hp: -12,
+                        hp: -8,
                         weaponMastery: 2
                     }
                 }
@@ -1683,19 +1685,19 @@ export const userEvents = [
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
                     effects: {
-                        asset: 7,
+                        asset: 5,
                         fame: 1,
                         combat: 2,
-                        hp: -7,
+                        hp: -4,
                         weaponMastery: 2
                     }
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
                     effects: {
-                        asset: 7,
+                        asset: 5,
                         combat: 1,
-                        hp: -14,
+                        hp: -9,
                         weaponMastery: 3
                     }
                 }
@@ -1907,7 +1909,7 @@ export const userEvents = [
                 failure: {
                     result: "몬스터와 정면으로 싸워서 캠프를 지켰지만, 부상을 입어 퀘스트는 지연됐다. 이후 길드에서 몬스터에 대응한 것은 정당방위로 보고됐다.",
                     effects: {
-                        hp: -12
+                        hp: -8
                     }
                 }
             },
@@ -1922,7 +1924,7 @@ export const userEvents = [
                         weight: 40,
                         result: "빠져나가다가 몬스터에게 발각되어 공격받았다.",
                         effects: {
-                            hp: -8
+                            hp: -5
                         }
                     }
                 ]
@@ -2011,7 +2013,7 @@ export const userEvents = [
                         asset: 6,
                         fame: 1,
                         combat: 2,
-                        hp: -4,
+                        hp: -2,
                         weaponMastery: 4
                     }
                 },
@@ -2020,7 +2022,7 @@ export const userEvents = [
                     effects: {
                         asset: 6,
                         combat: 1,
-                        hp: -10,
+                        hp: -8,
                         weaponMastery: 2
                     }
                 }
@@ -2349,6 +2351,49 @@ export const userEvents = [
             {
                 text: "멀리서 살펴보기만 하고 돌아간다.",
                 result: "당장은 직접 뛰어들기보단 안전하게 조사만 하고 복귀했다."
+            }
+        ]
+    },
+    {
+        id: "event_051",
+        progress: 2,
+        title: "토벌 퀘스트 : 랑그로토라",
+        category: "의뢰",
+        spawnChance: 75,
+        checkFactionRequirement: "hunter_guild",
+        text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n"+
+        "[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
+        choices: [
+            {
+                text: "길드에 보고 후 토벌한다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 27
+                },
+                success: {
+                    result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
+                    effects: {
+                        asset: 4,
+                        fame: 1,
+                        combat: 2,
+                        hp: -2,
+                        weaponMastery: 4,
+                    }
+                },
+                failure: {
+                    result: "랑그로토라를 토벌했지만 마비성 침에 적지 않게 당했다.",
+                    effects: {
+                        asset: 4,
+                        fame: 1,
+                        combat: 2,
+                        hp: -6,
+                        weaponMastery: 3,
+                    }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
             }
         ]
     },
