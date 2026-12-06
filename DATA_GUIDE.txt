@@ -1,0 +1,70 @@
+버도라이크 데이터 파일 안내
+============================
+
+이 프로젝트는 게임 로직과 콘텐츠 데이터를 분리해 관리합니다.
+
+[파일 역할]
+- js/main.js
+  게임 진행, 이벤트 처리, 전투, 화면 표시 등 실행 로직입니다.
+
+- js/data/game-data.js
+  기능별 데이터 파일을 한곳에서 export하는 통합 진입점입니다.
+  새 콘텐츠를 추가할 때 보통 이 파일을 수정할 필요가 없습니다.
+
+- js/data/game-rules.js
+  능력치 이름·상한, 일반 이벤트 순환 최대 횟수, 무기 보유 슬롯 등 공통 규칙입니다.
+
+- js/data/events/start-events.js
+  새 플레이를 시작할 때 가중치로 선택되는 시작 사건입니다.
+
+- js/data/events/general-events.js
+  defaultEvents와 userEvents가 있습니다. 새 일반 사건은 userEvents 배열 안에 추가합니다.
+
+- js/data/events/bond-events.js
+  인연 스택 조건으로 해금되는 인연 이벤트입니다.
+
+- js/data/bosses/boss-stages.js
+  진행 단계, 보스 출현 횟수 범위, 단계별 기본·조건부 보스 후보 풀입니다.
+
+- js/data/bosses/bosses.js
+  보스별 체력, 판정 난이도, 페이즈, 보상 등 기본 정보입니다.
+
+- js/data/bosses/boss-patterns.js
+  보스가 사용할 공격 패턴의 이름, 설명, 피해량, 특수 대응 정보입니다.
+
+- js/data/weapons/weapons.js
+  무기 종류, 무기 카탈로그, 무기 숙련도 단계입니다.
+
+- js/data/factions/factions.js
+  세력, 그룹, 등급 및 등급 효과입니다.
+
+- js/data/characters/bond-characters.js
+  인연 캐릭터별 인연 스택 최대치 등 설정입니다.
+
+[새 콘텐츠를 추가할 때]
+
+1. 일반 이벤트
+   general-events.js의 userEvents 배열 안에 기존 이벤트 객체와 같은 형식으로 추가합니다.
+   각 이벤트 id는 고유해야 합니다.
+
+2. 보스
+   bosses.js에 고유 ID로 보스 정보를 추가합니다.
+   사용할 패턴 ID가 boss-patterns.js에 존재하는지 확인합니다.
+   해당 보스가 자동 출현해야 한다면 boss-stages.js의 적절한 후보 풀에도 ID를 추가합니다.
+   특정 조건에서만 출현한다면 조건부 후보 풀의 필드 형식을 기존 항목에 맞춥니다.
+
+3. 무기
+   weapons.js의 weaponCatalog에 고유 ID로 추가합니다.
+   type은 sword, blunt, polearm, ranged, magic 중 하나를 사용합니다.
+   effects는 main.js의 전투 계산 코드가 실제로 지원하는 속성만 작동합니다.
+
+4. 세력 및 인연 캐릭터
+   각각 factions.js와 bond-characters.js에 설정을 추가합니다.
+   세력 ID와 인연 캐릭터 ID는 이벤트 및 로직에서 참조하는 ID와 일치해야 합니다.
+
+[주의]
+- 데이터 객체의 속성명은 main.js가 읽는 이름과 정확히 일치해야 합니다.
+- 새 boss phase가 참조하는 패턴 ID가 bossPatterns에 정의되어 있어야 합니다.
+- bossStages에서 참조하는 보스 ID가 bosses에 정의되어 있어야 합니다.
+- game-data.js는 재수출(통합 export) 전용 파일로 유지하는 것을 권장합니다.
+- 이 안내서는 파일 구성 설명입니다. 각 필드의 세부 지원 여부는 main.js 구현을 기준으로 판단합니다.
