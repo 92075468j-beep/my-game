@@ -1,0 +1,159 @@
+// 보스 공격 패턴 데이터
+// damage는 플레이어가 받는 기본 피해입니다.
+// 보스별 피해량을 바꾸려면 해당 보스의 patternOverrides를 사용합니다.
+// special은 해당 패턴 전용 대응 선택지입니다.
+
+export const bossPatterns = {
+    claw: {
+        name: "할퀴기",
+        description: "보스가 발톱으로 빠르게 할퀴려 한다.",
+        damage: 12
+    },
+    claw02: {
+        name: "할퀴기",
+        description: "보스가 발톱으로 매우 빠르게 할퀴려 한다.",
+        damage: 17
+    },
+    roar: {
+        name: "포효",
+        description: "보스가 크게 포효한다. 잠시 공격할 틈이 생길 것 같다.",
+        damage: 0,
+        opening: true,
+        expose: true,
+        cooldown: 2
+    },
+    charge: {
+        name: "강습",
+        description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.",
+        damage: 16,
+        expose: true
+    },
+    fire_breath: {
+        name: "브레스",
+        description: "보스가 고개를 치켜들고 입안에 에너지를 모으기 시작한다.",
+        damage: 24,
+        special: [
+            {
+                text: "막는다",
+                difficulty: 15,
+                success: "충격을 버텨냈다.",
+                fail: "방어했지만 충격을 완전히 막지 못했다.",
+                successDamage: 10,
+                failDamage: 20
+            },
+            {
+                text: "엄폐한다",
+                difficulty: 12,
+                success: "엄폐물 뒤에 숨어 공격을 피했다.",
+                fail: "엄폐물이 부서지며 공격에 휩쓸렸다.",
+                successDamage: 0,
+                failDamage: 24
+            },
+            {
+                text: "브레스를 뿜기 전에 저지 공격을 한다",
+                difficulty: 16,
+                success: "공격이 적중해 브레스를 저지했다.",
+                fail: "저지 공격이 빗나가 브레스를 맞았다.",
+                successDamage: 0,
+                failDamage: 24,
+                cancel: true,
+                bonusDamage: 18
+            }
+        ]
+    },
+    opening: {
+        name: "빈틈",
+        description: "보스가 자세를 무너뜨리고 잠시 움직이지 못한다.",
+        damage: 0,
+        opening: true,
+        expose: true,
+        cooldown: 2
+    },
+    sanspattern01: {
+        name: "사신기-데스사이즈",
+        description: "볼타제르크가 낫을 두 번 휘둘렀다.",
+        damage: 20
+    },
+    sanspattern02: {
+        name: "말발굽",
+        description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.",
+        damage: 0,
+        opening: true
+    },
+    sanspattern03: {
+        name: "명부집행",
+        description: "\"안식에 들 생각은 말도록.\"",
+        damage: 44,
+        expose: true
+    },
+    bite: {
+        name: "물기",
+        description: "보스가 이빨로 물어뜯어 공격한다.",
+        damage: 15
+    },
+    hit: {
+        name: "들이받기",
+        description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.",
+        damage: 20,
+        expose: true,
+        cooldown: 2
+    },
+    peck: {
+        name: "쪼기",
+        description: "보스가 강하하며 부리로 타격한다.",
+        damage: 14
+    },
+    slam: {
+        name: "내려찍기",
+        description: "보스가 강하게 내려쳐 공격한다.",
+        damage: 16
+    },
+    biting_neck: {
+        name: "목 물어뜯기",
+        description: "보스가 당신의 목을 물어뜯는다.",
+        damage: 48
+    },
+    crossbow: {
+        name: "쇠뇌 사격",
+        description: "보스가 쇠뇌로 사격한다.",
+        damage: 20
+    },
+    scales: {
+        name: "비늘 날리기",
+        description: "보스가 날카로운 비늘을 날려 공격한다.",
+        damage: 22
+    },
+    check: {
+        name: "견제",
+        description: "보스는 상황을 지켜보고 있다.",
+        damage: 0,
+        opening: true,
+        cooldown: 3
+    },
+    constrict: {
+        name: "옥죄기",
+        description: "보스가 커다란 몸집으로 당신을 천천히 감싸며 조여온다.",
+        damage: 0,
+        cooldown: 2,
+        special: [
+            {
+                text: "빠져나간다",
+                difficulty: 10,
+                success: "보스가 완전히 조여오기 전에 탈출해냈다.",
+                fail: "탈출에 실패했다.",
+                successDamage: 5,
+                failDamage: 28
+            },
+            {
+                text: "틈을 봐서 보스의 머리를 노린다",
+                difficulty: 15,
+                success: "보스가 조여오는 틈을 노려 보스의 머리를 노려 잠시 기절시켰다.",
+                fail: "공격이 먹히지 않았다.",
+                successDamage: 0,
+                failDamage: 30,
+                cancel: true,
+                bonusDamage: 12
+            }
+        ]
+    }
+};

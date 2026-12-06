@@ -1,0 +1,20 @@
+// 게임 전반에 적용되는 수치 및 규칙 설정
+// 밸런스 조정 시 이 파일의 값을 기준으로 관리합니다.
+
+export const MAX_CYCLE_EVENTS = 15;
+export const MAX_WEAPONS = 3;
+
+export const statsKeys = ["combat", "asset", "fame"];
+
+export const statNames = {
+    combat: "무력",
+    asset: "자산",
+    fame: "명성",
+    hp: "HP"
+};
+
+export const statLimits = {
+    combat: { min: 0, max: 80 },
+    asset: { min: 0, max: 80 },
+    fame: { min: 0, max: 80 }
+};

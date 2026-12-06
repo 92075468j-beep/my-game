@@ -1,0 +1,721 @@
+// 보스 기본 데이터
+// 보스별 체력, 전투 판정 난이도, 페이즈, 보상 등을 정의합니다.
+// phases의 hpThreshold는 남은 HP 비율(%)의 상한입니다.
+// patterns의 id는 boss-patterns.js에 정의된 패턴 ID를 참조합니다.
+
+export const bosses = {
+    dummy_boss: {
+        id: "dummy_boss",
+        name: "임시 보스",
+        maxHp: 120,
+        intro: "asdf",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw",
+                        weight: 50
+                    },
+                    {
+                        id: "roar",
+                        weight: 30
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 40
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 20,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 60
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            fame: 10
+        }
+    },
+    dummy_normal_boss: {
+        id: "dummy_normal_boss",
+        name: "임시 일반 보스",
+        maxHp: 150,
+        intro: "테스트용 일반 보스가 앞을 가로막았다. 추후 정식 보스로 교체할 수 있다.",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw",
+                        weight: 50
+                    },
+                    {
+                        id: "roar",
+                        weight: 30
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 40
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 20,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 60
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 10,
+            fame: 5
+        }
+    },
+    dummy_gate_boss: {
+        id: "dummy_gate_boss",
+        name: "임시 관문 보스",
+        maxHp: 120,
+        intro: "다음 단계로 향하는 길을 가로막는 임시 관문 보스다.",
+        attackDamage: 16,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 8,
+        dodgeDifficulty: 12,
+        weakAttackDifficulty: 13,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw",
+                        weight: 50
+                    },
+                    {
+                        id: "roar",
+                        weight: 30
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 40
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 20
+                    }
+                ]
+            },
+            {
+                hpThreshold: 20,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 60
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            fame: 10
+        }
+    },
+    dummy_madness_normal_boss: {
+        id: "dummy_madness_normal_boss",
+        name: "임시 광기 특성 전용 보스",
+        maxHp: 125,
+        intro: "광기의 기운을 감지한 존재가 모습을 드러냈다. 광기 특성을 보유한 경우에만 일반 보스 후보에 추가된다.",
+        attackDamage: 17,
+        weakAttackDamage: 31,
+        attackDifficulty: 11,
+        defendDifficulty: 9,
+        dodgeDifficulty: 13,
+        weakAttackDifficulty: 14,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw",
+                        weight: 40
+                    },
+                    {
+                        id: "roar",
+                        weight: 30
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 30
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 45
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 15
+                    }
+                ]
+            },
+            {
+                hpThreshold: 20,
+                patterns: [
+                    {
+                        id: "charge",
+                        weight: 60
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 18,
+            fame: 8
+        }
+    },
+    anjanath: {
+        id: "anjanath",
+        name: "안쟈나프",
+        bgm: "assets/bgm/anjanath.mp3",
+        maxHp: 144,
+        intro: "긴급 퀘스트 : 안쟈나프 토벌\n" +
+            "\n" +
+            "안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.\n" +
+            "길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.\n" +
+            "\n" +
+            "[포식 대상인 초식종이 서식하는 고대수의 숲을 영역으로 하는 몬스터. 매우 호전적이기에 다른 몬스터들에게도 주저 없이 덤벼든다.]",
+        weaponAffinity: {
+            polearm: 1.5,
+            sword: 0.7
+        },
+        attackDamage: 7,
+        weakAttackDamage: 22,
+        attackDifficulty: 10,
+        defendDifficulty: 16,
+        dodgeDifficulty: 18,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 30
+                    },
+                    {
+                        id: "hit",
+                        weight: 20
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 25
+                    },
+                    {
+                        id: "fire_breath",
+                        weight: 35
+                    },
+                    {
+                        id: "roar",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 15,
+            fame: 5,
+            combat: 5,
+            weaponMastery: 7,
+            hp: 30,
+            traitsAdd: "안쟈나프의 소재를 보유"
+        },
+        factionRewards: [
+            {
+                faction: "hunter_guild",
+                condition: "member",
+                effect: "promote"
+            }
+        ]
+    },
+    ro_strum: {
+        id: "ro_strum",
+        name: "로 스트룸 : 변이",
+        bgm: "assets/bgm/rostrum.mp3",
+        maxHp: 102,
+        intro: "로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.\n" +
+            "        \n" +
+            "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 거리를 두려는 시도보다는 정면으로 받아내는 편이 적절할 것이다.]",
+        weaponAffinity: {
+            ranged: 1.5,
+            blunt: 0.7
+        },
+        attackDamage: 10,
+        weakAttackDamage: 30,
+        attackDifficulty: 10,
+        defendDifficulty: 13,
+        dodgeDifficulty: 20,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "peck",
+                        weight: 15
+                    },
+                    {
+                        id: "claw",
+                        weight: 15
+                    },
+                    {
+                        id: "roar",
+                        weight: 20
+                    },
+                    {
+                        id: "hit",
+                        weight: 10
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "peck",
+                        weight: 25
+                    },
+                    {
+                        id: "claw",
+                        weight: 15
+                    },
+                    {
+                        id: "hit",
+                        weight: 10
+                    },
+                    {
+                        id: "check",
+                        weight: 50
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 12,
+            fame: 3,
+            combat: 4,
+            weaponMastery: 6,
+            hp: 30
+        }
+    },
+    snake: {
+        id: "snake",
+        name: "갑각뱀 바실리스크",
+        bgm: "assets/bgm/snake.mp3",
+        maxHp: 124,
+        intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 " +
+            "거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.\n" +
+            "        \n" +
+            "[갑각과도 같은 비늘을 두른 거대한 뱀. 그 덩치로 천천히 찍어누르는 공격은 정면에서 받아내기보다 흘려내는 것이 적절하다.]",
+        weaponAffinity: {
+            blunt: 1.7,
+            polearm: 1.7,
+            sword: 0.5,
+            ranged: 0.8
+        },
+        attackDamage: 1,
+        weakAttackDamage: 30,
+        attackDifficulty: 13,
+        defendDifficulty: 16,
+        dodgeDifficulty: 14,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 20
+                    },
+                    {
+                        id: "slam",
+                        weight: 20
+                    },
+                    {
+                        id: "check",
+                        weight: 60
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "opening",
+                        weight: 40
+                    },
+                    {
+                        id: "slam",
+                        weight: 30
+                    },
+                    {
+                        id: "constrict",
+                        weight: 30
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 12,
+            fame: 3,
+            combat: 4,
+            weaponMastery: 6,
+            hp: 30
+        }
+    },
+    trapper: {
+        id: "trapper",
+        name: "덫사냥꾼",
+        bgm: "assets/bgm/trapper.mp3",
+        maxHp: 176,
+        intro: "콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.\n" +
+            "\n" +
+            "그는 미소지으며 자리에서 일어나 당신에게 걸어온다.\n" +
+            "        \n" +
+            "\"너의 가죽도 상등품이 되겠구만.\"\n" +
+            "\n" +
+            "[사람과 짐승을 가리지 않고 가죽을 벗기는 사냥꾼. 그의 가죽 코트 소재는 관통형 공격을 효과적으로 막아준다.]",
+        weaponAffinity: {
+            sword: 1.4,
+            ranged: 0.7,
+            polearm: 0.7
+        },
+        attackDamage: 4,
+        weakAttackDamage: 28,
+        attackDifficulty: 30,
+        defendDifficulty: 30,
+        dodgeDifficulty: 34,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "crossbow",
+                        weight: 20
+                    },
+                    {
+                        id: "slam",
+                        weight: 20
+                    },
+                    {
+                        id: "check",
+                        weight: 60
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 18,
+            fame: 2,
+            combat: 4,
+            weaponMastery: 8,
+            hp: 15
+        }
+    },
+    seregios: {
+        id: "seregios",
+        name: "변이된 셀레기오스",
+        bgm: "assets/bgm/seregios.mp3",
+        maxHp: 172,
+        intro: "색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.\n" +
+            "\n" +
+            "셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다..\n" +
+            "        \n" +
+            "길드는 즉시 토벌 퀘스트를 내걸었다.\n" +
+            "\n" +
+            "[황금빛으로 빛나는 무수한 비늘을 솔방울처럼 곤두세워서 나이프처럼 던지거나 사냥감을 베어 공격해서 천인룡이라고도 불린다.\n" +
+            "강인한 악력과 날카로운 발톱을 지닌 다리로 공중에서 사냥감에 달려드는 등 높은 공격력을 가지고 있다.]",
+        weaponAffinity: {
+            ranged: 1.6,
+            blunt: 0.6,
+            magic: 1.3
+        },
+        attackDamage: 4,
+        weakAttackDamage: 20,
+        attackDifficulty: 34,
+        defendDifficulty: 27,
+        dodgeDifficulty: 40,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw02",
+                        weight: 20
+                    },
+                    {
+                        id: "scales",
+                        weight: 30
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            },
+            {
+                hpThreshold: 40,
+                patterns: [
+                    {
+                        id: "claw02",
+                        weight: 10
+                    },
+                    {
+                        id: "scales",
+                        weight: 50
+                    },
+                    {
+                        id: "check",
+                        weight: 30
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            fame: 2,
+            combat: 4,
+            weaponMastery: 10,
+            hp: 15,
+            questProgress: {
+                "색채 추적": 1
+            }
+        }
+    },
+    black_sans: {
+        id: "black_sans",
+        name: "흑의 기수 볼타제르크",
+        maxHp: 444,
+        intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
+        weaponAffinity: {
+            sword: 1.5,
+            blunt: 0.7
+        },
+        attackDamage: 10,
+        weakAttackDamage: 24,
+        attackDifficulty: 36,
+        defendDifficulty: 36,
+        dodgeDifficulty: 54,
+        weakAttackDifficulty: 13,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "sanspattern01",
+                        weight: 60
+                    },
+                    {
+                        id: "sanspattern02",
+                        weight: 40
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "sanspattern01",
+                        weight: 30
+                    },
+                    {
+                        id: "sanspattern02",
+                        weight: 30
+                    },
+                    {
+                        id: "sanspattern03",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            weaponMastery: 10
+        }
+    },
+    vorpal_rabbit: {
+        id: "vorpal_rabbit",
+        name: "보팔 래빗",
+        maxHp: 263,
+        intro: "개빡친 토끼가 당신에게 달려든다.",
+        weaponAffinity: {
+            sword: 1.5,
+            blunt: 0.7,
+            polearm: 0.7
+        },
+        attackDamage: 10,
+        weakAttackDamage: 25,
+        attackDifficulty: 20,
+        defendDifficulty: 20,
+        dodgeDifficulty: 24,
+        weakAttackDifficulty: 13,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 20
+                    },
+                    {
+                        id: "charge",
+                        weight: 40
+                    },
+                    {
+                        id: "biting_neck",
+                        weight: 40
+                    }
+                ]
+            },
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 10
+                    },
+                    {
+                        id: "charge",
+                        weight: 30
+                    },
+                    {
+                        id: "biting_neck",
+                        weight: 60
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            weaponMastery: 8,
+            weaponsAdd: "vorpal_sword"
+        }
+    }
+};
