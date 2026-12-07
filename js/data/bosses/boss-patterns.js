@@ -143,60 +143,60 @@ export const bossPatterns = {
         name: "꼬리 휘두르기",
         description: "리오레우스가 연속으로 꼬리를 휘둘러 타격한다.",
         damage: 10,
-        defendDifficulty: 25,
-        dodgeDifficulty: 35
+        defendDifficulty: 28,
+        dodgeDifficulty: 43
     },
     rathalos_02: {
         name: "돌진",
         description: "리오레우스가 고도를 정면으로 낮추고 돌진한다.",
         damage: 13,
-        defendDifficulty: 41,
-        dodgeDifficulty: 32
+        defendDifficulty: 49,
+        dodgeDifficulty: 40
     },
     rathalos_03: {
         name: "고공 찍기",
         description: "리오레우스가 공중에서 낙하하며 강력하게 내려찍는다.",
         damage: 18,
-        defendDifficulty: 44,
-        dodgeDifficulty: 34,
+        defendDifficulty: 54,
+        dodgeDifficulty: 49,
         cooldown: 2
     },
     rathalos_04: {
         name: "화염 브레스",
         description: "리오레우스가 뜨거운 화염 브레스를 발사한다.",
         damage: 20,
-        defendDifficulty: 37,
-        dodgeDifficulty: 43,
+        defendDifficulty: 48,
+        dodgeDifficulty: 55,
         cooldown: 2
     },
     rathian_01: {
         name: "물기",
         description: "리오레이아가 강하게 물어뜯는다.",
         damage: 12,
-        defendDifficulty: 35,
-        dodgeDifficulty: 41
+        defendDifficulty: 45,
+        dodgeDifficulty: 49
     },
     rathian_02: {
         name: "꼬리 휘두르기",
         description: "리오레이아가 연속으로 꼬리를 휘둘러 타격한다.",
         damage: 10,
-        defendDifficulty: 33,
-        dodgeDifficulty: 41
+        defendDifficulty: 40,
+        dodgeDifficulty: 48
     },
     rathian_03: {
         name: "화염탄",
         description: "리오레이아가 입에서 거대한 불덩이를 발사한다.",
         damage: 15,
-        defendDifficulty: 46,
-        dodgeDifficulty: 39,
+        defendDifficulty: 56,
+        dodgeDifficulty: 49,
         cooldown: 1
     },
     rathian_04: {
         name: "서머솔트",
         description: "리오레이아는 공중으로 날아올라 회전하며 꼬리를 휘둘렀다.",
         damage: 16,
-        defendDifficulty: 42,
-        dodgeDifficulty: 52,
+        defendDifficulty: 55,
+        dodgeDifficulty: 60,
         cooldown: 2
     },
     check: {
