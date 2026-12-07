@@ -3,7 +3,7 @@
 
 export const bondEvents = [
     {
-        id: "alice_bond_3",
+        id: "sample_bond_1",
         characterId: "alice",
         bondRequirement: {
             alice: {
@@ -21,41 +21,16 @@ export const bondEvents = [
         ]
     },
     {
-        id: "alice_bond_5",
-        characterId: "alice",
-        bondRequirement: {
-            alice: {
-                equal: 5
-            }
-        },
-        title: "앨리스의 비밀",
+        id: "레나이벤트_1",
+        characterId: "레나",
+        bondRequirement: { "레나": { equal: 3 } },
+        title: "레나 호감도 이벤트",
         category: "인연",
-        text: "앨리스가 당신에게 자신의 비밀을 털어놓았다.",
+        text: "레나와 만나서 놀기로 했다.",
         choices: [
             {
-                text: "그 비밀을 받아들인다.",
-                result: "앨리스와의 인연이 깊어졌다.",
-                effects: {
-                    bondEnd: "alice"
-                }
-            }
-        ]
-    },
-    {
-        id: "bob_bond_2",
-        characterId: "bob",
-        bondRequirement: {
-            bob: {
-                equal: 2
-            }
-        },
-        title: "밥과의 재회",
-        category: "인연",
-        text: "밥과 다시 만나 이야기를 나누었다.",
-        choices: [
-            {
-                text: "함께 시간을 보낸다.",
-                result: "밥과 즐거운 시간을 보냈다."
+                text: "레나와 논다.",
+                result: "레나랑 놀았당."
             }
         ]
     }
