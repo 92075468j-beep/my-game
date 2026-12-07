@@ -1283,22 +1283,32 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
 
     // 기본 보스 후보
     for (const entry of basePool) {
-        const id = typeof entry === "string" ? entry : entry?.id;
+        const isDuo = Array.isArray(entry?.ids);
+        const ids = isDuo ? entry.ids : [
+            typeof entry === "string" ? entry : entry?.id
+        ];
+
         const weight = typeof entry === "string"
             ? 100
             : Number(entry?.weight ?? 100);
 
         if (
-            id &&
-            bosses[id] &&
-            Number.isFinite(weight) &&
-            weight > 0
+            ids.length !== (isDuo ? 2 : 1) ||
+            !ids.every(id => id && bosses[id]) ||
+            !Number.isFinite(weight) ||
+            weight <= 0
         ) {
-            candidates.push({ id, weight });
+            continue;
         }
+
+        candidates.push(
+            isDuo
+                ? { ids, weight, isDuo: true }
+                : { id: ids[0], weight, isDuo: false }
+        );
     }
 
-    // 조건부 보스 후보
+    // 조건부 단일 보스 후보
     for (const entry of conditionalPool) {
         if (!entry || !entry.id || !bosses[entry.id])
             continue;
@@ -1338,7 +1348,11 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             Number.isFinite(weight) &&
             weight > 0
         ) {
-            candidates.push({ id: entry.id, weight });
+            candidates.push({
+                id: entry.id,
+                weight,
+                isDuo: false
+            });
         }
     }
 
@@ -1402,10 +1416,29 @@ function chooseFinalBoss(previewBoss, conditionalPool) {
     if (!previewBoss)
         return null;
 
-    return chooseBossFromPool(
+    const candidates = getBossPoolCandidates(
         [previewBoss],
         conditionalPool || []
     );
+
+    const totalWeight = candidates.reduce(
+        (sum, candidate) => sum + candidate.weight,
+        0
+    );
+
+    if (!candidates.length || totalWeight <= 0)
+        return null;
+
+    let roll = rng() * totalWeight;
+
+    for (const candidate of candidates) {
+        roll -= candidate.weight;
+
+        if (roll < 0)
+            return candidate;
+    }
+
+    return candidates[candidates.length - 1];
 }
 function getBossPreviewText() {
     if (state.boss) {
@@ -1478,18 +1511,20 @@ function checkBossTrigger() {
     ) {
         state.normalBossTriggered = true;
 
-        const bossId = chooseFinalBoss(
+        const bossCandidate = chooseFinalBoss(
             state.normalBossPreview,
             stage.normalConditionalPool || []
         );
 
-        if (bossId) {
-            bossEncounter(bossId, "normal");
+        if (bossCandidate) {
+            if (bossCandidate.isDuo) {
+                duoBossEncounter(bossCandidate.ids, "normal");
+            } else {
+                bossEncounter(bossCandidate.id, "normal");
+            }
+
             return true;
         }
-
-        state.log.unshift("일반 보스 후보가 없어 해당 조우를 건너뜁니다.");
-    }
 
     // 관문 보스
     if (
@@ -2164,6 +2199,33 @@ function showEvent(e, countGeneral = true) {
             `${info ? `<small>${escapeHtml(info)}</small>` : ""}`;
 
         button.onclick = () => {
+          // 2인 보스 조우
+            if (choice.duoBoss) {
+                const ids = choice.duoBoss;
+
+                if (
+                    !Array.isArray(ids) ||
+                    ids.length !== 2 ||
+                    ids[0] === ids[1] ||
+                    !ids.every(id => bosses[id])
+                ) {
+                    console.error("잘못된 2인 보스 설정:", ids);
+                    return;
+                }
+
+                completeGeneralEvent();
+
+                state.log.unshift(
+                    `[${state.turn}] ${e.title || "사건"} — ${choice.text || "2인 보스 조우"}`
+                );
+
+                document.getElementById("log").textContent =
+                    state.log.join("\n\n");
+
+                bossEncounter(ids, choice.bossType || "normal");
+                return;
+            }
+
             if (choice.hiddenBoss) {
                 const hiddenId = choice.hiddenBoss;
 
@@ -2483,12 +2545,20 @@ function resolve(ch, e, countGeneral = true) {
     }
 }
 function bossEncounter(id, type = "normal") {
-    const b = bosses[id];
+    const ids = Array.isArray(id) ? id : [id];
+    const isDuo = Array.isArray(id);
 
-    if (!b) {
+    if (
+        (isDuo && ids.length !== 2) ||
+        !ids.every(bossId => bosses[bossId])
+    ) {
+        console.error("잘못된 보스 조우 설정:", id);
         nextEvent();
         return;
     }
+
+    const bossList = ids.map(bossId => bosses[bossId]);
+    const bossName = bossList.map(b => b.name).join(" & ");
 
     document.getElementById("bossStatus").classList.add("hidden");
 
@@ -2496,27 +2566,42 @@ function bossEncounter(id, type = "normal") {
     const title = document.getElementById("eventTitle");
     const text = document.getElementById("eventText");
     document.getElementById("eventResultMeta")?.remove();
+
     const choices = document.getElementById("choices");
 
     category.textContent =
         type === "gate" ? "관문 보스 조우" :
         type === "hidden" ? "히든 보스 조우" :
+        isDuo ? "2인 보스 조우" :
         "일반 보스 조우";
 
-    title.textContent = b.name;
+    title.textContent = bossName;
     text.textContent = "";
 
     choices.innerHTML = "";
     choices.classList.add("hidden");
 
-    // 인트로 출력이 끝난 뒤 선택지 표시
-    typeEventText(text, b.intro || "보스가 앞을 가로막았다.", () => {
+    const intro = isDuo
+        ? bossList.map(b =>
+            `${b.name}\n${b.intro || "보스가 앞을 가로막았다."}`
+        ).join("\n\n")
+        : bossList[0].intro || "보스가 앞을 가로막았다.";
 
-        // 전투 시작
+    const hpInfo = bossList
+        .map(b => `${b.name} HP ${b.maxHp}`)
+        .join(" / ");
+
+    typeEventText(text, intro, () => {
         addBossButton(
             "싸운다",
-            `보스전 시작 · 보스 HP ${b.maxHp}`,
-            () => startBoss(id, type)
+            `보스전 시작 · ${hpInfo}`,
+            () => {
+                if (isDuo) {
+                    startDuoBoss(ids, type);
+                } else {
+                    startBoss(ids[0], type);
+                }
+            }
         );
 
         // 일반 보스만 이탈 가능
@@ -2526,7 +2611,7 @@ function bossEncounter(id, type = "normal") {
                 "전투를 피합니다. 이번 단계의 일반 보스 조우 기회는 소모됩니다.",
                 () => {
                     state.log.unshift(
-                        `[${state.turn}] ${b.name} 조우 — 이탈`
+                        `[${state.turn}] ${bossName} 조우 — 이탈`
                     );
 
                     document.getElementById("log").textContent =
@@ -2604,6 +2689,135 @@ function startBoss(id, type = "normal") {
 
     bossTurn();
 }
+// 2인 보스전의 현재 보스 데이터를 멤버에 저장
+function saveDuoBossMember() {
+    const f = state.boss;
+
+    if (!f?.duo)
+        return;
+
+    const member = f.members[f.activeIndex];
+
+    if (!member)
+        return;
+
+    member.id = f.id;
+    member.hp = f.hp;
+    member.maxHp = f.maxHp;
+    member.preparation = f.preparation;
+    member.phase = f.phase;
+    member.turn = f.turn;
+    member.pattern = f.pattern;
+    member.weak = f.weak;
+    member.type = f.type;
+    member.hidden = f.hidden;
+    member.patternReadyAt = f.patternReadyAt;
+}
+
+// 2인 보스전에서 다음 행동 보스의 데이터를 불러옴
+function loadDuoBossMember(index) {
+    const f = state.boss;
+    const member = f.members[index];
+
+    f.activeIndex = index;
+
+    f.id = member.id;
+    f.hp = member.hp;
+    f.maxHp = member.maxHp;
+    f.preparation = member.preparation;
+    f.phase = member.phase;
+    f.turn = member.turn;
+    f.pattern = member.pattern;
+    f.weak = member.weak;
+    f.type = member.type;
+    f.hidden = member.hidden;
+    f.patternReadyAt = member.patternReadyAt;
+}
+
+// 2인 보스전 시작
+function startDuoBoss(ids, type = "normal") {
+    if (
+        !Array.isArray(ids) ||
+        ids.length !== 2 ||
+        ids[0] === ids[1] ||
+        !ids.every(id => bosses[id])
+    ) {
+        console.error("잘못된 2인 보스 설정:", ids);
+        return;
+    }
+
+    const bossList = ids.map(id => bosses[id]);
+    const bossName = bossList.map(b => b.name).join(" & ");
+
+    const preparation = { ...state.bossPreparation };
+
+    // 준비 효과 초기화
+    state.bossPreparation = {
+        bossAttackBonus: 0,
+        bossDefenseBonus: 0,
+        bossDamageBonus: 0,
+        bossDamageReduction: 0
+    };
+
+    // 각 보스의 전투 데이터 개별 생성
+    const members = ids.map(id => {
+        const b = bosses[id];
+
+        return {
+            id,
+            hp: b.maxHp,
+            maxHp: b.maxHp,
+            preparation: { ...preparation },
+            phase: -1,
+            turn: 0,
+            pattern: null,
+            weak: false,
+            type,
+            hidden: type === "hidden",
+            patternReadyAt: {}
+        };
+    });
+
+    // 전체 전투 상태
+    state.boss = {
+        duo: true,
+        members,
+        activeIndex: -1,
+        nextIndex: 0,
+        ...members[0]
+    };
+
+    // 두 보스 중 BGM이 있는 보스의 음악 재생
+    const bgm = bossList.find(b => b.bgm)?.bgm;
+    playBossBgm(bgm);
+
+    state.log.unshift(`${bossName} 2인 보스전 시작`);
+
+    const prepLogs = [];
+
+    if (preparation.bossAttackBonus)
+        prepLogs.push(`공격 판정 +${preparation.bossAttackBonus}`);
+
+    if (preparation.bossDefenseBonus)
+        prepLogs.push(`방어·회피 판정 +${preparation.bossDefenseBonus}`);
+
+    if (preparation.bossDamageBonus)
+        prepLogs.push(`보스 공격 피해 +${preparation.bossDamageBonus}`);
+
+    if (preparation.bossDamageReduction)
+        prepLogs.push(`받는 피해 -${preparation.bossDamageReduction}`);
+
+    if (prepLogs.length > 0) {
+        state.log.unshift(
+            `사전 준비 효과 적용: ${prepLogs.join(" / ")}`
+        );
+    }
+
+    document.getElementById("log").textContent =
+        state.log.join("\n\n");
+
+    bossTurn();
+}
 function bossPhase() {
     const boss = bosses[state.boss.id];
     const hpPercent = state.boss.hp / state.boss.maxHp * 100;
@@ -2652,7 +2866,35 @@ function chooseBossPattern(patternList, readyAt = {}, currentTurn = 0) {
 }
 
 function bossTurn() {
-    const f = state.boss, b = bosses[f.id];
+    const f = state.boss;
+
+    if (!f)
+        return;
+
+    // 2인 보스전이면 다음 생존 보스를 선택
+    if (f.duo) {
+        let selectedIndex = -1;
+
+        for (let offset = 0; offset < f.members.length; offset++) {
+            const index =
+                (f.nextIndex + offset) % f.members.length;
+
+            if (f.members[index].hp > 0) {
+                selectedIndex = index;
+                break;
+            }
+        }
+
+        // 살아 있는 보스가 더 이상 없으면 승리
+        if (selectedIndex === -1) {
+            bossWin();
+            return;
+        }
+
+        loadDuoBossMember(selectedIndex);
+    }
+
+    const b = bosses[f.id];
 
     f.turn++;
 
@@ -2660,8 +2902,13 @@ function bossTurn() {
 
     if (phase !== f.phase) {
         f.phase = phase;
-        state.log.unshift(`${b.name} 페이즈 ${phase + 1}단계`);
-        document.getElementById("log").textContent = state.log.join("\n\n");
+
+        state.log.unshift(
+            `${b.name} 페이즈 ${phase + 1}단계`
+        );
+
+        document.getElementById("log").textContent =
+            state.log.join("\n\n");
     }
 
     const patterns = b.phases?.[f.phase]?.patterns;
@@ -2674,6 +2921,7 @@ function bossTurn() {
 
     if (!patternId) {
         patternId = "claw";
+
         state.log.unshift(
             `${b.name}: 사용 가능한 패턴이 없어 기본 패턴을 사용합니다.`
         );
@@ -2685,7 +2933,10 @@ function bossTurn() {
     };
 
     f.pattern.name = f.pattern.name || patternId;
-    f.pattern.description = f.pattern.description || "보스가 공격을 준비하고 있다.";
+
+    f.pattern.description =
+        f.pattern.description || "보스가 공격을 준비하고 있다.";
+
     f.pattern.damage = Number.isFinite(Number(f.pattern.damage))
         ? Number(f.pattern.damage)
         : 0;
@@ -2697,99 +2948,198 @@ function bossTurn() {
     );
 
     if (cooldown > 0) {
-        f.patternReadyAt[patternId] = f.turn + cooldown + 1;
+        f.patternReadyAt[patternId] =
+            f.turn + cooldown + 1;
     }
 
     f.weak = !!f.pattern.expose;
+
+    // 현재 행동 보스 데이터 저장
+    saveDuoBossMember();
 
     renderBoss();
 }
 function renderBoss() {
     const f = state.boss;
-    if (!f) return;
+
+    if (!f)
+        return;
 
     const b = bosses[f.id];
     const status = document.getElementById("bossStatus");
     const choices = document.getElementById("choices");
 
-    // 보스 정보 표시
     status.classList.remove("hidden");
 
-    const hpPercent = Math.max(
-        0,
-        Math.min(100, f.hp / f.maxHp * 100)
-    );
+    // 단일 보스전 표시
+    if (!f.duo) {
+        const hpPercent = Math.max(
+            0,
+            Math.min(100, f.hp / f.maxHp * 100)
+        );
 
-    status.innerHTML = `
-        <div class="bossbox">
-            <h3>${escapeHtml(b.name)}</h3>
+        status.innerHTML = `
+            <div class="bossbox">
+                <h3>${escapeHtml(b.name)}</h3>
 
-            <p>
-                HP: ${f.hp} / ${f.maxHp}
-            </p>
+                <p>
+                    HP: ${f.hp} / ${f.maxHp}
+                </p>
 
-            <div class="bar">
-                <div style="width:${hpPercent}%"></div>
+                <div class="bar">
+                    <div style="width:${hpPercent}%"></div>
+                </div>
+
+                <p>
+                    ${escapeHtml(f.pattern.name)}
+                </p>
+
+                <p>
+                    ${escapeHtml(f.pattern.description)}
+                </p>
+
+                ${Number(f.pattern.damage) > 0 ? `
+                <p class="muted" style="font-size: 0.8em;">
+                    방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
+                    · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
+                </p>
+                ` : ""}
+
+                ${f.weak
+                    ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
+                    : ""}
+            </div>
+        `;
+    }
+
+    // 2인 보스전 표시
+    else {
+        const bossCards = f.members.map((member, index) => {
+            const memberBoss = bosses[member.id];
+
+            const hpPercent = Math.max(
+                0,
+                Math.min(100, member.hp / member.maxHp * 100)
+            );
+
+            const isActive = index === f.activeIndex;
+            const isDefeated = member.hp <= 0;
+
+            const statusText = isDefeated
+                ? "격파"
+                : isActive
+                    ? "행동 예고 중"
+                    : "대기 중";
+
+            return `
+                <div class="bossbox">
+                    <h3>
+                        ${escapeHtml(memberBoss.name)}
+                        <span class="muted" style="font-size:0.8em;">
+                            · ${statusText}
+                        </span>
+                    </h3>
+
+                    <p>
+                        HP: ${member.hp} / ${member.maxHp}
+                    </p>
+
+                    <div class="bar">
+                        <div style="width:${hpPercent}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        const activeHpPercent = Math.max(
+            0,
+            Math.min(100, f.hp / f.maxHp * 100)
+        );
+
+        status.innerHTML = `
+            <div class="boss-duo-list">
+                ${bossCards}
             </div>
 
-            <p>
-                ${escapeHtml(f.pattern.name)}
-            </p>
+            <div class="bossbox">
+                <h3>${escapeHtml(b.name)}의 행동 예고</h3>
 
-            <p>
-                ${escapeHtml(f.pattern.description)}
-            </p>
+                <p>
+                    ${escapeHtml(f.pattern.name)}
+                </p>
 
-            ${Number(f.pattern.damage) > 0 ? `
-            <p class="muted" style="font-size: 0.8em;">
-                방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
-                · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
-            </p>
-        ` : ""}
+                <p>
+                    ${escapeHtml(f.pattern.description)}
+                </p>
 
-            ${f.weak
-                ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
-                : ""}
-        </div>
-    `;
+                ${Number(f.pattern.damage) > 0 ? `
+                <p class="muted" style="font-size: 0.8em;">
+                    방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
+                    · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
+                </p>
+                ` : ""}
 
-    // 기존 선택지 초기화
+                ${f.weak
+                    ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
+                    : ""}
+            </div>
+        `;
+    }
+
+    // 선택지 초기화
     choices.innerHTML = "";
     choices.classList.remove("hidden");
 
-    // 플레이어 행동
-    addBossButton(
-        "공격한다",
-        "무기로 보스를 공격합니다.",
-        () => bossAction("attack")
-    );
+    // 공격 대상 선택
+    if (f.duo) {
+        f.members.forEach((member, index) => {
+            if (member.hp <= 0)
+                return;
 
+            const targetBoss = bosses[member.id];
+
+            addBossButton(
+                `${targetBoss.name}을(를) 공격한다`,
+                "무기로 해당 보스를 공격합니다. 현재 행동을 예고한 보스의 공격은 그대로 적용됩니다.",
+                () => bossAction("attack", null, index)
+            );
+        });
+    } else {
+        addBossButton(
+            "공격한다",
+            "무기로 보스를 공격합니다.",
+            () => bossAction("attack")
+        );
+    }
+
+    // 방어와 회피는 현재 행동을 예고한 보스에게 대응
     addBossButton(
         "방어한다",
-        "보스의 공격 피해를 줄입니다.",
+        "현재 보스의 공격 피해를 줄입니다.",
         () => bossAction("defend")
     );
 
     addBossButton(
         "회피한다",
-        "보스의 공격을 피합니다.",
+        "현재 보스의 공격을 피합니다.",
         () => bossAction("dodge")
     );
 
+    // 현재 행동 보스의 약점 공격
     if (f.weak) {
         addBossButton(
             "약점을 공격한다",
-            "노출된 약점을 공격합니다.",
+            "현재 보스의 노출된 약점을 공격합니다.",
             () => bossAction("weak")
         );
     }
 
-    // 패턴별 특수 대응
+    // 현재 행동 보스의 특수 대응
     if (Array.isArray(f.pattern.special)) {
         f.pattern.special.forEach((option, index) => {
             addBossButton(
                 option.text,
-                "특수 대응",
+                "현재 보스의 패턴에 특수 대응합니다.",
                 () => bossAction("special", index)
             );
         });
@@ -2868,54 +3218,99 @@ function render() {
 
     renderWeaponPanel();
 }
-function bossAction(kind, index) {
-    const f = state.boss, b = bosses[f.id], p = f.pattern || bossPatterns.claw;
-    const incomingDamage = Number.isFinite(Number(p.damage)) ? Math.max(0, Number(p.damage)) : 0;
-    let bossDamage = 0, playerDamage = 0, msg = "", cancel = false;
+function bossAction(kind, index, targetIndex = null) {
+    const f = state.boss;
+    const b = bosses[f.id];
+    const p = f.pattern || bossPatterns.claw;
+
+    const incomingDamage = Number.isFinite(Number(p.damage))
+        ? Math.max(0, Number(p.damage))
+        : 0;
+
+    let bossDamage = 0;
+    let playerDamage = 0;
+    let msg = "";
+
+    // 실제 공격 대상
+    let targetMember = null;
+    let targetBoss = b;
+
+    if (kind === "attack") {
+        if (f.duo) {
+            targetMember = f.members[targetIndex];
+
+            if (!targetMember || targetMember.hp <= 0)
+                return;
+
+            targetBoss = bosses[targetMember.id];
+        } else {
+            targetMember = f;
+        }
+    }
+
+    // 공격
     if (kind === "attack") {
         const r = statRoll(
             "combat",
-            b.attackDifficulty ?? 10,
+            targetBoss.attackDifficulty ?? 10,
             getWeaponEffect("combatBonus") +
-        Number(f.preparation?.bossAttackBonus || 0)
+            Number(f.preparation?.bossAttackBonus || 0)
         );
+
         const weapon = getEquippedWeapon();
         const mastery = getMasteryLevel(weapon.type);
-        const baseDamage = Number(b.attackDamage ?? 12) +
+
+        const baseDamage =
+            Number(targetBoss.attackDamage ?? 12) +
             Math.floor(Number(state.stats.combat || 0) / 2) +
             Number(weapon.attack || 0) +
             Number(mastery.bonus || 0) +
             getWeaponEffect("attackDamageBonus");
 
-// 보스별 무기 상성 배율
-const affinity = Number(b.weaponAffinity?.[weapon.type] ?? 1);
+        // 공격 대상 보스의 무기 상성
+        const affinity = Number(
+            targetBoss.weaponAffinity?.[weapon.type] ?? 1
+        );
 
-const critical = r.success && r.roll === 10;
+        const critical = r.success && r.roll === 10;
 
-const modifiedDamage = critical
-    ? Math.round(baseDamage * 1.5)
-    : baseDamage;
+        const modifiedDamage = critical
+            ? Math.round(baseDamage * 1.5)
+            : baseDamage;
 
-bossDamage = r.success
-    ? Math.round(modifiedDamage * affinity)
-    : 0;
+        bossDamage = r.success
+            ? Math.round(modifiedDamage * affinity)
+            : 0;
 
-msg = `공격 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+        msg =
+            `${f.duo ? `${targetBoss.name} 공격 ` : ""}` +
+            `판정 ${r.total}/${r.difficulty} ` +
+            `${r.success ? "성공" : "실패"}`;
 
-if (affinity > 1) {
-    msg += `\n무기 약점 적중! 피해 배율 x${affinity}`;
-}
-else if (affinity < 1) {
-    msg += `\n무기 내성! 피해 배율 x${affinity}`;
-}
+        if (affinity > 1) {
+            msg += `\n무기 약점 적중! 피해 배율 x${affinity}`;
+        } else if (affinity < 1) {
+            msg += `\n무기 내성! 피해 배율 x${affinity}`;
+        }
+
         if (critical)
             msg += "\n치명타!";
-        if (r.success) addWeaponMastery(weapon.type, 5);
-        else addWeaponMastery(weapon.type, 2);
-        msg += `\n사용 무기: ${weapon.name} · 숙련도 ${getWeaponMastery(weapon.type)}`;
+
+        if (r.success)
+            addWeaponMastery(weapon.type, 5);
+        else
+            addWeaponMastery(weapon.type, 2);
+
+        msg +=
+            `\n사용 무기: ${weapon.name}` +
+            ` · 숙련도 ${getWeaponMastery(weapon.type)}`;
+
+        // 현재 행동을 예고한 보스의 공격
         if (!p.opening)
             playerDamage = incomingDamage;
     }
+
+    // 방어
     else if (kind === "defend") {
         const r = statRoll(
             "combat",
@@ -2924,67 +3319,108 @@ else if (affinity < 1) {
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
-    const reductionRate = r.success ? 0.7 : 0.4;
-    const weaponReductionRate = getWeaponEffect("defendReductionRate");
+        const reductionRate = r.success ? 0.7 : 0.4;
+        const weaponReductionRate =
+            getWeaponEffect("defendReductionRate");
 
-    playerDamage = p.opening ?
-        0 :
-        Math.max(
-            0,
-            Math.round(incomingDamage * (1 - reductionRate - weaponReductionRate))
-        );
+        playerDamage = p.opening
+            ? 0
+            : Math.max(
+                0,
+                Math.round(
+                    incomingDamage *
+                    (1 - reductionRate - weaponReductionRate)
+                )
+            );
 
-    msg = `방어 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
-
+        msg =
+            `방어 판정 ${r.total}/${r.difficulty} ` +
+            `${r.success ? "성공" : "실패"}`;
     }
+
+    // 회피
     else if (kind === "dodge") {
         const r = statRoll(
             "combat",
             p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12,
             getWeaponEffect("combatBonus") +
-                getWeaponEffect("dodgeBonus") +
-                Number(f.preparation?.bossDefenseBonus || 0)
+            getWeaponEffect("dodgeBonus") +
+            Number(f.preparation?.bossDefenseBonus || 0)
         );
-        playerDamage = p.opening || r.success ? 0 : incomingDamage;
-        msg = `회피 판정 ${r.total}/${r.difficulty} ${r.success ? "성공" : "실패"}`;
+
+        playerDamage =
+            p.opening || r.success
+                ? 0
+                : incomingDamage;
+
+        msg =
+            `회피 판정 ${r.total}/${r.difficulty} ` +
+            `${r.success ? "성공" : "실패"}`;
     }
+
+    // 약점 공격
     else if (kind === "weak") {
         if (!f.weak)
             return;
-        // 약점 공격은 판정 없이 확정 피해를 주며 소속 직급의 배율을 적용합니다.
+
         const multiplier = getFactionEffect("bossWeakDamage", 1);
-        const baseDamage = Number(b.weakAttackDamage ?? 30) +
+
+        const baseDamage =
+            Number(b.weakAttackDamage ?? 30) +
             Number(state.stats.combat || 0) +
             getWeaponEffect("weakAttackBonus");
 
         bossDamage = Math.round(baseDamage * multiplier);
-        playerDamage = p.opening ? 0 : incomingDamage;
+
+        playerDamage = p.opening
+            ? 0
+            : incomingDamage;
+
         msg = `약점 공격 성공 (피해 배율 x${multiplier})`;
+
         f.weak = false;
     }
+
+    // 특수 대응
     else if (kind === "special") {
         const o = p.special && p.special[index];
+
         if (!o)
             return;
+
         const r = statRoll(
             "combat",
             Number(o.difficulty ?? 10),
             getWeaponEffect("combatBonus") +
-               Number(f.preparation?.bossDefenseBonus || 0)
+            Number(f.preparation?.bossDefenseBonus || 0)
         );
+
         const resultText = r.success
             ? (o.success || "대응 성공")
             : (o.fail || "대응 실패");
-        msg = `${o.text || "특수 대응"}: ${r.total}/${r.difficulty}` +
-            ` ${r.success ? "성공" : "실패"} · ${resultText}`;
-        playerDamage = p.opening ? 0 : Number(r.success ? (o.successDamage ?? 0) : (o.failDamage ?? incomingDamage));
+
+        msg =
+            `${o.text || "특수 대응"}: ` +
+            `${r.total}/${r.difficulty} ` +
+            `${r.success ? "성공" : "실패"} · ${resultText}`;
+
+        playerDamage = p.opening
+            ? 0
+            : Number(
+                r.success
+                    ? (o.successDamage ?? 0)
+                    : (o.failDamage ?? incomingDamage)
+            );
+
         if (r.success) {
             bossDamage = Number(o.bonusDamage ?? 0);
-            cancel = !!o.cancel;
-            if (cancel)
+
+            if (o.cancel)
                 playerDamage = 0;
         }
     }
+
+    // 빈틈이 있는 패턴은 피해를 주지 않음
     if (p.opening)
         playerDamage = 0;
 
@@ -3011,40 +3447,97 @@ else if (affinity < 1) {
     playerDamage = Number.isFinite(playerDamage)
         ? Math.max(0, playerDamage)
         : 0;
-    f.hp = Math.max(0, Number(f.hp || 0) - bossDamage);
-    state.hp = Math.max(0, Number(state.hp || 0) - playerDamage);
+
+    // 보스 피해 적용
+    if (f.duo && kind === "attack") {
+        targetMember.hp = Math.max(
+            0,
+            Number(targetMember.hp || 0) - bossDamage
+        );
+
+        // 현재 행동 보스를 공격했다면 현재 HP도 갱신
+        if (targetIndex === f.activeIndex) {
+            f.hp = targetMember.hp;
+        }
+    } else {
+        // 단일 보스 또는 현재 행동 보스에게 직접 피해
+        f.hp = Math.max(
+            0,
+            Number(f.hp || 0) - bossDamage
+        );
+    }
+
+    // 플레이어 피해 적용
+    state.hp = Math.max(
+        0,
+        Number(state.hp || 0) - playerDamage
+    );
 
     render();
-    // 보스가 피해를 받았을 때
-if (bossDamage > 0) {
-    playHitEffect("bossStatus", "boss-hit-effect");
-}
 
-// 플레이어가 피해를 받았을 때
-if (playerDamage > 0) {
-    playHitEffect("stats", "player-hit-effect");
-}
+    // 보스 피격 효과
+    if (bossDamage > 0) {
+        playHitEffect("bossStatus", "boss-hit-effect");
+    }
+
+    // 플레이어 피격 효과
+    if (playerDamage > 0) {
+        playHitEffect("stats", "player-hit-effect");
+    }
+
+    // 로그에 피해 대상 표시
+    const damageTargetName =
+        f.duo && kind === "attack"
+            ? targetBoss.name
+            : b.name;
+
     state.log.unshift(
         `${b.name} ${f.turn}턴 — ${p.name}\n${msg}` +
-        `${bossDamage ? `\n보스 피해 ${bossDamage}` : ""}` +
+        `${bossDamage ? `\n${damageTargetName} 피해 ${bossDamage}` : ""}` +
         `${playerDamage ? `\n받은 피해 ${playerDamage}` : ""}`
     );
-    document.getElementById("log").textContent = state.log.join("\n\n");
-    if (f.hp <= 0) {
+
+    document.getElementById("log").textContent =
+        state.log.join("\n\n");
+
+    // 2인 보스전의 현재 보스 데이터 저장
+    if (f.duo) {
+        saveDuoBossMember();
+
+        // 두 보스 모두 쓰러졌는지 확인
+        if (f.members.every(member => member.hp <= 0)) {
+            bossWin();
+            return;
+        }
+    } else if (f.hp <= 0) {
         bossWin();
         return;
     }
+
+    // 플레이어가 쓰러졌을 때
     if (state.hp <= 0) {
-        // 보스전 중 부활하면 전투를 종료하지 않고 같은 보스전에서 계속합니다.
         if (tryRevive()) {
+            if (f.duo) {
+                f.nextIndex =
+                    (f.activeIndex + 1) % f.members.length;
+            }
+
             bossTurn();
             return;
         }
+
         stopBossBgm();
         state.boss = null;
         finishEvent(false);
         return;
     }
+
+    // 다음 보스의 행동으로 진행
+    if (f.duo) {
+        f.nextIndex =
+            (f.activeIndex + 1) % f.members.length;
+    }
+
     bossTurn();
 }
 
@@ -3052,24 +3545,55 @@ function bossWin() {
     stopBossBgm();
 
     const f = state.boss;
-    const b = bosses[f.id];
-    const reward = { ...(b.rewards || {}) };
 
-    // 무기 보상은 별도로 처리
-    const weaponQueue = reward.weaponsAdd
-        ? (Array.isArray(reward.weaponsAdd)
-            ? [...reward.weaponsAdd]
-            : [reward.weaponsAdd])
-        : [];
+    const defeatedBosses = f.duo
+        ? f.members.map(member => bosses[member.id])
+        : [bosses[f.id]];
 
-    delete reward.weaponsAdd;
+    const bossName = defeatedBosses
+        .map(b => b.name)
+        .join(" & ");
 
-    // 나머지 보상 적용
-    const rewardChanges = applyEffects(reward);
+    const rewardLines = [];
+    const weaponQueue = [];
+    const factionRewardChanges = [];
 
-    const factionRewardChanges = applyBossFactionRewards(
-        b.factionRewards || []
-    );
+    // 각 보스의 보상을 개별 적용
+    defeatedBosses.forEach(b => {
+        const reward = { ...(b.rewards || {}) };
+
+        // 무기 보상은 별도 처리
+        if (reward.weaponsAdd) {
+            const additions = Array.isArray(reward.weaponsAdd)
+                ? [...reward.weaponsAdd]
+                : [reward.weaponsAdd];
+
+            weaponQueue.push(...additions);
+        }
+
+        delete reward.weaponsAdd;
+
+        // 일반 보상 적용
+        const rewardChanges = applyEffects(reward);
+
+        const rewardText = effectSummary(
+            reward,
+            rewardChanges
+        );
+
+        if (rewardText) {
+            rewardLines.push(
+                f.duo
+                    ? `${b.name}: ${rewardText}`
+                    : rewardText
+            );
+        }
+
+        // 세력 보상 적용
+        factionRewardChanges.push(
+            ...applyBossFactionRewards(b.factionRewards || [])
+        );
+    });
 
     // 장착 무기의 보스 격파 후 회복 효과
     const victoryHeal = getWeaponEffect("bossVictoryHeal");
@@ -3077,7 +3601,11 @@ function bossWin() {
 
     if (victoryHeal > 0) {
         const beforeHp = state.hp;
-        state.hp = Math.min(state.maxhp, state.hp + victoryHeal);
+
+        state.hp = Math.min(
+            state.maxhp,
+            state.hp + victoryHeal
+        );
 
         const healed = state.hp - beforeHp;
 
@@ -3086,7 +3614,7 @@ function bossWin() {
         }
     }
 
-    // 무기 숙련도 보상
+    // 보스전 승리 숙련도 보상
     let masteryText = "";
 
     if (state.equippedWeapon) {
@@ -3094,8 +3622,9 @@ function bossWin() {
         masteryText = "무기 숙련도 +30";
     }
 
-    // 보스전 종료
+    // 전투 종료
     state.boss = null;
+
     document.getElementById("bossStatus").classList.add("hidden");
 
     const category = document.getElementById("eventCategory");
@@ -3104,14 +3633,14 @@ function bossWin() {
     const choices = document.getElementById("choices");
 
     category.textContent = "보스 격파";
-    title.textContent = b.name + " 격파";
+    title.textContent = bossName + " 격파";
 
     const weaponLogs = [];
 
     // 보상 처리 완료 후 실행
     const finishBossWin = () => {
         const rewardText = [
-            effectSummary(reward, rewardChanges),
+            ...rewardLines,
             ...factionRewardChanges,
             ...weaponLogs,
             weaponHealText,
@@ -3120,12 +3649,15 @@ function bossWin() {
 
         // 보스 처치 기록
         state.log.unshift(
-            `${b.name} 격파!\n보상:\n${rewardText || "없음"}`
+            `${bossName} 격파!\n보상:\n${rewardText || "없음"}`
         );
 
-        // 메시지 구성
-        let victoryText =
-            `${b.name}을(를) 쓰러뜨렸습니다.\n\n` +
+        // 승리 메시지
+        let victoryText = f.duo
+            ? `두 보스 ${bossName}을(를) 모두 쓰러뜨렸습니다.\n\n`
+            : `${bossName}을(를) 쓰러뜨렸습니다.\n\n`;
+
+        victoryText +=
             `보상\n${rewardText || "특별한 보상은 없었다."}`;
 
         // 관문 보스 처리
@@ -3159,7 +3691,6 @@ function bossWin() {
         // 처치 메시지 타자기 출력
         typeEventText(text, victoryText, () => {
             showContinueButton(() => {
-
                 // 최종 보스 처치
                 if (state.runCleared) {
                     choices.classList.add("hidden");
@@ -3191,14 +3722,20 @@ function bossWin() {
         const newWeapon = weaponCatalog[weaponId];
 
         if (!newWeapon) {
-            weaponLogs.push(`무기 획득 실패: 알 수 없는 무기 (${weaponId})`);
+            weaponLogs.push(
+                `무기 획득 실패: 알 수 없는 무기 (${weaponId})`
+            );
+
             processWeaponQueue(index + 1);
             return;
         }
 
         // 이미 보유한 무기
         if (state.weapons.includes(weaponId)) {
-            weaponLogs.push(`무기 획득 실패: 이미 보유 중인 무기 (${newWeapon.name})`);
+            weaponLogs.push(
+                `무기 획득 실패: 이미 보유 중인 무기 (${newWeapon.name})`
+            );
+
             processWeaponQueue(index + 1);
             return;
         }
@@ -3218,22 +3755,28 @@ function bossWin() {
         choices.classList.remove("hidden");
 
         const message = document.createElement("p");
+
         message.textContent =
             `보상 무기 [${newWeapon.name}]를 획득하려면 기존 무기를 교체해야 합니다.`;
+
         choices.appendChild(message);
 
         state.weapons.forEach((oldId, weaponIndex) => {
             const oldWeapon = weaponCatalog[oldId];
-            if (!oldWeapon) return;
+
+            if (!oldWeapon)
+                return;
 
             const button = document.createElement("button");
             button.className = "choice";
+
             button.innerHTML =
                 `${escapeHtml(oldWeapon.name)} 버리고 획득` +
                 `<small>${escapeHtml(newWeapon.name)}으로 교체합니다.</small>`;
 
             button.onclick = () => {
-                const wasEquipped = state.equippedWeapon === oldId;
+                const wasEquipped =
+                    state.equippedWeapon === oldId;
 
                 state.weapons[weaponIndex] = weaponId;
 
@@ -3253,11 +3796,15 @@ function bossWin() {
 
         // 획득 포기
         const declineButton = document.createElement("button");
+
         declineButton.className = "choice";
         declineButton.textContent = "무기 획득 포기";
 
         declineButton.onclick = () => {
-            weaponLogs.push(`무기 획득 포기: ${newWeapon.name}`);
+            weaponLogs.push(
+                `무기 획득 포기: ${newWeapon.name}`
+            );
+
             processWeaponQueue(index + 1);
         };
 
