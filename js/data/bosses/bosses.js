@@ -269,7 +269,7 @@ export const bosses = {
         name: "안쟈나프",
         bgm: "assets/bgm/anjanath.mp3",
         maxHp: 224,
-        intro: "긴급 퀘스트 : 안쟈나프 토벌\n" +
+        intro: "[난폭한 놈, 더 날뛰다]\n" +
             "\n" +
             "안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.\n" +
             "길드에서 헌터를 필요로 한다. 당신이 이 퀘스트를 완료한다면 당신은 헌터로서 인정받을 것이다.\n" +
@@ -545,7 +545,7 @@ export const bosses = {
         maxHp: 252,
         intro: "색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.\n" +
             "\n" +
-            "셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다..\n" +
+            "셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다.\n" +
             "        \n" +
             "길드는 즉시 토벌 퀘스트를 내걸었다.\n" +
             "\n" +
@@ -555,6 +555,84 @@ export const bosses = {
             ranged: 1.6,
             blunt: 0.6,
             magic: 1.3
+        },
+        attackDamage: 4,
+        weakAttackDamage: 20,
+        attackDifficulty: 34,
+        defendDifficulty: 27,
+        dodgeDifficulty: 36,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "claw02",
+                        weight: 20
+                    },
+                    {
+                        id: "scales",
+                        weight: 20
+                    },
+                    {
+                        id: "check",
+                        weight: 50
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            },
+            {
+                hpThreshold: 40,
+                patterns: [
+                    {
+                        id: "claw02",
+                        weight: 10
+                    },
+                    {
+                        id: "scales",
+                        weight: 50
+                    },
+                    {
+                        id: "check",
+                        weight: 30
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 15,
+            fame: 2,
+            combat: 5,
+            weaponMastery: 10,
+            hp: 15,
+            questProgress: {
+                "색채 추적": 1
+            }
+        }
+    },
+    rathalos: {
+        id: "rathalos",
+        name: "리오레우스",
+        bgm: "assets/bgm/rathalos.mp3",
+        maxHp: 286,
+        intro: "[왕자 아래의 드넓은 하늘]\n" +
+            "\n" +
+            "화룡 리오레우스가 갑작스럽게 출현하자 토벌 퀘스트가 지정됐다.\n" +
+            "\n" +
+            "당신은 무기를 빼들고 나섰다. 이번에도 퀘스트를 성공한다면 당신은 길드에서 진정한 헌터로 인정받을 것이다.\n" +
+            "\n" +
+            "[하늘의 제왕이자 두려움의 대상으로 불리는 비룡. 자화룡과 함께 둥지를 중심으로 넓은 영역을 형성해 상공에서 감시한다. 침입자가 있으면 뛰어난 비행 능력으로 급강하하여 강력한 독 발톱으로 공격한다. 불을 뿜기 때문에 화룡이라는 별명이 있다.]",
+        weaponAffinity: {
+            ranged: 1.4,
+            blunt: 0.7,
+            polearm: 1.2
         },
         attackDamage: 4,
         weakAttackDamage: 20,

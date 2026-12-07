@@ -656,7 +656,7 @@ export const userEvents = [
     {
         id: "event_022",
         progress: 1,
-        title: "토벌 퀘스트 : 도스쟈그라스",
+        title: "도스쟈그라스를 사냥하라",
         category: "의뢰",
         spawnChance: 70,
         statRequirement: {combat: 8},
@@ -710,7 +710,7 @@ export const userEvents = [
     {
         id: "event_024",
         progress: {max: 2},
-        title: "토벌 퀘스트 : 푸케푸케",
+        title: "푸케푸케 사냥",
         category: "의뢰",
         spawnChance: 80,
         statRequirement: {combat: 8},
@@ -970,7 +970,7 @@ export const userEvents = [
     {
         id: "event_033",
         progress: 2,
-        title: "토벌 퀘스트 : 도스기르오스",
+        title: "도스기르오스는 마비의 향기",
         category: "의뢰",
         spawnChance: 75,
         statRequirement: {combat: 21},
@@ -1082,7 +1082,7 @@ export const userEvents = [
     {
         id: "event_037",
         progress: 2,
-        title: "토벌 퀘스트 : 디아블로스",
+        title: "뿔의 용은 모래의 바닥에",
         category: "의뢰",
         spawnChance: 75,
         statRequirement: {combat: 30},
@@ -1560,7 +1560,7 @@ export const userEvents = [
     {
         id: "event_051",
         progress: 2,
-        title: "토벌 퀘스트 : 랑그로토라",
+        title: "적열의 윤무곡",
         category: "의뢰",
         spawnChance: 75,
         statRequirement: {combat: 20},
@@ -1598,7 +1598,7 @@ export const userEvents = [
     {
         id: "event_052",
         progress: 3,
-        title: "토벌 퀘스트 : 나르가쿠르가",
+        title: "질풍의 신룡",
         category: "의뢰",
         spawnChance: 75,
         statRequirement: {combat: 38},
@@ -1636,7 +1636,7 @@ export const userEvents = [
     {
         id: "event_053",
         progress: 2,
-        title: "토벌 퀘스트 : 그라비모스",
+        title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
         spawnChance: 65,
         statRequirement: {combat: 20},

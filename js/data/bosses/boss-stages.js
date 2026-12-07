@@ -29,7 +29,7 @@ export const bossStages = {
         gateConditionalPool: [
             {
                 id: "anjanath",
-                weight: 70,
+                weight: 150,
                 factionRequirement: "hunter_guild"
             }
         ]
