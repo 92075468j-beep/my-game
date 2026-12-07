@@ -7,12 +7,16 @@ export const bossPatterns = {
     claw: {
         name: "할퀴기",
         description: "보스가 발톱으로 빠르게 할퀴려 한다.",
-        damage: 6
+        damage: 6,
+        defendDifficulty: 9,
+        dodgeDifficulty: 18
     },
     claw02: {
         name: "할퀴기",
         description: "보스가 발톱으로 매우 빠르게 할퀴려 한다.",
-        damage: 9
+        damage: 9,
+        defendDifficulty: 24,
+        dodgeDifficulty: 36
     },
     roar: {
         name: "포효",
@@ -72,7 +76,9 @@ export const bossPatterns = {
     sanspattern01: {
         name: "사신기-데스사이즈",
         description: "볼타제르크가 낫을 두 번 휘둘렀다.",
-        damage: 20
+        damage: 20,
+        defendDifficulty: 36,
+        dodgeDifficulty: 54
     },
     sanspattern02: {
         name: "말발굽",
@@ -95,18 +101,24 @@ export const bossPatterns = {
         name: "들이받기",
         description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.",
         damage: 16,
+        defendDifficulty: 12,
+        dodgeDifficulty: 18,
         expose: true,
         cooldown: 2
     },
     peck: {
         name: "쪼기",
         description: "보스가 강하하며 부리로 타격한다.",
-        damage: 7
+        damage: 7,
+        defendDifficulty: 8,
+        dodgeDifficulty: 14
     },
     slam: {
         name: "내려찍기",
         description: "보스가 강하게 내려쳐 공격한다.",
-        damage: 10
+        damage: 10,
+        defendDifficulty: 14,
+        dodgeDifficulty: 11
     },
     biting_neck: {
         name: "목 물어뜯기",
@@ -116,19 +128,23 @@ export const bossPatterns = {
     crossbow: {
         name: "쇠뇌 사격",
         description: "보스가 쇠뇌로 사격한다.",
-        damage: 12
+        damage: 12,
+        defendDifficulty: 30,
+        dodgeDifficulty: 34
     },
     scales: {
         name: "비늘 날리기",
         description: "보스가 날카로운 비늘을 날려 공격한다.",
-        damage: 14
+        damage: 14,
+        defendDifficulty: 26,
+        dodgeDifficulty: 36
     },
     check: {
         name: "견제",
         description: "보스는 상황을 지켜보고 있다.",
         damage: 0,
         opening: true,
-        cooldown: 3
+        cooldown: 2
     },
     constrict: {
         name: "옥죄기",
