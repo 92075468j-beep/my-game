@@ -1526,6 +1526,9 @@ function checkBossTrigger() {
             return true;
         }
 
+        state.log.unshift("일반 보스 후보가 없어 해당 조우를 건너뜁니다.");
+    }
+
     // 관문 보스
     if (
         !state.gateBossTriggered &&
