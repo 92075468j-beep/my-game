@@ -2216,55 +2216,58 @@ function resolve(ch, e, countGeneral = true) {
                 effects: {}
             };
         }
-
-        rollInfo = "확률 결과: ";
     }
 
     // 이벤트 선택 결과 화면 표시
     function showEventResult(data, countGeneral = true) {
-    const category = document.getElementById("eventCategory");
-    const title = document.getElementById("eventTitle");
-    const text = document.getElementById("eventText");
-    const choices = document.getElementById("choices");
+        const category = document.getElementById("eventCategory");
+        const title = document.getElementById("eventTitle");
+        const text = document.getElementById("eventText");
+        const choices = document.getElementById("choices");
 
-    category.textContent = "결과";
-    title.textContent = data.title || "사건 결과";
+        category.textContent = "결과";
+        title.textContent = data.title || "사건 결과";
 
-    // 기존 보조 정보 제거
-    document.getElementById("eventResultMeta")?.remove();
+        // 이전 보조 정보 제거
+        document.getElementById("eventResultMeta")?.remove();
 
-    // 판정 및 획득 효과를 표시할 별도 영역
-    const meta = document.createElement("div");
-    meta.id = "eventResultMeta";
-    meta.className = "event-result-meta";
+        // 획득 효과 및 추가 보상 표시 영역
+        const meta = document.createElement("div");
+        meta.id = "eventResultMeta";
+        meta.className = "event-result-meta";
 
-    const metaParts = [];
+        const metaParts = [];
 
-    if (data.rollInfo) {
-        metaParts.push(data.rollInfo);
-    }
-
-    if (data.detail) {
-        metaParts.push(`획득 효과\n${data.detail}`);
-    }
-
-    if (data.bonusLog) {
-        metaParts.push(data.bonusLog);
-    }
-
-    meta.textContent = metaParts.join("\n\n");
-
-    text.insertAdjacentElement("afterend", meta);
-
-    // 사건 결과 문장만 타자기 효과 적용
-    typeEventText(
-        text,
-        data.result || "특별한 변화는 없었다.",
-        () => {
-            showContinueButton(() => finishEvent(countGeneral));
+        if (data.detail) {
+            metaParts.push(`획득 효과\n${data.detail}`);
         }
-    );
-}
+
+        if (data.bonusLog) {
+            metaParts.push(data.bonusLog);
+        }
+
+        meta.textContent = metaParts.join("\n\n");
+
+        text.insertAdjacentElement("afterend", meta);
+
+        // 결과 문장 타자기 출력
+        typeEventText(
+            text,
+            data.result || "특별한 변화는 없었다.",
+            () => {
+                // 타자기 출력이 끝난 뒤 판정 결과 표시
+                if (data.rollInfo) {
+                    meta.textContent =
+                        data.rollInfo +
+                        (metaParts.length > 0
+                            ? "\n\n" + metaParts.join("\n\n")
+                            : "");
+                }
+
+                showContinueButton(() => finishEvent(countGeneral));
+            }
+        );
+    }
 
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
     const effects = { ...bonusResult.effects };
