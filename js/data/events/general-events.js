@@ -219,7 +219,7 @@ export const userEvents = [
             {
                 text: "대련을 요청한다.",
                 result: "\"딱 살아있는 눈빛이군.\"\n       \n       그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.",
-                effects: {asset: -1, combat: 2, weaponMastery: 3}
+                effects: {asset: -1, combat: 1, weaponMastery: 4}
             },
             {text: "관심이 없다.", result: "\"그거 아쉽구만.\"\n\n노인은 터벅터벅 제 길을 걸어갔다."}
         ]
@@ -238,7 +238,7 @@ export const userEvents = [
                 text: "전문 치료원에서 치료를 받는다.",
                 statRequirement: {asset: 20},
                 result: "지갑은 얇아졌어도, 몸에 활기가 돌았다.",
-                effects: {asset: -20, hp: 40, combat: 1}
+                effects: {asset: -20, hp: 40}
             },
             {
                 text: "효과 좋은 약을 산다.",
@@ -298,7 +298,7 @@ export const userEvents = [
                 },
                 failure: {
                     result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
-                    effects: {hp: -8, fame: 1, asset: 2, combat: 1, weaponMastery: 2}
+                    effects: {hp: -8, fame: 1, asset: 2, weaponMastery: 2}
                 }
             },
             {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -361,7 +361,7 @@ export const userEvents = [
                     {
                         weight: 30,
                         result: "약초를 채집하다가 마물 무리와 만나 전투해야 했다. 그래도 약초는 꽤나 구했다.",
-                        effects: {asset: 3, fame: 1, combat: 1, hp: -4}
+                        effects: {asset: 3, fame: 1, hp: -4}
                     },
                     {
                         weight: 10,
@@ -394,7 +394,7 @@ export const userEvents = [
                 text: "강화제를 하나 산다.",
                 statRequirement: {asset: 5},
                 result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-                effects: {combat: 4, asset: -5}
+                effects: {combat: 2, asset: -5}
             },
             {text: "거절한다.", result: "그는 아쉽다는 말을 남기고 돌아갔다."}
         ]
@@ -442,7 +442,7 @@ export const userEvents = [
                 statRequirement: {asset: 18},
                 result: "비싼 무기를 구매했다.",
                 effects: {
-                    asset: -18,
+                    asset: -17,
                     weaponRandom: ["heavy_mace", "long_spear", "enchanted_rifle", "grimoire"]
                 }
             },
@@ -459,7 +459,7 @@ export const userEvents = [
                 text: "지금 장비를 손본다.",
                 statRequirement: {asset: 8},
                 result: "아직은 새로운 장비를 구할 필요까진 없다. 기존의 장비를 수선하고 손봤다.",
-                effects: {combat: 2, asset: -8}
+                effects: {combat: 1, asset: -7}
             },
             {text: "그냥 지나친다.", result: "지금으로도 충분하다."}
         ]
@@ -558,12 +558,12 @@ export const userEvents = [
                     {
                         weight: 70,
                         result: "목소리는 밤새도록 속삭였다. 이제 다른 목소리는 잘 들리지 않는다.",
-                        effects: {hp: -10, fame: -5, combat: 5}
+                        effects: {hp: -10, fame: -5, combat: 3}
                     },
                     {
                         weight: 30,
                         result: "목소리를 거부할 수 없었다.",
-                        effects: {hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기"}
+                        effects: {hp: 100, combat: 6, traitsRemove: "달의 부적", traitsAdd: "광기"}
                     }
                 ]
             },
@@ -575,7 +575,7 @@ export const userEvents = [
             {
                 text: "달을 받아들인다.",
                 result: "당신은 마침내 달을 받아들였다.",
-                effects: {hp: 100, combat: 8, traitsRemove: "달의 부적", traitsAdd: "광기"}
+                effects: {hp: 100, combat: 6, traitsRemove: "달의 부적", traitsAdd: "광기"}
             },
             {
                 text: "재단에 현상을 보고한다.",
@@ -589,7 +589,7 @@ export const userEvents = [
         id: "event_019",
         title: "정식 자격",
         category: "전직",
-        spawnChance: 90,
+        spawnChance: 9  0,
         traitRequirement: "떠돌이",
         factionGroupExclusion: "profession",
         progress: {min: 1, max: 3},
@@ -672,7 +672,7 @@ export const userEvents = [
                 },
                 failure: {
                     result: "몬스터를 토벌했지만, 부상이 적지 않았다.",
-                    effects: {asset: 2, combat: 1, hp: -8, weaponMastery: 3}
+                    effects: {asset: 2, hp: -8, weaponMastery: 3}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -808,7 +808,7 @@ export const userEvents = [
             {
                 text: "약초로 약을 지어 먹는다.",
                 result: "약효에 대한 소문의 내용이 정말이었다. 당신은 몸에 활기가 도는 것을 느꼈다.",
-                effects: {hp: 12, combat: 2}
+                effects: {hp: 12, combat: 1}
             },
             {
                 text: "약초를 판다.",
@@ -852,7 +852,7 @@ export const userEvents = [
         progress: 2,
         title: "슬라임 던전 소탕",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 60,
         checkFactionRequirement: "adventurer",
         text: "슬라임들이 소굴을 틀어 던전이 형성됐다. 지역의 안전을 위해 던전을 소탕해야 한다.",
         choices: [
@@ -889,7 +889,7 @@ export const userEvents = [
         progress: 2,
         title: "벌레 떼",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 60,
         checkFactionRequirement: "adventurer",
         text: "벌레형 마물 무리가 나타났다. 어마어마한 수로 곡식을 먹어치우고 사람들을 공격하고 다니자 모험가 협회에 의해 토벌 의뢰가 내걸렸다.",
         choices: [
@@ -972,7 +972,7 @@ export const userEvents = [
         progress: 2,
         title: "도스기르오스는 마비의 향기",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 55,
         statRequirement: {combat: 21},
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
@@ -982,11 +982,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 34},
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
-                    effects: {asset: 6, fame: 2, combat: 2, hp: -3, weaponMastery: 4}
+                    effects: {asset: 6, fame: 2, combat: 1, hp: -3, weaponMastery: 4}
                 },
                 failure: {
                     result: "도스기르오스를 토벌했지만 중독으로 적지 않은 피해를 입었다.",
-                    effects: {asset: 6, combat: 1, hp: -8, weaponMastery: 2}
+                    effects: {asset: 6, hp: -8, weaponMastery: 2}
                 }
             },
             {
@@ -1084,7 +1084,7 @@ export const userEvents = [
         progress: 2,
         title: "뿔의 용은 모래의 바닥에",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 55,
         statRequirement: {combat: 30},
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n\n[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]",
@@ -1094,11 +1094,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 40},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 2, hp: -4, weaponMastery: 2}
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -4, weaponMastery: 2}
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
-                    effects: {asset: 5, combat: 1, hp: -9, weaponMastery: 3}
+                    effects: {asset: 5, hp: -9, weaponMastery: 3}
                 }
             },
             {
@@ -1314,7 +1314,7 @@ export const userEvents = [
         progress: 2,
         title: "골렘 토벌 의뢰",
         category: "의뢰",
-        spawnChance: 70,
+        spawnChance: 50,
         statRequirement: {combat: 21},
         checkFactionRequirement: "adventurer",
         text: "골렘형 마물이 나타나 사람들을 위협하자 모험가 협회에서 토벌 의뢰를 내걸었다.",
@@ -1324,11 +1324,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 30},
                 success: {
                     result: "골렘의 단단한 몸체를 상대하기는 쉽지 않았지만, 당신은 무사히 해냈다.",
-                    effects: {asset: 6, fame: 1, combat: 2, hp: -2, weaponMastery: 4}
+                    effects: {asset: 6, fame: 1, combat: 1, hp: -2, weaponMastery: 4}
                 },
                 failure: {
                     result: "골렘을 토벌했지만 골렘의 육중한 공격에 꽤나 부상을 입었다.",
-                    effects: {asset: 6, combat: 2, hp: -8, weaponMastery: 2}
+                    effects: {asset: 6, combat: 1, hp: -8, weaponMastery: 2}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -1367,12 +1367,12 @@ export const userEvents = [
             {
                 text: "무기술을 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 기초적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 10, traitsAdd: "숙련된 헌터에게 배움"}
+                effects: {weaponMastery: 7, traitsAdd: "숙련된 헌터에게 배움"}
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
                 result: "그는 몇가지 이론을 이야기해주더니 당신을 퀘스트에 데려가 실전에서 대응하는 법을 전수해주었다.",
-                effects: {combat: 5, traitsAdd: "숙련된 헌터에게 배움"}
+                effects: {combat: 3, traitsAdd: "숙련된 헌터에게 배움"}
             },
             {
                 text: "몬스터의 대응법을 알려달라고 한다.",
@@ -1429,7 +1429,7 @@ export const userEvents = [
                     result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상도 달랐다. 라도발킨을 무사히 토벌했지만 더 조사가 필요할듯하다.",
                     effects: {
                         fame: 1,
-                        combat: 3,
+                        combat: 2,
                         hp: -4,
                         weaponMastery: 6,
                         questProgress: {"색채 추적": 1}
@@ -1439,7 +1439,7 @@ export const userEvents = [
                     result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상이 달라 전투가 까다로웠다. 라도발킨을 겨우 토벌했지만 더 조사가 필요할듯하다.",
                     effects: {
                         fame: 1,
-                        combat: 3,
+                        combat: 2,
                         hp: -10,
                         weaponMastery: 5,
                         questProgress: {"색채 추적": 1}
@@ -1524,7 +1524,7 @@ export const userEvents = [
         progress: 3,
         title: "색채에 변이된 얀가루루가",
         category: "의뢰",
-        spawnChance: 60,
+        spawnChance: 65,
         eventSeenExclusion: "event_050",
         checkFactionRequirement: "hunter_guild",
         questRequirement: {id: "색채 추적", active: true, min: 2},
@@ -1537,7 +1537,7 @@ export const userEvents = [
                     result: "변이가 발생한 얀가루루가를 토벌했다. 아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
                     effects: {
                         fame: 1,
-                        combat: 4,
+                        combat: 2,
                         hp: -6,
                         weaponMastery: 7,
                         questProgress: {"색채 추적": 1}
@@ -1547,7 +1547,7 @@ export const userEvents = [
                     result: "변이가 발생한 얀가루루가는 본래와는 다른 행동패턴에 더 날렵하고 공격적인 모습을 보여 힘들게 토벌했다.  아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
                     effects: {
                         fame: 1,
-                        combat: 4,
+                        combat: 2,
                         hp: -16,
                         weaponMastery: 7,
                         questProgress: {"색채 추적": 1}
@@ -1562,7 +1562,7 @@ export const userEvents = [
         progress: 2,
         title: "적열의 윤무곡",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 50,
         statRequirement: {combat: 20},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
@@ -1572,11 +1572,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 31},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
-                    effects: {asset: 4, fame: 1, combat: 3, hp: -2, weaponMastery: 4}
+                    effects: {asset: 4, fame: 1, combat: 1, hp: -2, weaponMastery: 4}
                 },
                 failure: {
                     result: "랑그로토라를 토벌했지만 마비성 침에 적지 않게 당했다.",
-                    effects: {asset: 4, fame: 1, combat: 3, hp: -6, weaponMastery: 3}
+                    effects: {asset: 4, fame: 1, combat: 1, hp: -6, weaponMastery: 3}
                 }
             },
             {
@@ -1600,7 +1600,7 @@ export const userEvents = [
         progress: 3,
         title: "질풍의 신룡",
         category: "의뢰",
-        spawnChance: 75,
+        spawnChance: 55,
         statRequirement: {combat: 38},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 나르가쿠르가를 토벌하는 의뢰를 내걸었다.\n[이명은 신룡(迅竜). 어둠에 몸을 숨기고, 무서울 정도로 빠른 속도로 집요하고 교활하게 먹이를 노리고, 추적한다. 싸우기 위한 무기로서 발달한 꼬리는 매우 유연하고, 파괴력이 강하다.]",
@@ -1610,11 +1610,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 47},
                 success: {
                     result: "재빠르게 쇄도하는 공격은 위협적이었지만 나르가쿠르가를 무사히 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 3, hp: -3, weaponMastery: 4}
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -3, weaponMastery: 4}
                 },
                 failure: {
                     result: "나르가쿠르가를 토벌했지만 재빠르게 움직이는 몬스터와 싸우기는 꽤나 고역이었다.",
-                    effects: {asset: 5, fame: 1, combat: 3, hp: -7, weaponMastery: 4}
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -7, weaponMastery: 4}
                 }
             },
             {
@@ -1623,11 +1623,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 41},
                 success: {
                     result: "레나가 도와주자 나르가쿠르가의 토벌은 어려울게 없었다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
-                    effects: {asset: 5, fame: 1, combat: 2, weaponMastery: 2, bondAdd:{"레나": 1}}
+                    effects: {asset: 5, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
                 },
                 failure: {
                     result: "레나가 도와주자 토벌은 어렵지 않았지만 전투 중 몬스터의 재빠른 페이스에 말려 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
-                    effects: {asset: 5, hp: -4, combat: 2, weaponMastery: 1, bondAdd:{"레나": 1}}
+                    effects: {asset: 5, hp: -4, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -1638,7 +1638,7 @@ export const userEvents = [
         progress: 2,
         title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
-        spawnChance: 65,
+        spawnChance: 50,
         statRequirement: {combat: 20},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
@@ -1648,11 +1648,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 31},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
-                    effects: {asset: 3, fame: 1, combat: 2, hp: -2, weaponMastery: 3}
+                    effects: {asset: 3, fame: 1, combat: 1, hp: -2, weaponMastery: 3}
                 },
                 failure: {
                     result: "그라비모스를 토벌했지만 단단한 암석을 뚫어내기 위해 고전하다가 부상을 입었다.",
-                    effects: {asset: 3, fame: 1, combat: 2, hp: -7, weaponMastery: 3}
+                    effects: {asset: 3, fame: 1, combat: 1, hp: -7, weaponMastery: 3}
                 }
             },
             {
