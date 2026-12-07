@@ -217,16 +217,16 @@ export const bossPatterns = {
         name: "스트레이트 플러시",
         description: "메피스토가 마법으로 공격한다.",
         damage: 12,
-        defendDifficulty: 40,
-        dodgeDifficulty: 43,
+        defendDifficulty: 39,
+        dodgeDifficulty: 42,
         cooldown: 1
     },
     mephisto_03: {
         name: "너는 참으로 아름답구나",
         description: "메피스토가 마법으로 강하게 공격한다.",
         damage: 16,
-        defendDifficulty: 41,
-        dodgeDifficulty: 44,
+        defendDifficulty: 40,
+        dodgeDifficulty: 42,
         cooldown: 2
     },
     check: {
