@@ -50,7 +50,7 @@ export const bossStages = {
             }
         ],
         gatePool: [
-            "dummy_gate_boss"
+            "mephisto"
         ],
         gateConditionalPool: [
             {

@@ -121,11 +121,11 @@ export const bossPatterns = {
         dodgeDifficulty: 11
     },
     trapper_slam: {
-        name: "내려찍기",
-        description: "보스가 강하게 내려쳐 공격한다.",
+        name: "손도끼 내려찍기",
+        description: "덫사냥꾼이 손도끼로 내려쳐 공격한다.",
         damage: 9,
-        defendDifficulty: 30,
-        dodgeDifficulty: 38
+        defendDifficulty: 29,
+        dodgeDifficulty: 39
     },
     biting_neck: {
         name: "목 물어뜯기",
@@ -134,7 +134,7 @@ export const bossPatterns = {
     },
     crossbow: {
         name: "쇠뇌 사격",
-        description: "보스가 쇠뇌로 사격한다.",
+        description: "덫사냥꾼이 쇠뇌로 사격한다.",
         damage: 11,
         defendDifficulty: 32,
         dodgeDifficulty: 36
@@ -206,6 +206,29 @@ export const bossPatterns = {
         dodgeDifficulty: 68,
         cooldown: 2
     },
+    mephisto_01: {
+        name: "아우스레제",
+        description: "메피스토가 마법으로 공격한다.",
+        damage: 10,
+        defendDifficulty: 38,
+        dodgeDifficulty: 41
+    },
+    mephisto_02: {
+        name: "스트레이트 플러시",
+        description: "메피스토가 마법으로 공격한다.",
+        damage: 12,
+        defendDifficulty: 40,
+        dodgeDifficulty: 43,
+        cooldown: 1
+    },
+    mephisto_03: {
+        name: "너는 참으로 아름답구나,
+        description: "메피스토가 마법으로 강하게 공격한다.",
+        damage: 16,
+        defendDifficulty: 41,
+        dodgeDifficulty: 44,
+        cooldown: 2
+    },
     check: {
         name: "견제",
         description: "보스는 상황을 지켜보고 있다.",
@@ -238,5 +261,33 @@ export const bossPatterns = {
                 bonusDamage: 12
             }
         ]
-    }
+    },
+    
+    contract: {
+        name: "순간이여 멈추어라",
+        description: "메피스토의 강제 계약이 발동한다.",
+        damage: 0,
+        specialOnly: true,
+        contractChoices: [
+            {
+                text: "생명",
+                description: "메피스토의 체력을 회복시킨다.",
+                heal: 40,
+                result: "메피스토의 체력이 회복됐다."
+            },
+            {
+                text: "피",
+                description: "즉시 피해를 입는다.",
+                damage: 20,
+                result: "피해를 입었다."
+            },
+            {
+                text: "속박",
+                description: "이번 보스전의 모든 판정 난이도가 2 증가한다.",
+                difficultyBonus: 2,
+                result: "모든 판정 난이도가 2 증가했다."
+            }
+        ]
+    },
+
 };

@@ -2756,6 +2756,7 @@ function startBoss(id, type = "normal") {
         weak: false,
         type,
         hidden: type === "hidden",
+        contractDifficultyBonus: 0,
 
         // 패턴별 재사용 가능 턴
         patternReadyAt: {}
@@ -3010,11 +3011,30 @@ function bossTurn() {
 
     const patterns = b.phases?.[f.phase]?.patterns;
 
-    let patternId = chooseBossPattern(
-        patterns,
-        f.patternReadyAt,
-        f.turn
+    
+    let patternId;
+
+    const contractPattern = b.contractPattern;
+    const contractEvery = Math.max(
+        1,
+        Math.floor(Number(contractPattern?.every) || 3)
     );
+
+    // 지정된 주기마다 계약 패턴 강제 발동
+    if (
+        contractPattern?.id &&
+        f.turn % contractEvery === 0 &&
+        bossPatterns[contractPattern.id]
+    ) {
+        patternId = contractPattern.id;
+    } else {
+        patternId = chooseBossPattern(
+            patterns,
+            f.patternReadyAt,
+            f.turn
+        );
+    }
+
 
     if (!patternId) {
         patternId = "claw";
@@ -3097,8 +3117,8 @@ function renderBoss() {
 
                 ${Number(f.pattern.damage) > 0 ? `
                 <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0)}
-                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0)}
+                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0)}
+                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0)}
                 </p>
                 ` : ""}
 
@@ -3187,11 +3207,24 @@ function renderBoss() {
     choices.innerHTML = "";
     choices.classList.remove("hidden");
 
+    
+    // 계약 전용 패턴
+    if (f.pattern.specialOnly) {
+        (f.pattern.contractChoices || []).forEach((option, index) => {
+            addBossButton(
+                option.text,
+                option.description || "계약을 선택합니다.",
+                () => bossAction("contract", index)
+            );
+        });
+
+        return;
+    }
+
     // 공격 대상 선택
     if (f.duo) {
         f.members.forEach((member, index) => {
-            if (member.hp <= 0)
-                return;
+            if (member.hp <= 0) return;
 
             const targetBoss = bosses[member.id];
 
@@ -3209,7 +3242,7 @@ function renderBoss() {
         );
     }
 
-    // 방어와 회피는 현재 행동을 예고한 보스에게 대응
+    // 방어와 회피
     addBossButton(
         "방어한다",
         "현재 보스의 공격 피해를 줄입니다.",
@@ -3222,7 +3255,7 @@ function renderBoss() {
         () => bossAction("dodge")
     );
 
-    // 현재 행동 보스의 약점 공격
+    // 약점 공격
     if (f.weak) {
         addBossButton(
             "약점을 공격한다",
@@ -3231,7 +3264,7 @@ function renderBoss() {
         );
     }
 
-    // 현재 행동 보스의 특수 대응
+    // 기존 특수 대응
     if (Array.isArray(f.pattern.special)) {
         f.pattern.special.forEach((option, index) => {
             const difficulty =
@@ -3245,6 +3278,7 @@ function renderBoss() {
             );
         });
     }
+
 }
 function playHitEffect(elementId, className) {
     const element = document.getElementById(elementId);
@@ -3323,6 +3357,10 @@ function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
     const b = bosses[f.id];
     const p = f.pattern || bossPatterns.claw;
+        // 계약 패턴에서는 계약 선택만 허용
+    if (p.specialOnly && kind !== "contract") {
+        return;
+    }
 
     const incomingDamage = Number.isFinite(Number(p.damage))
         ? Math.max(0, Number(p.damage) + Number(p.damageBonus || 0))
@@ -3353,7 +3391,8 @@ function bossAction(kind, index, targetIndex = null) {
     if (kind === "attack") {
         const r = statRoll(
             "combat",
-            targetBoss.attackDifficulty ?? 10,
+            (targetBoss.attackDifficulty ?? 10) +
+            Number(f.contractDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossAttackBonus || 0)
         );
@@ -3416,7 +3455,8 @@ function bossAction(kind, index, targetIndex = null) {
         const r = statRoll(
             "combat",
             (p.defendDifficulty ?? b.defendDifficulty ?? 8) +
-            Number(p.defendDifficultyBonus || 0),
+            Number(p.defendDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -3445,7 +3485,8 @@ function bossAction(kind, index, targetIndex = null) {
         const r = statRoll(
             "combat",
             (p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) +
-            Number(p.dodgeDifficultyBonus || 0),
+            Number(p.dodgeDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             getWeaponEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
@@ -3494,7 +3535,8 @@ function bossAction(kind, index, targetIndex = null) {
         const r = statRoll(
             "combat",
             Number(o.difficulty ?? 10) +
-            Number(p.specialDifficultyBonus || 0),
+            Number(p.specialDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -3523,6 +3565,50 @@ function bossAction(kind, index, targetIndex = null) {
                 playerDamage = 0;
         }
     }
+    
+    
+    // 악마의 계약 선택
+    else if (kind === "contract") {
+        const option = p.contractChoices?.[index];
+
+        if (!option) return;
+
+        const resultLines = [option.result || option.text];
+
+        // 보스 체력 회복
+        if (Number(option.heal) > 0) {
+            const beforeHp = f.hp;
+
+            f.hp = Math.min(
+                f.maxHp,
+                f.hp + Number(option.heal)
+            );
+
+            const recovered = f.hp - beforeHp;
+
+            resultLines.push(`보스 체력 회복 +${recovered}`);
+        }
+
+        // 판정 없는 플레이어 피해
+        if (Number(option.damage) > 0) {
+            playerDamage = Number(option.damage);
+            resultLines.push(`플레이어 피해 ${playerDamage}`);
+        }
+
+        // 모든 판정 난이도 누적 증가
+        if (Number(option.difficultyBonus) > 0) {
+            f.contractDifficultyBonus =
+                Number(f.contractDifficultyBonus || 0) +
+                Number(option.difficultyBonus);
+
+            resultLines.push(
+                `모든 판정 난이도 +${f.contractDifficultyBonus}`
+            );
+        }
+
+        msg = resultLines.join("\n");
+    }
+
 
     // 빈틈이 있는 패턴은 피해를 주지 않음
     if (p.opening)

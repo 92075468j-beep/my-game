@@ -542,6 +542,85 @@ export const bosses = {
             hp: 15
         }
     },
+    mephisto: {
+        id: "mephisto",
+        name: "메피스토",
+        bgm: "assets/bgm/trapper.mp3",
+        maxHp: 266,
+        intro: "죽여주마 메피스토",
+        weaponAffinity: {
+            sword: 1.2,
+            ranged: 1.2,
+            magic: 0.7
+        },
+        attackDamage: 3,
+        weakAttackDamage: 16,
+        attackDifficulty: 36,
+        defendDifficulty: 40,
+        dodgeDifficulty: 40,
+        weakAttackDifficulty: 0,
+        
+        contractPattern: {
+            id: "contract",
+         every: 4
+        },
+
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "mephisto_01",
+                        weight: 30
+                    },
+                    {
+                        id: "mephisto_02",
+                        weight: 20
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            },
+            {
+                hpThreshold: 66,
+                patterns: [
+                    {
+                        id: "mephisto_01",
+                        weight: 25
+                    },
+                    {
+                        id: "mephisto_02",
+                        weight: 25
+                    },
+                    {
+                        id: "mephisto_03",
+                        weight: 15
+                    },
+                    {
+                        id: "check",
+                        weight: 30
+                    },
+                    {
+                        id: "opening",
+                        weight: 5
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 18,
+            fame: 2,
+            combat: 4,
+            weaponMastery: 8,
+            hp: 15
+        }
+    },
     seregios: {
         id: "seregios",
         name: "변이된 셀레기오스",
