@@ -1904,7 +1904,7 @@ export const userEvents = [
                 text: "몬스터와 정면으로 맞선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 40
+                    difficulty: 38
                 },
                 success: {
                     result: "몬스터와 정면으로 싸워서 캠프를 지켰다. 이후 길드에는 정당방위로 보고됐다.",
@@ -2328,7 +2328,7 @@ export const userEvents = [
                 text: "길드에 보고 후 토벌한다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 58
+                    difficulty: 50
                 },
                 success: {
                     result: "변이가 발생한 얀가루루가를 토벌했다. 아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
