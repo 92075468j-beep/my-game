@@ -1764,7 +1764,7 @@ export const userEvents = [
         category: "일상",
         spawnChance: 25,
         text: "시간이 남아 혼자 무기를 다루는 것을 수련했다.",
-        effects: {fame: 1, weaponMastery: 3}
+        effects: {combat: 1, weaponMastery: 3}
     },
     {
         id: "auto_event_007",
