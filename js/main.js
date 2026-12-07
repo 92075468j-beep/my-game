@@ -1939,6 +1939,55 @@ function finishEvent(countGeneral = true, delayMs = null) {
 
     }, delayMs ?? (wasBondEvent ? 250 : (countGeneral ? 250 : 900)));
 }
+// 타자기 효과 관련 변수
+let eventTypingTimer = null;
+let eventTypingSkip = null;
+
+// 텍스트를 한 글자씩 출력
+function typeEventText(element, fullText, onComplete) {
+    // 이전 출력이 남아 있다면 중단
+    if (eventTypingTimer) {
+        clearInterval(eventTypingTimer);
+        eventTypingTimer = null;
+    }
+
+    element.textContent = "";
+
+    let index = 0;
+
+    // 출력 완료 처리
+    const complete = () => {
+        if (eventTypingTimer) {
+            clearInterval(eventTypingTimer);
+            eventTypingTimer = null;
+        }
+
+        element.textContent = fullText;
+        eventTypingSkip = null;
+
+        if (onComplete) onComplete();
+    };
+
+    eventTypingSkip = complete;
+
+    // 글자 출력
+    eventTypingTimer = setInterval(() => {
+        if (index >= fullText.length) {
+            complete();
+            return;
+        }
+
+        element.textContent += fullText[index];
+        index++;
+    }, 15);
+
+    // 출력 중 텍스트를 클릭하면 즉시 완성
+    element.onclick = () => {
+        if (eventTypingSkip) {
+            eventTypingSkip();
+        }
+    };
+}
 function showEvent(e, countGeneral = true) {
     // 이벤트를 만난 기록 저장
     const eventIdFlag = `event:${e.id}`;
@@ -1950,8 +1999,12 @@ function showEvent(e, countGeneral = true) {
     document.getElementById("bossStatus").classList.add("hidden");
     document.getElementById("eventCategory").textContent = e.category || "사건";
     document.getElementById("eventTitle").textContent = e.title || "이름 없는 사건";
-    document.getElementById("eventText").textContent = (e.text || "")
-        .replaceAll("{PLAYER_NAME}", state.name);
+    const eventText = document.getElementById("eventText");
+
+        const fullText = (e.text || "")
+            .replaceAll("{PLAYER_NAME}", state.name);
+
+        eventText.textContent = "";
 
     const choicesContainer = document.getElementById("choices");
     choicesContainer.innerHTML = "";
@@ -1979,6 +2032,9 @@ function showEvent(e, countGeneral = true) {
         checkFactionRequirement(choice.factionRequirement) &&
         checkBondChoiceRequirement(choice.bondChoiceRequirement)
     );
+
+    // 텍스트 출력이 끝날 때까지 선택지 숨기기
+    choicesContainer.classList.add("hidden");
 
     // 이벤트가 등장하는 시점에 무작위 무기 보상을 결정합니다.
     visibleChoices.forEach(choice => {
@@ -2066,7 +2122,12 @@ function showEvent(e, countGeneral = true) {
     }
 
     render();
-}
+
+    // 사건 텍스트 출력 시작
+    typeEventText(eventText, fullText, () => {
+        choicesContainer.classList.remove("hidden");
+    });
+    }
 function chooseWeighted(outcomes) {
     const valid = outcomes.filter(outcome => Number(outcome.weight) > 0);
     const total = valid.reduce(
