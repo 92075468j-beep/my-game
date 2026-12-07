@@ -718,7 +718,7 @@ export const userEvents = [
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n        \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
         choices: [
             {
-                text: "의뢰를 받고 토벌에 나선다.",
+                text: "퀘스트를 받고 토벌에 나선다.",
                 roll: {stat: "combat", difficulty: 14},
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -729,7 +729,20 @@ export const userEvents = [
                     effects: {asset: 4, combat: 1, hp: -9, weaponMastery: 3}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 5},
+                success: {
+                    result: "레나가 도와주자 푸케푸케의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 4, fame: 1, hp: -1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 전투 중 호흡이 흐트러져 몬스터의 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 치료해주었다.",
+                    effects: {asset: 4, combat: 1, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
@@ -976,6 +989,19 @@ export const userEvents = [
                     effects: {asset: 6, combat: 1, hp: -8, weaponMastery: 2}
                 }
             },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 23},
+                success: {
+                    result: "레나가 도와주자 도스기리오스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 6, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 전투 중 중독 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상태를 살폈다.",
+                    effects: {asset: 4, hp: -4, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
@@ -1073,6 +1099,19 @@ export const userEvents = [
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
                     effects: {asset: 5, combat: 1, hp: -9, weaponMastery: 3}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 29},
+                success: {
+                    result: "레나가 도와주자 디아블로스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 5, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 전투 중 호흡이 흐트러져 몬스터의 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상태를 살폈다.",
+                    effects: {asset: 5, hp: -5, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -1540,6 +1579,19 @@ export const userEvents = [
                     effects: {asset: 4, fame: 1, combat: 3, hp: -6, weaponMastery: 3}
                 }
             },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 23},
+                success: {
+                    result: "레나가 도와주자 랑그로토라의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 4, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 전투 중 마비성 침에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상태를 살폈다.",
+                    effects: {asset: 4, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
@@ -1558,11 +1610,24 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 47},
                 success: {
                     result: "재빠르게 쇄도하는 공격은 위협적이었지만 나르가쿠르가를 무사히 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 3, hp: -2, weaponMastery: 4}
+                    effects: {asset: 5, fame: 1, combat: 3, hp: -3, weaponMastery: 4}
                 },
                 failure: {
                     result: "나르가쿠르가를 토벌했지만 재빠르게 움직이는 몬스터와 싸우기는 꽤나 고역이었다.",
-                    effects: {asset: 5, fame: 1, combat: 3, hp: -6, weaponMastery: 4}
+                    effects: {asset: 5, fame: 1, combat: 3, hp: -7, weaponMastery: 4}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 41},
+                success: {
+                    result: "레나가 도와주자 나르가쿠르가의 토벌은 어려울게 없었다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 5, fame: 1, combat: 2, weaponMastery: 2, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 어렵지 않았지만 전투 중 몬스터의 재빠른 페이스에 말려 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 5, hp: -4, combat: 2, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -1590,7 +1655,37 @@ export const userEvents = [
                     effects: {asset: 3, fame: 1, combat: 2, hp: -7, weaponMastery: 3}
                 }
             },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 23},
+                success: {
+                    result: "레나가 도와주자 그라비모스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 3, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 무리하게 그라비모스의 갑각을 뚫으려다 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 3, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
+        id: "character_event_01",
+        progress: { min: 1, max: 2 },
+        title: "거점에서 만난 헌터",
+        category: "조우",
+        spawnChance: 90,
+        statRequirement: {fame: 3},
+        eventSeenExclusion: "character_event_01",
+        checkFactionRequirement: "hunter_guild",
+        text: "거점의 식당에서 식사 메뉴를 고민하던 중, 낯선 여성이 당신에게 다가왔다.\n\n\"느금마\"\n\n여름이었다.",
+        choices: [
+            { text: "그녀와 이야기하며 함께 식사한다.",
+            result: "레나와 식사하며 헌터 생활에 관한 이야기를 나눴다. 어째 갈수록 이야기보다 그녀가 비우는 그릇의 양에 눈길이 갔지만 당신은 티를 내지 않기로 했다.",
+            effects: { fame: 1, hp: 5, bondUnlock:"레나"} },
+            { text: "사양한다.", result: "당신이 정중히 사양하자 그녀는 아쉽다는 투를 보이며 다른 곳으로 떠났다." }
         ]
     },
     {

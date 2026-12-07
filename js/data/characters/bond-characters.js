@@ -7,5 +7,8 @@ export const bondCharacters = {
     },
     bob: {
         max: 3
+    },
+    레나: {
+        max: 3
     }
 };
