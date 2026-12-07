@@ -552,7 +552,7 @@ export const bosses = {
         weakAttackDamage: 20,
         attackDifficulty: 34,
         defendDifficulty: 27,
-        dodgeDifficulty: 40,
+        dodgeDifficulty: 36,
         weakAttackDifficulty: 0,
         phases: [
             {
@@ -599,9 +599,9 @@ export const bosses = {
             }
         ],
         rewards: {
-            asset: 20,
+            asset: 15,
             fame: 2,
-            combat: 4,
+            combat: 5,
             weaponMastery: 10,
             hp: 15,
             questProgress: {

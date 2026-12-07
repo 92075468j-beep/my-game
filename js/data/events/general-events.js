@@ -158,7 +158,7 @@ export const userEvents = [
             adventurer: 1.5
         },
         statRequirement: {
-            combat: 6
+            combat: 9
         },
         text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다. 최근 그 숲에 강한 몬스터가 " +
             "출몰했다는 뜬소문이 있다.",
@@ -167,7 +167,7 @@ export const userEvents = [
                 text: "의뢰를 받고 조심히 탐사한다.",
                 result: "당신은 위험을 피하며 숲의 생태 환경을 조사했다. 무사히 조사를 마친 당신은 길드로부터 적당한 보상을 받았다.",
                 effects: {
-                    asset: 1,
+                    asset: 3,
                     fame: 1
                 }
             },
@@ -180,8 +180,8 @@ export const userEvents = [
                 success: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
                     effects: {
-                        asset: 2,
-                        fame: 2
+                        asset: 4,
+                        fame: 1
                     }
                 },
                 failure: {
@@ -210,7 +210,7 @@ export const userEvents = [
                 text: "의뢰를 받고 소탕을 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 9
+                    difficulty: 11
                 },
                 success: {
                     result: "마물들을 소탕하고 무역로를 다시 뚫었다. 인근 마을에서 당신을 환영했다.",
@@ -239,6 +239,7 @@ export const userEvents = [
         title: "로 스트룸 토벌",
         category: "의뢰",
         spawnChance: 60,
+        statRequirement: { combat : { max: 7 } },
         text: "조류형 마물 '로 스트룸'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
         choices: [
             {
@@ -491,7 +492,7 @@ export const userEvents = [
                         weight: 60,
                         result: "무사히 물품을 운송하고 보수를 받았다.",
                         effects: {
-                            asset: 1,
+                            asset: 2,
                             fame: 1
                         }
                     },
@@ -1026,6 +1027,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 도스쟈그라스",
         category: "의뢰",
         spawnChance: 70,
+        statRequirement: { combat : { max: 8 } },
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 중형 몬스터 도스쟈그라스를 토벌하는 퀘스트를 내걸었다.\n" +
             "        \n" +
@@ -1035,7 +1037,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 13
+                    difficulty: 14
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1044,7 +1046,7 @@ export const userEvents = [
                         fame: 1,
                         combat: 1,
                         hp: -3,
-                        weaponMastery: 5
+                        weaponMastery: 3
                     }
                 },
                 failure: {
@@ -1053,7 +1055,7 @@ export const userEvents = [
                         asset: 2,
                         combat: 1,
                         hp: -8,
-                        weaponMastery: 5
+                        weaponMastery: 3
                     }
                 }
             },
@@ -1091,7 +1093,7 @@ export const userEvents = [
                         asset: 3,
                         combat: 1,
                         hp: -2,
-                        weaponMastery: 3
+                        weaponMastery: 2
                     }
                 },
                 failure: {
@@ -1116,6 +1118,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 푸케푸케",
         category: "의뢰",
         spawnChance: 80,
+        statRequirement: { combat : { max: 8 } },
         checkFactionRequirement: "hunter_guild",
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n" +
             "        \n" +
@@ -1125,7 +1128,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 16
+                    difficulty: 14
                 },
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
@@ -1134,7 +1137,7 @@ export const userEvents = [
                         fame: 1,
                         combat: 1,
                         hp: -3,
-                        weaponMastery: 4
+                        weaponMastery: 3
                     }
                 },
                 failure: {
@@ -1143,7 +1146,7 @@ export const userEvents = [
                         asset: 4,
                         combat: 1,
                         hp: -9,
-                        weaponMastery: 4
+                        weaponMastery: 3
                     }
                 }
             },
@@ -1223,7 +1226,7 @@ export const userEvents = [
                     result: "쪽수가 너무 많았다. 당신은 결국 지갑을 내주고 빠져나왔다.",
                     effects: {
                         asset: -8,
-                        hp: -9
+                        hp: -6
                     }
                 }
             }
@@ -1234,7 +1237,7 @@ export const userEvents = [
         progress: 2,
         title: "희귀한 약초",
         category: "발견",
-        spawnChance: 24,
+        spawnChance: 20,
         factionSpawnMultiplier: {
             tetra: 0.5
         },
@@ -1330,7 +1333,7 @@ export const userEvents = [
                 text: "의뢰를 받고 소탕에 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 33
+                    difficulty: 26
                 },
                 success: {
                     result: "성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
@@ -1359,7 +1362,7 @@ export const userEvents = [
                 },
                 roll: {
                     stat: "combat",
-                    difficulty: 28
+                    difficulty: 20
                 },
                 success: {
                     result: "파티를 모집하자 당신의 명성을 들은 모험가들이 모였다. 성공적으로 슬라임들을 소탕하고 지역을 정화했다.",
@@ -1401,12 +1404,12 @@ export const userEvents = [
                 text: "의뢰를 받고 퇴치하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 30
+                    difficulty: 20
                 },
                 success: {
                     result: "벌레 떼를 모조리 물리쳤다. 다시 상대하고 싶지는 않았다.",
                     effects: {
-                        asset: 5,
+                        asset: 4,
                         fame: 2,
                         combat: 1,
                         hp: -2,
@@ -1508,6 +1511,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 도스기르오스",
         category: "의뢰",
         spawnChance: 75,
+        statRequirement: { combat : { max: 21 } },
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n" +
             "\n" +
@@ -1517,7 +1521,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 33
+                    difficulty: 30
                 },
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
@@ -1670,6 +1674,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 디아블로스",
         category: "의뢰",
         spawnChance: 75,
+        statRequirement: { combat : { max: 29 } },
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n" +
             "\n" +
@@ -1680,7 +1685,7 @@ export const userEvents = [
                 text: "의뢰를 받고 토벌하러 나선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 33
+                    difficulty: 38
                 },
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
@@ -1891,6 +1896,7 @@ export const userEvents = [
         title: "캠프에서의 야습",
         category: "돌발",
         spawnChance: 35,
+        statRequirement: { combat : { max: 32 } },
         checkFactionRequirement: "hunter_guild",
         text: "퀘스트에 나갔다가 날이 저물어 캠프에서 휴식하던 중, 밖에서 위험한 몬스터가 접근한듯한 소리가 들려온다.",
         choices: [
@@ -1898,7 +1904,7 @@ export const userEvents = [
                 text: "몬스터와 정면으로 맞선다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 36
+                    difficulty: 40
                 },
                 success: {
                     result: "몬스터와 정면으로 싸워서 캠프를 지켰다. 이후 길드에는 정당방위로 보고됐다.",
@@ -1998,6 +2004,7 @@ export const userEvents = [
         title: "골렘 토벌 의뢰",
         category: "의뢰",
         spawnChance: 70,
+        statRequirement: { combat : { max: 21 } },
         checkFactionRequirement: "adventurer",
         text: "골렘형 마물이 나타나 사람들을 위협하자 모험가 협회에서 토벌 의뢰를 내걸었다.",
         choices: [
@@ -2106,7 +2113,8 @@ export const userEvents = [
         progress: 2,
         title: "색채 추적",
         category: "의뢰",
-        spawnChance: 45,
+        spawnChance: 55,
+        statRequirement: { combat : { max: 28 } },
         eventSeenExclusion: "event_046",
         checkFactionRequirement: "hunter_guild",
         text: "알 수 없는 색채에 휩싸인 동식물이 기이하게 변이된다는 소문이 있다. 몬스터들도 예외는 아니다.\n" +
@@ -2360,6 +2368,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 랑그로토라",
         category: "의뢰",
         spawnChance: 75,
+        statRequirement: { combat : { max: 20 } },
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n"+
         "[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
@@ -2368,7 +2377,7 @@ export const userEvents = [
                 text: "길드에 보고 후 토벌한다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 26
+                    difficulty: 29
                 },
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
