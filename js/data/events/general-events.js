@@ -172,13 +172,14 @@ export const userEvents = [
                 text: "의뢰를 받고 깊이 탐사한다.",
                 roll: {
                     stat: "combat",
-                    difficulty: 10
+                    difficulty: 8
                 },
                 success: {
                     result: "깊은 숲에서 위협적인 몬스터와 마주쳤지만, 무사히 토벌하는 데 성공했다. 생태 조사에 더해 위험한 몬스터를 토벌한 추가 보수까지 받았다.",
                     effects: {
                         asset: 4,
-                        fame: 1
+                        fame: 1,
+                        combat: 1
                     }
                 },
                 failure: {
