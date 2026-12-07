@@ -2013,16 +2013,27 @@ function showEvent(e, countGeneral = true) {
         const effects = e.effects || {};
         const factionChanges = applyEffects(effects);
         const detail = effectSummary(effects, factionChanges);
+
         const logEntry =
             `[${countGeneral ? state.turn : "시작"}] ${e.title || "이름 없는 사건"}\n${e.text || ""}` +
             `${detail ? `\n${detail}` : ""}`;
 
         state.log.unshift(logEntry);
         document.getElementById("log").textContent = state.log.join("\n\n");
+
+        // 선택지 영역 초기화 및 숨기기
+        choicesContainer.innerHTML = "";
+        choicesContainer.classList.add("hidden");
+
         render();
-        finishEvent(countGeneral, countGeneral ? 1000 : null);
+
+        // 텍스트 출력이 끝나면 계속 버튼 표시
+        typeEventText(eventText, fullText, () => {
+            showContinueButton(countGeneral);
+        });
+
         return;
-    }
+}
 
         const visibleChoices = e.choices.filter(choice =>
         checkTraitRequirement(choice.traitRequirement) &&
@@ -2146,6 +2157,24 @@ function chooseWeighted(outcomes) {
 
     return valid[valid.length - 1];
 }
+// 계속 버튼 표시
+function showContinueButton(countGeneral = true) {
+    const choices = document.getElementById("choices");
+
+    choices.innerHTML = "";
+    choices.classList.remove("hidden");
+
+    const button = document.createElement("button");
+    button.className = "choice";
+    button.textContent = "계속";
+
+    button.onclick = () => {
+        button.disabled = true;
+        finishEvent(countGeneral);
+    };
+
+    choices.appendChild(button);
+}
 function resolve(ch, e, countGeneral = true) {
     if (state.dead) return;
 
@@ -2217,23 +2246,21 @@ function resolve(ch, e, countGeneral = true) {
             resultParts.push(data.bonusLog);
         }
 
-        text.textContent = resultParts.join("\n\n") || "특별한 변화는 없었다.";
+        // 결과 텍스트 초기화
+        text.textContent = "";
 
-        // 기존 선택지 제거
+        // 기존 선택지 제거 및 숨기기
         choices.innerHTML = "";
-        choices.classList.remove("hidden");
+        choices.classList.add("hidden");
 
-        // 계속 버튼 생성
-        const button = document.createElement("button");
-        button.className = "choice";
-        button.textContent = "계속";
-
-        button.onclick = () => {
-            button.disabled = true;
-            finishEvent(countGeneral);
-        };
-
-        choices.appendChild(button);
+        // 결과 텍스트 출력
+        typeEventText(
+            text,
+            resultParts.join("\n\n") || "특별한 변화는 없었다.",
+            () => {
+                showContinueButton(countGeneral);
+            }
+        );
     }
 
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
