@@ -351,3 +351,14 @@ code {
 #weaponPanel .mastery-bar {
     margin-top: 3px;
 }
+
+/* 사건 결과의 판정 및 획득 효과 */
+.event-result-meta {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    white-space: pre-line;
+}

@@ -2218,50 +2218,49 @@ function resolve(ch, e, countGeneral = true) {
 
     // 이벤트 선택 결과 화면 표시
     function showEventResult(data, countGeneral = true) {
-        const category = document.getElementById("eventCategory");
-        const title = document.getElementById("eventTitle");
-        const text = document.getElementById("eventText");
-        const choices = document.getElementById("choices");
+    const category = document.getElementById("eventCategory");
+    const title = document.getElementById("eventTitle");
+    const text = document.getElementById("eventText");
+    const choices = document.getElementById("choices");
 
-        // 이벤트 제목 및 분류 변경
-        category.textContent = "결과";
-        title.textContent = data.title || "사건 결과";
+    category.textContent = "결과";
+    title.textContent = data.title || "사건 결과";
 
-        // 결과 문구 구성
-        const resultParts = [];
+    // 기존 보조 정보 제거
+    document.getElementById("eventResultMeta")?.remove();
 
-        if (data.result) {
-            resultParts.push(data.result);
-        }
+    // 판정 및 획득 효과를 표시할 별도 영역
+    const meta = document.createElement("div");
+    meta.id = "eventResultMeta";
+    meta.className = "event-result-meta";
 
-        if (data.rollInfo) {
-            resultParts.push(data.rollInfo);
-        }
+    const metaParts = [];
 
-        if (data.detail) {
-            resultParts.push(`획득 효과\n${data.detail}`);
-        }
-
-        if (data.bonusLog) {
-            resultParts.push(data.bonusLog);
-        }
-
-        // 결과 텍스트 초기화
-        text.textContent = "";
-
-        // 기존 선택지 제거 및 숨기기
-        choices.innerHTML = "";
-        choices.classList.add("hidden");
-
-        // 결과 텍스트 출력
-        typeEventText(
-            text,
-            resultParts.join("\n\n") || "특별한 변화는 없었다.",
-            () => {
-                showContinueButton(() => finishEvent(countGeneral));
-            }
-        );
+    if (data.rollInfo) {
+        metaParts.push(data.rollInfo);
     }
+
+    if (data.detail) {
+        metaParts.push(`획득 효과\n${data.detail}`);
+    }
+
+    if (data.bonusLog) {
+        metaParts.push(data.bonusLog);
+    }
+
+    meta.textContent = metaParts.join("\n\n");
+
+    text.insertAdjacentElement("afterend", meta);
+
+    // 사건 결과 문장만 타자기 효과 적용
+    typeEventText(
+        text,
+        data.result || "특별한 변화는 없었다.",
+        () => {
+            showContinueButton(() => finishEvent(countGeneral));
+        }
+    );
+}
 
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
     const effects = { ...bonusResult.effects };
