@@ -69,7 +69,7 @@ export const bossStages = {
                 ids: ["rathalos_duo", "rathian_duo"],
                 weight: 300,
                 factionRequirement: "hunter_guild",
-                intro:"두 보스가 나타났다.",
+                intro:"[가장 강하고 무서운 한 쌍]",
                 bgm: "audio/rathian.mp3"
             }
         ],
