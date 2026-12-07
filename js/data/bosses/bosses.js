@@ -462,8 +462,12 @@ export const bosses = {
                 hpThreshold: 50,
                 patterns: [
                     {
+                        id: "check",
+                        weight: 30
+                    },
+                    {
                         id: "opening",
-                        weight: 40
+                        weight: 10
                     },
                     {
                         id: "slam",
