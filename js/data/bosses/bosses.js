@@ -708,7 +708,7 @@ export const bosses = {
     rathalos_duo: {
         id: "rathalos_duo",
         name: "리오레우스",
-        maxHp: 176,
+        maxHp: 206,
         intro: " ",
         weaponAffinity: {
             ranged: 1.4,
@@ -717,7 +717,7 @@ export const bosses = {
             sword: 1.2
         },
         attackDamage: 5,
-        weakAttackDamage: 20,
+        weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
@@ -804,7 +804,7 @@ export const bosses = {
     rathian_duo: {
         id: "rathian_duo",
         name: "리오레이아",
-        maxHp: 163,
+        maxHp: 203,
         intro: " ",
         weaponAffinity: {
             ranged: 1.3,
@@ -813,7 +813,7 @@ export const bosses = {
             sword: 1.2
         },
         attackDamage: 5,
-        weakAttackDamage: 20,
+        weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
