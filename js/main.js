@@ -2182,6 +2182,11 @@ function chooseWeighted(outcomes) {
 function resolve(ch, e, countGeneral = true) {
     if (state.dead) return;
 
+    // 선택 직후 기존 선택지 제거
+    const choicesContainer = document.getElementById("choices");
+    choicesContainer.innerHTML = "";
+    choicesContainer.classList.add("hidden");
+
     let outcome = ch;
     let rollInfo = "";
 
@@ -2231,39 +2236,40 @@ function resolve(ch, e, countGeneral = true) {
         // 이전 보조 정보 제거
         document.getElementById("eventResultMeta")?.remove();
 
-        // 획득 효과 및 추가 보상 표시 영역
+        // 보조 정보 영역 생성
         const meta = document.createElement("div");
         meta.id = "eventResultMeta";
         meta.className = "event-result-meta";
 
-        const metaParts = [];
-
-        if (data.detail) {
-            metaParts.push(`획득 효과\n${data.detail}`);
-        }
-
-        if (data.bonusLog) {
-            metaParts.push(data.bonusLog);
-        }
-
-        meta.textContent = metaParts.join("\n\n");
-
         text.insertAdjacentElement("afterend", meta);
 
-        // 결과 문장 타자기 출력
+        // 선택지 숨기기
+        choices.innerHTML = "";
+        choices.classList.add("hidden");
+
+        // 결과 문장부터 타자기 출력
         typeEventText(
             text,
             data.result || "특별한 변화는 없었다.",
             () => {
-                // 타자기 출력이 끝난 뒤 판정 결과 표시
+                // 타자기 출력이 끝난 뒤 판정 및 획득 효과 표시
+                const metaParts = [];
+
                 if (data.rollInfo) {
-                    meta.textContent =
-                        data.rollInfo +
-                        (metaParts.length > 0
-                            ? "\n\n" + metaParts.join("\n\n")
-                            : "");
+                    metaParts.push(data.rollInfo);
                 }
 
+                if (data.detail) {
+                    metaParts.push(`획득 효과\n${data.detail}`);
+                }
+
+                if (data.bonusLog) {
+                    metaParts.push(data.bonusLog);
+                }
+
+                meta.textContent = metaParts.join("\n\n");
+
+                // 모든 출력이 끝난 뒤 계속 버튼 표시
                 showContinueButton(() => finishEvent(countGeneral));
             }
         );
