@@ -972,21 +972,21 @@ export const userEvents = [
         progress: 2,
         title: "도스기르오스는 마비의 향기",
         category: "의뢰",
-        spawnChance: 55,
-        statRequirement: {combat: 21},
+        spawnChance: 70,
+        statRequirement: {combat: 18},
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 34},
+                roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
-                    effects: {asset: 6, fame: 2, combat: 1, hp: -3, weaponMastery: 4}
+                    effects: {asset: 6, fame: 2, combat: 2, hp: -3, weaponMastery: 4}
                 },
                 failure: {
                     result: "도스기르오스를 토벌했지만 중독으로 적지 않은 피해를 입었다.",
-                    effects: {asset: 6, hp: -8, weaponMastery: 2}
+                    effects: {asset: 6, hp: -8, combat: 1, weaponMastery: 2}
                 }
             },
             {
@@ -1041,8 +1041,8 @@ export const userEvents = [
         progress: 2,
         title: "수련하는 헌터들",
         category: "조우",
-        spawnChance: 30,
-        statRequirement: {fame: 18},
+        spawnChance: 40,
+        statRequirement: {fame: 15},
         checkFactionRequirement: "hunter_guild",
         text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
         choices: [
@@ -1084,27 +1084,27 @@ export const userEvents = [
         progress: 2,
         title: "뿔의 용은 모래의 바닥에",
         category: "의뢰",
-        spawnChance: 55,
-        statRequirement: {combat: 30},
+        spawnChance: 65,
+        statRequirement: {combat: 24},
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n\n[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 40},
+                roll: {stat: "combat", difficulty: 36},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 1, hp: -4, weaponMastery: 2}
+                    effects: {asset: 5, fame: 1, combat: 2, hp: -4, weaponMastery: 2}
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
-                    effects: {asset: 5, hp: -9, weaponMastery: 3}
+                    effects: {asset: 5, hp: -9, combat: 1, weaponMastery: 3}
                 }
             },
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 29},
+                roll: {stat: "combat", difficulty: 27},
                 success: {
                     result: "레나가 도와주자 디아블로스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 5, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -1388,7 +1388,7 @@ export const userEvents = [
         title: "색채 추적",
         category: "의뢰",
         spawnChance: 55,
-        statRequirement: {combat: 28},
+        statRequirement: {combat: 22},
         eventSeenExclusion: "event_046",
         checkFactionRequirement: "hunter_guild",
         text: "알 수 없는 색채에 휩싸인 동식물이 기이하게 변이된다는 소문이 있다. 몬스터들도 예외는 아니다.\n        \n조사가 필요한 현상이지만 알려진 정보가 너무 적다. 조사에 참여한다면 불확실한 위험이 따를 것이다.",
@@ -1562,17 +1562,17 @@ export const userEvents = [
         progress: 2,
         title: "적열의 윤무곡",
         category: "의뢰",
-        spawnChance: 50,
-        statRequirement: {combat: 20},
+        spawnChance: 60,
+        statRequirement: {combat: 18},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 31},
+                roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
-                    effects: {asset: 4, fame: 1, combat: 1, hp: -2, weaponMastery: 4}
+                    effects: {asset: 4, fame: 1, combat: 2, hp: -2, weaponMastery: 4}
                 },
                 failure: {
                     result: "랑그로토라를 토벌했지만 마비성 침에 적지 않게 당했다.",
@@ -1582,7 +1582,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 24},
+                roll: {stat: "combat", difficulty: 21},
                 success: {
                     result: "레나가 도와주자 랑그로토라의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 4, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
@@ -1638,17 +1638,17 @@ export const userEvents = [
         progress: 2,
         title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
-        spawnChance: 50,
-        statRequirement: {combat: 20},
+        spawnChance: 60,
+        statRequirement: {combat: 18},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 31},
+                roll: {stat: "combat", difficulty: 27},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
-                    effects: {asset: 3, fame: 1, combat: 1, hp: -2, weaponMastery: 3}
+                    effects: {asset: 3, fame: 1, combat: 2, hp: -2, weaponMastery: 3}
                 },
                 failure: {
                     result: "그라비모스를 토벌했지만 단단한 암석을 뚫어내기 위해 고전하다가 부상을 입었다.",
@@ -1658,7 +1658,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 24},
+                roll: {stat: "combat", difficulty: 21},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
