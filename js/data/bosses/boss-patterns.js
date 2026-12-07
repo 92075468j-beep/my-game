@@ -139,6 +139,36 @@ export const bossPatterns = {
         defendDifficulty: 26,
         dodgeDifficulty: 36
     },
+    rathalos_01: {
+        name: "꼬리 휘두르기",
+        description: "리오레우스가 연속으로 꼬리를 휘둘러 타격한다.",
+        damage: 12,
+        defendDifficulty: 20,
+        dodgeDifficulty: 30
+    },
+    rathalos_02: {
+        name: "돌진",
+        description: "리오레우스가 고도를 정면으로 낮추고 돌진한다.",
+        damage: 16,
+        defendDifficulty: 36,
+        dodgeDifficulty: 28
+    },
+    rathalos_03: {
+        name: "고공 찍기",
+        description: "리오레우스가 공중에서 낙하하며 강력하게 내려찍는다.",
+        damage: 19,
+        defendDifficulty: 38,
+        dodgeDifficulty: 30,
+        cooldown: 2
+    },
+    rathalos_04: {
+        name: "화염 브레스",
+        description: "리오레우스가 뜨거운 화염 브레스를 발사한다.",
+        damage: 25,
+        defendDifficulty: 30,
+        dodgeDifficulty: 36,
+        cooldown: 2
+    },
     check: {
         name: "견제",
         description: "보스는 상황을 지켜보고 있다.",

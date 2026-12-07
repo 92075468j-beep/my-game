@@ -53,7 +53,11 @@ export const bossStages = {
             "dummy_gate_boss"
         ],
         gateConditionalPool: [
-            {}
+            {
+                id: "rathalos",
+                weight: 400,
+                factionRequirement: "hunter_guild"
+            }
         ]
     },
     "3": {

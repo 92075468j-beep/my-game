@@ -621,7 +621,7 @@ export const bosses = {
         id: "rathalos",
         name: "리오레우스",
         bgm: "assets/bgm/rathalos.mp3",
-        maxHp: 286,
+        maxHp: 276,
         intro: "[왕자 아래의 드넓은 하늘]\n" +
             "\n" +
             "화룡 리오레우스가 갑작스럽게 출현하자 토벌 퀘스트가 지정됐다.\n" +
@@ -632,9 +632,10 @@ export const bosses = {
         weaponAffinity: {
             ranged: 1.4,
             blunt: 0.7,
-            polearm: 1.2
+            polearm: 1.2,
+            sword: 1.2
         },
-        attackDamage: 4,
+        attackDamage: 5,
         weakAttackDamage: 20,
         attackDifficulty: 34,
         defendDifficulty: 27,
@@ -645,55 +646,64 @@ export const bosses = {
                 hpThreshold: 100,
                 patterns: [
                     {
-                        id: "claw02",
-                        weight: 20
+                        id: "rathalos_01",
+                        weight: 25
                     },
                     {
-                        id: "scales",
-                        weight: 20
+                        id: "rathalos_02",
+                        weight: 25
+                    },
+                    {
+                        id: "rathalos_03",
+                        weight: 10
                     },
                     {
                         id: "check",
-                        weight: 50
-                    },
-                    {
-                        id: "opening",
-                        weight: 10
+                        weight: 40
                     }
                 ]
             },
             {
-                hpThreshold: 40,
+                hpThreshold: 50,
                 patterns: [
                     {
-                        id: "claw02",
+                        id: "rathalos_01",
                         weight: 10
                     },
                     {
-                        id: "scales",
-                        weight: 50
+                        id: "rathalos_03",
+                        weight: 10
                     },
                     {
-                        id: "check",
-                        weight: 30
+                        id: "rathalos_04",
+                        weight: 40
                     },
                     {
                         id: "opening",
+                        weight: 30
+                    },
+                    {
+                        id: "check",
                         weight: 10
                     }
                 ]
             }
         ],
         rewards: {
-            asset: 15,
-            fame: 2,
-            combat: 5,
+            asset: 20,
+            fame: 3,
+            combat: 6,
             weaponMastery: 10,
-            hp: 15,
-            questProgress: {
-                "색채 추적": 1
+            traitsAdd: "리오레우스의 소재를 보유",
+            hp: 40,
+        },
+        factionRewards: [
+            {
+                faction: "hunter_guild",
+                condition: "member",
+                effect: "promote"
             }
-        }
+        ]
     },
     black_sans: {
         id: "black_sans",
