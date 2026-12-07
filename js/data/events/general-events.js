@@ -589,7 +589,7 @@ export const userEvents = [
         id: "event_019",
         title: "정식 자격",
         category: "전직",
-        spawnChance: 80,
+        spawnChance: 90,
         traitRequirement: "떠돌이",
         factionGroupExclusion: "profession",
         progress: {min: 1, max: 3},
