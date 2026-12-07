@@ -2508,7 +2508,7 @@ export const userEvents = [
         id: "auto_event_007",
         progress: 2,
         checkFactionRequirement: {
-            id: "guild",
+            id: "hunter_guild",
             rank: "hunter_rank_1"
         },
         title: "헌터 랭크 승급",
@@ -2516,7 +2516,7 @@ export const userEvents = [
         spawnChance: 100,
         text: "길드에서 당신의 활약을 눈여겨봤다. 당신의 랭크가 올랐다.",
         effects: {
-            factionsPromote: "guild"
+            factionsPromote: "hunter_guild"
         }
     },
     {
@@ -2534,8 +2534,11 @@ export const userEvents = [
     {
         id: "auto_event_010",
         progress: { min: 1, max: 4 },
+        eventSeenExclusion: "auto_event_010",
         stackRequirement: {
-                guild_admonition: 1
+            guild_admonition: {
+                min: 1
+            }
         },
         title: "길드의 경고",
         category: "특수",

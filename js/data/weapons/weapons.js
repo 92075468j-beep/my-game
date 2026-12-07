@@ -116,7 +116,7 @@ export const weaponCatalog = {
         description: "공격 마법을 증폭하는 마도서."
     },
     vorpal_sword: {
-        id: "vorpal_sowrd",
+        id: "vorpal_sword",
         name: "보팔 소드",
         type: "sword",
         attack: 24,

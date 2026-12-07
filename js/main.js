@@ -853,8 +853,10 @@ function renderWeaponPanel() {
         if (effects.combatBonus) {
             effectTexts.push(`무력 판정 +${effects.combatBonus}`);
         }
-        if (effects.defendReduction) {
-            effectTexts.push(`방어 피해 감소 +${effects.defendReduction}`);
+        if (effects.defendReductionRate) {
+            effectTexts.push(
+                `방어 피해 감소 ${Math.round(effects.defendReductionRate * 100)}%`
+            );
         }
         if (effects.attackDamageBonus) {
             effectTexts.push(`일반 공격 피해 +${effects.attackDamageBonus}`);
