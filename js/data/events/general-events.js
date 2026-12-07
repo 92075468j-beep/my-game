@@ -64,7 +64,7 @@ export const userEvents = [
         title: "수상한 도망자",
         category: "조우",
         spawnChance: 50,
-        text: "숨을 몰아쉬는 행인과 마주쳤다. 두건과 로브로 얼굴과 몸을 가렸으며 남성인지 여성인지도 알 수가 없다.\n   \n  \"곤란한 상황에 처해서 말입니다만, 잠시 도와주시겠습니까?\"\n   \n  \"쫓아오는 이들로부터 잠깐만 숨겨주세요. 바로 사례해드리겠습니다.\"\n   \n  멀리서 무기를 들고 뒤따라오는 사람들이 보인다.",
+        text: "숨을 몰아쉬는 행인과 마주쳤다. 두건과 로브로 얼굴과 몸을 가렸으며 남성인지 여성인지도 알 수가 없다.\n   \n\"곤란한 상황에 처해서 말입니다만, 잠시 도와주시겠습니까?\"\n   \n\"쫓아오는 이들로부터 잠깐만 숨겨주세요. 바로 사례해드리겠습니다.\"\n   \n멀리서 무기를 들고 뒤따라오는 사람들이 보인다.",
         choices: [
             {
                 text: "행인을 숨겨준다.",
@@ -83,7 +83,7 @@ export const userEvents = [
             },
             {
                 text: "거절한다",
-                result: "\"아쉽게 됐습니다.\"\n       \n       행인은 추적자들에게 잡혀가며 나에게서 시선을 떼지 않았다. 별다른 일은 없었다."
+                result: "\"아쉽게 됐습니다.\"\n       \n행인은 추적자들에게 잡혀가며 나에게서 시선을 떼지 않았다. 별다른 일은 없었다."
             }
         ]
     },
@@ -1529,7 +1529,7 @@ export const userEvents = [
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
         choices: [
             {
-                text: "길드에 보고 후 토벌한다.",
+                text: "퀘스트를 받고 토벌하러 나선다.",
                 roll: {stat: "combat", difficulty: 29},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
@@ -1544,17 +1544,17 @@ export const userEvents = [
         ]
     },
     {
-        id: "event_051",
+        id: "event_052",
         progress: 3,
         title: "토벌 퀘스트 : 나르가쿠르가",
         category: "의뢰",
         spawnChance: 75,
         statRequirement: {combat: 38},
         checkFactionRequirement: "hunter_guild",
-        text: "길드에서 나르가쿠르가 토벌하는 의뢰를 내걸었다.\n[이명은 신룡(迅竜). 어둠에 몸을 숨기고, 무서울 정도로 빠른 속도로 집요하고 교활하게 먹이를 노리고, 추적한다. 싸우기 위한 무기로서 발달한 꼬리는 매우 유연하고, 파괴력이 강하다.]",
+        text: "길드에서 나르가쿠르가를 토벌하는 의뢰를 내걸었다.\n[이명은 신룡(迅竜). 어둠에 몸을 숨기고, 무서울 정도로 빠른 속도로 집요하고 교활하게 먹이를 노리고, 추적한다. 싸우기 위한 무기로서 발달한 꼬리는 매우 유연하고, 파괴력이 강하다.]",
         choices: [
             {
-                text: "길드에 보고 후 토벌한다.",
+                text: "퀘스트를 받고 토벌하러 나선다.",
                 roll: {stat: "combat", difficulty: 47},
                 success: {
                     result: "재빠르게 쇄도하는 공격은 위협적이었지만 나르가쿠르가를 무사히 토벌했다.",
@@ -1563,6 +1563,31 @@ export const userEvents = [
                 failure: {
                     result: "나르가쿠르가를 토벌했지만 재빠르게 움직이는 몬스터와 싸우기는 꽤나 고역이었다.",
                     effects: {asset: 5, fame: 1, combat: 3, hp: -6, weaponMastery: 4}
+                }
+            },
+            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
+        id: "event_053",
+        progress: 2,
+        title: "토벌 퀘스트 : 그라비모스",
+        category: "의뢰",
+        spawnChance: 65,
+        statRequirement: {combat: 20},
+        checkFactionRequirement: "hunter_guild",
+        text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 30},
+                success: {
+                    result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
+                    effects: {asset: 3, fame: 1, combat: 2, hp: -2, weaponMastery: 3}
+                },
+                failure: {
+                    result: "그라비모스를 토벌했지만 단단한 암석을 뚫어내기 위해 고전하다가 부상을 입었다.",
+                    effects: {asset: 3, fame: 1, combat: 2, hp: -7, weaponMastery: 3}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
