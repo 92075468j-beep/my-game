@@ -222,7 +222,7 @@ export const bossPatterns = {
         cooldown: 1
     },
     mephisto_03: {
-        name: "너는 참으로 아름답구나,
+        name: "너는 참으로 아름답구나",
         description: "메피스토가 마법으로 강하게 공격한다.",
         damage: 16,
         defendDifficulty: 41,
