@@ -704,7 +704,7 @@ export const bosses = {
                 ]
             },
             {
-                hpThreshold: 100,
+                hpThreshold: 50,
                 patterns: [
                     {
                         id: "bite",
