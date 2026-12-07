@@ -1561,13 +1561,23 @@ function checkBossTrigger() {
     ) {
         state.gateBossTriggered = true;
 
-        const bossId = chooseFinalBoss(
+        const bossCandidate = chooseFinalBoss(
             state.gateBossPreview,
             stage.gateConditionalPool || []
         );
 
-        if (bossId) {
-            bossEncounter(bossId, "gate");
+        if (bossCandidate) {
+            if (bossCandidate.isDuo) {
+                bossEncounter(
+                    bossCandidate.ids,
+                    "gate",
+                    bossCandidate.intro,
+                    bossCandidate.bgm
+                );
+            } else {
+                bossEncounter(bossCandidate.id, "gate");
+            }
+
             return true;
         }
 
