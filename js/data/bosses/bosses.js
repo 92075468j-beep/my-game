@@ -729,23 +729,23 @@ export const bosses = {
         patternOverrides: {
             rathalos_01: {
                 damageBonus: 1,
-                defendDifficultyBonus: 6,
-                dodgeDifficultyBonus: 8,
+                defendDifficultyBonus: 15,
+                dodgeDifficultyBonus: 16,
             },
             rathalos_02: {
                 damageBonus: 2,
-                defendDifficultyBonus: 8,
-                dodgeDifficultyBonus: 10,
+                defendDifficultyBonus: 15,
+                dodgeDifficultyBonus: 16,
             },
             rathalos_03: {
                 damageBonus: 2,
-                defendDifficultyBonus: 8,
-                dodgeDifficultyBonus: 10,
+                defendDifficultyBonus: 15,
+                dodgeDifficultyBonus: 16,
             },
             rathalos_04: {
                 damageBonus: 3,
-                defendDifficultyBonus: 8,
-                dodgeDifficultyBonus: 10,
+                defendDifficultyBonus: 18,
+                dodgeDifficultyBonus: 20,
             }
         },
         phases: [
