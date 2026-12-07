@@ -268,7 +268,7 @@ export const bosses = {
         id: "anjanath",
         name: "안쟈나프",
         bgm: "assets/bgm/anjanath.mp3",
-        maxHp: 144,
+        maxHp: 224,
         intro: "긴급 퀘스트 : 안쟈나프 토벌\n" +
             "\n" +
             "안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.\n" +
@@ -279,7 +279,7 @@ export const bosses = {
             polearm: 1.5,
             sword: 0.7
         },
-        attackDamage: 7,
+        attackDamage: 6,
         weakAttackDamage: 22,
         attackDifficulty: 10,
         defendDifficulty: 16,
@@ -291,15 +291,15 @@ export const bosses = {
                 patterns: [
                     {
                         id: "bite",
-                        weight: 30
-                    },
-                    {
-                        id: "hit",
                         weight: 20
                     },
                     {
+                        id: "hit",
+                        weight: 25
+                    },
+                    {
                         id: "check",
-                        weight: 40
+                        weight: 45
                     },
                     {
                         id: "opening",
@@ -354,7 +354,7 @@ export const bosses = {
             blunt: 0.7
         },
         attackDamage: 10,
-        weakAttackDamage: 30,
+        weakAttackDamage: 20,
         attackDifficulty: 10,
         defendDifficulty: 13,
         dodgeDifficulty: 20,
@@ -431,7 +431,7 @@ export const bosses = {
             ranged: 0.8
         },
         attackDamage: 1,
-        weakAttackDamage: 30,
+        weakAttackDamage: 26,
         attackDifficulty: 13,
         defendDifficulty: 16,
         dodgeDifficulty: 14,
@@ -449,8 +449,12 @@ export const bosses = {
                         weight: 20
                     },
                     {
+                        id: "opening",
+                        weight: 10
+                    },
+                    {
                         id: "check",
-                        weight: 60
+                        weight: 50
                     }
                 ]
             },
@@ -498,7 +502,7 @@ export const bosses = {
             polearm: 0.7
         },
         attackDamage: 4,
-        weakAttackDamage: 28,
+        weakAttackDamage: 18,
         attackDifficulty: 30,
         defendDifficulty: 30,
         dodgeDifficulty: 34,
@@ -564,11 +568,11 @@ export const bosses = {
                     },
                     {
                         id: "scales",
-                        weight: 30
+                        weight: 20
                     },
                     {
                         id: "check",
-                        weight: 40
+                        weight: 50
                     },
                     {
                         id: "opening",

@@ -7,12 +7,12 @@ export const bossPatterns = {
     claw: {
         name: "할퀴기",
         description: "보스가 발톱으로 빠르게 할퀴려 한다.",
-        damage: 8
+        damage: 6
     },
     claw02: {
         name: "할퀴기",
         description: "보스가 발톱으로 매우 빠르게 할퀴려 한다.",
-        damage: 11
+        damage: 9
     },
     roar: {
         name: "포효",
@@ -25,21 +25,21 @@ export const bossPatterns = {
     charge: {
         name: "강습",
         description: "보스가 몸을 낮추고 전속력으로 돌진하려 한다.",
-        damage: 16,
+        damage: 13,
         expose: true
     },
     fire_breath: {
         name: "브레스",
         description: "보스가 고개를 치켜들고 입안에 에너지를 모으기 시작한다.",
-        damage: 18,
+        damage: 10,
         special: [
             {
                 text: "막는다",
                 difficulty: 15,
                 success: "충격을 버텨냈다.",
                 fail: "방어했지만 충격을 완전히 막지 못했다.",
-                successDamage: 10,
-                failDamage: 20
+                successDamage: 8,
+                failDamage: 10
             },
             {
                 text: "엄폐한다",
@@ -47,7 +47,7 @@ export const bossPatterns = {
                 success: "엄폐물 뒤에 숨어 공격을 피했다.",
                 fail: "엄폐물이 부서지며 공격에 휩쓸렸다.",
                 successDamage: 0,
-                failDamage: 24
+                failDamage: 10
             },
             {
                 text: "브레스를 뿜기 전에 저지 공격을 한다",
@@ -55,9 +55,9 @@ export const bossPatterns = {
                 success: "공격이 적중해 브레스를 저지했다.",
                 fail: "저지 공격이 빗나가 브레스를 맞았다.",
                 successDamage: 0,
-                failDamage: 24,
+                failDamage: 10,
                 cancel: true,
-                bonusDamage: 18
+                bonusDamage: 14
             }
         ]
     },
@@ -89,7 +89,7 @@ export const bossPatterns = {
     bite: {
         name: "물기",
         description: "보스가 이빨로 물어뜯어 공격한다.",
-        damage: 13
+        damage: 10
     },
     hit: {
         name: "들이받기",
@@ -101,12 +101,12 @@ export const bossPatterns = {
     peck: {
         name: "쪼기",
         description: "보스가 강하하며 부리로 타격한다.",
-        damage: 9
+        damage: 7
     },
     slam: {
         name: "내려찍기",
         description: "보스가 강하게 내려쳐 공격한다.",
-        damage: 11
+        damage: 10
     },
     biting_neck: {
         name: "목 물어뜯기",
@@ -116,12 +116,12 @@ export const bossPatterns = {
     crossbow: {
         name: "쇠뇌 사격",
         description: "보스가 쇠뇌로 사격한다.",
-        damage: 14
+        damage: 12
     },
     scales: {
         name: "비늘 날리기",
         description: "보스가 날카로운 비늘을 날려 공격한다.",
-        damage: 18
+        damage: 14
     },
     check: {
         name: "견제",
