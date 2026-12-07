@@ -2028,7 +2028,7 @@ export const userEvents = [
                     result: "골렘을 토벌했지만 골렘의 육중한 공격에 꽤나 부상을 입었다.",
                     effects: {
                         asset: 6,
-                        combat: 1,
+                        combat: 2,
                         hp: -8,
                         weaponMastery: 2
                     }
@@ -2140,7 +2140,7 @@ export const userEvents = [
                         effects: {
                             asset: 3,
                             fame: 1,
-                            weaponMastery: 3,
+                            weaponMastery: 6,
                             questAccept: "색채 추적"
                         }
                     }
@@ -2177,7 +2177,7 @@ export const userEvents = [
                     result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상도 달랐다. 라도발킨을 무사히 토벌했지만 더 조사가 필요할듯하다.",
                     effects: {
                         fame: 1,
-                        combat: 2,
+                        combat: 3,
                         hp: -4,
                         weaponMastery: 6,
                         questProgress: {
@@ -2189,7 +2189,7 @@ export const userEvents = [
                     result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상이 달라 전투가 까다로웠다. 라도발킨을 겨우 토벌했지만 더 조사가 필요할듯하다.",
                     effects: {
                         fame: 1,
-                        combat: 2,
+                        combat: 3,
                         hp: -10,
                         weaponMastery: 5,
                         questProgress: {
@@ -2384,7 +2384,7 @@ export const userEvents = [
                     effects: {
                         asset: 4,
                         fame: 1,
-                        combat: 2,
+                        combat: 3,
                         hp: -2,
                         weaponMastery: 4,
                     }
@@ -2394,7 +2394,7 @@ export const userEvents = [
                     effects: {
                         asset: 4,
                         fame: 1,
-                        combat: 2,
+                        combat: 3,
                         hp: -6,
                         weaponMastery: 3,
                     }
