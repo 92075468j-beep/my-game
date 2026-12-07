@@ -2047,7 +2047,7 @@ function showEvent(e, countGeneral = true) {
 
         // 텍스트 출력이 끝나면 계속 버튼 표시
         typeEventText(eventText, fullText, () => {
-            showContinueButton(countGeneral);
+            showContinueButton(() => finishEvent(countGeneral));
         });
 
         return;
@@ -2175,24 +2175,6 @@ function chooseWeighted(outcomes) {
 
     return valid[valid.length - 1];
 }
-// 계속 버튼 표시
-function showContinueButton(countGeneral = true) {
-    const choices = document.getElementById("choices");
-
-    choices.innerHTML = "";
-    choices.classList.remove("hidden");
-
-    const button = document.createElement("button");
-    button.className = "choice";
-    button.textContent = "계속";
-
-    button.onclick = () => {
-        button.disabled = true;
-        finishEvent(countGeneral);
-    };
-
-    choices.appendChild(button);
-}
 function resolve(ch, e, countGeneral = true) {
     if (state.dead) return;
 
@@ -2276,7 +2258,7 @@ function resolve(ch, e, countGeneral = true) {
             text,
             resultParts.join("\n\n") || "특별한 변화는 없었다.",
             () => {
-                showContinueButton(countGeneral);
+                showContinueButton(() => finishEvent(countGeneral));
             }
         );
     }
