@@ -239,7 +239,7 @@ export const userEvents = [
         title: "로 스트룸 토벌",
         category: "의뢰",
         spawnChance: 60,
-        statRequirement: { combat : { max: 7 } },
+        statRequirement: { combat : 5 },
         text: "조류형 마물 '로 스트룸'이 둥지를 틀고 인근 마을을 습격한다. 모험가 협회에서 토벌 의뢰를 내걸었다.",
         choices: [
             {
@@ -1027,7 +1027,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 도스쟈그라스",
         category: "의뢰",
         spawnChance: 70,
-        statRequirement: { combat : { max: 8 } },
+        statRequirement: { combat : 8 },
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 중형 몬스터 도스쟈그라스를 토벌하는 퀘스트를 내걸었다.\n" +
             "        \n" +
@@ -1118,7 +1118,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 푸케푸케",
         category: "의뢰",
         spawnChance: 80,
-        statRequirement: { combat : { max: 8 } },
+        statRequirement: { combat : 8 },
         checkFactionRequirement: "hunter_guild",
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n" +
             "        \n" +
@@ -1511,7 +1511,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 도스기르오스",
         category: "의뢰",
         spawnChance: 75,
-        statRequirement: { combat : { max: 21 } },
+        statRequirement: { combat : 21 },
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n" +
             "\n" +
@@ -1674,7 +1674,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 디아블로스",
         category: "의뢰",
         spawnChance: 75,
-        statRequirement: { combat : { max: 29 } },
+        statRequirement: { combat : 29 },
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n" +
             "\n" +
@@ -1896,7 +1896,7 @@ export const userEvents = [
         title: "캠프에서의 야습",
         category: "돌발",
         spawnChance: 35,
-        statRequirement: { combat : { max: 32 } },
+        statRequirement: { combat : 32 },
         checkFactionRequirement: "hunter_guild",
         text: "퀘스트에 나갔다가 날이 저물어 캠프에서 휴식하던 중, 밖에서 위험한 몬스터가 접근한듯한 소리가 들려온다.",
         choices: [
@@ -2004,7 +2004,7 @@ export const userEvents = [
         title: "골렘 토벌 의뢰",
         category: "의뢰",
         spawnChance: 70,
-        statRequirement: { combat : { max: 21 } },
+        statRequirement: { combat : 21 },
         checkFactionRequirement: "adventurer",
         text: "골렘형 마물이 나타나 사람들을 위협하자 모험가 협회에서 토벌 의뢰를 내걸었다.",
         choices: [
@@ -2114,7 +2114,7 @@ export const userEvents = [
         title: "색채 추적",
         category: "의뢰",
         spawnChance: 55,
-        statRequirement: { combat : { max: 28 } },
+        statRequirement: { combat : 28 },
         eventSeenExclusion: "event_046",
         checkFactionRequirement: "hunter_guild",
         text: "알 수 없는 색채에 휩싸인 동식물이 기이하게 변이된다는 소문이 있다. 몬스터들도 예외는 아니다.\n" +
@@ -2368,7 +2368,7 @@ export const userEvents = [
         title: "토벌 퀘스트 : 랑그로토라",
         category: "의뢰",
         spawnChance: 75,
-        statRequirement: { combat : { max: 20 } },
+        statRequirement: { combat : 20 },
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n"+
         "[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
@@ -2397,6 +2397,50 @@ export const userEvents = [
                         combat: 3,
                         hp: -6,
                         weaponMastery: 3,
+                    }
+                }
+            },
+            {
+                text: "의뢰를 무시한다.",
+                result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."
+            }
+        ]
+    },
+    {
+        id: "event_051",
+        progress: 3,
+        title: "토벌 퀘스트 : 나르가쿠르가",
+        category: "의뢰",
+        spawnChance: 75,
+        statRequirement: { combat : 38 },
+        checkFactionRequirement: "hunter_guild",
+        text: "길드에서 나르가쿠르가 토벌하는 의뢰를 내걸었다.\n"+
+        "[이명은 신룡(迅竜). 어둠에 몸을 숨기고, 무서울 정도로 빠른 속도로 집요하고 교활하게 먹이를 노리고, 추적한다. 싸우기 위한 무기로서 발달한 꼬리는 매우 유연하고, 파괴력이 강하다.]",
+        choices: [
+            {
+                text: "길드에 보고 후 토벌한다.",
+                roll: {
+                    stat: "combat",
+                    difficulty: 47
+                },
+                success: {
+                    result: "재빠르게 쇄도하는 공격은 위협적이었지만 나르가쿠르가를 무사히 토벌했다.",
+                    effects: {
+                        asset: 5,
+                        fame: 1,
+                        combat: 3,
+                        hp: -2,
+                        weaponMastery: 4,
+                    }
+                },
+                failure: {
+                    result: "나르가쿠르가를 토벌했지만 재빠르게 움직이는 몬스터와 싸우기는 꽤나 고역이었다.",
+                    effects: {
+                        asset: 5,
+                        fame: 1,
+                        combat: 3,
+                        hp: -6,
+                        weaponMastery: 4,
                     }
                 }
             },
