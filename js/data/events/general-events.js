@@ -715,11 +715,11 @@ export const userEvents = [
         spawnChance: 80,
         statRequirement: {combat: 8},
         checkFactionRequirement: "hunter_guild",
-        text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n        \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
+        text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌에 나선다.",
-                roll: {stat: "combat", difficulty: 14},
+                roll: {stat: "combat", difficulty: 16},
                 success: {
                     result: "토벌은 성공적이었다. 몬스터를 물리치고 보수를 받았다.",
                     effects: {asset: 4, fame: 1, combat: 1, hp: -3, weaponMastery: 3}
@@ -732,7 +732,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 5},
+                roll: {stat: "combat", difficulty: 10},
                 success: {
                     result: "레나가 도와주자 푸케푸케의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 4, fame: 1, hp: -1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -978,8 +978,8 @@ export const userEvents = [
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
         choices: [
             {
-                text: "의뢰를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 30},
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 34},
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
                     effects: {asset: 6, fame: 2, combat: 2, hp: -3, weaponMastery: 4}
@@ -1002,7 +1002,7 @@ export const userEvents = [
                     effects: {asset: 4, hp: -4, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
@@ -1085,13 +1085,13 @@ export const userEvents = [
         title: "토벌 퀘스트 : 디아블로스",
         category: "의뢰",
         spawnChance: 75,
-        statRequirement: {combat: 29},
+        statRequirement: {combat: 30},
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n\n[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]",
         choices: [
             {
-                text: "의뢰를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 38},
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 40},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
                     effects: {asset: 5, fame: 1, combat: 2, hp: -4, weaponMastery: 2}
@@ -1114,7 +1114,7 @@ export const userEvents = [
                     effects: {asset: 5, hp: -5, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
@@ -1424,7 +1424,7 @@ export const userEvents = [
         choices: [
             {
                 text: "길드에 보고 후 토벌한다.",
-                roll: {stat: "combat", difficulty: 36},
+                roll: {stat: "combat", difficulty: 40},
                 success: {
                     result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상도 달랐다. 라도발킨을 무사히 토벌했지만 더 조사가 필요할듯하다.",
                     effects: {
@@ -1532,7 +1532,7 @@ export const userEvents = [
         choices: [
             {
                 text: "길드에 보고 후 토벌한다.",
-                roll: {stat: "combat", difficulty: 50},
+                roll: {stat: "combat", difficulty: 51},
                 success: {
                     result: "변이가 발생한 얀가루루가를 토벌했다. 아직 색채의 정체에 대해선 밝혀진 것이 없지만 조사는 계속되는 중이다.",
                     effects: {
@@ -1569,7 +1569,7 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 29},
+                roll: {stat: "combat", difficulty: 31},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
                     effects: {asset: 4, fame: 1, combat: 3, hp: -2, weaponMastery: 4}
@@ -1582,7 +1582,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 23},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "레나가 도와주자 랑그로토라의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 4, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
@@ -1592,7 +1592,7 @@ export const userEvents = [
                     effects: {asset: 4, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {text: "의뢰를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
@@ -1630,7 +1630,7 @@ export const userEvents = [
                     effects: {asset: 5, hp: -4, combat: 2, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
@@ -1645,7 +1645,7 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 30},
+                roll: {stat: "combat", difficulty: 31},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
                     effects: {asset: 3, fame: 1, combat: 2, hp: -2, weaponMastery: 3}
@@ -1658,7 +1658,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 23},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
@@ -1668,7 +1668,7 @@ export const userEvents = [
                     effects: {asset: 3, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
-            {text: "의뢰를 무시한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
