@@ -120,6 +120,13 @@ export const bossPatterns = {
         defendDifficulty: 14,
         dodgeDifficulty: 11
     },
+    trapper_slam: {
+        name: "내려찍기",
+        description: "보스가 강하게 내려쳐 공격한다.",
+        damage: 9,
+        defendDifficulty: 30,
+        dodgeDifficulty: 38
+    },
     biting_neck: {
         name: "목 물어뜯기",
         description: "보스가 당신의 목을 물어뜯는다.",
@@ -128,7 +135,7 @@ export const bossPatterns = {
     crossbow: {
         name: "쇠뇌 사격",
         description: "보스가 쇠뇌로 사격한다.",
-        damage: 10,
+        damage: 11,
         defendDifficulty: 32,
         dodgeDifficulty: 36
     },

@@ -520,12 +520,16 @@ export const bosses = {
                         weight: 20
                     },
                     {
-                        id: "slam",
+                        id: "trapper_slam",
                         weight: 20
                     },
                     {
                         id: "check",
-                        weight: 60
+                        weight: 50
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
                     }
                 ]
             }
