@@ -557,7 +557,7 @@ export const bosses = {
             magic: 1.3
         },
         attackDamage: 4,
-        weakAttackDamage: 20,
+        weakAttackDamage: 12,
         attackDifficulty: 34,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
@@ -635,8 +635,8 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 5,
-        weakAttackDamage: 20,
+        attackDamage: 0,
+        weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
@@ -716,7 +716,7 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 5,
+        attackDamage: 0,
         weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
@@ -812,7 +812,7 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 5,
+        attackDamage: 0,
         weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
