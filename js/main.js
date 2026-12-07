@@ -1988,6 +1988,24 @@ function typeEventText(element, fullText, onComplete) {
         }
     };
 }
+// 텍스트 출력 후 계속 버튼 표시
+function showContinueButton(onContinue) {
+    const choices = document.getElementById("choices");
+
+    choices.innerHTML = "";
+    choices.classList.remove("hidden");
+
+    const button = document.createElement("button");
+    button.className = "choice";
+    button.textContent = "계속";
+
+    button.onclick = () => {
+        button.disabled = true;
+        onContinue();
+    };
+
+    choices.appendChild(button);
+}
 function showEvent(e, countGeneral = true) {
     // 이벤트를 만난 기록 저장
     const eventIdFlag = `event:${e.id}`;
@@ -2434,29 +2452,60 @@ function resolve(ch, e, countGeneral = true) {
 }
 function bossEncounter(id, type = "normal") {
     const b = bosses[id];
+
     if (!b) {
         nextEvent();
         return;
     }
-    if (type === "hidden") {
-        startBoss(id, type);
-        return;
-    }
+
     document.getElementById("bossStatus").classList.add("hidden");
-    document.getElementById("eventCategory").textContent =
-        type === "gate" ? "관문 보스 조우" : "일반 보스 조우";
-    document.getElementById("eventTitle").textContent = b.name;
-    document.getElementById("eventText").textContent = b.intro;
-    const c = document.getElementById("choices");
-    c.innerHTML = "";
-    addBossButton("싸운다", `보스전 시작 · 보스 HP ${b.maxHp}`, () => startBoss(id, type));
-    if (type === "normal") {
-        addBossButton("이탈한다", "전투를 피합니다. 이번 단계의 일반 보스 조우 기회는 소모됩니다.", () => {
-            state.log.unshift(`[${state.turn}] ${b.name} 조우 — 이탈`);
-            document.getElementById("log").textContent = state.log.join("\n\n");
-            nextEvent();
-        });
-    }
+
+    const category = document.getElementById("eventCategory");
+    const title = document.getElementById("eventTitle");
+    const text = document.getElementById("eventText");
+    const choices = document.getElementById("choices");
+
+    category.textContent =
+        type === "gate" ? "관문 보스 조우" :
+        type === "hidden" ? "히든 보스 조우" :
+        "일반 보스 조우";
+
+    title.textContent = b.name;
+    text.textContent = "";
+
+    choices.innerHTML = "";
+    choices.classList.add("hidden");
+
+    // 인트로 출력이 끝난 뒤 선택지 표시
+    typeEventText(text, b.intro || "보스가 앞을 가로막았다.", () => {
+
+        // 전투 시작
+        addBossButton(
+            "싸운다",
+            `보스전 시작 · 보스 HP ${b.maxHp}`,
+            () => startBoss(id, type)
+        );
+
+        // 일반 보스만 이탈 가능
+        if (type === "normal") {
+            addBossButton(
+                "이탈한다",
+                "전투를 피합니다. 이번 단계의 일반 보스 조우 기회는 소모됩니다.",
+                () => {
+                    state.log.unshift(
+                        `[${state.turn}] ${b.name} 조우 — 이탈`
+                    );
+
+                    document.getElementById("log").textContent =
+                        state.log.join("\n\n");
+
+                    nextEvent();
+                }
+            );
+        }
+
+        choices.classList.remove("hidden");
+    });
 }
 function addBossButton(text, info, fn) {
     const button = document.createElement("button");
@@ -2960,12 +3009,18 @@ if (playerDamage > 0) {
 }
 function bossWin() {
     stopBossBgm();
-    const f = state.boss, b = bosses[f.id], reward = b.rewards || {};
 
+    const f = state.boss;
+    const b = bosses[f.id];
+    const reward = b.rewards || {};
+
+    // 보스 보상 적용
     const rewardChanges = applyEffects(reward);
+
     const factionRewardChanges = applyBossFactionRewards(
         b.factionRewards || []
     );
+
     // 장착 무기의 보스 격파 후 회복 효과
     const victoryHeal = getWeaponEffect("bossVictoryHeal");
     let weaponHealText = "";
@@ -2981,54 +3036,101 @@ function bossWin() {
         }
     }
 
+    // 무기 숙련도 보상
+    let masteryText = "";
+
     if (state.equippedWeapon) {
         addWeaponMastery(getEquippedWeapon().type, 30);
+        masteryText = "무기 숙련도 +30";
     }
 
+    // 보상 내용 구성
+    const rewardText = [
+        effectSummary(reward, rewardChanges),
+        ...factionRewardChanges,
+        weaponHealText,
+        masteryText
+    ].filter(Boolean).join("\n");
+
+    // 보스 처치 기록
     state.log.unshift(
-      `${b.name} 격파!\n보상: ${
-           [
-                effectSummary(reward, rewardChanges),
-                ...factionRewardChanges,
-                weaponHealText
-            ].filter(Boolean).join(" / ") || "없음"
-        }`
+        `${b.name} 격파!\n보상:\n${rewardText || "없음"}`
     );
 
-    // 이하 나머지 기존 코드 유지
-    document.getElementById("log").textContent = state.log.join("\n\n");
-    state.boss = null;
-    document.getElementById("bossStatus").classList.add("hidden");
-    document.getElementById("eventCategory").textContent = "보스 격파";
-    document.getElementById("eventTitle").textContent = b.name + " 격파";
+    document.getElementById("log").textContent =
+        state.log.join("\n\n");
 
+    // 전투 종료
+    state.boss = null;
+
+    document.getElementById("bossStatus").classList.add("hidden");
+
+    const category = document.getElementById("eventCategory");
+    const title = document.getElementById("eventTitle");
+    const text = document.getElementById("eventText");
+    const choices = document.getElementById("choices");
+
+    category.textContent = "보스 격파";
+    title.textContent = b.name + " 격파";
+
+    // 메시지 구성
+    let victoryText =
+        `${b.name}을(를) 쓰러뜨렸습니다.\n\n` +
+        `보상\n${rewardText || "특별한 보상은 없었다."}`;
+
+    // 관문 보스 처리
     if (f.type === "gate") {
         if (state.progress >= MAX_PROGRESS) {
             state.runCleared = true;
-            document.getElementById("eventText").textContent = "최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
-            document.getElementById("choices").classList.add("hidden");
-            document.getElementById("cleared").classList.remove("hidden");
-            render();
-            return;
+
+            victoryText +=
+                "\n\n최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
+        } else {
+            state.progress++;
+            resetStageBossProgress();
+
+            victoryText +=
+                `\n\n관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`;
+
+            state.log.unshift(
+                `관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`
+            );
         }
-        state.progress++;
-        resetStageBossProgress();
-        state.log.unshift(`관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`);
-        document.getElementById("eventText").textContent =
-            `관문 보스를 쓰러뜨렸습니다. 진행도가 ${state.progress}단계로 상승했습니다.`;
-    } else {
-        document.getElementById("eventText").textContent = "보스를 쓰러뜨렸다. 전투 보상을 획득했다.";
     }
 
-    if (state.hp <= 0) {
-        finishEvent(false);
-        return;
-    }
+    document.getElementById("log").textContent =
+        state.log.join("\n\n");
+
+    // 기존 선택지 제거
+    choices.innerHTML = "";
+    choices.classList.add("hidden");
+
     render();
-    setTimeout(() => {
-        if (!state.dead && !state.runCleared)
+
+    // 처치 메시지 타자기 출력
+    typeEventText(text, victoryText, () => {
+
+        showContinueButton(() => {
+
+            // 최종 보스 처치
+            if (state.runCleared) {
+                choices.classList.add("hidden");
+                document.getElementById("cleared").classList.remove("hidden");
+                render();
+                return;
+            }
+
+            // 보스 처치 후 플레이어도 쓰러진 경우
+            if (state.hp <= 0) {
+                finishEvent(false);
+                return;
+            }
+
+            // 다음 사건 진행
             nextEvent();
-    }, 700);
+        });
+
+    });
 }
 
 function escapeHtml(value) {
