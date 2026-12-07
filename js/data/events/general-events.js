@@ -2507,6 +2507,7 @@ export const userEvents = [
     {
         id: "auto_event_007",
         progress: 2,
+        eventSeenExclusion: "auto_event_007",
         checkFactionRequirement: {
             id: "hunter_guild",
             rank: "hunter_rank_1"
