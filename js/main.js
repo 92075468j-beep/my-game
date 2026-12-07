@@ -1278,6 +1278,7 @@ function matchesBossCondition(value, required) {
     const values = Array.isArray(required) ? required : [required];
     return values.every(item => value(item));
 }
+
 function getBossPoolCandidates(basePool = [], conditionalPool = []) {
     const candidates = [];
 
@@ -1294,6 +1295,7 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
 
         if (
             ids.length !== (isDuo ? 2 : 1) ||
+            new Set(ids).size !== ids.length ||
             !ids.every(id => id && bosses[id]) ||
             !Number.isFinite(weight) ||
             weight <= 0
@@ -1318,10 +1320,20 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
         );
     }
 
-    // 조건부 단일 보스 후보
+    // 조건부 보스 후보
     for (const entry of conditionalPool) {
-        if (!entry || !entry.id || !bosses[entry.id])
+        if (!entry) continue;
+
+        const isDuo = Array.isArray(entry.ids);
+        const ids = isDuo ? entry.ids : [entry.id];
+
+        if (
+            ids.length !== (isDuo ? 2 : 1) ||
+            new Set(ids).size !== ids.length ||
+            !ids.every(id => id && bosses[id])
+        ) {
             continue;
+        }
 
         const factionOk = matchesBossCondition(
             factionId => !!state.factions?.[factionId],
@@ -1358,16 +1370,27 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             Number.isFinite(weight) &&
             weight > 0
         ) {
-            candidates.push({
-                id: entry.id,
-                weight,
-                isDuo: false
-            });
+            candidates.push(
+                isDuo
+                    ? {
+                        ids,
+                        weight,
+                        isDuo: true,
+                        intro: entry.intro || "",
+                        bgm: entry.bgm || ""
+                    }
+                    : {
+                        id: ids[0],
+                        weight,
+                        isDuo: false
+                    }
+            );
         }
     }
 
     return candidates;
 }
+
 
 // 가중치에 따라 보스 후보 하나를 선택합니다.
 function chooseBossCandidate(basePool, conditionalPool = []) {
@@ -1450,8 +1473,17 @@ function chooseFinalBoss(previewBoss, conditionalPool) {
 
     return candidates[candidates.length - 1];
 }
+
 function getBossPreviewText() {
     if (state.boss) {
+        if (state.boss.duo) {
+            const names = state.boss.members
+                .map(member => bosses[member.id]?.name)
+                .filter(Boolean);
+
+            return `현재 보스: ${names.join(" & ")}`;
+        }
+
         return `현재 보스: ${
             bosses[state.boss.id]?.name || "알 수 없음"
         }`;
@@ -1484,16 +1516,16 @@ function getBossPreviewText() {
 
     // 미리 추첨한 기본 보스
     if (previewBoss) {
-        if (previewBoss.isDuo) {
-            const duoNames = previewBoss.ids
-                .map(id => bosses[id]?.name)
-                .filter(Boolean);
+        const ids = previewBoss.isDuo
+            ? previewBoss.ids
+            : [previewBoss.id];
 
-            if (duoNames.length === 2) {
-                names.push(duoNames.join(" & "));
-            }
-        } else if (bosses[previewBoss.id]) {
-            names.push(bosses[previewBoss.id].name);
+        const bossNames = ids
+            .map(id => bosses[id]?.name)
+            .filter(Boolean);
+
+        if (bossNames.length === ids.length) {
+            names.push(bossNames.join(" & "));
         }
     }
 
@@ -1504,10 +1536,20 @@ function getBossPreviewText() {
     );
 
     conditionalCandidates.forEach(candidate => {
-        const boss = bosses[candidate.id];
+        const ids = candidate.isDuo
+            ? candidate.ids
+            : [candidate.id];
 
-        if (boss && !names.includes(boss.name)) {
-            names.push(boss.name);
+        const bossNames = ids
+            .map(id => bosses[id]?.name)
+            .filter(Boolean);
+
+        if (bossNames.length !== ids.length) return;
+
+        const name = bossNames.join(" & ");
+
+        if (!names.includes(name)) {
+            names.push(name);
         }
     });
 
@@ -1517,6 +1559,7 @@ function getBossPreviewText() {
 
     return `다음 ${bossType} 보스 출현 예정: ${names.join(" 또는 ")}`;
 }
+
 function checkBossTrigger() {
     const stage = bossStages[state.progress];
 
