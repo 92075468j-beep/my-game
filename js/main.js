@@ -2185,6 +2185,7 @@ function showEvent(e, countGeneral = true) {
     const choicesContainer = document.getElementById("choices");
     choicesContainer.innerHTML = "";
 
+    
     if (!Array.isArray(e.choices) || e.choices.length === 0) {
         const effects = e.effects || {};
         const factionChanges = applyEffects(effects);
@@ -2197,19 +2198,30 @@ function showEvent(e, countGeneral = true) {
         state.log.unshift(logEntry);
         document.getElementById("log").textContent = state.log.join("\n\n");
 
+        // 획득 효과 표시 영역 생성
+        const meta = document.createElement("div");
+        meta.id = "eventResultMeta";
+        meta.className = "event-result-meta";
+
+        if (detail) {
+            meta.textContent = `획득 효과\n${detail}`;
+            eventText.insertAdjacentElement("afterend", meta);
+        }
+
         // 선택지 영역 초기화 및 숨기기
         choicesContainer.innerHTML = "";
         choicesContainer.classList.add("hidden");
 
         render();
 
-        // 텍스트 출력이 끝나면 계속 버튼 표시
+        // 사건 내용 출력 후 계속 버튼 표시
         typeEventText(eventText, fullText, () => {
             showContinueButton(() => finishEvent(countGeneral));
         });
 
         return;
-}
+    }
+
 
         const visibleChoices = e.choices.filter(choice =>
         checkTraitRequirement(choice.traitRequirement) &&
