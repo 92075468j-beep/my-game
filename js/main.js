@@ -1473,8 +1473,18 @@ function getBossPreviewText() {
     const names = [];
 
     // 미리 추첨한 기본 보스
-    if (previewBoss && bosses[previewBoss.id]) {
-        names.push(bosses[previewBoss.id].name);
+    if (previewBoss) {
+        if (previewBoss.isDuo) {
+            const duoNames = previewBoss.ids
+                .map(id => bosses[id]?.name)
+                .filter(Boolean);
+
+            if (duoNames.length === 2) {
+                names.push(duoNames.join(" & "));
+            }
+        } else if (bosses[previewBoss.id]) {
+            names.push(bosses[previewBoss.id].name);
+        }
     }
 
     // 현재 조건을 만족하는 조건부 보스
@@ -1518,10 +1528,10 @@ function checkBossTrigger() {
 
         if (bossCandidate) {
             if (bossCandidate.isDuo) {
-                duoBossEncounter(bossCandidate.ids, "normal");
-            } else {
-                bossEncounter(bossCandidate.id, "normal");
-            }
+            bossEncounter(bossCandidate.ids, "normal");
+        } else {
+            bossEncounter(bossCandidate.id, "normal");
+        }
 
             return true;
         }
@@ -3621,8 +3631,8 @@ function bossWin() {
     let masteryText = "";
 
     if (state.equippedWeapon) {
-        addWeaponMastery(getEquippedWeapon().type, 30);
-        masteryText = "무기 숙련도 +30";
+        addWeaponMastery(getEquippedWeapon().type, 10);
+        masteryText = "무기 숙련도 +10";
     }
 
     // 전투 종료
@@ -3657,8 +3667,8 @@ function bossWin() {
 
         // 승리 메시지
         let victoryText = f.duo
-            ? `두 보스 ${bossName}을(를) 모두 쓰러뜨렸습니다.\n\n`
-            : `${bossName}을(를) 쓰러뜨렸습니다.\n\n`;
+            ? `두 보스 ${bossName}을(를) 모두 쓰러뜨렸다.\n\n`
+            : `${bossName}을(를) 쓰러뜨렸다.\n\n`;
 
         victoryText +=
             `보상\n${rewardText || "특별한 보상은 없었다."}`;
@@ -3669,16 +3679,16 @@ function bossWin() {
                 state.runCleared = true;
 
                 victoryText +=
-                    "\n\n최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
+                    "\n\n최종 관문 보스를 쓰러뜨렸다. 이번 플레이를 클리어했다.";
             } else {
                 state.progress++;
                 resetStageBossProgress();
 
                 victoryText +=
-                    `\n\n관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`;
+                    `\n\n관문 돌파 : 진행도가 ${state.progress}단계로 상승했다.`;
 
                 state.log.unshift(
-                    `관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`
+                    `관문 돌파 : 진행도가 ${state.progress}단계로 상승했다.`
                 );
             }
         }
