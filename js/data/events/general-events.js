@@ -157,9 +157,6 @@ export const userEvents = [
             hunter_guild: 1.2,
             adventurer: 1.5
         },
-        statRequirement: {
-            combat: 9
-        },
         text: "헌터 길드에서 생태 조사 의뢰를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 의뢰다. 최근 그 숲에 강한 몬스터가 " +
             "출몰했다는 뜬소문이 있다.",
         choices: [
