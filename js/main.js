@@ -2019,6 +2019,10 @@ function showEvent(e, countGeneral = true) {
     document.getElementById("eventTitle").textContent = e.title || "이름 없는 사건";
     const eventText = document.getElementById("eventText");
 
+    // 이전 사건의 판정 및 획득 효과 제거
+    document.getElementById("eventResultMeta")?.remove();
+
+
         const fullText = (e.text || "")
             .replaceAll("{PLAYER_NAME}", state.name);
 
@@ -2444,6 +2448,7 @@ function bossEncounter(id, type = "normal") {
     const category = document.getElementById("eventCategory");
     const title = document.getElementById("eventTitle");
     const text = document.getElementById("eventText");
+    document.getElementById("eventResultMeta")?.remove();
     const choices = document.getElementById("choices");
 
     category.textContent =
