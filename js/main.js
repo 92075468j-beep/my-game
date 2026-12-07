@@ -2126,6 +2126,55 @@ function resolve(ch, e, countGeneral = true) {
         rollInfo = "확률 결과: ";
     }
 
+    // 이벤트 선택 결과 화면 표시
+    function showEventResult(data, countGeneral = true) {
+        const category = document.getElementById("eventCategory");
+        const title = document.getElementById("eventTitle");
+        const text = document.getElementById("eventText");
+        const choices = document.getElementById("choices");
+
+        // 이벤트 제목 및 분류 변경
+        category.textContent = "결과";
+        title.textContent = data.title || "사건 결과";
+
+        // 결과 문구 구성
+        const resultParts = [];
+
+        if (data.result) {
+            resultParts.push(data.result);
+        }
+
+        if (data.rollInfo) {
+            resultParts.push(data.rollInfo);
+        }
+
+        if (data.detail) {
+            resultParts.push(`획득 효과\n${data.detail}`);
+        }
+
+        if (data.bonusLog) {
+            resultParts.push(data.bonusLog);
+        }
+
+        text.textContent = resultParts.join("\n\n") || "특별한 변화는 없었다.";
+
+        // 기존 선택지 제거
+        choices.innerHTML = "";
+        choices.classList.remove("hidden");
+
+        // 계속 버튼 생성
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.textContent = "계속";
+
+        button.onclick = () => {
+            button.disabled = true;
+            finishEvent(countGeneral);
+        };
+
+        choices.appendChild(button);
+    }
+
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
     const effects = { ...bonusResult.effects };
 
@@ -2194,7 +2243,14 @@ function resolve(ch, e, countGeneral = true) {
         document.getElementById("log").textContent = state.log.join("\n\n");
 
         render();
-        finishEvent(countGeneral);
+
+        showEventResult({
+            title: e.title,
+            result: outcome.result,
+            rollInfo,
+            detail,
+            bonusLog: bonusResult.bonusLog
+        }, countGeneral);
     };
 
     // 무기 보상을 순서대로 처리
