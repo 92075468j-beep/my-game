@@ -2535,9 +2535,7 @@ export const userEvents = [
         id: "auto_event_010",
         progress: { min: 1, max: 4 },
         stackRequirement: {
-            karma: {
                 guild_admonition: 1
-            }
         },
         title: "길드의 경고",
         category: "특수",
