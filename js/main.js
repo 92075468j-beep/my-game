@@ -2581,6 +2581,7 @@ function resolve(ch, e, countGeneral = true) {
         // 슬롯이 가득 찼으면 교체 선택지 표시
         const choices = document.getElementById("choices");
         choices.innerHTML = "";
+        choices.classList.remove("hidden");
 
         const title = document.createElement("p");
         title.textContent =
