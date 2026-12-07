@@ -3047,14 +3047,24 @@ if (playerDamage > 0) {
     }
     bossTurn();
 }
+
 function bossWin() {
     stopBossBgm();
 
     const f = state.boss;
     const b = bosses[f.id];
-    const reward = b.rewards || {};
+    const reward = { ...(b.rewards || {}) };
 
-    // 보스 보상 적용
+    // 무기 보상은 별도로 처리
+    const weaponQueue = reward.weaponsAdd
+        ? (Array.isArray(reward.weaponsAdd)
+            ? [...reward.weaponsAdd]
+            : [reward.weaponsAdd])
+        : [];
+
+    delete reward.weaponsAdd;
+
+    // 나머지 보상 적용
     const rewardChanges = applyEffects(reward);
 
     const factionRewardChanges = applyBossFactionRewards(
@@ -3084,25 +3094,8 @@ function bossWin() {
         masteryText = "무기 숙련도 +30";
     }
 
-    // 보상 내용 구성
-    const rewardText = [
-        effectSummary(reward, rewardChanges),
-        ...factionRewardChanges,
-        weaponHealText,
-        masteryText
-    ].filter(Boolean).join("\n");
-
-    // 보스 처치 기록
-    state.log.unshift(
-        `${b.name} 격파!\n보상:\n${rewardText || "없음"}`
-    );
-
-    document.getElementById("log").textContent =
-        state.log.join("\n\n");
-
-    // 전투 종료
+    // 보스전 종료
     state.boss = null;
-
     document.getElementById("bossStatus").classList.add("hidden");
 
     const category = document.getElementById("eventCategory");
@@ -3113,65 +3106,168 @@ function bossWin() {
     category.textContent = "보스 격파";
     title.textContent = b.name + " 격파";
 
-    // 메시지 구성
-    let victoryText =
-        `${b.name}을(를) 쓰러뜨렸습니다.\n\n` +
-        `보상\n${rewardText || "특별한 보상은 없었다."}`;
+    const weaponLogs = [];
 
-    // 관문 보스 처리
-    if (f.type === "gate") {
-        if (state.progress >= MAX_PROGRESS) {
-            state.runCleared = true;
+    // 보상 처리 완료 후 실행
+    const finishBossWin = () => {
+        const rewardText = [
+            effectSummary(reward, rewardChanges),
+            ...factionRewardChanges,
+            ...weaponLogs,
+            weaponHealText,
+            masteryText
+        ].filter(Boolean).join("\n");
 
-            victoryText +=
-                "\n\n최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
-        } else {
-            state.progress++;
-            resetStageBossProgress();
+        // 보스 처치 기록
+        state.log.unshift(
+            `${b.name} 격파!\n보상:\n${rewardText || "없음"}`
+        );
 
-            victoryText +=
-                `\n\n관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`;
+        // 메시지 구성
+        let victoryText =
+            `${b.name}을(를) 쓰러뜨렸습니다.\n\n` +
+            `보상\n${rewardText || "특별한 보상은 없었다."}`;
 
-            state.log.unshift(
-                `관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`
-            );
+        // 관문 보스 처리
+        if (f.type === "gate") {
+            if (state.progress >= MAX_PROGRESS) {
+                state.runCleared = true;
+
+                victoryText +=
+                    "\n\n최종 관문 보스를 쓰러뜨렸습니다. 이번 플레이를 클리어했습니다.";
+            } else {
+                state.progress++;
+                resetStageBossProgress();
+
+                victoryText +=
+                    `\n\n관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`;
+
+                state.log.unshift(
+                    `관문 돌파! 진행도가 ${state.progress}단계로 상승했습니다.`
+                );
+            }
         }
-    }
 
-    document.getElementById("log").textContent =
-        state.log.join("\n\n");
+        document.getElementById("log").textContent =
+            state.log.join("\n\n");
 
-    // 기존 선택지 제거
-    choices.innerHTML = "";
-    choices.classList.add("hidden");
+        choices.innerHTML = "";
+        choices.classList.add("hidden");
 
-    render();
+        render();
 
-    // 처치 메시지 타자기 출력
-    typeEventText(text, victoryText, () => {
+        // 처치 메시지 타자기 출력
+        typeEventText(text, victoryText, () => {
+            showContinueButton(() => {
 
-        showContinueButton(() => {
+                // 최종 보스 처치
+                if (state.runCleared) {
+                    choices.classList.add("hidden");
+                    document.getElementById("cleared").classList.remove("hidden");
+                    render();
+                    return;
+                }
 
-            // 최종 보스 처치
-            if (state.runCleared) {
-                choices.classList.add("hidden");
-                document.getElementById("cleared").classList.remove("hidden");
-                render();
-                return;
+                // 보스 처치 후 플레이어도 쓰러진 경우
+                if (state.hp <= 0) {
+                    finishEvent(false);
+                    return;
+                }
+
+                // 다음 사건 진행
+                nextEvent();
+            });
+        });
+    };
+
+    // 보스 무기 보상 처리
+    const processWeaponQueue = (index = 0) => {
+        if (index >= weaponQueue.length) {
+            finishBossWin();
+            return;
+        }
+
+        const weaponId = weaponQueue[index];
+        const newWeapon = weaponCatalog[weaponId];
+
+        if (!newWeapon) {
+            weaponLogs.push(`무기 획득 실패: 알 수 없는 무기 (${weaponId})`);
+            processWeaponQueue(index + 1);
+            return;
+        }
+
+        // 이미 보유한 무기
+        if (state.weapons.includes(weaponId)) {
+            weaponLogs.push(`무기 획득 실패: 이미 보유 중인 무기 (${newWeapon.name})`);
+            processWeaponQueue(index + 1);
+            return;
+        }
+
+        // 빈 슬롯이 있으면 바로 획득
+        if (state.weapons.length < MAX_WEAPONS) {
+            if (grantWeapon(weaponId)) {
+                weaponLogs.push(`무기 획득: ${newWeapon.name}`);
             }
 
-            // 보스 처치 후 플레이어도 쓰러진 경우
-            if (state.hp <= 0) {
-                finishEvent(false);
-                return;
-            }
+            processWeaponQueue(index + 1);
+            return;
+        }
 
-            // 다음 사건 진행
-            nextEvent();
+        // 슬롯이 가득 찼으면 교체 선택지 표시
+        choices.innerHTML = "";
+        choices.classList.remove("hidden");
+
+        const message = document.createElement("p");
+        message.textContent =
+            `보상 무기 [${newWeapon.name}]를 획득하려면 기존 무기를 교체해야 합니다.`;
+        choices.appendChild(message);
+
+        state.weapons.forEach((oldId, weaponIndex) => {
+            const oldWeapon = weaponCatalog[oldId];
+            if (!oldWeapon) return;
+
+            const button = document.createElement("button");
+            button.className = "choice";
+            button.innerHTML =
+                `${escapeHtml(oldWeapon.name)} 버리고 획득` +
+                `<small>${escapeHtml(newWeapon.name)}으로 교체합니다.</small>`;
+
+            button.onclick = () => {
+                const wasEquipped = state.equippedWeapon === oldId;
+
+                state.weapons[weaponIndex] = weaponId;
+
+                if (wasEquipped) {
+                    state.equippedWeapon = weaponId;
+                }
+
+                weaponLogs.push(
+                    `무기 교체: ${oldWeapon.name} → ${newWeapon.name}`
+                );
+
+                processWeaponQueue(index + 1);
+            };
+
+            choices.appendChild(button);
         });
 
-    });
+        // 획득 포기
+        const declineButton = document.createElement("button");
+        declineButton.className = "choice";
+        declineButton.textContent = "무기 획득 포기";
+
+        declineButton.onclick = () => {
+            weaponLogs.push(`무기 획득 포기: ${newWeapon.name}`);
+            processWeaponQueue(index + 1);
+        };
+
+        choices.appendChild(declineButton);
+    };
+
+    // 무기 보상 처리 시작
+    processWeaponQueue();
 }
+
 
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, character => ({
