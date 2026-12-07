@@ -515,6 +515,45 @@ function checkBondRequirement(requirement) {
 
     return true;
 }
+// 일반 이벤트 선택지의 인연 조건 검사
+function checkBondChoiceRequirement(requirement) {
+    if (!requirement) return true;
+
+    for (const [characterId, condition] of Object.entries(requirement)) {
+        const bond = state.bonds?.[characterId];
+
+        // 인연 상태가 없거나 단절·엔딩 상태면 선택지 비노출
+        if (!bond || bond.broken || bond.ended)
+            return false;
+
+        if (
+            condition.unlocked !== undefined &&
+            bond.unlocked !== condition.unlocked
+        ) return false;
+
+        if (
+            condition.min !== undefined &&
+            bond.points < condition.min
+        ) return false;
+
+        if (
+            condition.max !== undefined &&
+            bond.points > condition.max
+        ) return false;
+
+        if (
+            condition.equal !== undefined &&
+            bond.points !== condition.equal
+        ) return false;
+
+        if (
+            condition.meetMin !== undefined &&
+            bond.meetCount < condition.meetMin
+        ) return false;
+    }
+
+    return true;
+}
 // 인연 이벤트 해금 여부 확인
 function checkAvailableBondEvents() {
     for (const event of bondEvents) {
@@ -1481,24 +1520,53 @@ function applyFactionBonuses(event, effects = {}) {
 function applyEffects(effects = {}) {
     const factionChanges = [];
         // 인연 만남 횟수 증가
+        // 인연 상태 생성
+    function ensureBondState(characterId) {
+        if (!bondCharacters[characterId]) return null;
+
+        if (!state.bonds[characterId]) {
+            state.bonds[characterId] = {
+                meetCount: 0,
+                points: 0,
+                unlocked: false,
+                broken: false,
+                ended: false
+            };
+        }
+
+        // 기존 상태에 unlocked가 없을 경우 대비
+        if (state.bonds[characterId].unlocked === undefined) {
+            state.bonds[characterId].unlocked = false;
+        }
+
+        return state.bonds[characterId];
+    }
+
+    // 인연 만남 횟수 증가
     if (effects.bondMeet) {
         const ids = Array.isArray(effects.bondMeet)
             ? effects.bondMeet
             : [effects.bondMeet];
 
         ids.forEach(characterId => {
-            if (!bondCharacters[characterId]) return;
+            const bond = ensureBondState(characterId);
+            if (!bond) return;
 
-            if (!state.bonds[characterId]) {
-                state.bonds[characterId] = {
-                    meetCount: 0,
-                    points: 0,
-                    broken: false,
-                    ended: false
-                };
-            }
+            bond.meetCount++;
+        });
+    }
 
-            state.bonds[characterId].meetCount++;
+    // 인연 관계 해금
+    if (effects.bondUnlock) {
+        const ids = Array.isArray(effects.bondUnlock)
+            ? effects.bondUnlock
+            : [effects.bondUnlock];
+
+        ids.forEach(characterId => {
+            const bond = ensureBondState(characterId);
+            if (!bond || bond.broken || bond.ended) return;
+
+            bond.unlocked = true;
         });
     }
 
@@ -1506,22 +1574,12 @@ function applyEffects(effects = {}) {
     if (effects.bondAdd) {
         for (const [characterId, amount] of Object.entries(effects.bondAdd)) {
             const config = bondCharacters[characterId];
+            const bond = ensureBondState(characterId);
 
-            if (!config) continue;
+            if (!config || !bond) continue;
 
-            if (!state.bonds[characterId]) {
-                state.bonds[characterId] = {
-                    meetCount: 0,
-                    points: 0,
-                    broken: false,
-                    ended: false
-                };
-            }
-
-            const bond = state.bonds[characterId];
-
-            // 두 번 이상 만났고, 인연이 유지 중일 때만 증가
-            if (bond.meetCount < 2 || bond.broken || bond.ended)
+            // 관계가 해금되고 유지 중일 때만 호감도 변경
+            if (!bond.unlocked || bond.broken || bond.ended)
                 continue;
 
             const value = Number(amount);
@@ -1533,8 +1591,6 @@ function applyEffects(effects = {}) {
                 Math.min(config.max, bond.points + value)
             );
         }
-
-        checkAvailableBondEvents();
     }
 
     // 인연 단절
@@ -1568,6 +1624,9 @@ function applyEffects(effects = {}) {
             state.bonds[characterId].ended = true;
         });
     }
+
+    // 인연 이벤트 해금 조건 확인
+    checkAvailableBondEvents();
     // 숨겨진 스택 증감
     if (effects.stacks) {
         for (const [stackId, amount] of Object.entries(effects.stacks)) {
@@ -1910,12 +1969,13 @@ function showEvent(e, countGeneral = true) {
         return;
     }
 
-    const visibleChoices = e.choices.filter(choice =>
+        const visibleChoices = e.choices.filter(choice =>
         checkTraitRequirement(choice.traitRequirement) &&
         checkStatRequirement(choice.statRequirement) &&
         checkStackRequirement(choice.stackRequirement) &&
         checkStatExclusion(choice.statExclusion) &&
-        checkFactionRequirement(choice.factionRequirement)
+        checkFactionRequirement(choice.factionRequirement) &&
+        checkBondChoiceRequirement(choice.bondChoiceRequirement)
     );
 
     // 이벤트가 등장하는 시점에 무작위 무기 보상을 결정합니다.
