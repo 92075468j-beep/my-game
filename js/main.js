@@ -1303,8 +1303,18 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
 
         candidates.push(
             isDuo
-                ? { ids, weight, isDuo: true }
-                : { id: ids[0], weight, isDuo: false }
+                ? {
+                    ids,
+                    weight,
+                    isDuo: true,
+                    intro: entry.intro || "",
+                    bgm: entry.bgm || ""
+                }
+                : {
+                    id: ids[0],
+                    weight,
+                    isDuo: false
+                }
         );
     }
 
@@ -1528,10 +1538,15 @@ function checkBossTrigger() {
 
         if (bossCandidate) {
             if (bossCandidate.isDuo) {
-            bossEncounter(bossCandidate.ids, "normal");
-        } else {
-            bossEncounter(bossCandidate.id, "normal");
-        }
+                bossEncounter(
+                    bossCandidate.ids,
+                    "normal",
+                    bossCandidate.intro,
+                    bossCandidate.bgm
+                );
+            } else {
+                bossEncounter(bossCandidate.id, "normal");
+            }
 
             return true;
         }
@@ -2557,7 +2572,12 @@ function resolve(ch, e, countGeneral = true) {
         finishResolution();
     }
 }
-function bossEncounter(id, type = "normal") {
+function bossEncounter(
+    id,
+    type = "normal",
+    duoIntro = "",
+    duoBgm = ""
+) {
     const ids = Array.isArray(id) ? id : [id];
     const isDuo = Array.isArray(id);
 
@@ -2595,9 +2615,7 @@ function bossEncounter(id, type = "normal") {
     choices.classList.add("hidden");
 
     const intro = isDuo
-        ? bossList.map(b =>
-            `${b.name}\n${b.intro || "보스가 앞을 가로막았다."}`
-        ).join("\n\n")
+        ? duoIntro || "두 보스가 앞을 가로막았다."
         : bossList[0].intro || "보스가 앞을 가로막았다.";
 
     const hpInfo = bossList
@@ -2610,7 +2628,7 @@ function bossEncounter(id, type = "normal") {
             `보스전 시작 · ${hpInfo}`,
             () => {
                 if (isDuo) {
-                    startDuoBoss(ids, type);
+                    startDuoBoss(ids, type, duoBgm);
                 } else {
                     startBoss(ids[0], type);
                 }
@@ -2748,7 +2766,7 @@ function loadDuoBossMember(index) {
 }
 
 // 2인 보스전 시작
-function startDuoBoss(ids, type = "normal") {
+function startDuoBoss(ids, type = "normal", duoBgm = "") {
     if (
         !Array.isArray(ids) ||
         ids.length !== 2 ||
@@ -2800,8 +2818,8 @@ function startDuoBoss(ids, type = "normal") {
         ...members[0]
     };
 
-    // 두 보스 중 BGM이 있는 보스의 음악 재생
-    const bgm = bossList.find(b => b.bgm)?.bgm;
+    // 듀오 전용 BGM 우선 재생
+    const bgm = duoBgm || bossList.find(b => b.bgm)?.bgm;
     playBossBgm(bgm);
 
     state.log.unshift(`${bossName} 2인 보스전 시작`);
@@ -3013,8 +3031,8 @@ function renderBoss() {
 
                 ${Number(f.pattern.damage) > 0 ? `
                 <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
-                    · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
+                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0)}
+                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0)}
                 </p>
                 ` : ""}
 
@@ -3087,8 +3105,8 @@ function renderBoss() {
 
                 ${Number(f.pattern.damage) > 0 ? `
                 <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
-                    · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
+                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0)}
+                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0)}
                 </p>
                 ` : ""}
 
@@ -3150,8 +3168,12 @@ function renderBoss() {
     // 현재 행동 보스의 특수 대응
     if (Array.isArray(f.pattern.special)) {
         f.pattern.special.forEach((option, index) => {
+            const difficulty =
+                Number(option.difficulty ?? 10) +
+                Number(f.pattern.specialDifficultyBonus || 0);
+
             addBossButton(
-                option.text,
+                `${option.text} (난이도 ${difficulty})`,
                 "현재 보스의 패턴에 특수 대응합니다.",
                 () => bossAction("special", index)
             );
@@ -3237,7 +3259,7 @@ function bossAction(kind, index, targetIndex = null) {
     const p = f.pattern || bossPatterns.claw;
 
     const incomingDamage = Number.isFinite(Number(p.damage))
-        ? Math.max(0, Number(p.damage))
+        ? Math.max(0, Number(p.damage) + Number(p.damageBonus || 0))
         : 0;
 
     let bossDamage = 0;
@@ -3327,7 +3349,8 @@ function bossAction(kind, index, targetIndex = null) {
     else if (kind === "defend") {
         const r = statRoll(
             "combat",
-            p.defendDifficulty ?? b.defendDifficulty ?? 8,
+            (p.defendDifficulty ?? b.defendDifficulty ?? 8) +
+            Number(p.defendDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -3355,7 +3378,8 @@ function bossAction(kind, index, targetIndex = null) {
     else if (kind === "dodge") {
         const r = statRoll(
             "combat",
-            p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12,
+            (p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) +
+            Number(p.dodgeDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             getWeaponEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
@@ -3403,7 +3427,8 @@ function bossAction(kind, index, targetIndex = null) {
 
         const r = statRoll(
             "combat",
-            Number(o.difficulty ?? 10),
+            Number(o.difficulty ?? 10) +
+            Number(p.specialDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );

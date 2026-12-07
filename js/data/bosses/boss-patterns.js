@@ -116,7 +116,7 @@ export const bossPatterns = {
     slam: {
         name: "내려찍기",
         description: "보스가 강하게 내려쳐 공격한다.",
-        damage: 10,
+        damage: 8,
         defendDifficulty: 14,
         dodgeDifficulty: 11
     },
@@ -128,35 +128,35 @@ export const bossPatterns = {
     crossbow: {
         name: "쇠뇌 사격",
         description: "보스가 쇠뇌로 사격한다.",
-        damage: 12,
+        damage: 10,
         defendDifficulty: 30,
         dodgeDifficulty: 34
     },
     scales: {
         name: "비늘 날리기",
         description: "보스가 날카로운 비늘을 날려 공격한다.",
-        damage: 14,
+        damage: 11,
         defendDifficulty: 26,
         dodgeDifficulty: 36
     },
     rathalos_01: {
         name: "꼬리 휘두르기",
         description: "리오레우스가 연속으로 꼬리를 휘둘러 타격한다.",
-        damage: 12,
+        damage: 10,
         defendDifficulty: 20,
         dodgeDifficulty: 30
     },
     rathalos_02: {
         name: "돌진",
         description: "리오레우스가 고도를 정면으로 낮추고 돌진한다.",
-        damage: 16,
+        damage: 13,
         defendDifficulty: 36,
         dodgeDifficulty: 28
     },
     rathalos_03: {
         name: "고공 찍기",
         description: "리오레우스가 공중에서 낙하하며 강력하게 내려찍는다.",
-        damage: 19,
+        damage: 18,
         defendDifficulty: 38,
         dodgeDifficulty: 30,
         cooldown: 2
@@ -164,9 +164,39 @@ export const bossPatterns = {
     rathalos_04: {
         name: "화염 브레스",
         description: "리오레우스가 뜨거운 화염 브레스를 발사한다.",
-        damage: 25,
+        damage: 20,
         defendDifficulty: 30,
         dodgeDifficulty: 36,
+        cooldown: 2
+    },
+    rathian_01: {
+        name: "물기",
+        description: "리오레이아가 강하게 물어뜯는다.",
+        damage: 12,
+        defendDifficulty: 28,
+        dodgeDifficulty: 36
+    },
+    rathian_02: {
+        name: "꼬리 휘두르기",
+        description: "리오레이아가 연속으로 꼬리를 휘둘러 타격한다.",
+        damage: 10,
+        defendDifficulty: 28,
+        dodgeDifficulty: 36
+    },
+    rathian_03: {
+        name: "화염탄",
+        description: "리오레이아가 입에서 거대한 불덩이를 발사한다.",
+        damage: 15,
+        defendDifficulty: 44,
+        dodgeDifficulty: 37,
+        cooldown: 1
+    },
+    rathian_04: {
+        name: "서머솔트",
+        description: "리오레이아는 공중으로 날아올라 회전하며 꼬리를 휘둘렀다.",
+        damage: 16,
+        defendDifficulty: 36,
+        dodgeDifficulty: 46,
         cooldown: 2
     },
     check: {

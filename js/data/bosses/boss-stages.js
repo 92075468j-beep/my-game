@@ -66,9 +66,11 @@ export const bossStages = {
         ],
         normalConditionalPool: [
             {
-                id: "dummy_madness_normal_boss",
-                weight: 30,
-                traitRequirement: "광기"
+                ids: ["rathalos_duo", "rathian_duo"],
+                weight: 300,
+                factionRequirement: "hunter_guild",
+                intro:"두 보스가 나타났다.",
+                bgm: "audio/rathian.mp3"
             }
         ],
         gatePool: [

@@ -705,6 +705,176 @@ export const bosses = {
             }
         ]
     },
+    rathalos_duo: {
+        id: "rathalos_duo",
+        name: "리오레우스",
+        maxHp: 156,
+        intro: " ",
+        weaponAffinity: {
+            ranged: 1.4,
+            blunt: 0.7,
+            polearm: 1.2,
+            sword: 1.2
+        },
+        attackDamage: 5,
+        weakAttackDamage: 20,
+        attackDifficulty: 34,
+        defendDifficulty: 27,
+        dodgeDifficulty: 36,
+        weakAttackDifficulty: 0,
+        patternOverrides: {
+            rathalos_01: {
+                damageBonus: 1,
+                defendDifficultyBonus: 5,
+                dodgeDifficultyBonus: 6,
+            },
+            rathalos_02: {
+                damageBonus: 2,
+                defendDifficultyBonus: 5,
+                dodgeDifficultyBonus: 6,
+            },
+            rathalos_03: {
+                damageBonus: 2,
+                defendDifficultyBonus: 5,
+                dodgeDifficultyBonus: 6,
+            },
+            rathalos_04: {
+                damageBonus: 3,
+                defendDifficultyBonus: 5,
+                dodgeDifficultyBonus: 6,
+            }
+        },
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "rathalos_01",
+                        weight: 25
+                    },
+                    {
+                        id: "rathalos_02",
+                        weight: 25
+                    },
+                    {
+                        id: "rathalos_03",
+                        weight: 10
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    }
+                ]
+            },
+            {
+                hpThreshold: 60,
+                patterns: [
+                    {
+                        id: "rathalos_01",
+                        weight: 10
+                    },
+                    {
+                        id: "rathalos_03",
+                        weight: 10
+                    },
+                    {
+                        id: "rathalos_04",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 30
+                    },
+                    {
+                        id: "check",
+                        weight: 10
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 14,
+            fame: 1,
+            combat: 4,
+            weaponMastery: 5,
+            traitsAdd: "리오레우스의 소재를 보유",
+            hp: 20,
+        }
+    },
+    rathian_duo: {
+        id: "rathian_duo",
+        name: "리오레이아",
+        maxHp: 143,
+        intro: " ",
+        weaponAffinity: {
+            ranged: 1.3,
+            blunt: 0.8,
+            polearm: 1.2,
+            sword: 1.2
+        },
+        attackDamage: 5,
+        weakAttackDamage: 20,
+        attackDifficulty: 34,
+        defendDifficulty: 27,
+        dodgeDifficulty: 36,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "rathian_01",
+                        weight: 25
+                    },
+                    {
+                        id: "rathian_02",
+                        weight: 25
+                    },
+                    {
+                        id: "rathian_03",
+                        weight: 10
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    }
+                ]
+            },
+            {
+                hpThreshold: 60,
+                patterns: [
+                    {
+                        id: "rathian_01",
+                        weight: 10
+                    },
+                    {
+                        id: "rathian_03",
+                        weight: 10
+                    },
+                    {
+                        id: "rathian_04",
+                        weight: 40
+                    },
+                    {
+                        id: "opening",
+                        weight: 30
+                    },
+                    {
+                        id: "check",
+                        weight: 10
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 14,
+            fame: 1,
+            combat: 4,
+            weaponMastery: 5,
+            traitsAdd: "리오레이아의 소재를 보유",
+            hp: 20,
+        }
+    },
     black_sans: {
         id: "black_sans",
         name: "흑의 기수 볼타제르크",
