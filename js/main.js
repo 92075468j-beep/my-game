@@ -2740,6 +2740,13 @@ function renderBoss() {
                 ${escapeHtml(f.pattern.description)}
             </p>
 
+            ${Number(f.pattern.damage) > 0 ? `
+            <p class="muted" style="font-size: 0.8em;">
+                방어 난이도 ${f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8}
+                · 회피 난이도 ${f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12}
+            </p>
+        ` : ""}
+
             ${f.weak
                 ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
                 : ""}
@@ -2912,7 +2919,7 @@ else if (affinity < 1) {
     else if (kind === "defend") {
         const r = statRoll(
             "combat",
-            b.defendDifficulty ?? 8,
+            p.defendDifficulty ?? b.defendDifficulty ?? 8,
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -2933,7 +2940,7 @@ else if (affinity < 1) {
     else if (kind === "dodge") {
         const r = statRoll(
             "combat",
-            b.dodgeDifficulty ?? 12,
+            p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12,
             getWeaponEffect("combatBonus") +
                 getWeaponEffect("dodgeBonus") +
                 Number(f.preparation?.bossDefenseBonus || 0)
