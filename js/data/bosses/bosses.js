@@ -345,7 +345,7 @@ export const bosses = {
         id: "ro_strum",
         name: "로 스트룸 : 변이",
         bgm: "assets/bgm/rostrum.mp3",
-        maxHp: 102,
+        maxHp: 172,
         intro: "로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.\n" +
             "        \n" +
             "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 거리를 두려는 시도보다는 정면으로 받아내는 편이 적절할 것이다.]",
@@ -419,7 +419,7 @@ export const bosses = {
         id: "snake",
         name: "갑각뱀 바실리스크",
         bgm: "assets/bgm/snake.mp3",
-        maxHp: 124,
+        maxHp: 194,
         intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 " +
             "거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.\n" +
             "        \n" +
@@ -484,7 +484,7 @@ export const bosses = {
         id: "trapper",
         name: "덫사냥꾼",
         bgm: "assets/bgm/trapper.mp3",
-        maxHp: 176,
+        maxHp: 246,
         intro: "콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.\n" +
             "\n" +
             "그는 미소지으며 자리에서 일어나 당신에게 걸어온다.\n" +
@@ -534,7 +534,7 @@ export const bosses = {
         id: "seregios",
         name: "변이된 셀레기오스",
         bgm: "assets/bgm/seregios.mp3",
-        maxHp: 172,
+        maxHp: 252,
         intro: "색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.\n" +
             "\n" +
             "셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다..\n" +
@@ -664,7 +664,7 @@ export const bosses = {
     vorpal_rabbit: {
         id: "vorpal_rabbit",
         name: "보팔 래빗",
-        maxHp: 263,
+        maxHp: 363,
         intro: "개빡친 토끼가 당신에게 달려든다.",
         weaponAffinity: {
             sword: 1.5,

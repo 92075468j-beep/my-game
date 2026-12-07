@@ -7,12 +7,12 @@ export const bossPatterns = {
     claw: {
         name: "할퀴기",
         description: "보스가 발톱으로 빠르게 할퀴려 한다.",
-        damage: 12
+        damage: 8
     },
     claw02: {
         name: "할퀴기",
         description: "보스가 발톱으로 매우 빠르게 할퀴려 한다.",
-        damage: 17
+        damage: 11
     },
     roar: {
         name: "포효",
@@ -31,7 +31,7 @@ export const bossPatterns = {
     fire_breath: {
         name: "브레스",
         description: "보스가 고개를 치켜들고 입안에 에너지를 모으기 시작한다.",
-        damage: 24,
+        damage: 18,
         special: [
             {
                 text: "막는다",
@@ -89,39 +89,39 @@ export const bossPatterns = {
     bite: {
         name: "물기",
         description: "보스가 이빨로 물어뜯어 공격한다.",
-        damage: 15
+        damage: 13
     },
     hit: {
         name: "들이받기",
         description: "보스가 돌진한다. 강한 공격을 가하지만 들이받은 후에는 틈이 생긴다.",
-        damage: 20,
+        damage: 16,
         expose: true,
         cooldown: 2
     },
     peck: {
         name: "쪼기",
         description: "보스가 강하하며 부리로 타격한다.",
-        damage: 14
+        damage: 9
     },
     slam: {
         name: "내려찍기",
         description: "보스가 강하게 내려쳐 공격한다.",
-        damage: 16
+        damage: 11
     },
     biting_neck: {
         name: "목 물어뜯기",
         description: "보스가 당신의 목을 물어뜯는다.",
-        damage: 48
+        damage: 40
     },
     crossbow: {
         name: "쇠뇌 사격",
         description: "보스가 쇠뇌로 사격한다.",
-        damage: 20
+        damage: 14
     },
     scales: {
         name: "비늘 날리기",
         description: "보스가 날카로운 비늘을 날려 공격한다.",
-        damage: 22
+        damage: 18
     },
     check: {
         name: "견제",
@@ -133,7 +133,7 @@ export const bossPatterns = {
     constrict: {
         name: "옥죄기",
         description: "보스가 커다란 몸집으로 당신을 천천히 감싸며 조여온다.",
-        damage: 0,
+        damage: 15,
         cooldown: 2,
         special: [
             {
@@ -142,7 +142,7 @@ export const bossPatterns = {
                 success: "보스가 완전히 조여오기 전에 탈출해냈다.",
                 fail: "탈출에 실패했다.",
                 successDamage: 5,
-                failDamage: 28
+                failDamage: 4
             },
             {
                 text: "틈을 봐서 보스의 머리를 노린다",
@@ -150,7 +150,7 @@ export const bossPatterns = {
                 success: "보스가 조여오는 틈을 노려 보스의 머리를 노려 잠시 기절시켰다.",
                 fail: "공격이 먹히지 않았다.",
                 successDamage: 0,
-                failDamage: 30,
+                failDamage: 9,
                 cancel: true,
                 bonusDamage: 12
             }
