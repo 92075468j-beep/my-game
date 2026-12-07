@@ -1770,7 +1770,7 @@ export const userEvents = [
         id: "auto_event_007",
         progress: 2,
         eventSeenExclusion: "auto_event_007",
-        checkFactionRequirement: {id: "hunter_guild", rank: "hunter_rank_1"},
+        checkFactionRequirement: {id: "hunter_guild", rank: "hunter_rank_1", maxRank: "hunter_rank_1"},
         title: "헌터 랭크 승급",
         category: "전직",
         spawnChance: 100,

@@ -655,13 +655,32 @@ function hasFactionRank(factionId, rankId) {
 function checkFactionRequirement(requirement) {
     if (!requirement)
         return true;
+
     const requirements = Array.isArray(requirement) ? requirement : [requirement];
+
     return requirements.every(req => {
         if (typeof req === 'string')
             return hasFaction(req);
+
         if (!req?.id || !hasFaction(req.id))
             return false;
-        return req.rank ? hasFactionRank(req.id, req.rank) : true;
+
+        const currentIndex = getFactionRankIndex(req.id);
+        const faction = factions[req.id];
+
+        if (req.rank) {
+            const requiredIndex = faction.ranks.findIndex(r => r.id === req.rank);
+            if (currentIndex < requiredIndex || requiredIndex < 0)
+                return false;
+        }
+
+        if (req.maxRank) {
+            const maxIndex = faction.ranks.findIndex(r => r.id === req.maxRank);
+            if (currentIndex > maxIndex || maxIndex < 0)
+                return false;
+        }
+
+        return true;
     });
 }
 function checkFactionExclusion(exclusion) {
@@ -1988,6 +2007,25 @@ function typeEventText(element, fullText, onComplete) {
         }
     };
 }
+// 스페이스바로 타자기 효과 스킵
+document.addEventListener("keydown", (event) => {
+    if (event.code !== "Space") return;
+
+    // 입력창이나 버튼에 포커스가 있을 때는 무시
+    const target = event.target;
+    if (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target.isContentEditable
+    ) return;
+
+    // 타자기 효과가 진행 중일 때만 스킵
+    if (eventTypingSkip) {
+        event.preventDefault();
+        eventTypingSkip();
+    }
+});
 // 텍스트 출력 후 계속 버튼 표시
 function showContinueButton(onContinue) {
     const choices = document.getElementById("choices");
