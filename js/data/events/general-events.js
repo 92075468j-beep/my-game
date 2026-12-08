@@ -1085,13 +1085,13 @@ export const userEvents = [
         title: "뿔의 용은 모래의 바닥에",
         category: "의뢰",
         spawnChance: 65,
-        statRequirement: {combat: 35},
+        statRequirement: {combat: 40},
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n\n[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 43},
+                roll: {stat: "combat", difficulty: 50},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
                     effects: {asset: 5, fame: 1, combat: 2, hp: -5, weaponMastery: 3}
@@ -1104,7 +1104,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 38},
+                roll: {stat: "combat", difficulty: 44},
                 success: {
                     result: "레나가 도와주자 디아블로스의 토벌은 제법 어렵지 않았다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 5, hp: -3, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
