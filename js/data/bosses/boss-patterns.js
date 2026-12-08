@@ -271,8 +271,8 @@ export const bossPatterns = {
         contractChoices: [
             {
                 text: "생명",
-                description: "메피스토의 체력을 36 회복시킨다.",
-                heal: 36,
+                description: "메피스토의 체력을 28 회복시킨다.",
+                heal: 28,
                 result: "메피스토의 체력이 회복됐다."
             },
             {
@@ -283,8 +283,8 @@ export const bossPatterns = {
             },
             {
                 text: "속박",
-                description: "이번 보스전의 모든 판정 난이도가 2 증가한다.",
-                difficultyBonus: 2,
+                description: "이번 보스전의 모든 판정 난이도가 1 증가한다.",
+                difficultyBonus: 1,
                 result: "모든 판정 난이도가 2 증가했다."
             }
         ]
