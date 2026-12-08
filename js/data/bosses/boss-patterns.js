@@ -117,8 +117,8 @@ export const bossPatterns = {
         name: "내려찍기",
         description: "보스가 강하게 내려쳐 공격한다.",
         damage: 8,
-        defendDifficulty: 14,
-        dodgeDifficulty: 11
+        defendDifficulty: 12,
+        dodgeDifficulty: 12
     },
     trapper_slam: {
         name: "손도끼 내려찍기",
