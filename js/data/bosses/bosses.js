@@ -1131,6 +1131,16 @@ export const bosses = {
         deathDomain: {
             damageRate: 0.1
         },
+        phaseEffects: [
+            {
+                difficultyBonus: 0,
+                deathDomainDamageRate: 0.1
+            },
+            {
+                difficultyBonus: 2,
+                deathDomainDamageRate: 0.15
+            }
+        ],
         attackDamage: 4,
         weakAttackDamage: 12,
         attackDifficulty: 44,

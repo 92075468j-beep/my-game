@@ -2758,6 +2758,10 @@ function startBoss(id, type = "normal") {
         hidden: type === "hidden",
         contractDifficultyBonus: 0,
 
+        // 페이즈 효과
+        phaseDifficultyBonus: 0,
+        deathDomainDamageRate: Number(b.deathDomain?.damageRate || 0),
+
         progressDifficultyBonus: id === "woltaxerg"
             ? Math.max(
                 0,
@@ -3037,9 +3041,36 @@ function bossTurn() {
     if (phase !== f.phase) {
         f.phase = phase;
 
+        // 현재 페이즈 효과 불러오기
+        const phaseEffect = b.phaseEffects?.[phase] || {};
+
+        // 페이즈 효과 적용
+        f.phaseDifficultyBonus =
+            Number(phaseEffect.difficultyBonus || 0);
+
+        // 죽음의 권역 피해율
+        f.deathDomainDamageRate =
+            Number(
+                phaseEffect.deathDomainDamageRate ??
+                b.deathDomain?.damageRate ??
+                0
+            );
+
         state.log.unshift(
             `${b.name} 페이즈 ${phase + 1}단계`
         );
+
+        if (f.phaseDifficultyBonus > 0) {
+            state.log.unshift(
+                `모든 판정 난이도 +${f.phaseDifficultyBonus}`
+            );
+        }
+
+        if (f.deathDomainDamageRate > 0) {
+            state.log.unshift(
+                `죽음의 권역 · 현재 HP의 ${f.deathDomainDamageRate * 100}% 피해`
+            );
+        }
 
         document.getElementById("log").textContent =
             state.log.join("\n\n");
@@ -3219,13 +3250,13 @@ function renderBoss() {
                 
                 ${f.id === "trapper" && f.trapActive ? `
                 <p class="danger">
-                    덫 설치됨 · 행동할 때마다 피해 3
+                    덫 설치됨 · 행동할 때마다 피해 2
                 </p>
             ` : ""}
 
                 ${b.deathDomain ? `
                 <p class="danger">
-                    죽음의 권역 · 턴 종료 시 현재 HP의 ${Number(b.deathDomain.damageRate || 0) * 100}% 피해
+                    죽음의 권역 · 턴 종료 시 현재 HP의 ${Number(f.deathDomainDamageRate || 0) * 100}% 피해
                 </p>
             ` : ""}
 
@@ -3243,8 +3274,8 @@ function renderBoss() {
 
                 ${Number(f.pattern.damage) > 0 ? `
                 <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0)}
-                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0)}
+                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0) + Number(f.phaseDifficultyBonus || 0)}
+                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0) + Number(f.phaseDifficultyBonus || 0)}
                 </p>
                 ` : ""}
 
@@ -3528,7 +3559,7 @@ function bossAction(kind, index, targetIndex = null) {
     if (kind === "removeTrap") {
         if (!f.trapActive) return;
     
-        const r = statRoll("combat", 28);
+        const r = statRoll("combat", 24);
     
         f.trapActive = false;
         f.trapNextTurn = f.turn + 6;
@@ -3552,7 +3583,8 @@ function bossAction(kind, index, targetIndex = null) {
         const r = statRoll(
             "combat",
             (targetBoss.attackDifficulty ?? 10) +
-            Number(f.contractDifficultyBonus || 0),
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossAttackBonus || 0)
         );
@@ -3617,7 +3649,8 @@ function bossAction(kind, index, targetIndex = null) {
             (p.defendDifficulty ?? b.defendDifficulty ?? 8) +
             Number(p.defendDifficultyBonus || 0) +
             Number(f.contractDifficultyBonus || 0) +
-            Number(f.progressDifficultyBonus || 0),
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -3648,7 +3681,8 @@ function bossAction(kind, index, targetIndex = null) {
             (p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) +
             Number(p.dodgeDifficultyBonus || 0) +
             Number(f.contractDifficultyBonus || 0) +
-            Number(f.progressDifficultyBonus || 0),
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             getWeaponEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
@@ -3878,13 +3912,13 @@ function bossAction(kind, index, targetIndex = null) {
     );
 
     // 죽음의 권역 피해 적용
-    if (b.deathDomain && state.hp > 0) {
-        deathDomainDamage = Math.max(
-            1,
-            Math.floor(
-                state.hp * Number(b.deathDomain.damageRate || 0)
-            )
-        );
+    if (f.deathDomainDamageRate > 0 && state.hp > 0) {
+    deathDomainDamage = Math.max(
+        1,
+        Math.floor(
+            state.hp * f.deathDomainDamageRate
+        )
+    );
 
         state.hp = Math.max(
             0,
