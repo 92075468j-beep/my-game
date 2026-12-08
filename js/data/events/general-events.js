@@ -982,7 +982,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "몇 차례의 교전 끝에 성공적으로 도스기르오스를 토벌했다.",
-                    effects: {asset: 6, fame: 2, combat: 2, hp: -3, weaponMastery: 4}
+                    effects: {asset: 6, fame: 1, combat: 2, hp: -3, weaponMastery: 4}
                 },
                 failure: {
                     result: "도스기르오스를 토벌했지만 중독으로 적지 않은 피해를 입었다.",
@@ -1041,7 +1041,8 @@ export const userEvents = [
         progress: 2,
         title: "수련하는 헌터들",
         category: "조우",
-        spawnChance: 40,
+        spawnChance: 60,
+        eventSeenExclusion: "event_035",
         statRequirement: {fame: 15},
         checkFactionRequirement: "hunter_guild",
         text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
@@ -1094,7 +1095,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 50},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 2, hp: -5, weaponMastery: 3}
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -5, weaponMastery: 3}
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
@@ -1295,7 +1296,7 @@ export const userEvents = [
                 roll: {stat: "fame", difficulty: 34},
                 success: {
                     result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 장비의 성능을 크게 올려줬다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
-                    effects: {combat: 10, fame: -2}
+                    effects: {combat: 5, fame: -2}
                 },
                 failure: {
                     result: "길드는 당신의 변명을 믿지 않았다.",
@@ -1572,7 +1573,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
-                    effects: {asset: 4, fame: 1, combat: 2, hp: -2, weaponMastery: 4}
+                    effects: {asset: 4, fame: 1, combat: 1, hp: -2, weaponMastery: 4}
                 },
                 failure: {
                     result: "랑그로토라를 토벌했지만 마비성 침에 적지 않게 당했다.",
@@ -1648,7 +1649,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 27},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
-                    effects: {asset: 3, fame: 1, combat: 2, hp: -2, weaponMastery: 3}
+                    effects: {asset: 3, fame: 1, combat: 1, hp: -2, weaponMastery: 3}
                 },
                 failure: {
                     result: "그라비모스를 토벌했지만 단단한 암석을 뚫어내기 위해 고전하다가 부상을 입었다.",
@@ -1703,17 +1704,17 @@ export const userEvents = [
             {
                 text: "무기술을 더욱 전문적으로 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 10}
+                effects: {weaponMastery: 8}
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
                 result: "그는 자신의 경험을 이야기해주더니 당신을 퀘스트에 데려가 실전의 감걱을 익히는 과정을 도와주었다.",
-                effects: {combat: 5}
+                effects: {combat: 4}
             },
             {
                 text: "강한 몬스터의 대응법을 알려달라고 한다.",
                 result: "그는 강한 몬스터들이 어떻게 행동하고 그에 어떻게 대처하면 유용한지 방대한 지식을 풀어주었다.",
-                effects: {bossAttackBonus: 5, bossDefenseBonus: 5}
+                effects: {bossAttackBonus: 4, bossDefenseBonus: 3}
             },
             {text: "사양한다.", result: "당신은 바쁜 일이 있어 정중히 사양했다."}
         ]
@@ -1731,7 +1732,7 @@ export const userEvents = [
             {
                 text: "붙잡히고 말았다...",
                 result: "그가 데려간 퀘스트는... 위험도 6의 토벌이었다. 세상에. 그는 한 손으로 커다란 톱을 들고, 한 손으로는 당신의 손목을 붙잡은 채 날듯이 뛰어다니면서 용이 해체되는 것을 보여줬다.\n\n\"어때? 재밌었지?\"\n\n...적어도 그에게 끌려다니면서 본 장면들은 잊혀지지는 않을 경험이었다.",
-                effects: { combat:4, weaponMastery: 4, fame: 2 }
+                effects: { combat: 3, weaponMastery: 4, fame: 2 }
             }
         ]
     },
