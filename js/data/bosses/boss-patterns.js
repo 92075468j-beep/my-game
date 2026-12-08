@@ -155,10 +155,10 @@ export const bossPatterns = {
     },
     rathalos_02: {
         name: "돌진",
-        description: "리오레우스가 고도를 정면으로 낮추고 돌진한다.",
+        description: "리오레우스가 고도를 낮추고 직선으로 돌진한다.",
         damage: 12,
         defendDifficulty: 47,
-        dodgeDifficulty: 38
+        dodgeDifficulty: 37
     },
     rathalos_03: {
         name: "고공 찍기",
