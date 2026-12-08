@@ -123,9 +123,9 @@ export const bossPatterns = {
     trapper_slam: {
         name: "손도끼 내려찍기",
         description: "덫사냥꾼이 손도끼로 내려쳐 공격한다.",
-        damage: 9,
-        defendDifficulty: 29,
-        dodgeDifficulty: 39
+        damage: 7,
+        defendDifficulty: 28,
+        dodgeDifficulty: 35
     },
     biting_neck: {
         name: "목 물어뜯기",
@@ -135,9 +135,9 @@ export const bossPatterns = {
     crossbow: {
         name: "쇠뇌 사격",
         description: "덫사냥꾼이 쇠뇌로 사격한다.",
-        damage: 11,
+        damage: 9,
         defendDifficulty: 32,
-        dodgeDifficulty: 36
+        dodgeDifficulty: 34
     },
     scales: {
         name: "비늘 날리기",
