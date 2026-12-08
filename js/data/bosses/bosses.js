@@ -972,8 +972,10 @@ export const bosses = {
             difficultyBonus: 2,
 
             heavyPatterns: [
-                { id: "zinogre_04", weight: 30 },
-                { id: "zinogre_05", weight: 30 }
+                { id: "zinogre_04", weight: 20 },
+                { id: "zinogre_05", weight: 20 },
+                { id: "zinogre_01", weight: 10 },
+                { id: "check", weight: 10 }
             ],
 
             cooldown: 5,
