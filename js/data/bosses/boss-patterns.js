@@ -279,13 +279,13 @@ export const bossPatterns = {
                 text: "피",
                 description: "즉시 피해 18을 입는다.",
                 damage: 18,
-                result: "피해를 입었다."
+                result: "마법으로 피해를 입었다."
             },
             {
                 text: "속박",
                 description: "이번 보스전의 모든 판정 난이도가 1 증가한다.",
                 difficultyBonus: 1,
-                result: "모든 판정 난이도가 2 증가했다."
+                result: "속박으로 모든 판정 난이도가 1 증가했다."
             }
         ]
     },
