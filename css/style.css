@@ -172,6 +172,14 @@ button.danger {
   height:100%;
   background:#bd5555
 }
+/* 보스 강화 게이지 */
+.rage-bar {
+  background:#164653;
+}
+
+.rage-bar div {
+  background:#35d6e8;
+}
 .gold {
   color:#e5bd68
 }

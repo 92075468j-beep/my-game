@@ -1695,7 +1695,7 @@ export const userEvents = [
         title: "다시 만난 헌터",
         category: "조우",
         spawnChance: 65,
-        eventSeenExclusion: "event_055",
+        eventSeenExclusion: ["event_056","event_055"],
         checkFactionRequirement: "hunter_guild",
         traitRequirement: "숙련된 헌터에게 배움",
         text: "퀘스트를 마치고 거점으로 귀환하다가 이전에 숙련된 기술을 가르쳐주던 헌터를 다시 만났다. 그는 잘 성장하고 있는지 궁금하다며 도움이 필요하면 말하라고 한다.",
@@ -1724,7 +1724,7 @@ export const userEvents = [
         title: "비자발적 참여",
         category: "조우",
         spawnChance: 50,
-        eventSeenExclusion: "event_056",
+        eventSeenExclusion: ["event_056","event_055"],
         checkFactionRequirement: "hunter_guild",
         text: "당신은 퀘스트 게시판을 보며 오늘은 특별히 참여할 퀘스트가 없어 한가한 날이 되겠다고 생각하던 참이었다. \n\n\"안녕! 퀘스트 찾고있어?\"\n\n갑작스럽게 나타나 친숙하다는듯이 말하는 낯선 목소리에 돌아보자 조금 앳돼보이는 남성과 붉은 머리의 작은 소녀가 있었다.\n\n\"주, 주인님, 너무 갑작스럽게 다가가시면 이분도...\"\n\n\"괜찮아, 히나! 원래 헌터들은 다 친해! 그나저나 나랑 퀘스트 같이 갈래?\"\n\n당신이 대답, 아니, 무슨 퀘스트인지 물어보기도 전에 그가 손목을 붙잡고 끌고갔다.",
         choices: [

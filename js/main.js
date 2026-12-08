@@ -3206,14 +3206,14 @@ function renderBoss() {
                     <p class="danger">
                         충전도 ${f.rageGauge} / ${b.rageMechanic.gauge}
                     </p>
-                    <div class="bar">
+                    <div class="bar rage-bar">
                         <div style="width:${Math.max(0, f.rageGauge / b.rageMechanic.gauge * 100)}%"></div>
                     </div>
                 ` : ""}                
                 
                 ${f.id === "trapper" && f.trapActive ? `
                 <p class="danger">
-                    덫 설치됨 · 행동할 때마다 피해 2
+                    덫 설치됨 · 행동할 때마다 피해 3
                 </p>
             ` : ""}
 
