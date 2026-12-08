@@ -164,7 +164,7 @@ export const bossPatterns = {
         name: "고공 찍기",
         description: "리오레우스가 공중에서 낙하하며 강력하게 내려찍는다.",
         damage: 14,
-        defendDifficulty: 42,
+        defendDifficulty: 40,
         dodgeDifficulty: 46,
         cooldown: 2
     },
