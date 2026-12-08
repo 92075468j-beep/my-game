@@ -1703,7 +1703,7 @@ export const userEvents = [
             {
                 text: "무기술을 더욱 전문적으로 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 12}
+                effects: {weaponMastery: 10}
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
