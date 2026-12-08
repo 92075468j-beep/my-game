@@ -492,7 +492,7 @@ export const bosses = {
         id: "trapper",
         name: "덫사냥꾼",
         bgm: "assets/bgm/trapper.mp3",
-        maxHp: 246,
+        maxHp: 216,
         intro: "콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.\n" +
             "\n" +
             "그는 미소지으며 자리에서 일어나 당신에게 걸어온다.\n" +
@@ -517,15 +517,15 @@ export const bosses = {
                 patterns: [
                     {
                         id: "crossbow",
-                        weight: 20
+                        weight: 15
                     },
                     {
                         id: "trapper_slam",
-                        weight: 20
+                        weight: 15
                     },
                     {
                         id: "check",
-                        weight: 50
+                        weight: 60
                     },
                     {
                         id: "opening",
