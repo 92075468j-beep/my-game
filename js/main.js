@@ -2765,7 +2765,15 @@ function startBoss(id, type = "normal") {
         trapNextTurn: id === "trapper" ? 3 : null,
         
         // 패턴별 재사용 가능 턴
-        patternReadyAt: {}
+        patternReadyAt: {},
+        
+
+        // 강화 기믹 상태
+        rageActive: false,
+        rageGauge: 0,
+        rageCooldown: 0,
+        ragePending: false,
+        rageOpeningPending: false
     };
 
     state.log.unshift(`${b.name} 전투 시작`);
@@ -3034,7 +3042,14 @@ function bossTurn() {
     const patterns = b.phases?.[f.phase]?.patterns;
 
     
+    const rage = b.rageMechanic;
     let patternId;
+
+    // 강화 해제 후 빈틈이 발생해야 하는 경우
+    if (f.rageOpeningPending) {
+        patternId = rage.openingPattern;
+        f.rageOpeningPending = false;
+    }
 
     const contractPattern = b.contractPattern;
     const contractEvery = Math.max(
@@ -3042,19 +3057,53 @@ function bossTurn() {
         Math.floor(Number(contractPattern?.every) || 3)
     );
 
-    // 지정된 주기마다 계약 패턴 강제 발동
-    if (
-        contractPattern?.id &&
-        f.turn % contractEvery === 0 &&
-        bossPatterns[contractPattern.id]
-    ) {
-        patternId = contractPattern.id;
-    } else {
-        patternId = chooseBossPattern(
-            patterns,
-            f.patternReadyAt,
-            f.turn
-        );
+        // 강화 해제 빈틈이 아니라면 일반 패턴 선택
+    if (!patternId) {
+
+        let availablePatterns = patterns || [];
+
+        if (rage) {
+            // 강화 발동 패턴은 강화 중이거나 쿨타임 중이면 제외
+            if (
+                f.rageActive ||
+                f.turn < f.rageCooldown
+            ) {
+                availablePatterns = availablePatterns.filter(item =>
+                    (typeof item === "string" ? item : item.id)
+                    !== rage.triggerPattern
+                );
+            }
+
+            // 강화 상태가 아니면 강화 전용 패턴 제외
+            if (!f.rageActive) {
+                availablePatterns = availablePatterns.filter(item =>
+                    !rage.heavyPatterns?.some(p =>
+                        p.id === (typeof item === "string" ? item : item.id)
+                    )
+                );
+            } else {
+                // 강화 상태에서는 강화 전용 패턴 추가
+                availablePatterns = [
+                    ...availablePatterns,
+                    ...(rage.heavyPatterns || [])
+                ];
+            }
+        }
+
+        // 계약 패턴 주기
+        if (
+            contractPattern?.id &&
+            f.turn % contractEvery === 0 &&
+            bossPatterns[contractPattern.id]
+        ) {
+            patternId = contractPattern.id;
+        } else {
+            patternId = chooseBossPattern(
+                availablePatterns,
+                f.patternReadyAt,
+                f.turn
+            );
+        }
     }
 
 
@@ -3070,6 +3119,34 @@ function bossTurn() {
         ...(bossPatterns[patternId] || bossPatterns.claw),
         ...(b.patternOverrides?.[patternId] || {})
     };
+    
+        // 강화 상태의 패턴 강화
+    if (f.rageActive && rage) {
+        f.pattern.damage =
+            Number(f.pattern.damage || 0) +
+            Number(rage.damageBonus || 0);
+
+        f.pattern.defendDifficultyBonus =
+            Number(f.pattern.defendDifficultyBonus || 0) +
+            Number(rage.difficultyBonus || 0);
+
+        f.pattern.dodgeDifficultyBonus =
+            Number(f.pattern.dodgeDifficultyBonus || 0) +
+            Number(rage.difficultyBonus || 0);
+
+        f.pattern.specialDifficultyBonus =
+            Number(f.pattern.specialDifficultyBonus || 0) +
+            Number(rage.difficultyBonus || 0);
+    }
+
+    // 강화 발동 패턴은 현재 행동이 끝난 뒤 강화 상태에 진입
+    if (
+        rage &&
+        patternId === rage.triggerPattern &&
+        !f.rageActive
+    ) {
+        f.ragePending = true;
+    }
 
     f.pattern.name = f.pattern.name || patternId;
 
@@ -3124,6 +3201,15 @@ function renderBoss() {
                 <p>
                     HP: ${f.hp} / ${f.maxHp}
                 </p>
+                
+                ${b.rageMechanic && f.rageActive ? `
+                    <p class="danger">
+                        충전도 ${f.rageGauge} / ${b.rageMechanic.gauge}
+                    </p>
+                    <div class="bar">
+                        <div style="width:${Math.max(0, f.rageGauge / b.rageMechanic.gauge * 100)}%"></div>
+                    </div>
+                ` : ""}                
                 
                 ${f.id === "trapper" && f.trapActive ? `
                 <p class="danger">
@@ -3270,6 +3356,15 @@ function renderBoss() {
         );
     }
     
+    // 덫 제거
+    if (f.id === "trapper" && f.trapActive) {
+        addBossButton(
+            "덫을 해체한다",
+            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
+            () => bossAction("removeTrap")
+        );
+    }
+
     // 방어와 회피
     addBossButton(
         "방어한다",
@@ -3291,16 +3386,6 @@ function renderBoss() {
             () => bossAction("weak")
         );
     }
-    
-    // 덫 제거
-    if (f.id === "trapper" && f.trapActive) {
-        addBossButton(
-            "덫을 해제한다",
-            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
-            () => bossAction("removeTrap")
-        );
-    }
-
 
     // 기존 특수 대응
     if (Array.isArray(f.pattern.special)) {
@@ -3440,12 +3525,12 @@ function bossAction(kind, index, targetIndex = null) {
         playerDamage = p.opening ? 0 : incomingDamage;
     
         msg =
-            `덫 해제 판정 ${r.total}/${r.difficulty} ` +
+            `덫 해체 판정 ${r.total}/${r.difficulty} ` +
             `${r.success ? "성공" : "실패"}` +
-            `\n덫 해제 성공` +
+            `\n덫 해체 성공` +
             (r.success
                 ? ""
-                : "\n해제 중 부상 · 피해 6") +
+                : "\n해체 중 부상 · 피해 6") +
             "\n덫사냥꾼은 다시 덫을 준비하기 시작한다.";
     }
 
@@ -3715,22 +3800,58 @@ function bossAction(kind, index, targetIndex = null) {
         ? Math.max(0, playerDamage)
         : 0;
 
-    // 보스 피해 적용
+        // 보스 피해 적용
+    const bossHpBefore = f.hp;
+
     if (f.duo && kind === "attack") {
         targetMember.hp = Math.max(
             0,
             Number(targetMember.hp || 0) - bossDamage
         );
 
-        // 현재 행동 보스를 공격했다면 현재 HP도 갱신
         if (targetIndex === f.activeIndex) {
             f.hp = targetMember.hp;
         }
     } else {
-        // 단일 보스 또는 현재 행동 보스에게 직접 피해
         f.hp = Math.max(
             0,
             Number(f.hp || 0) - bossDamage
+        );
+    }
+
+    // 실제로 감소한 보스 HP
+    const actualBossDamage = f.duo
+        ? 0
+        : bossHpBefore - f.hp;
+        
+        // 강화 게이지 감소
+    const rage = bosses[f.id].rageMechanic;
+
+    if (rage && f.rageActive && actualBossDamage > 0) {
+        f.rageGauge = Math.max(
+            0,
+            f.rageGauge - actualBossDamage
+        );
+
+        if (f.rageGauge <= 0) {
+            f.rageActive = false;
+            f.rageOpeningPending = true;
+            f.rageCooldown = f.turn + Number(rage.cooldown || 0);
+
+            state.log.unshift(
+                `${b.name}의 초대전 상태가 해제되고 빈틈이 드러났다.`
+            );
+        }
+    }
+
+    // 강화 발동 패턴의 행동이 끝난 뒤 강화 시작
+    if (rage && f.ragePending) {
+        f.ragePending = false;
+        f.rageActive = true;
+        f.rageGauge = Number(rage.gauge || 100);
+
+        state.log.unshift(
+            `${b.name}가 초대전 상태에 돌입했다.`
         );
     }
 

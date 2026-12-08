@@ -229,6 +229,47 @@ export const bossPatterns = {
         dodgeDifficulty: 42,
         cooldown: 2
     },
+    zinogre_01: {
+        name: "앞발 내려찍기",
+        description: "진오우거는 앞발로 지면을 내려찍는다.",
+        damage: 10,
+        defendDifficulty: 38,
+        dodgeDifficulty: 42
+    },
+    zinogre_02: {
+        name: "돌진",
+        description: "진오우거는 정면으로 돌진했다.",
+        damage: 9,
+        defendDifficulty: 42,
+        dodgeDifficulty: 40
+    },
+    zinogre_03: {
+        name: "대회전",
+        description: "진오우거는 점프하며 크게 돌아 꼬리로 후려친다.",
+        damage: 11,
+        defendDifficulty: 46,
+        dodgeDifficulty: 37
+    },
+    zinogre_04: {
+        name: "번개",
+        description: "진오우거는 번개를 내려쳤다.",
+        damage: 13,
+        defendDifficulty: 43,
+        dodgeDifficulty: 46
+    },
+    zinogre_05: {
+        name: "뇌광탄",
+        description: "진오우거는 뇌광충을 발사한다.",
+        damage: 12,
+        defendDifficulty: 41,
+        dodgeDifficulty: 44
+    },
+    zinogre_06: {
+        name: "충전",
+        description: "진오우거는 전력을 끌어모았다.",
+        damage: 0,
+        opening: true
+    },
     check: {
         name: "견제",
         description: "보스는 상황을 지켜보고 있다.",

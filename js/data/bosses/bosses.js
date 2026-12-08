@@ -719,7 +719,7 @@ export const bosses = {
             sword: 1.2
         },
         attackDamage: 0,
-        weakAttackDamage: 10,
+        weakAttackDamage: 15,
         attackDifficulty: 34,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
@@ -957,6 +957,84 @@ export const bosses = {
             traitsAdd: "리오레이아의 소재를 보유",
             hp: 20,
         }
+    },
+    zinogre: {
+        id: "zinogre",
+        name: "진오우거 아종",
+        bgm: "assets/bgm/rathalos.mp3",
+        maxHp: 281,
+        rageMechanic: {
+            triggerPattern: "zinogre_06",
+
+            gauge: 80,
+
+            damageBonus: 2,
+            difficultyBonus: 2,
+
+            heavyPatterns: [
+                { id: "zinogre_04", weight: 30 },
+                { id: "zinogre_05", weight: 30 }
+            ],
+
+            cooldown: 5,
+            openingPattern: "opening"
+        },
+        intro: "[희미해진 경계선]\n" +
+            "\n" +
+            "갑작스럽게 생겨난 빙설 지대를 조사하던 도중 진오우거 아종이 습격해왔다.\n" +
+            "\n" +
+            "당장의 무사 귀환을 위해서라도, 앞으로의 조사를 위해서라도 싸움을 피할 수 없기에 당신은 무기를 뽑았다.\n" +
+            "\n" +
+            "[뇌광을 몸에 두른 그 모습 때문에 뇌랑룡이라 불리고 있는 아룡종 진오우거의 아종.식룡충과 공생하며 식룡충을 총알처럼 쏜다. 식룡충은 방출된 곳에 모여 공격한다. 용빛을 두른 상태에서는 더 많은 벌레를 끌어들여 위험도가 상승한다.]",
+        weaponAffinity: {
+            ranged: 0.8,
+            polearm: 1.2,
+            sword: 1.2
+        },
+        attackDamage: 0,
+        weakAttackDamage: 50,
+        attackDifficulty: 31,
+        defendDifficulty: 27,
+        dodgeDifficulty: 36,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "zinogre_01",
+                        weight: 25
+                    },
+                    {
+                        id: "zinogre_02",
+                        weight: 25
+                    },
+                    {
+                        id: "zinogre_04",
+                        weight: 10
+                    },
+                    {
+                        id: "check",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            fame: 2,
+            combat: 6,
+            weaponMastery: 12,
+            traitsAdd: "진오우거 아종의 소재를 보유",
+            hp: 45,
+        },
+        factionRewards: [
+            {
+                faction: "hunter_guild",
+                condition: "member",
+                effect: "promote"
+            }
+        ]
     },
     black_sans: {
         id: "black_sans",

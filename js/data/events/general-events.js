@@ -1672,6 +1672,24 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_054",
+        progress: 2,
+        title: "인도하는 땅",
+        category: "의뢰",
+        spawnChance: 55,
+        statRequirement: {combat: 24},
+        eventSeenExclusion: "event_054",
+        checkFactionRequirement: "hunter_guild",
+        text: "삼림 지대 생태계의 이변이 발견됐다. 갑작스럽게 빙설 지대가 생겨난 것이다. 길드는 사태 조사 후 곧 이 현상을 조사하러 파견될 헌터를 모집하기로 했다.",
+        choices: [
+            {text: "조사에 지원한다.", 
+            result: "당신은 갑작스럽게 나타난 생태의 이변을 조사하기 위한 파견에 지원하고 퀘스트가 올 때까지 단단히 준비해두기로 했다.",
+            effects: {questAccept: "인도하는 땅"}},
+            {text: "조사에 지원하지 않는다.", 
+            result: "당신은 이미 바쁘기에 지원하지 않기로 했다."}
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
