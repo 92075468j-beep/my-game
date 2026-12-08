@@ -1118,6 +1118,7 @@ export const bosses = {
     death: {
         id: "death",
         name: "사신",
+        bgm: "assets/bgm/death.mp3",
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
         weaponAffinity: {
