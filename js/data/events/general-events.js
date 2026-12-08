@@ -377,7 +377,7 @@ export const userEvents = [
         id: "event_013",
         progress: {min: 1, max: 2},
         statRequirement: {
-            hp: {max: 80}
+            hp: {max: 80}, combat: {max:30}
         },
         title: "수상한 약사",
         category: "조우",
@@ -973,7 +973,7 @@ export const userEvents = [
         title: "도스기르오스는 마비의 향기",
         category: "의뢰",
         spawnChance: 70,
-        statRequirement: {combat: 18},
+        statRequirement: {combat:  {min:16, max:26}},
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
         choices: [
@@ -1341,6 +1341,7 @@ export const userEvents = [
         title: "훈련장",
         category: "일상",
         spawnChance: 50,
+        statRequirement: {combat: { max: 30 }},
         text: "전투 훈련장에 방문했다. 어떤 훈련을 할까?",
         choices: [
             {
@@ -1563,8 +1564,8 @@ export const userEvents = [
         progress: 2,
         title: "적열의 윤무곡",
         category: "의뢰",
-        spawnChance: 60,
-        statRequirement: {combat: 18},
+        spawnChance: 50,
+        statRequirement: {combat:  {min:14, max:26}},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
         choices: [
@@ -1601,7 +1602,7 @@ export const userEvents = [
         progress: 3,
         title: "질풍의 신룡",
         category: "의뢰",
-        spawnChance: 55,
+        spawnChance: 45,
         statRequirement: {combat: 38},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 나르가쿠르가를 토벌하는 의뢰를 내걸었다.\n[이명은 신룡(迅竜). 어둠에 몸을 숨기고, 무서울 정도로 빠른 속도로 집요하고 교활하게 먹이를 노리고, 추적한다. 싸우기 위한 무기로서 발달한 꼬리는 매우 유연하고, 파괴력이 강하다.]",
@@ -1640,13 +1641,13 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
         spawnChance: 60,
-        statRequirement: {combat: 18},
+        statRequirement: {combat: {min:18, max:29}},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 27},
+                roll: {stat: "combat", difficulty: 29},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
                     effects: {asset: 3, fame: 1, combat: 1, hp: -2, weaponMastery: 3}
@@ -1659,7 +1660,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 23},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
@@ -1738,17 +1739,17 @@ export const userEvents = [
     },
     {
         id: "event_057",
-        progress: 3,
+        progress: {min:2, max:3},
         title: "빙결의 소나타",
         category: "의뢰",
         spawnChance: 50,
-        statRequirement: {combat: 36},
+        statRequirement: {combat: {min:36, max:50}},
         checkFactionRequirement: "hunter_guild",
         text: "레이기에나를 토벌하는 퀘스트가 내걸렸다.\n[육산호의 대지의 주인. 포식대상인 라피노스 무리를 노리고 나타나서 전신에 냉기를 뿜어 사냥감의 움직임을 둔화시키면서 사냥을 한다.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 48},
+                roll: {stat: "combat", difficulty: 50},
                 success: {
                     result: "빙결시키는 공격에 주의하며 레이기에나를 토벌했다.",
                     effects: {asset: 4, fame: 1, combat: 1, hp: -3, weaponMastery: 4}
