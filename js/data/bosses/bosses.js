@@ -1010,7 +1010,7 @@ export const bosses = {
                         weight: 11
                     },
                     {
-                        id: "zinogre_04",
+                        id: "zinogre_03",
                         weight: 8
                     },
                     {
