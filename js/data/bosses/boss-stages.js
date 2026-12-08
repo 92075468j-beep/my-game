@@ -55,12 +55,12 @@ export const bossStages = {
         gateConditionalPool: [
             {
                 id: "rathalos",
-                weight: 500,
+                weight: 800,
                 factionRequirement: "hunter_guild"
             },
             {
                 id: "zinogre",
-                weight: 2000,
+                weight: 3000,
                 factionRequirement: "hunter_guild",
                 questRequirement: {
                     id: "인도하는 땅",
@@ -78,7 +78,7 @@ export const bossStages = {
         normalConditionalPool: [
             {
                 ids: ["rathalos_duo", "rathian_duo"],
-                weight: 500,
+                weight: 800,
                 factionRequirement: "hunter_guild",
                 intro:"[가장 강하고 무서운 한 쌍]",
                 bgm: "audio/rathian.mp3"
