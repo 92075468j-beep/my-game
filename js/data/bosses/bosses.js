@@ -694,7 +694,7 @@ export const bosses = {
             fame: 2,
             combat: 5,
             weaponMastery: 10,
-            hp: 15,
+            hp: 30,
             questProgress: {
                 "색채 추적": 1
             }
