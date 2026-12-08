@@ -991,8 +991,8 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 0,
-        weakAttackDamage: 50,
+        attackDamage: -4,
+        weakAttackDamage: 40,
         attackDifficulty: 31,
         defendDifficulty: 27,
         dodgeDifficulty: 36,

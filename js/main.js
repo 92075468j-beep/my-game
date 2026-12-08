@@ -405,8 +405,8 @@ function checkEventSeenExclusion(exclusion) {
         ? exclusion
         : [exclusion];
 
-    return excluded.every(id =>
-        !state.eventFlags.includes(`event:${id}`)
+    return !excluded.some(id =>
+        state.eventFlags.includes(`event:${id}`)
     );
 }
 
