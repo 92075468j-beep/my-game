@@ -94,10 +94,15 @@
                 </div>
             </div>
 
-            <div class="card">
-                <h2>사건 기록</h2>
-                <div id="log"></div>
-            </div>
+            <div class="card" id="logCard">
+        <div class="log-header">
+            <h2>사건 기록</h2>
+            <button type="button" id="logToggleBtn" aria-expanded="true">
+                접기 ▲
+            </button>
+        </div>
+        <div id="log"></div>
+    </div>
         </div>
 
         <!-- 우측: 무기 정보 -->

@@ -125,6 +125,28 @@ button.danger {
   overflow:auto;
   white-space:pre-wrap
 }
+
+/* 사건 기록 접기/펼치기 */
+.log-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.log-header h2 {
+  margin:0;
+}
+
+#logToggleBtn {
+  flex-shrink:0;
+  padding:5px 10px;
+  font-size:.85rem;
+}
+
+#logCard.collapsed #log {
+  display:none;
+}
 .pill {
   display:inline-block;
   border:1px solid var(--line);

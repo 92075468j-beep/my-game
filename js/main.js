@@ -4269,3 +4269,21 @@ function applyFactionRewards(rewards = []) {
 
     return changes;
 }
+
+// 사건 기록 접기/펼치기
+(function setupLogToggle() {
+    const logCard = document.getElementById("logCard");
+    const toggleBtn = document.getElementById("logToggleBtn");
+
+    if (!logCard || !toggleBtn) return;
+
+    toggleBtn.addEventListener("click", () => {
+        const collapsed = logCard.classList.toggle("collapsed");
+
+        toggleBtn.textContent = collapsed
+            ? "펼치기 ▼"
+            : "접기 ▲";
+
+        toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    });
+})();
