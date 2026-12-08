@@ -2757,8 +2757,14 @@ function startBoss(id, type = "normal") {
         type,
         hidden: type === "hidden",
         contractDifficultyBonus: 0,
+
+        progressDifficultyBonus: id === "woltaxerg"
+            ? Math.max(
+                0,
+                state.progress - Number(b.progressDifficultyStart ?? 2)
+            ) * Number(b.progressDifficultyBonus || 0)
+            : 0,
         
-        contractDifficultyBonus: 0,
 
         // 덫사냥꾼 덫 상태
         trapActive: false,
@@ -3231,8 +3237,8 @@ function renderBoss() {
 
                 ${Number(f.pattern.damage) > 0 ? `
                 <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0)}
-                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0)}
+                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0)}
+                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0)}
                 </p>
                 ` : ""}
 
@@ -3603,7 +3609,8 @@ function bossAction(kind, index, targetIndex = null) {
             "combat",
             (p.defendDifficulty ?? b.defendDifficulty ?? 8) +
             Number(p.defendDifficultyBonus || 0) +
-            Number(f.contractDifficultyBonus || 0),
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
@@ -3633,7 +3640,8 @@ function bossAction(kind, index, targetIndex = null) {
             "combat",
             (p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) +
             Number(p.dodgeDifficultyBonus || 0) +
-            Number(f.contractDifficultyBonus || 0),
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             getWeaponEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
@@ -3683,7 +3691,8 @@ function bossAction(kind, index, targetIndex = null) {
             "combat",
             Number(o.difficulty ?? 10) +
             Number(p.specialDifficultyBonus || 0) +
-            Number(f.contractDifficultyBonus || 0),
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );

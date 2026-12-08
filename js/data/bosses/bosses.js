@@ -1046,18 +1046,20 @@ export const bosses = {
     woltaxerg: {
         id: "woltaxerg",
         name: "흑의 기수 볼타제르크",
+        progressDifficultyBonus: 12,
+        progressDifficultyStart: 2,
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
         weaponAffinity: {
-            sword: 1.5,
+            sword: 1.3,
             blunt: 0.7
         },
-        attackDamage: 10,
-        weakAttackDamage: 24,
+        attackDamage: 5,
+        weakAttackDamage: 18,
         attackDifficulty: 36,
-        defendDifficulty: 36,
-        dodgeDifficulty: 54,
-        weakAttackDifficulty: 13,
+        defendDifficulty: 18,
+        dodgeDifficulty: 24,
+        weakAttackDifficulty: 0,
         phases: [
             {
                 hpThreshold: 100,
