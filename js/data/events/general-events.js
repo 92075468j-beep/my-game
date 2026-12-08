@@ -713,7 +713,7 @@ export const userEvents = [
         title: "푸케푸케 사냥",
         category: "의뢰",
         spawnChance: 80,
-        statRequirement: {combat: 8},
+        statRequirement: {combat: {min: 8, max: 12}},
         checkFactionRequirement: "hunter_guild",
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
         choices: [
@@ -1081,37 +1081,37 @@ export const userEvents = [
     },
     {
         id: "event_037",
-        progress: 2,
+        progress: 3,
         title: "뿔의 용은 모래의 바닥에",
         category: "의뢰",
         spawnChance: 65,
-        statRequirement: {combat: 24},
+        statRequirement: {combat: 35},
         checkFactionRequirement: "hunter_guild",
         text: "디아블로스를 토벌하는 퀘스트가 내걸렸다.\n\n[사막의 폭군으로 두려움 받는 비룡. 영역에 대한 집착이 매우 강해 영역을 침범하는 자에게는 이상할 정도의 공격성을 보인다. 또, 자주 모래 속으로 파고 들기 때문인지 청각이 매우 발달하여 소리에 매우 민감하게 반응한다. 주식은 선인장. 별명은 각룡.]",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 36},
+                roll: {stat: "combat", difficulty: 43},
                 success: {
                     result: "모래를 잔뜩 뒤집어써가며 성공적으로 디아블로스를 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 2, hp: -4, weaponMastery: 2}
+                    effects: {asset: 5, fame: 1, combat: 2, hp: -5, weaponMastery: 3}
                 },
                 failure: {
                     result: "디아블로스를 토벌했지만 부상이 적지 않았다.",
-                    effects: {asset: 5, hp: -9, combat: 1, weaponMastery: 3}
+                    effects: {asset: 5, hp: -11, combat: 2, weaponMastery: 5}
                 }
             },
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 27},
+                roll: {stat: "combat", difficulty: 38},
                 success: {
-                    result: "레나가 도와주자 디아블로스의 토벌은 매우 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
-                    effects: {asset: 5, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                    result: "레나가 도와주자 디아블로스의 토벌은 제법 어렵지 않았다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 5, hp: -3, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
                 },
                 failure: {
                     result: "레나가 도와주자 토벌은 수월했지만 전투 중 호흡이 흐트러져 몬스터의 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상태를 살폈다.",
-                    effects: {asset: 5, hp: -5, weaponMastery: 1, bondAdd:{"레나": 1}}
+                    effects: {asset: 5, hp: -6, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -1359,7 +1359,7 @@ export const userEvents = [
         progress: 1,
         title: "숙련된 헌터의 조언",
         category: "일상",
-        spawnChance: 65,
+        spawnChance: 85,
         eventSeenExclusion: "event_045",
         checkFactionRequirement: "hunter_guild",
         text: "퀘스트에 나섰다가 한 헌터를 만났다. 숙련자로 보이는 그는 당신의 싸움을 보고 솜씨를 눈여겨봤다며 자신에게 더 많은 것을 배워볼 것을 제안한다.",
@@ -1676,7 +1676,7 @@ export const userEvents = [
         progress: 2,
         title: "인도하는 땅",
         category: "의뢰",
-        spawnChance: 55,
+        spawnChance: 70,
         statRequirement: {combat: 24},
         eventSeenExclusion: "event_054",
         checkFactionRequirement: "hunter_guild",
@@ -1690,6 +1690,52 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_055",
+        progress: 1,
+        title: "다시 만난 헌터",
+        category: "일상",
+        spawnChance: 65,
+        eventSeenExclusion: "event_055",
+        checkFactionRequirement: "hunter_guild",
+        traitRequirement: "숙련된 헌터에게 배움",
+        text: "퀘스트를 마치고 거점으로 귀환하다가 이전에 숙련된 기술을 가르쳐주던 헌터를 다시 만났다. 그는 잘 성장하고 있는지 궁금하다며 도움이 필요하면 말하라고 한다.",
+        choices: [
+            {
+                text: "무기술을 더욱 전문적으로 알려달라고 한다.",
+                result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
+                effects: {weaponMastery: 12}
+            },
+            {
+                text: "전투 감각을 전수해달라고 한다.",
+                result: "그는 자신의 경험을 이야기해주더니 당신을 퀘스트에 데려가 실전의 감걱을 익히는 과정을 도와주었다.",
+                effects: {combat: 5}
+            },
+            {
+                text: "강한 몬스터의 대응법을 알려달라고 한다.",
+                result: "그는 강한 몬스터들이 어떻게 행동하고 그에 어떻게 대처하면 유용한지 방대한 지식을 풀어주었다.",
+                effects: {bossAttackBonus: 5, bossDefenseBonus: 5}
+            },
+            {text: "사양한다.", result: "당신은 바쁜 일이 있어 정중히 사양했다."}
+        ]
+    },
+    {
+        id: "event_056",
+        progress: 1,
+        title: "다시 만난 헌터",
+        category: "일?상",
+        spawnChance: 45,
+        eventSeenExclusion: "event_056",
+        checkFactionRequirement: "hunter_guild",
+        text: "퀘스트를 마치고 거점으로 귀환하다가 이전에 숙련된 기술을 가르쳐주던 헌터를 다시 만났다. 그는 잘 성장하고 있는지 궁금하다며 도움이 필요하면 말하라고 한다.",
+        choices: [
+            {
+                text: "무기술을 더욱 전문적으로 알려달라고 한다.",
+                result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
+                effects: {weaponMastery: 12}
+            }
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
@@ -1698,10 +1744,10 @@ export const userEvents = [
         statRequirement: {fame: 3},
         eventSeenExclusion: "character_event_01",
         checkFactionRequirement: "hunter_guild",
-        text: "거점의 식당에서 식사 메뉴를 고민하던 중, 낯선 여성이 당신에게 다가왔다.\n\n\"느금마\"\n\n여름이었다.",
+        text: "거점의 식당에서 식사 메뉴를 고민하던 중, 낯선 흑발의 여성이 당신에게 다가왔다.\n\n\"메뉴 고민 중? 새로 들어온 리오레우스 꼬리 구이는 어때?\"\n\n그녀의 녹빛 눈에 당신을 바라보는 호기심이 비쳤다.",
         choices: [
             { text: "그녀와 이야기하며 함께 식사한다.",
-            result: "레나와 식사하며 헌터 생활에 관한 이야기를 나눴다. 어째 갈수록 이야기보다 그녀가 비우는 그릇의 양에 눈길이 갔지만 당신은 티를 내지 않기로 했다.",
+            result: "\"잘먹겠습니다~\"\n\n그녀의 이름은 레나라고 했다. 레나와 식사하며 헌터 생활에 관한 이야기를 나눴다. 어째 갈수록 이야기보다 그녀가 비우는 그릇의 양에 눈길이 갔지만 당신은 티를 내지 않기로 했다.",
             effects: { fame: 1, hp: 5, bondUnlock:"레나"} },
             { text: "사양한다.", result: "당신이 정중히 사양하자 그녀는 아쉽다는 투를 보이며 다른 곳으로 떠났다." }
         ]
@@ -1823,6 +1869,15 @@ export const userEvents = [
         category: "임시",
         spawnChance: 100,
         text: "진행도 3에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+    },
+    {
+        id: "temp_progress_03",
+        progress: 3,
+        title: "임시 성장 사건",
+        category: "임시",
+        spawnChance: 100,
+        text: "진행도 3에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다.",
+        effects: {combat: 2}
     },
     {
         id: "temp_progress_4",
