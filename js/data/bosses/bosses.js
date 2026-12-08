@@ -348,7 +348,7 @@ export const bosses = {
         maxHp: 172,
         intro: "로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.\n" +
             "        \n" +
-            "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 거리를 두려는 시도보다는 정면으로 받아내는 편이 적절할 것이다.]",
+            "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 회피하려는 시도보다는 정면에서 받아내는 편이 적절할 것이다.]",
         weaponAffinity: {
             ranged: 1.6,
             blunt: 0.7
@@ -562,7 +562,7 @@ export const bosses = {
         
         contractPattern: {
             id: "contract",
-         every: 4
+         every: 5
         },
 
         phases: [

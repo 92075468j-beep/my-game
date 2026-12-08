@@ -149,37 +149,37 @@ export const bossPatterns = {
     rathalos_01: {
         name: "꼬리 휘두르기",
         description: "리오레우스가 연속으로 꼬리를 휘둘러 타격한다.",
-        damage: 10,
+        damage: 9,
         defendDifficulty: 38,
         dodgeDifficulty: 43
     },
     rathalos_02: {
         name: "돌진",
         description: "리오레우스가 고도를 정면으로 낮추고 돌진한다.",
-        damage: 13,
-        defendDifficulty: 49,
-        dodgeDifficulty: 40
+        damage: 12,
+        defendDifficulty: 47,
+        dodgeDifficulty: 38
     },
     rathalos_03: {
         name: "고공 찍기",
         description: "리오레우스가 공중에서 낙하하며 강력하게 내려찍는다.",
-        damage: 18,
-        defendDifficulty: 54,
-        dodgeDifficulty: 49,
+        damage: 14,
+        defendDifficulty: 42,
+        dodgeDifficulty: 46,
         cooldown: 2
     },
     rathalos_04: {
         name: "화염 브레스",
         description: "리오레우스가 뜨거운 화염 브레스를 발사한다.",
-        damage: 20,
-        defendDifficulty: 48,
-        dodgeDifficulty: 55,
+        damage: 18,
+        defendDifficulty: 44,
+        dodgeDifficulty: 48,
         cooldown: 2
     },
     rathian_01: {
         name: "물기",
         description: "리오레이아가 강하게 물어뜯는다.",
-        damage: 12,
+        damage: 9,
         defendDifficulty: 57,
         dodgeDifficulty: 62
     },
@@ -193,7 +193,7 @@ export const bossPatterns = {
     rathian_03: {
         name: "화염탄",
         description: "리오레이아가 입에서 거대한 불덩이를 발사한다.",
-        damage: 15,
+        damage: 13,
         defendDifficulty: 61,
         dodgeDifficulty: 56,
         cooldown: 1
@@ -209,14 +209,14 @@ export const bossPatterns = {
     mephisto_01: {
         name: "아우스레제",
         description: "메피스토가 마법으로 공격한다.",
-        damage: 10,
+        damage: 8,
         defendDifficulty: 37,
         dodgeDifficulty: 40
     },
     mephisto_02: {
         name: "스트레이트 플러시",
         description: "메피스토가 마법으로 흑염을 투사하여 공격한다.",
-        damage: 12,
+        damage: 10,
         defendDifficulty: 38,
         dodgeDifficulty: 41,
         cooldown: 1
@@ -224,7 +224,7 @@ export const bossPatterns = {
     mephisto_03: {
         name: "너는 참으로 아름답구나",
         description: "메피스토의 마법으로 흑염이 솟구친다.",
-        damage: 16,
+        damage: 14,
         defendDifficulty: 39,
         dodgeDifficulty: 42,
         cooldown: 2
@@ -247,8 +247,8 @@ export const bossPatterns = {
                 difficulty: 10,
                 success: "보스가 완전히 조여오기 전에 탈출해냈다.",
                 fail: "탈출에 실패했다.",
-                successDamage: 5,
-                failDamage: 4
+                successDamage: 1,
+                failDamage: 6
             },
             {
                 text: "틈을 봐서 보스의 머리를 노린다",
@@ -271,14 +271,14 @@ export const bossPatterns = {
         contractChoices: [
             {
                 text: "생명",
-                description: "메피스토의 체력을 회복시킨다.",
-                heal: 40,
+                description: "메피스토의 체력을 36 회복시킨다.",
+                heal: 36,
                 result: "메피스토의 체력이 회복됐다."
             },
             {
                 text: "피",
-                description: "즉시 피해를 입는다.",
-                damage: 20,
+                description: "즉시 피해 18을 입는다.",
+                damage: 18,
                 result: "피해를 입었다."
             },
             {
