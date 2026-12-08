@@ -1048,6 +1048,7 @@ export const bosses = {
     woltaxerg: {
         id: "woltaxerg",
         name: "흑의 기수 볼타제르크",
+        bgm: "assets/bgm/woltaxerg.mp3",
         progressDifficultyBonus: 12,
         progressDifficultyStart: 2,
         maxHp: 444,
