@@ -3270,15 +3270,6 @@ function renderBoss() {
         );
     }
     
-    // 덫 제거
-    if (f.id === "trapper" && f.trapActive) {
-        addBossButton(
-            "덫을 해체한다",
-            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
-            () => bossAction("removeTrap")
-        );
-    }
-
     // 방어와 회피
     addBossButton(
         "방어한다",
@@ -3300,6 +3291,16 @@ function renderBoss() {
             () => bossAction("weak")
         );
     }
+    
+    // 덫 제거
+    if (f.id === "trapper" && f.trapActive) {
+        addBossButton(
+            "덫을 해체한다",
+            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
+            () => bossAction("removeTrap")
+        );
+    }
+
 
     // 기존 특수 대응
     if (Array.isArray(f.pattern.special)) {
