@@ -546,7 +546,7 @@ export const bosses = {
         id: "mephisto",
         name: "메피스토",
         bgm: "assets/bgm/trapper.mp3",
-        maxHp: 266,
+        maxHp: 246,
         intro: "죽여주마 메피스토",
         weaponAffinity: {
             sword: 1.2,
