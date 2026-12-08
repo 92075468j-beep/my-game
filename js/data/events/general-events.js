@@ -1737,6 +1737,44 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_057",
+        progress: 3,
+        title: "빙결의 소나타",
+        category: "의뢰",
+        spawnChance: 50,
+        statRequirement: {combat: 36},
+        checkFactionRequirement: "hunter_guild",
+        text: "레이기에나를 토벌하는 퀘스트가 내걸렸다.\n[육산호의 대지의 주인. 포식대상인 라피노스 무리를 노리고 나타나서 전신에 냉기를 뿜어 사냥감의 움직임을 둔화시키면서 사냥을 한다.]",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 48},
+                success: {
+                    result: "빙결시키는 공격에 주의하며 레이기에나를 토벌했다.",
+                    effects: {asset: 4, fame: 1, combat: 1, hp: -3, weaponMastery: 4}
+                },
+                failure: {
+                    result: "레이기에나를 토벌했지만 냉기에 몸이 둔해진 사이 공격을 정통으로 당하고 말았다.",
+                    effects: {asset: 4, fame: 1, combat: 1, hp: -10, weaponMastery: 4}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 44},
+                success: {
+                    result: "레나가 도와주자 레이기에나의 토벌은 꽤나 할만했다. 토벌 직후 함께 추위에 떨며 돌아갔다.",
+                    effects: {asset: 3, hp: -2, fame: 1, weaponMastery: 2, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나의 도움으로 레이기에나를 상대하는것은 할만했지만 무리해서 싸우려다 부상을 당하고 말았다. 토벌이 끝나고 레나는 한기에 떨면서도 당신의 상처를 걱정했다.",
+                    effects: {asset: 3, hp: -8, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
