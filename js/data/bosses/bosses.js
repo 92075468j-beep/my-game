@@ -539,7 +539,7 @@ export const bosses = {
             fame: 2,
             combat: 4,
             weaponMastery: 8,
-            hp: 15
+            hp: 30
         }
     },
     mephisto: {
@@ -614,11 +614,11 @@ export const bosses = {
             }
         ],
         rewards: {
-            asset: 18,
-            fame: 2,
-            combat: 4,
-            weaponMastery: 8,
-            hp: 15
+            asset: 21,
+            fame: 3,
+            combat: 5,
+            weaponMastery: 10,
+            hp: 40
         }
     },
     seregios: {
