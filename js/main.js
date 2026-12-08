@@ -2741,9 +2741,7 @@ function startBoss(id, type = "normal") {
         bossAttackBonus: 0,
         bossDefenseBonus: 0,
         bossDamageBonus: 0,
-        bossDamageReduction: 0,
-        trapActive: false,
-        trapNextTurn: id === "trapper" ? 3 : null,
+        bossDamageReduction: 0
     };
 
     state.boss = {
@@ -2759,7 +2757,13 @@ function startBoss(id, type = "normal") {
         type,
         hidden: type === "hidden",
         contractDifficultyBonus: 0,
+        
+        contractDifficultyBonus: 0,
 
+        // 덫사냥꾼 덫 상태
+        trapActive: false,
+        trapNextTurn: id === "trapper" ? 3 : null,
+        
         // 패턴별 재사용 가능 턴
         patternReadyAt: {}
     };
@@ -3435,13 +3439,13 @@ function bossAction(kind, index, targetIndex = null) {
         playerDamage = p.opening ? 0 : incomingDamage;
     
         msg =
-            `덫 제거 판정 ${r.total}/${r.difficulty} ` +
+            `덫 해체 판정 ${r.total}/${r.difficulty} ` +
             `${r.success ? "성공" : "실패"}` +
-            `\n덫 제거 성공` +
+            `\n덫 해체 성공` +
             (r.success
                 ? ""
-                : "\n제거 중 부상 · 피해 3") +
-            "\n덫 재설치 대기 시작";
+                : "\n해체 중 부상 · 피해 6") +
+            "\n덫사냥꾼은 다시 덫을 준비하기 시작한다.";
     }
 
     // 공격
