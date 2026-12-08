@@ -3254,7 +3254,7 @@ function renderBoss() {
                 </p>
             ` : ""}
 
-                ${b.deathDomain ? `
+                ${f.deathDomainDamageRate > 0 ? `
                 <p class="danger">
                     죽음의 권역 · 턴 종료 시 현재 HP의 ${Number(f.deathDomainDamageRate || 0) * 100}% 피해
                 </p>
@@ -3559,7 +3559,10 @@ function bossAction(kind, index, targetIndex = null) {
     if (kind === "removeTrap") {
         if (!f.trapActive) return;
     
-        const r = statRoll("combat", 24);
+        const r = statRoll(
+            "combat",
+            24 + Number(f.phaseDifficultyBonus || 0)
+        );
     
         f.trapActive = false;
         f.trapNextTurn = f.turn + 6;
@@ -3733,7 +3736,8 @@ function bossAction(kind, index, targetIndex = null) {
             Number(o.difficulty ?? 10) +
             Number(p.specialDifficultyBonus || 0) +
             Number(f.contractDifficultyBonus || 0) +
-            Number(f.progressDifficultyBonus || 0),
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0),
             getWeaponEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
