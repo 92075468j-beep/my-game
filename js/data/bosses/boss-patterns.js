@@ -76,21 +76,35 @@ export const bossPatterns = {
     woltaxerg_01: {
         name: "사신기-데스사이즈",
         description: "볼타제르크가 낫을 두 번 휘둘렀다.",
-        damage: 20,
-        defendDifficulty: 36,
-        dodgeDifficulty: 54
+        damage: 14,
+        defendDifficulty: 18,
+        dodgeDifficulty: 24
     },
     woltaxerg_02: {
-        name: "말발굽",
-        description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.",
-        damage: 0,
-        opening: true
+        name: "내려찍기",
+        description: "볼타제르크는 낫을 가볍게 내려쳤다.",
+        damage: 8,
+        defendDifficulty: 14,
+        dodgeDifficulty: 20
     },
     woltaxerg_03: {
+        name: "죽음의 격류",
+        description: "볼타제르크는 낫으로 휩쓸었다.",
+        damage: 16,
+        defendDifficulty: 26,
+        dodgeDifficulty: 30
+    },
+    woltaxerg_04: {
         name: "명부집행",
         description: "\"안식에 들 생각은 말도록.\"",
-        damage: 44,
-        expose: true
+        damage: 24,
+        defendDifficulty: 22,
+        dodgeDifficulty: 28  
+    },
+    woltaxerg_05: {
+        name: "만용",
+        description: "볼타제르크는 당신의 행동을 지켜보고 있다.",
+        damage: 0
     },
     bite: {
         name: "물기",

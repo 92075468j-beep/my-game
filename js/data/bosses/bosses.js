@@ -1052,7 +1052,8 @@ export const bosses = {
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
         weaponAffinity: {
             sword: 1.3,
-            blunt: 0.7
+            blunt: 0.8,
+            ranged: 0.8
         },
         attackDamage: 5,
         weakAttackDamage: 18,
@@ -1066,11 +1067,19 @@ export const bosses = {
                 patterns: [
                     {
                         id: "woltaxerg_01",
-                        weight: 60
+                        weight: 20
                     },
                     {
                         id: "woltaxerg_02",
-                        weight: 40
+                        weight: 15
+                    },
+                    {
+                        id: "woltaxerg_03",
+                        weight: 15
+                    },
+                    {
+                        id: "woltaxerg_05",
+                        weight: 50
                     }
                 ]
             },
@@ -1082,19 +1091,25 @@ export const bosses = {
                         weight: 30
                     },
                     {
-                        id: "woltaxerg_02",
+                        id: "woltaxerg_04",
                         weight: 30
                     },
                     {
-                        id: "woltaxerg_03",
-                        weight: 40
+                        id: "woltaxerg_05",
+                        weight: 30
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
                     }
                 ]
             }
         ],
         rewards: {
             asset: 20,
-            weaponMastery: 10
+            weaponMastery: 18,
+            combat: 8,
+            traitsAdd: "죽음살해자"
         }
     },
     vorpal_rabbit: {
