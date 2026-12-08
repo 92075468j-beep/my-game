@@ -3213,7 +3213,7 @@ function renderBoss() {
                 
                 ${f.id === "trapper" && f.trapActive ? `
                 <p class="danger">
-                    덫 설치됨 · 행동할 때마다 피해 3
+                    덫 설치됨 · 행동할 때마다 피해 2
                 </p>
             ` : ""}
 
@@ -3767,7 +3767,7 @@ function bossAction(kind, index, targetIndex = null) {
         f.trapActive &&
         kind !== "removeTrap"
     ) {
-        trapDamage = 3;
+        trapDamage = 2;
     }
 
     // 보스에게 주는 피해 증가
