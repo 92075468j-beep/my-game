@@ -2741,7 +2741,9 @@ function startBoss(id, type = "normal") {
         bossAttackBonus: 0,
         bossDefenseBonus: 0,
         bossDamageBonus: 0,
-        bossDamageReduction: 0
+        bossDamageReduction: 0,
+        trapActive: false,
+        trapNextTurn: id === "trapper" ? 3 : null,
     };
 
     state.boss = {
@@ -2996,7 +2998,23 @@ function bossTurn() {
 
     f.turn++;
 
-    const phase = bossPhase();
+        const phase = bossPhase();
+        
+        // 덫사냥꾼 덫 설치
+    if (
+        f.id === "trapper" &&
+        !f.trapActive &&
+        f.turn >= f.trapNextTurn
+    ) {
+        f.trapActive = true;
+    
+        state.log.unshift(
+            "덫사냥꾼이 전장에 덫을 설치했다."
+        );
+    
+        document.getElementById("log").textContent =
+            state.log.join("\n\n");
+    }
 
     if (phase !== f.phase) {
         f.phase = phase;
@@ -3102,6 +3120,12 @@ function renderBoss() {
                 <p>
                     HP: ${f.hp} / ${f.maxHp}
                 </p>
+                
+                ${f.id === "trapper" && f.trapActive ? `
+                <p class="danger">
+                    덫 설치됨 · 행동할 때마다 피해 3
+                </p>
+            ` : ""}
 
                 <div class="bar">
                     <div style="width:${hpPercent}%"></div>
@@ -3123,7 +3147,7 @@ function renderBoss() {
                 ` : ""}
 
                 ${f.weak
-                    ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
+                    ? '<p class="gold">보스의 약점이 노출되었다.</p>'
                     : ""}
             </div>
         `;
@@ -3197,7 +3221,7 @@ function renderBoss() {
                 ` : ""}
 
                 ${f.weak
-                    ? '<p class="gold">보스의 약점이 노출되었습니다!</p>'
+                    ? '<p class="gold">보스의 약점이 노출되었다.</p>'
                     : ""}
             </div>
         `;
@@ -3230,28 +3254,37 @@ function renderBoss() {
 
             addBossButton(
                 `${targetBoss.name}을(를) 공격한다`,
-                "무기로 해당 보스를 공격합니다. 현재 행동을 예고한 보스의 공격은 그대로 적용됩니다.",
+                "현재 행동을 예고한 보스의 공격은 그대로 적용된다.",
                 () => bossAction("attack", null, index)
             );
         });
     } else {
         addBossButton(
             "공격한다",
-            "무기로 보스를 공격합니다.",
+            "무기로 보스를 공격한다.",
             () => bossAction("attack")
+        );
+    }
+    
+    // 덫 제거
+    if (f.id === "trapper" && f.trapActive) {
+        addBossButton(
+            "덫을 해체한다",
+            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
+            () => bossAction("removeTrap")
         );
     }
 
     // 방어와 회피
     addBossButton(
         "방어한다",
-        "현재 보스의 공격 피해를 줄입니다.",
+        "현재 보스의 공격 피해를 줄인다.",
         () => bossAction("defend")
     );
 
     addBossButton(
         "회피한다",
-        "현재 보스의 공격을 피합니다.",
+        "현재 보스의 공격을 피한다.",
         () => bossAction("dodge")
     );
 
@@ -3259,7 +3292,7 @@ function renderBoss() {
     if (f.weak) {
         addBossButton(
             "약점을 공격한다",
-            "현재 보스의 노출된 약점을 공격합니다.",
+            "현재 보스의 노출된 약점을 공격한다.",
             () => bossAction("weak")
         );
     }
@@ -3273,7 +3306,7 @@ function renderBoss() {
 
             addBossButton(
                 `${option.text} (난이도 ${difficulty})`,
-                "현재 보스의 패턴에 특수 대응합니다.",
+                "현재 보스의 패턴에 특수 대응한다.",
                 () => bossAction("special", index)
             );
         });
@@ -3369,6 +3402,7 @@ function bossAction(kind, index, targetIndex = null) {
     let bossDamage = 0;
     let playerDamage = 0;
     let msg = "";
+    let trapDamage = 0;
 
     // 실제 공격 대상
     let targetMember = null;
@@ -3385,6 +3419,29 @@ function bossAction(kind, index, targetIndex = null) {
         } else {
             targetMember = f;
         }
+    }
+    
+    // 덫 제거
+    if (kind === "removeTrap") {
+        if (!f.trapActive) return;
+    
+        const r = statRoll("combat", 28);
+    
+        f.trapActive = false;
+        f.trapNextTurn = f.turn + 6;
+    
+        trapDamage = r.success ? 0 : 6;
+    
+        playerDamage = p.opening ? 0 : incomingDamage;
+    
+        msg =
+            `덫 제거 판정 ${r.total}/${r.difficulty} ` +
+            `${r.success ? "성공" : "실패"}` +
+            `\n덫 제거 성공` +
+            (r.success
+                ? ""
+                : "\n제거 중 부상 · 피해 3") +
+            "\n덫 재설치 대기 시작";
     }
 
     // 공격
@@ -3613,6 +3670,15 @@ function bossAction(kind, index, targetIndex = null) {
     // 빈틈이 있는 패턴은 피해를 주지 않음
     if (p.opening)
         playerDamage = 0;
+        
+    // 덫이 설치된 동안 행동할 때마다 피해
+    if (
+        f.id === "trapper" &&
+        f.trapActive &&
+        kind !== "removeTrap"
+    ) {
+        trapDamage = 3;
+    }
 
     // 보스에게 주는 피해 증가
     if (bossDamage > 0) {
@@ -3628,6 +3694,12 @@ function bossAction(kind, index, targetIndex = null) {
             playerDamage -
             Number(f.preparation?.bossDamageReduction || 0)
         );
+    }
+    
+    // 덫 피해는 일반 피해 감소 효과와 별도로 적용
+    if (trapDamage > 0) {
+        playerDamage += trapDamage;
+        msg += `\n덫 피해 ${trapDamage}`;
     }
 
     bossDamage = Number.isFinite(bossDamage)
