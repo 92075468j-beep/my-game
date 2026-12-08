@@ -1817,6 +1817,18 @@ export const userEvents = [
         ]
     },
     {
+        id: "hidden_boss_event_03",
+        progress: 4,
+        title: "최후통첩",
+        category: "히든 보스",
+        traitRequirement: "죽음살해자",
+        spawnChance: 90,
+        text: "죽음이 당신을 찾아왔다.",
+        choices: [
+            {text: "도망칠 곳은 없다", hiddenBoss: "death"}
+        ]
+    },
+    {
         id: "auto_event_001",
         progress: 1,
         title: "갑작스러운 사고",

@@ -1118,59 +1118,61 @@ export const bosses = {
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
         weaponAffinity: {
-            sword: 1.3,
-            blunt: 0.8,
-            ranged: 0.8
+            sword: 0.4,
+            blunt: 0.4,
+            polearm: 0.4,
+            ranged: 0.4,
+            magic: 0.4
         },
         deathDomain: {
             damageRate: 0.1
         },
-        attackDamage: 5,
-        weakAttackDamage: 18,
-        attackDifficulty: 36,
-        defendDifficulty: 18,
-        dodgeDifficulty: 24,
+        attackDamage: 4,
+        weakAttackDamage: 30,
+        attackDifficulty: 44,
+        defendDifficulty: 70,
+        dodgeDifficulty: 70,
         weakAttackDifficulty: 0,
         phases: [
             {
                 hpThreshold: 100,
                 patterns: [
                     {
-                        id: "woltaxerg_01",
+                        id: "death_01",
                         weight: 20
                     },
                     {
-                        id: "woltaxerg_02",
-                        weight: 15
+                        id: "death_02",
+                        weight: 20
                     },
                     {
-                        id: "woltaxerg_03",
-                        weight: 15
+                        id: "death_03",
+                        weight: 10
                     },
                     {
-                        id: "woltaxerg_05",
+                        id: "death_05",
                         weight: 50
                     }
                 ]
             },
             {
-                hpThreshold: 50,
+                hpThreshold: 44,
                 patterns: [
                     {
-                        id: "woltaxerg_01",
-                        weight: 30
+                        id: "death_02",
+                        weight: 20
                     },
                     {
-                        id: "woltaxerg_04",
-                        weight: 30
+                        id: "death_03",
+                        weight: 20
                     },
                     {
-                        id: "woltaxerg_05",
-                        weight: 30
+                        id: "death_04",
+                        weight: 20
                     },
                     {
-                        id: "opening",
-                        weight: 10
+                        id: "death_06",
+                        weight: 40
                     }
                 ]
             }

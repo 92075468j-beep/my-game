@@ -106,6 +106,53 @@ export const bossPatterns = {
         description: "볼타제르크는 당신의 행동을 지켜보고 있다.",
         damage: 0
     },
+    death_01: {
+        name: "수확",
+        description: "사신은 죽음을 거두러 낫을 휘둘렀다.",
+        damage: 12,
+        defendDifficulty: 70,
+        dodgeDifficulty: 73,
+        cooldown: 1
+    },
+    death_02: {
+        name: "진혼무도",
+        description: "사신은 낫을 연달아 둥글게 휘둘렀다.",
+        damage: 13,
+        defendDifficulty: 72,
+        dodgeDifficulty: 75,
+        cooldown: 1
+    },
+    death_03: {
+        name: "머멘토 모리",
+        description: "죽음의 속삭임이 당신을 압박한다.",
+        damage: 14,
+        defendDifficulty: 74,
+        dodgeDifficulty: 99,
+        cooldown: 2
+    },
+    death_04: {
+        name: "Walzer an der Schwelle zum Tod",
+        description: "죽음이 당신과 춤을 추고 있다.",
+        damage: 16,
+        defendDifficulty: 83,
+        dodgeDifficulty: 86,
+        cooldown: 3
+    },
+    death_05: {
+        name: "기다림",
+        description: "사신은 당신의 다음 행동을 기다리고 있다.",
+        damage: 0,
+        opening: true,
+        expose: true,
+        cooldown: 2
+    },
+    death_06: {
+        name: "기다림",
+        description: "사신은 당신에게 올 필연을 기다리고 있다.",
+        damage: 0,
+        opening: true,
+        cooldown: 2
+    },
     bite: {
         name: "물기",
         description: "보스가 이빨로 물어뜯어 공격한다.",
