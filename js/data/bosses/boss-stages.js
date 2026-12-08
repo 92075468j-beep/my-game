@@ -81,7 +81,7 @@ export const bossStages = {
                 weight: 800,
                 factionRequirement: "hunter_guild",
                 intro:"[가장 강하고 무서운 한 쌍]",
-                bgm: "audio/rathian.mp3"
+                bgm: "assets/bgm/rathian.mp3"
             }
         ],
         gatePool: [
