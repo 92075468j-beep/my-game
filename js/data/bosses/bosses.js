@@ -1112,6 +1112,76 @@ export const bosses = {
             traitsAdd: "죽음살해자"
         }
     },
+    death: {
+        id: "death",
+        name: "사신",
+        maxHp: 444,
+        intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
+        weaponAffinity: {
+            sword: 1.3,
+            blunt: 0.8,
+            ranged: 0.8
+        },
+        deathDomain: {
+            damageRate: 0.1
+        },
+        attackDamage: 5,
+        weakAttackDamage: 18,
+        attackDifficulty: 36,
+        defendDifficulty: 18,
+        dodgeDifficulty: 24,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "woltaxerg_01",
+                        weight: 20
+                    },
+                    {
+                        id: "woltaxerg_02",
+                        weight: 15
+                    },
+                    {
+                        id: "woltaxerg_03",
+                        weight: 15
+                    },
+                    {
+                        id: "woltaxerg_05",
+                        weight: 50
+                    }
+                ]
+            },
+            {
+                hpThreshold: 50,
+                patterns: [
+                    {
+                        id: "woltaxerg_01",
+                        weight: 30
+                    },
+                    {
+                        id: "woltaxerg_04",
+                        weight: 30
+                    },
+                    {
+                        id: "woltaxerg_05",
+                        weight: 30
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            asset: 44,
+            weaponMastery: 20,
+            combat: 8,
+            traitsAdd: "죽음모독자"
+        }
+    },
     vorpal_rabbit: {
         id: "vorpal_rabbit",
         name: "보팔 래빗",

@@ -3223,6 +3223,12 @@ function renderBoss() {
                 </p>
             ` : ""}
 
+                ${b.deathDomain ? `
+                <p class="danger">
+                    죽음의 권역 · 턴 종료 시 현재 HP의 ${Number(b.deathDomain.damageRate || 0) * 100}% 피해
+                </p>
+            ` : ""}
+
                 <div class="bar">
                     <div style="width:${hpPercent}%"></div>
                 </div>
@@ -3499,6 +3505,7 @@ function bossAction(kind, index, targetIndex = null) {
     let playerDamage = 0;
     let msg = "";
     let trapDamage = 0;
+    let deathDomainDamage = 0;
 
     // 실제 공격 대상
     let targetMember = null;
@@ -3864,11 +3871,28 @@ function bossAction(kind, index, targetIndex = null) {
         );
     }
 
-    // 플레이어 피해 적용
+    // 플레이어 일반 피해 적용
     state.hp = Math.max(
         0,
         Number(state.hp || 0) - playerDamage
     );
+
+    // 죽음의 권역 피해 적용
+    if (b.deathDomain && state.hp > 0) {
+        deathDomainDamage = Math.max(
+            1,
+            Math.floor(
+                state.hp * Number(b.deathDomain.damageRate || 0)
+            )
+        );
+
+        state.hp = Math.max(
+            0,
+            state.hp - deathDomainDamage
+        );
+
+        msg += `\n죽음의 권역 · 현재 HP 비례 피해 ${deathDomainDamage}`;
+    }
 
     render();
 
@@ -3878,7 +3902,7 @@ function bossAction(kind, index, targetIndex = null) {
     }
 
     // 플레이어 피격 효과
-    if (playerDamage > 0) {
+    if (playerDamage > 0 || deathDomainDamage > 0) {
         playHitEffect("stats", "player-hit-effect");
     }
 
@@ -3893,6 +3917,13 @@ function bossAction(kind, index, targetIndex = null) {
         `${bossDamage ? `\n${damageTargetName} 피해 ${bossDamage}` : ""}` +
         `${playerDamage ? `\n받은 피해 ${playerDamage}` : ""}`
     );
+
+    // 죽음의 권역 전용 피해 로그
+    if (deathDomainDamage > 0) {
+        state.log.unshift(
+            `죽음의 모래시계\n죽음에 향하는 모래시계가 흐르고 있다. 피해 : ${deathDomainDamage}`
+        );
+    }
 
     document.getElementById("log").textContent =
         state.log.join("\n\n");
