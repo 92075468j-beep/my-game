@@ -1031,6 +1031,9 @@ export const bosses = {
             weaponMastery: 12,
             traitsAdd: "진오우거 아종의 소재를 보유",
             hp: 45,
+            questProgress: {
+                "인도하는 땅": 1
+            }
         },
         factionRewards: [
             {

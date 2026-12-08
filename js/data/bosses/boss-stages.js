@@ -60,13 +60,13 @@ export const bossStages = {
             },
             {
                 id: "zinogre",
-                weight: 1000,
+                weight: 2000,
                 factionRequirement: "hunter_guild",
                 questRequirement: {
                     id: "인도하는 땅",
                     active: true,
                     min: 0,
-                    max: 1
+                    max: 0
                 }
             }
         ]
