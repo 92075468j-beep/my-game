@@ -73,20 +73,20 @@ export const bossPatterns = {
         expose: true,
         cooldown: 2
     },
-    sanspattern01: {
+    woltaxerg_01: {
         name: "사신기-데스사이즈",
         description: "볼타제르크가 낫을 두 번 휘둘렀다.",
         damage: 20,
         defendDifficulty: 36,
         dodgeDifficulty: 54
     },
-    sanspattern02: {
+    woltaxerg_02: {
         name: "말발굽",
         description: "말이 발을 구른다. 공격할 틈이 생길 것 같다.",
         damage: 0,
         opening: true
     },
-    sanspattern03: {
+    woltaxerg_03: {
         name: "명부집행",
         description: "\"안식에 들 생각은 말도록.\"",
         damage: 44,

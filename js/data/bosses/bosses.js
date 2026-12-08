@@ -1043,8 +1043,8 @@ export const bosses = {
             }
         ]
     },
-    black_sans: {
-        id: "black_sans",
+    woltaxerg: {
+        id: "woltaxerg",
         name: "흑의 기수 볼타제르크",
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
@@ -1063,11 +1063,11 @@ export const bosses = {
                 hpThreshold: 100,
                 patterns: [
                     {
-                        id: "sanspattern01",
+                        id: "woltaxerg_01",
                         weight: 60
                     },
                     {
-                        id: "sanspattern02",
+                        id: "woltaxerg_02",
                         weight: 40
                     }
                 ]
@@ -1076,15 +1076,15 @@ export const bosses = {
                 hpThreshold: 50,
                 patterns: [
                     {
-                        id: "sanspattern01",
+                        id: "woltaxerg_01",
                         weight: 30
                     },
                     {
-                        id: "sanspattern02",
+                        id: "woltaxerg_02",
                         weight: 30
                     },
                     {
-                        id: "sanspattern03",
+                        id: "woltaxerg_03",
                         weight: 40
                     }
                 ]
