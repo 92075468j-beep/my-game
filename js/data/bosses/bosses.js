@@ -676,15 +676,15 @@ export const bosses = {
                     },
                     {
                         id: "scales",
-                        weight: 50
+                        weight: 35
                     },
                     {
                         id: "check",
-                        weight: 30
+                        weight: 40
                     },
                     {
                         id: "opening",
-                        weight: 10
+                        weight: 15
                     }
                 ]
             }
