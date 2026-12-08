@@ -210,22 +210,22 @@ export const bossPatterns = {
         name: "아우스레제",
         description: "메피스토가 마법으로 공격한다.",
         damage: 10,
-        defendDifficulty: 38,
-        dodgeDifficulty: 41
+        defendDifficulty: 37,
+        dodgeDifficulty: 40
     },
     mephisto_02: {
         name: "스트레이트 플러시",
-        description: "메피스토가 마법으로 공격한다.",
+        description: "메피스토가 마법으로 흑염을 투사하여 공격한다.",
         damage: 12,
-        defendDifficulty: 39,
-        dodgeDifficulty: 42,
+        defendDifficulty: 38,
+        dodgeDifficulty: 41,
         cooldown: 1
     },
     mephisto_03: {
         name: "너는 참으로 아름답구나",
-        description: "메피스토가 마법으로 강하게 공격한다.",
+        description: "메피스토의 마법으로 흑염이 솟구친다.",
         damage: 16,
-        defendDifficulty: 40,
+        defendDifficulty: 39,
         dodgeDifficulty: 42,
         cooldown: 2
     },
