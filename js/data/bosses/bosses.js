@@ -1003,19 +1003,23 @@ export const bosses = {
                 patterns: [
                     {
                         id: "zinogre_01",
-                        weight: 25
+                        weight: 11
                     },
                     {
                         id: "zinogre_02",
-                        weight: 25
+                        weight: 11
                     },
                     {
                         id: "zinogre_04",
-                        weight: 15
+                        weight: 8
                     },
                     {
                         id: "check",
-                        weight: 35
+                        weight: 20
+                    },
+                    {
+                        id: "zinogre_06",
+                        weight: 50
                     }
                 ]
             }
