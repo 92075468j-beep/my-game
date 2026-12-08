@@ -1358,7 +1358,7 @@ export const userEvents = [
         id: "event_045",
         progress: 1,
         title: "숙련된 헌터의 조언",
-        category: "일상",
+        category: "조우",
         spawnChance: 85,
         eventSeenExclusion: "event_045",
         checkFactionRequirement: "hunter_guild",
@@ -1691,9 +1691,9 @@ export const userEvents = [
     },
     {
         id: "event_055",
-        progress: 1,
+        progress: 2,
         title: "다시 만난 헌터",
-        category: "일상",
+        category: "조우",
         spawnChance: 65,
         eventSeenExclusion: "event_055",
         checkFactionRequirement: "hunter_guild",
@@ -1720,18 +1720,18 @@ export const userEvents = [
     },
     {
         id: "event_056",
-        progress: 1,
-        title: "다시 만난 헌터",
-        category: "일?상",
-        spawnChance: 45,
+        progress: 2,
+        title: "비자발적 참여",
+        category: "조우",
+        spawnChance: 50,
         eventSeenExclusion: "event_056",
         checkFactionRequirement: "hunter_guild",
-        text: "퀘스트를 마치고 거점으로 귀환하다가 이전에 숙련된 기술을 가르쳐주던 헌터를 다시 만났다. 그는 잘 성장하고 있는지 궁금하다며 도움이 필요하면 말하라고 한다.",
+        text: "당신은 퀘스트 게시판을 보며 오늘은 특별히 참여할 퀘스트가 없어 한가한 날이 되겠다고 생각하던 참이었다. \n\n\"안녕! 퀘스트 찾고있어?\"\n\n갑작스럽게 나타나 친숙하다는듯이 말하는 낯선 목소리에 돌아보자 조금 앳돼보이는 남성과 붉은 머리의 작은 소녀가 있었다.\n\n\"주, 주인님, 너무 갑작스럽게 다가가시면 이분도...\"\n\n\"괜찮아, 히나! 원래 헌터들은 다 친해! 그나저나 나랑 퀘스트 같이 갈래?\"\n\n당신이 대답, 아니, 무슨 퀘스트인지 물어보기도 전에 그가 손목을 붙잡고 끌고갔다.",
         choices: [
             {
-                text: "무기술을 더욱 전문적으로 알려달라고 한다.",
-                result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 12}
+                text: "붙잡히고 말았다...",
+                result: "그가 데려간 퀘스트는... 고룡의 토벌이었다. 세상에. 그는 한 손으로 커다란 톱을 들고, 한 손으로는 당신의 손목을 붙잡은 채 날듯이 뛰어다니면서 고룡이 해체되는 것을 보여줬다.\n\n\"어때? 재밌었지?\"\n\n...적어도 그에게 끌려다니면서 본 장면들은 잊혀지지는 않을 경험이었다.",
+                effects: { combat:4, weaponMastery: 4, fame: 2 }
             }
         ]
     },
