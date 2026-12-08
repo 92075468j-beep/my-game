@@ -268,7 +268,8 @@ export const bossPatterns = {
         name: "충전",
         description: "진오우거는 전력을 끌어모았다.",
         damage: 0,
-        opening: true
+        opening: true,
+        cooldown: 4
     },
     check: {
         name: "견제",

@@ -962,7 +962,7 @@ export const bosses = {
         id: "zinogre",
         name: "진오우거 아종",
         bgm: "assets/bgm/rathalos.mp3",
-        maxHp: 281,
+        maxHp: 272,
         rageMechanic: {
             triggerPattern: "zinogre_06",
 
