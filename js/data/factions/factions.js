@@ -19,14 +19,14 @@ export const factions = {
                 id: "hunter_rank_2",
                 name: "상위 랭크 헌터",
                 effects: {
-                    bossWeakDamage: 1.3
+                    bossWeakDamage: 1.2
                 }
             },
             {
                 id: "hunter_rank_3",
                 name: "마스터 랭크 헌터",
                 effects: {
-                    bossWeakDamage: 1.6
+                    bossWeakDamage: 1.4
                 }
             }
         ]
