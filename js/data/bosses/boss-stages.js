@@ -55,7 +55,7 @@ export const bossStages = {
         gateConditionalPool: [
             {
                 id: "rathalos",
-                weight: 400,
+                weight: 500,
                 factionRequirement: "hunter_guild"
             }
         ]
@@ -67,7 +67,7 @@ export const bossStages = {
         normalConditionalPool: [
             {
                 ids: ["rathalos_duo", "rathian_duo"],
-                weight: 300,
+                weight: 500,
                 factionRequirement: "hunter_guild",
                 intro:"[가장 강하고 무서운 한 쌍]",
                 bgm: "audio/rathian.mp3"

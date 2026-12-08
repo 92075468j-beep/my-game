@@ -1359,7 +1359,7 @@ export const userEvents = [
         progress: 1,
         title: "숙련된 헌터의 조언",
         category: "일상",
-        spawnChance: 35,
+        spawnChance: 65,
         eventSeenExclusion: "event_045",
         checkFactionRequirement: "hunter_guild",
         text: "퀘스트에 나섰다가 한 헌터를 만났다. 숙련자로 보이는 그는 당신의 싸움을 보고 솜씨를 눈여겨봤다며 자신에게 더 많은 것을 배워볼 것을 제안한다.",

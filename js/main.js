@@ -3295,7 +3295,7 @@ function renderBoss() {
     // 덫 제거
     if (f.id === "trapper" && f.trapActive) {
         addBossButton(
-            "덫을 해체한다",
+            "덫을 해제한다",
             "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
             () => bossAction("removeTrap")
         );
@@ -3440,12 +3440,12 @@ function bossAction(kind, index, targetIndex = null) {
         playerDamage = p.opening ? 0 : incomingDamage;
     
         msg =
-            `덫 해체 판정 ${r.total}/${r.difficulty} ` +
+            `덫 해제 판정 ${r.total}/${r.difficulty} ` +
             `${r.success ? "성공" : "실패"}` +
-            `\n덫 해체 성공` +
+            `\n덫 해제 성공` +
             (r.success
                 ? ""
-                : "\n해체 중 부상 · 피해 6") +
+                : "\n해제 중 부상 · 피해 6") +
             "\n덫사냥꾼은 다시 덫을 준비하기 시작한다.";
     }
 
