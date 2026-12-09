@@ -993,41 +993,35 @@ export const bosses = {
     },
     zinogre: {
         id: "zinogre",
-        name: "진오우거 아종",
+        name: "진오우거",
         bgm: "assets/bgm/zinogre.mp3",
         maxHp: 272,
         rageMechanic: {
             triggerPattern: "zinogre_06",
 
-            gauge: 80,
+            gauge: 90,
 
             damageBonus: 2,
             difficultyBonus: 2,
 
             heavyPatterns: [
                 { id: "zinogre_04", weight: 20 },
-                { id: "zinogre_05", weight: 20 },
-                { id: "zinogre_01", weight: 10 },
-                { id: "check", weight: 10 }
+                { id: "zinogre_03", weight: 20 },
+                { id: "zinogre_01", weight: 20 },
+                { id: "check", weight: 40 }
             ],
 
             cooldown: 5,
             openingPattern: "opening"
         },
-        intro: "[희미해진 경계선]\n" +
-            "\n" +
-            "갑작스럽게 생겨난 빙설 지대를 조사하던 도중 진오우거 아종이 습격해왔다.\n" +
-            "\n" +
-            "당장의 무사 귀환을 위해서라도, 앞으로의 조사를 위해서라도 싸움을 피할 수 없기에 당신은 무기를 뽑았다.\n" +
-            "\n" +
-            "[뇌광을 몸에 두른 그 모습 때문에 뇌랑룡이라 불리고 있는 아룡종 진오우거의 아종.식룡충과 공생하며 식룡충을 총알처럼 쏜다. 식룡충은 방출된 곳에 모여 공격한다. 용빛을 두른 상태에서는 더 많은 벌레를 끌어들여 위험도가 상승한다.]",
+        intro: "[월하뇌명]\n\n몬스터에 대해 조사하던 도중 갑작스럽게 나타난 진오우거가 발견됐다. 본래의 서식지 밖에서 나타난 진오우거는 인근 마을과 생태의 위협으로 판단되어 긴급 토벌 의뢰가 내려졌다.\n\n[뇌광을 몸에 두른 그 모습 때문에 뇌랑룡이라 불리고 있는 아룡종. 기복이 심한 산림에서 서식하기 때문에 발톱이 날카롭고 사지가 강인하게 발달해있다.]",
         weaponAffinity: {
             ranged: 0.8,
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: -4,
-        weakAttackDamage: 40,
+        attackDamage: -3,
+        weakAttackDamage: 36,
         attackDifficulty: 31,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
@@ -1087,12 +1081,13 @@ export const bosses = {
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
         weaponAffinity: {
-            sword: 1.3,
+            sword: 1.1,
+            polearm: 1.1,
             blunt: 0.8,
             ranged: 0.8
         },
-        attackDamage: 5,
-        weakAttackDamage: 18,
+        attackDamage: -6,
+        weakAttackDamage: 12,
         attackDifficulty: 36,
         defendDifficulty: 18,
         dodgeDifficulty: 24,
@@ -1142,9 +1137,9 @@ export const bosses = {
             }
         ],
         rewards: {
-            asset: 20,
+            asset: 14,
             weaponMastery: 18,
-            combat: 8,
+            combat: 6,
             traitsAdd: "죽음살해자"
         }
     },
@@ -1174,7 +1169,7 @@ export const bosses = {
                 deathDomainDamageRate: 0.15
             }
         ],
-        attackDamage: 4,
+        attackDamage: 0,
         weakAttackDamage: 12,
         attackDifficulty: 44,
         defendDifficulty: 70,
@@ -1257,16 +1252,20 @@ export const bosses = {
                     },
                     {
                         id: "charge",
-                        weight: 40
+                        weight: 10
                     },
                     {
                         id: "biting_neck",
+                        weight: 30
+                    },
+                    {
+                        id: "check",
                         weight: 40
                     }
                 ]
             },
             {
-                hpThreshold: 50,
+                hpThreshold: 20,
                 patterns: [
                     {
                         id: "bite",
@@ -1274,11 +1273,15 @@ export const bosses = {
                     },
                     {
                         id: "charge",
-                        weight: 30
+                        weight: 20
                     },
                     {
                         id: "biting_neck",
                         weight: 60
+                    },
+                    {
+                        id: "opening",
+                        weight: 10
                     }
                 ]
             }

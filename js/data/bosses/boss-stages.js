@@ -68,19 +68,12 @@ export const bossStages = {
             {
                 id: "rathalos",
                 weight: 800,
-                factionRequirement: "hunter_guild",
-                questExclusion: [ {id: "인도하는 땅", active: true} ]
+                factionRequirement: "hunter_guild"
             },
             {
                 id: "zinogre",
-                weight: 3000,
-                factionRequirement: "hunter_guild",
-                questRequirement: {
-                    id: "인도하는 땅",
-                    active: true,
-                    min: 0,
-                    max: 0
-                }
+                weight: 800,
+                factionRequirement: "hunter_guild"
             }
         ]
     },

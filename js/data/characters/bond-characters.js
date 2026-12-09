@@ -10,5 +10,8 @@ export const bondCharacters = {
     },
     알바레스: {
         max: 10
+    },
+    히나: {
+        max: 10
     }
 };

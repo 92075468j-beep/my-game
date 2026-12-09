@@ -1674,24 +1674,24 @@ export const userEvents = [
             {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
-    {
-        id: "event_054",
-        progress: 2,
-        title: "인도하는 땅",
-        category: "의뢰",
-        spawnChance: 70,
-        statRequirement: {combat: 24},
-        eventSeenExclusion: "event_054",
-        checkFactionRequirement: "hunter_guild",
-        text: "삼림 지대 생태계의 이변이 발견됐다. 갑작스럽게 빙설 지대가 생겨난 것이다. 길드는 사태 조사 후 곧 이 현상을 조사하러 파견될 헌터를 모집하기로 했다.",
-        choices: [
-            {text: "조사에 지원한다.", 
-            result: "당신은 갑작스럽게 나타난 생태의 이변을 조사하기 위한 파견에 지원하고 퀘스트가 올 때까지 단단히 준비해두기로 했다.",
-            effects: {questAccept: "인도하는 땅"}},
-            {text: "조사에 지원하지 않는다.", 
-            result: "당신은 이미 바쁘기에 지원하지 않기로 했다."}
-        ]
-    },
+    // {
+    //     id: "event_054",
+    //     progress: 2,
+    //     title: "인도하는 땅",
+    //     category: "의뢰",
+    //     spawnChance: 70,
+    //     statRequirement: {combat: 24},
+    //     eventSeenExclusion: "event_054",
+    //     checkFactionRequirement: "hunter_guild",
+    //     text: "삼림 지대 생태계의 이변이 발견됐다. 갑작스럽게 빙설 지대가 생겨난 것이다. 길드는 사태 조사 후 곧 이 현상을 조사하러 파견될 헌터를 모집하기로 했다.",
+    //     choices: [
+    //         {text: "조사에 지원한다.", 
+    //         result: "당신은 갑작스럽게 나타난 생태의 이변을 조사하기 위한 파견에 지원하고 퀘스트가 올 때까지 단단히 준비해두기로 했다.",
+    //         effects: {questAccept: "인도하는 땅"}},
+    //         {text: "조사에 지원하지 않는다.", 
+    //         result: "당신은 이미 바쁘기에 지원하지 않기로 했다."}
+    //     ]
+    // },
     {
         id: "event_055",
         progress: 2,
@@ -2019,6 +2019,32 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_066",
+        progress: 4,
+        title: "인도하는 땅 정찰",
+        category: "모험",
+        spawnChance: 100,
+        eventSeenExclusion: "event_066",
+        checkFactionRequirement: "hunter_guild",
+        statRequirement: {combat: 62},
+        questRequirement: {id: "인도하는 땅", active: true, min: 1},
+        text: "인도하는 땅에 정찰대로 파견됐다.",
+        choices: [
+            {
+                text: "정찰에 나선다.",
+                roll: {stat: "combat", difficulty: 68},
+                success: {
+                    result: "인도하는 땅은 대륙의 여러 환경과 몬스터들이 뒤섞인 기이한 생태를 띄고 있다는 점이 확인됐다. 위험도가 높은 몬스터들도 다수 발견됐지만 당신은 그 사이에서 무사히 첫 정찰 임무를 마쳤다.",
+                    effects: { questProgress: {"인도하는 땅": 1} }
+                },
+                failure: {
+                    result: "인도하는 땅은 대륙의 여러 환경과 몬스터들이 뒤섞인 기이한 생태를 띄고 있다는 점이 확인됐다. 정찰을 마치고 복귀하기까지 위험도가 높은 몬스터들과도 충돌이 잦아 부상을 면치는 못했다.",
+                    effects: { hp: -9, questProgress: {"인도하는 땅": 1} }
+                }
+            }
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
@@ -2048,8 +2074,24 @@ export const userEvents = [
         choices: [
             { text: "그녀를 도와 몬스터들을 처리한다.",
             result: "\"돌아가라고 했을텐데.\"\n\n그녀와 함께 손쉽게 해변의 몬스터들을 처리했다. 사실 당신의 도움이 없었어도 그녀의 실력으로 어려움은 없었을지도 모른다. 검을 집어넣은 그녀가 당신을 돌아봤다.\n\n\"...서로 없던 일로 하자. 방금 상대한 괴물들은 잊어. 그리고 이 해변에 다시 오지 마.\"\n\n그녀는 잠시 당신을 보고 고민하듯 싶더니 이내 어디론가 자리를 떴다.",
-            effects: { combat: 1, bondUnlock:"알바레스"} },
+            effects: { combat: 1, eventFlagsAdd:"알바레스_조우"} },
             { text: "돌아간다.", result: "당신은 그녀에게 현장을 맡기고 돌아갔다." }
+        ]
+    },
+    {
+        id: "character_event_03",
+        progress: { min: 2, max: 3 },
+        title: "의료 봉사",
+        category: "조우",
+        spawnChance: 80,
+        statRequirement: {hp: {max:60}},
+        eventSeenExclusion: "character_event_03",
+        text: "전투와 모험으로 쌓인 상처에 대충 붕대를 감으며 쉬고 있자, 어디선가 붉은 장발의 여성이 당신에게 다가왔다.\n\n\"괘, 괜찮으세요? 부상이 심하신데...\"\n\n그녀는 뒤늦게 자신을 의료원이라고 소개하며 무상으로 치료해줄테니 상처를 보게 해달라며 걱정스럽게 당신을 바라본다.",
+        choices: [
+            { text: "치료를 받는다.",
+            result: "그녀는 꽤나 전문적이고 복잡해보이는 기계 장비와 약물을 사용해 당신의 상처를 말끔히 치료했다.\n\n\"다음에는 조심해주세요..!\"",
+            effects: { hp: 36, eventFlagsAdd:"히나_조우"} },
+            { text: "사양한다.", result: "당신은 괜찮다며 걱정스럽게 당신을 붙잡으려는 그녀를 뿌리치고 떠났다." }
         ]
     },
     {
