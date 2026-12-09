@@ -2916,7 +2916,7 @@ async function startBoss(id, type = "normal") {
         const contributionLogs = [...contributionTotals.entries()]
             .sort((a, b) => b[1] - a[1])
             .map(([name, damage]) =>
-                `${name}이(가) 무페토 지바에게 ${damage.toLocaleString("ko-KR")}의 피해를 입혔다.`
+                `${name}이(가) ${b.name}에게 ${damage.toLocaleString("ko-KR")}의 피해를 입혔다.`
             );
 
         state.log.splice(1, 0, ...contributionLogs);
