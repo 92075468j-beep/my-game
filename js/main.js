@@ -2414,7 +2414,7 @@ function showEvent(
         const detail = effectSummary(effects, factionChanges);
 
         const logEntry =
-            `[${countGeneral ? state.turn : "시작"}] ${e.title || "이름 없는 사건"}\n${e.text || ""}` +
+            `[${isScene ? state.turn : (countGeneral ? state.turn : "시작")}] ${e.title || "이름 없는 사건"}\n${e.text || ""}` +
             `${detail ? `\n${detail}` : ""}`;
 
         state.log.unshift(logEntry);
