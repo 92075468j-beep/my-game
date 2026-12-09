@@ -1464,9 +1464,9 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             entry.traitExclusion
         );
 
-        const questExcluded = !checkQuestRequirement(
-            entry.questExclusion
-        );
+        const questExcluded = entry.questExclusion
+        ? !checkQuestRequirement(entry.questExclusion)
+        : true;
 
         const weight = Number(entry.weight ?? 100);
 
