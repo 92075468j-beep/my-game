@@ -4322,10 +4322,34 @@ if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
 }
 
 function bossWin() {
+    const f = state.boss;
+
+    if (!f) return;
+
+    // 보스 처치 스토리 이벤트
+    if (!f.duo && !f.defeatStoryPending) {
+        const b = bosses[f.id];
+
+        const defeatStory = b.storyEvents?.find(
+            story =>
+                story.trigger === "defeat" &&
+                !f.storyEventsSeen.includes(story.id)
+        );
+
+        if (defeatStory) {
+            f.defeatStoryPending = true;
+            f.storyEventsSeen.push(defeatStory.id);
+
+            showBossStory(defeatStory, () => {
+                bossWin();
+            });
+
+            return;
+        }
+    }
+
     stopRaidSync();
     stopBossBgm();
-
-    const f = state.boss;
 
     const defeatedBosses = f.duo
         ? f.members.map(member => bosses[member.id])
