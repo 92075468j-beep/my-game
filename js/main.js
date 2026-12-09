@@ -106,13 +106,6 @@ function startRaidSync() {
 
             f.hp = sharedHp;
 
-            // 다른 플레이어가 이미 토벌한 경우
-            if (data.boss.defeated) {
-                f.raidDefeated = true;
-                stopRaidSync();
-                alert("다른 플레이어가 레이드 보스를 토벌했습니다.");
-            }
-
             renderBoss();
 
         } catch (error) {
@@ -3642,8 +3635,6 @@ function render() {
 }
 async function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
-        if (f?.raidDefeated)
-        return;
     const b = bosses[f.id];
     const p = f.pattern || bossPatterns.claw;
         // 계약 패턴에서는 계약 선택만 허용
