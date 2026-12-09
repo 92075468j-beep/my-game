@@ -3962,82 +3962,44 @@ async function bossAction(kind, index, targetIndex = null) {
         ? Math.max(0, playerDamage)
         : 0;
 
-            // 레이드 보스 피해를 서버에 먼저 적용
-    let raidResult = null;
+    // 레이드 보스 피해를 서버에 먼저 적용
+let raidResult = null;
 
-        if (f.isRaid && bossDamage > 0) {
-            f.raidActionPending = true;
+if (f.isRaid && bossDamage > 0) {
+    try {
+        const response = await fetch("/api/raid/damage", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                boss_id: f.id,
+                run_id: state.runId,
+                character_name: state.name,
+                damage: bossDamage
+            })
+        });
 
-            try {
-                const response = await fetch("/api/raid/damage", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        boss_id: f.id,
-                        run_id: state.runId,
-                        character_name: state.name,
-                        damage: bossDamage
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error("레이드 피해 기록에 실패했습니다.");
-                }
-
-                const data = await response.json();
-
-                raidResult = Array.isArray(data.result)
-                    ? data.result[0]
-                    : data.result;
-
-                if (!raidResult) {
-                    throw new Error("레이드 서버 응답이 올바르지 않습니다.");
-                }
-
-            } catch (error) {
-                console.error("레이드 피해 전송 오류:", error);
-                alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
-                return;
-
-            } finally {
-                f.raidActionPending = false;
-            }
+        if (!response.ok) {
+            throw new Error("레이드 피해 기록에 실패했습니다.");
         }
-            const response = await fetch("/api/raid/damage", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    boss_id: f.id,
-                    run_id: state.runId,
-                    character_name: state.name,
-                    damage: bossDamage
-                })
-            });
 
-            if (!response.ok) {
-                throw new Error("레이드 피해 기록에 실패했습니다.");
-            }
+        const data = await response.json();
 
-            const data = await response.json();
+        raidResult = Array.isArray(data.result)
+            ? data.result[0]
+            : data.result;
 
-            raidResult = Array.isArray(data.result)
-                ? data.result[0]
-                : data.result;
-
-            if (!raidResult) {
-                throw new Error("레이드 서버 응답이 올바르지 않습니다.");
-            }
-
-        } catch (error) {
-            console.error("레이드 피해 전송 오류:", error);
-            alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
-            return;
+        if (!raidResult) {
+            throw new Error("레이드 서버 응답이 올바르지 않습니다.");
         }
+
+    } catch (error) {
+        console.error("레이드 피해 전송 오류:", error);
+        alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
+        return;
     }
+}
 
     // 보스 피해 적용
     const bossHpBefore = f.hp;
