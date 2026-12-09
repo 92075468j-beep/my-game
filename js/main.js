@@ -3964,7 +3964,7 @@ async function bossAction(kind, index, targetIndex = null) {
 
     // 레이드 보스 피해를 서버에 먼저 적용
 let raidResult = null;
-const raidFloorHp = Math.ceil(f.maxHp * 0.10);
+const raidFloorHp = Math.ceil(f.maxHp * 0.20);
 
 if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
     try {
