@@ -1931,7 +1931,7 @@ export const userEvents = [
     {
         id: "hidden_boss_event_test",
         progress: {min: 1, max: 4},
-        spawnChance: 0,
+        spawnChance: 100,
         title: "평범한 보스",
         category: "히든 보스",
         text: "당신은 숲을 모험하던 중 잠시 쉬어간다. 그런데 옆에 있는 굴 속에서 무언가 다가오는 것이 보인다.",
