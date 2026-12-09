@@ -44,7 +44,7 @@ export const bossStages = {
         gatePoolExclusion: {
             traits: [ ],
             factions: [ "hunter_guild" ],
-            quests: [ {id: "인도하는 땅", active: true} ]
+            quests: [ ]
         },
         
         normalPool: [
@@ -78,6 +78,13 @@ export const bossStages = {
         ]
     },
     "3": {
+
+        gatePoolExclusion: {
+            traits: [ ],
+            factions: [ "hunter_guild" ],
+            quests: [ ]
+        },
+
         normalPool: [
             "dummy_normal_boss"
         ],
@@ -94,7 +101,11 @@ export const bossStages = {
             "dummy_gate_boss"
         ],
         gateConditionalPool: [
-            {}
+            {
+                id: "nergigante",
+                weight: 800,
+                factionRequirement: "hunter_guild"
+            }
         ]
     },
     "4": {

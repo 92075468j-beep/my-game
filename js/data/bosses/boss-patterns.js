@@ -332,6 +332,13 @@ export const bossPatterns = {
         opening: true,
         cooldown: 4
     },
+    nergigante_00: {
+        name: "멸진권",
+        description: "네르기간테는 강하게 내려찍었다.",
+        damage: 16,
+        defendDifficulty: 68,
+        dodgeDifficulty: 73
+    },
     check: {
         name: "견제",
         description: "보스는 상황을 지켜보고 있다.",

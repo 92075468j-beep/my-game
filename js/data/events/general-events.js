@@ -2027,7 +2027,7 @@ export const userEvents = [
         eventSeenExclusion: "event_066",
         checkFactionRequirement: "hunter_guild",
         statRequirement: {combat: 62},
-        questRequirement: {id: "인도하는 땅", active: true, min: 1},
+        questRequirement: {id: "인도하는 땅", active: true, min: 0},
         text: "인도하는 땅에 정찰대로 파견됐다.",
         choices: [
             {

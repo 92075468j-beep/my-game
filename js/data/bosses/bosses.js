@@ -1059,10 +1059,7 @@ export const bosses = {
             combat: 6,
             weaponMastery: 12,
             traitsAdd: "진오우거 아종의 소재를 보유",
-            hp: 45,
-            questProgress: {
-                "인도하는 땅": 1
-            }
+            hp: 45
         },
         factionRewards: [
             {
@@ -1071,6 +1068,66 @@ export const bosses = {
                 effect: "promote"
             }
         ]
+    },
+    nergigante: {
+        id: "nergigante",
+        name: "네르기간테",
+        maxHp: 406,
+        intro: "네르기간테의 임시 데이터",
+         storyEvents: [
+            {
+                id: "nergigante_defeat",
+                trigger: "defeat",
+                category: "보스 격파",
+                title: "네르기간테",
+                text: "네르기간테가 도망갔다.",
+                choices: [
+                    {
+                        text: "네르기간테를 추적한다.",
+                        resultText: "추적하기로 했다.",
+                        effects: {questAccept: "인도하는 땅"}
+                    },
+                    {
+                        text: "추적하지 않는다.",
+                        resultText: "추적하지 않았다."
+                    }
+                ]
+            }
+        ],
+        weaponAffinity: {
+            ranged: 0.7,
+            polearm: 1.2,
+            blunt: 1.2,
+            sword: 0.8
+        },
+        attackDamage: -3,
+        weakAttackDamage: 12,
+        attackDifficulty: 60,
+        defendDifficulty: 70,
+        dodgeDifficulty: 70,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "nergigante_00",
+                        weight: 50
+                    },
+                    {
+                        id: "check",
+                        weight: 50
+                    },
+                ]
+            }
+        ],
+        rewards: {
+            asset: 20,
+            fame: 2,
+            combat: 6,
+            weaponMastery: 12,
+            hp: 60
+        }
     },
     woltaxerg: {
         id: "woltaxerg",
