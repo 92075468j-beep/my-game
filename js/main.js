@@ -2729,8 +2729,36 @@ function addBossButton(text, info, fn) {
     button.onclick = fn;
     document.getElementById("choices").appendChild(button);
 }
-function startBoss(id, type = "normal") {
+async function startBoss(id, type = "normal") {
     const b = bosses[id];
+
+    let raidData = null;
+
+    // 사피지바는 서버의 공용 체력을 불러온다.
+    if (id === "safijiiva") {
+        try {
+            const response = await fetch(
+                "/api/raid/state?boss_id=safijiiva"
+            );
+
+            if (!response.ok) {
+                throw new Error("레이드 정보를 불러오지 못했습니다.");
+            }
+
+            raidData = await response.json();
+
+            if (raidData.boss.defeated) {
+                alert("이미 토벌된 레이드 보스입니다.");
+                return;
+            }
+
+        } catch (error) {
+            console.error("레이드 조회 오류:", error);
+            alert("레이드 정보를 불러오지 못했습니다. 다시 시도해 주세요.");
+            return;
+        }
+    }
+
     playBossBgm(b.bgm);
 
         // 다음 보스전 준비 효과를 이번 전투에 적용
@@ -2746,8 +2774,10 @@ function startBoss(id, type = "normal") {
 
     state.boss = {
         id,
-        hp: b.maxHp,
-        maxHp: b.maxHp,
+        hp: raidData ? raidData.boss.current_hp : b.maxHp,
+        maxHp: raidData ? raidData.boss.max_hp : b.maxHp,
+        isRaid: !!raidData,
+        encounterNumber: raidData?.boss.encounter_number ?? null,
 
         preparation,
         phase: -1,
