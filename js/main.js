@@ -3572,14 +3572,14 @@ function renderBoss() {
         `;
     }
 
-    // 선택지 초기화
-    choices.innerHTML = "";
-    choices.classList.remove("hidden");
-
     // 스토리 이벤트 진행 중에는 전투 행동 버튼을 표시하지 않음
     if (f.storyActive) {
         return;
     }
+
+    // 선택지 초기화
+    choices.innerHTML = "";
+    choices.classList.remove("hidden");
     
     // 계약 전용 패턴
     if (f.pattern.specialOnly) {
