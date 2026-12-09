@@ -2225,6 +2225,78 @@ document.addEventListener("keydown", (event) => {
         eventTypingSkip();
     }
 });
+
+
+// 보스 전용 스토리 이벤트 출력
+function showBossStory(story, onComplete) {
+    const f = state.boss;
+
+    if (!f || f.storyActive) return;
+
+    f.storyActive = true;
+
+    const category = document.getElementById("eventCategory");
+    const title = document.getElementById("eventTitle");
+    const text = document.getElementById("eventText");
+    const choices = document.getElementById("choices");
+
+    category.textContent = story.category || "보스 스토리";
+    title.textContent = story.title || "이름 없는 장면";
+    text.textContent = "";
+
+    choices.innerHTML = "";
+    choices.classList.remove("hidden");
+
+    // 선택지가 없는 스토리
+    if (!Array.isArray(story.choices) || story.choices.length === 0) {
+        typeEventText(text, story.text || "", () => {
+            showContinueButton(() => {
+                f.storyActive = false;
+                onComplete?.();
+            });
+        });
+
+        return;
+    }
+
+    // 선택지가 있는 스토리
+    typeEventText(text, story.text || "", () => {
+        story.choices.forEach(choice => {
+            addBossButton(
+                choice.text,
+                choice.description || "",
+                () => {
+                    if (!state.boss || state.boss !== f) return;
+
+                    choices.innerHTML = "";
+                    choices.classList.add("hidden");
+
+                    const effects = choice.effects || {};
+                    const changes = applyEffects(effects);
+                    const result = effectSummary(effects, changes);
+
+                    text.textContent = "";
+
+                    const resultText = [
+                        choice.resultText || "",
+                        result
+                    ].filter(Boolean).join("\n\n");
+
+                    typeEventText(text, resultText, () => {
+                        showContinueButton(() => {
+                            f.storyActive = false;
+                            onComplete?.();
+                        });
+                    });
+
+                    render();
+                }
+            );
+        });
+    });
+}
+
+
 // 텍스트 출력 후 계속 버튼 표시
 function showContinueButton(onContinue) {
     const choices = document.getElementById("choices");
@@ -3504,6 +3576,10 @@ function renderBoss() {
     choices.innerHTML = "";
     choices.classList.remove("hidden");
 
+    // 스토리 이벤트 진행 중에는 전투 행동 버튼을 표시하지 않음
+    if (f.storyActive) {
+        return;
+    }
     
     // 계약 전용 패턴
     if (f.pattern.specialOnly) {
