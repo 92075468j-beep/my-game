@@ -2968,7 +2968,7 @@ async function startBoss(id, type = "normal") {
         rageOpeningPending: false,
 
         // 보스 스토리 이벤트 상태
-        storyActive: fase,
+        storyActive: false,
         storyEventsSeen: []
     };
 
