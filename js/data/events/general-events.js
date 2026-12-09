@@ -599,7 +599,22 @@ export const userEvents = [
                 text: "길드의 헌터에 지원한다.",
                 result: "당신은 이제 헌터가 되었다. 생태와 인간을 지키기 위해 다짐했다.",
                 effects: {fame: 1, factionsAdd: "hunter_guild", traitsRemove: "떠돌이"}
-            },
+                nextScene: {
+                    title: "헌터가 됐다",
+                    text: "ㄹㅇ로.",
+                    nextScene: {
+                    title: "축하",
+                    text: "축하한다.",
+                    choices: [
+                        {
+                            text: "야호.",
+                            result: "ㅊㅊ",
+                            effects: {
+                                fame: 1
+                            }
+                        }
+                    ]
+                },
             {
                 text: "협희의 모험가에 지원한다.",
                 result: "당신은 모험가에 가입했다. 수많은 모험이 당신을 기다릴 것이다.",
