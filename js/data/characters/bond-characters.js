@@ -3,6 +3,9 @@
 
 export const bondCharacters = {
     레나: {
-        max: 3
+        max: 10
+    },
+    메피스토: {
+        max: 10
     }
 };

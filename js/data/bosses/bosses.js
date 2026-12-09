@@ -619,7 +619,37 @@ export const bosses = {
             combat: 5,
             weaponMastery: 10,
             hp: 40
-        }
+        },
+        storyEvents: [
+    {
+        id: "mephisto_encounter",
+        trigger: "start",
+        category: "보스 조우",
+        title: "메피스토",
+        text: "\"자, 잠깐! 내가 왜 보스인거야..?!\"",
+         choices: [
+            {
+                text: "죽여주마 메피스토"
+            }
+        ]
+    },
+    {
+        id: "mephisto_defeat",
+        trigger: "defeat",
+        category: "보스 격파",
+        title: "메피스토",
+        text: "메피스토가 쓰러졌다.",
+        choices: [
+            {
+                text: "동료로 데려간다.",
+                effects: { bondUnlock:"메피스토" }
+            },
+            {
+                text: "죽인다."
+            }
+        ]
+    }
+],
     },
     seregios: {
         id: "seregios",
