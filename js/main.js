@@ -2268,10 +2268,10 @@ document.addEventListener("keydown", (event) => {
 
 
 // 보스 전용 스토리 이벤트 출력
-function showBossStory(story, onComplete) {
+function showBossStory(story, onComplete, isContinuation = false) {
     const f = state.boss;
 
-    if (!f || f.storyActive) return;
+    if (!f || (f.storyActive && !isContinuation)) return;
 
     f.storyActive = true;
 
@@ -2289,13 +2289,22 @@ function showBossStory(story, onComplete) {
 
     // 선택지가 없는 스토리
     if (!Array.isArray(story.choices) || story.choices.length === 0) {
-        typeEventText(text, story.text || "", () => {
+        typeEventText(text, resultText, () => {
             showContinueButton(() => {
+                if (choice.nextScene) {
+                    showBossStory(
+                        choice.nextScene,
+                        onComplete,
+                        true
+                    );
+                    return;
+                }
+        
                 f.storyActive = false;
                 onComplete?.();
             });
         });
-
+        
         return;
     }
 
@@ -2355,12 +2364,19 @@ function showContinueButton(onContinue) {
 
     choices.appendChild(button);
 }
-function showEvent(e, countGeneral = true) {
-    // 이벤트를 만난 기록 저장
-    const eventIdFlag = `event:${e.id}`;
-
-    if (!state.eventFlags.includes(eventIdFlag)) {
-        state.eventFlags.push(eventIdFlag);
+function showEvent(
+    e,
+    countGeneral = true,
+    isScene = false,
+    finalCountGeneral = countGeneral
+) {
+    // 최초 이벤트만 이벤트 기록에 저장
+    if (!isScene) {
+        const eventIdFlag = `event:${e.id}`;
+        
+        if (!state.eventFlags.includes(eventIdFlag)) {
+            state.eventFlags.push(eventIdFlag);
+        }
     }
 
     document.getElementById("bossStatus").classList.add("hidden");
@@ -2411,7 +2427,19 @@ function showEvent(e, countGeneral = true) {
 
         // 사건 내용 출력 후 계속 버튼 표시
         typeEventText(eventText, fullText, () => {
-            showContinueButton(() => finishEvent(countGeneral));
+            showContinueButton(() => {
+                if (e.nextScene) {
+                    showEvent(
+                        e.nextScene,
+                        false,
+                        true,
+                        finalCountGeneral
+                    );
+                    return;
+                }
+                
+                finishEvent(finalCountGeneral);
+            });
         });
 
         return;
@@ -2531,7 +2559,13 @@ function showEvent(e, countGeneral = true) {
                 return;
             }
 
-            resolve(choice, e, countGeneral);
+            resolve(
+            choice,
+            e,
+            countGeneral,
+            isScene,
+            finalCountGeneral
+        );
         };
 
         choicesContainer.appendChild(button);
@@ -2567,7 +2601,13 @@ function chooseWeighted(outcomes) {
 
     return valid[valid.length - 1];
 }
-function resolve(ch, e, countGeneral = true) {
+function resolve(
+    ch,
+    e,
+    countGeneral = true,
+    isScene = false,
+    finalCountGeneral = countGeneral
+) {
     if (state.dead) return;
 
     // 선택 직후 기존 선택지 제거
@@ -2612,7 +2652,12 @@ function resolve(ch, e, countGeneral = true) {
     }
 
     // 이벤트 선택 결과 화면 표시
-    function showEventResult(data, countGeneral = true) {
+    function showEventResult(
+        data,
+        countGeneral = true,
+        nextScene = null,
+        finalCountGeneral = countGeneral
+    ) {
         const category = document.getElementById("eventCategory");
         const title = document.getElementById("eventTitle");
         const text = document.getElementById("eventText");
@@ -2657,8 +2702,20 @@ function resolve(ch, e, countGeneral = true) {
 
                 meta.textContent = metaParts.join("\n\n");
 
-                // 모든 출력이 끝난 뒤 계속 버튼 표시
-                showContinueButton(() => finishEvent(countGeneral));
+                // 모든 출력이 끝난 뒤 다음 장면 또는 이벤트 종료
+                showContinueButton(() => {
+                    if (nextScene) {
+                        showEvent(
+                            nextScene,
+                            false,
+                            true,
+                            finalCountGeneral
+                        );
+                        return;
+                    }
+                    
+                    finishEvent(finalCountGeneral);
+                });
             }
         );
     }
@@ -2733,12 +2790,12 @@ function resolve(ch, e, countGeneral = true) {
         render();
 
         showEventResult({
-            title: e.title,
-            result: outcome.result,
-            rollInfo,
-            detail,
-            bonusLog: bonusResult.bonusLog
-        }, countGeneral);
+        title: e.title,
+        result: outcome.result,
+        rollInfo,
+        detail,
+        bonusLog: bonusResult.bonusLog
+    }, countGeneral, outcome.nextScene || ch.nextScene, finalCountGeneral);
     };
 
     // 무기 보상을 순서대로 처리
