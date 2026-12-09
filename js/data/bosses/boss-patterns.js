@@ -211,8 +211,8 @@ export const bossPatterns = {
         name: "꼬리 휘두르기",
         description: "리오레우스가 연속으로 꼬리를 휘둘러 타격한다.",
         damage: 9,
-        defendDifficulty: 38,
-        dodgeDifficulty: 43
+        defendDifficulty: 35,
+        dodgeDifficulty: 40
     },
     rathalos_02: {
         name: "돌진",
@@ -241,22 +241,22 @@ export const bossPatterns = {
         name: "물기",
         description: "리오레이아가 강하게 물어뜯는다.",
         damage: 9,
-        defendDifficulty: 57,
-        dodgeDifficulty: 62
+        defendDifficulty: 53,
+        dodgeDifficulty: 57
     },
     rathian_02: {
         name: "꼬리 휘두르기",
         description: "리오레이아가 연속으로 꼬리를 휘둘러 타격한다.",
         damage: 10,
-        defendDifficulty: 58,
-        dodgeDifficulty: 63
+        defendDifficulty: 55,
+        dodgeDifficulty: 60
     },
     rathian_03: {
         name: "화염탄",
         description: "리오레이아가 입에서 거대한 불덩이를 발사한다.",
         damage: 13,
         defendDifficulty: 64,
-        dodgeDifficulty: 58,
+        dodgeDifficulty: 52,
         cooldown: 1
     },
     rathian_04: {
