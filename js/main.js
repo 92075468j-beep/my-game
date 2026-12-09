@@ -1630,7 +1630,9 @@ function getBossPreviewText() {
     const names = [];
 
     const defaultPoolBlocked = isDefaultBossPoolBlocked(
-        bossStages[state.progress]?.defaultPoolExclusion
+        bossType === "일반"
+            ? bossStages[state.progress]?.normalPoolExclusion
+            : bossStages[state.progress]?.gatePoolExclusion
     );
 
     // 미리 추첨한 기본 보스
