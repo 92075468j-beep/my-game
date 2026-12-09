@@ -2896,9 +2896,35 @@ async function startBoss(id, type = "normal") {
         rageOpeningPending: false
     };
 
+    
     state.log.unshift(`${b.name} 전투 시작`);
+
+    // 레이드 기여도 기록 출력
+    if (raidData?.contributions?.length) {
+        const contributionTotals = new Map();
+
+        for (const entry of raidData.contributions) {
+            const name = entry.character_name;
+            const damage = Number(entry.damage || 0);
+
+            contributionTotals.set(
+                name,
+                (contributionTotals.get(name) || 0) + damage
+            );
+        }
+
+        const contributionLogs = [...contributionTotals.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .map(([name, damage]) =>
+                `${name}이(가) 무페토 지바에게 ${damage.toLocaleString("ko-KR")}의 피해를 입혔다.`
+            );
+
+        state.log.splice(1, 0, ...contributionLogs);
+    }
+
     const prep = preparation;
     const prepLogs = [];
+
 
     if (prep.bossAttackBonus)
         prepLogs.push(`공격 판정 +${prep.bossAttackBonus}`);
