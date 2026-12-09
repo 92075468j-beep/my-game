@@ -4289,6 +4289,29 @@ if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
         return;
     }
 
+    // 보스 HP 조건 스토리 이벤트
+    if (!f.duo && f.hp > 0 && actualBossDamage > 0) {
+        const hpBefore = bossHpBefore / f.maxHp * 100;
+        const hpAfter = f.hp / f.maxHp * 100;
+
+        const hpStory = b.storyEvents?.find(story =>
+            story.trigger === "hp" &&
+            !f.storyEventsSeen.includes(story.id) &&
+            hpBefore > Number(story.threshold) &&
+            hpAfter <= Number(story.threshold)
+        );
+
+        if (hpStory) {
+            f.storyEventsSeen.push(hpStory.id);
+
+            showBossStory(hpStory, () => {
+                bossTurn();
+            });
+
+            return;
+        }
+    }
+
     // 다음 보스의 행동으로 진행
     if (f.duo) {
         f.nextIndex =
