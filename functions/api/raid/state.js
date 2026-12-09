@@ -11,7 +11,10 @@ export async function onRequestGet({ request, env }) {
             );
         }
 
-        if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
+        const baseUrl = env.SUPABASE_URL?.replace(/\/$/, "");
+        const secretKey = env.SUPABASE_SECRET_KEY;
+
+        if (!baseUrl || !secretKey) {
             return Response.json(
                 { error: "Server configuration is missing" },
                 { status: 500 }
@@ -19,16 +22,11 @@ export async function onRequestGet({ request, env }) {
         }
 
         const headers = {
-            apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-            Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`
+            apikey: secretKey,
+            Authorization: `Bearer ${secretKey}`
         };
 
-        const baseUrl = env.SUPABASE_URL.replace(/\/$/, "");
-
-        // 보스 정보 조회
-        const bossUrl = new URL(
-            `${baseUrl}/rest/v1/raid_bosses`
-        );
+        const bossUrl = new URL(`${baseUrl}/rest/v1/raid_bosses`);
         bossUrl.searchParams.set("id", `eq.${bossId}`);
         bossUrl.searchParams.set("select", "*");
 
@@ -49,15 +47,11 @@ export async function onRequestGet({ request, env }) {
 
         const boss = bosses[0];
 
-        // 현재 레이드 회차의 피해 기록 조회
         const contributionUrl = new URL(
             `${baseUrl}/rest/v1/raid_contributions`
         );
 
-        contributionUrl.searchParams.set(
-            "boss_id",
-            `eq.${bossId}`
-        );
+        contributionUrl.searchParams.set("boss_id", `eq.${bossId}`);
         contributionUrl.searchParams.set(
             "encounter_number",
             `eq.${boss.encounter_number}`
@@ -66,10 +60,7 @@ export async function onRequestGet({ request, env }) {
             "select",
             "run_id,character_name,damage"
         );
-        contributionUrl.searchParams.set(
-            "order",
-            "damage.desc"
-        );
+        contributionUrl.searchParams.set("order", "damage.desc");
 
         const contributionResponse = await fetch(
             contributionUrl,
