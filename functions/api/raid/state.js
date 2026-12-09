@@ -22,8 +22,7 @@ export async function onRequestGet({ request, env }) {
         }
 
         const headers = {
-            apikey: secretKey,
-            Authorization: `Bearer ${secretKey}`
+            apikey: secretKey
         };
 
         const bossUrl = new URL(`${baseUrl}/rest/v1/raid_bosses`);
