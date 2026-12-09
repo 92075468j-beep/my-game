@@ -3982,6 +3982,7 @@ let raidResult = null;
 const raidFloorHp = Math.ceil(f.maxHp * 0.20);
 
 if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
+    f.raidActionPending = true;
     try {
         const response = await fetch("/api/raid/damage", {
             method: "POST",
@@ -4014,6 +4015,9 @@ if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
         console.error("레이드 피해 전송 오류:", error);
         alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
         return;
+    }
+    finally {
+        f.raidActionPending = false;
     }
 }
 
