@@ -555,7 +555,7 @@ export const bosses = {
         },
         attackDamage: 5,
         weakAttackDamage: 12,
-        attackDifficulty: 36,
+        attackDifficulty: 32,
         defendDifficulty: 40,
         dodgeDifficulty: 40,
         weakAttackDifficulty: 0,
@@ -643,12 +643,12 @@ export const bosses = {
         choices: [
             {
                 text: "동료로 데려간다.",
-                result: "메피스토를 얻었다.",
+                resultText: "메피스토를 얻었다.",
                 effects: { bondUnlock:"메피스토" }
             },
             {
                 text: "죽인다.",
-                result: "목을 꺾고 사지를 갈가리 찢어 죽였다."
+                resultText: "목을 꺾고 사지를 갈가리 찢어 죽였다."
             }
         ]
     }
