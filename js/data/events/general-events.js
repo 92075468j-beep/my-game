@@ -2128,10 +2128,10 @@ export const userEvents = [
     {
         id: "auto_event_006",
         progress: 1,
-        title: "무기 수련",
+        title: "전투 훈련",
         category: "일상",
         spawnChance: 25,
-        text: "시간이 남아 혼자 무기를 다루는 것을 수련했다.",
+        text: "시간이 남아 혼자 전투 상황을 머릿속으로 그리며 전투 기술을 연습했다.",
         effects: {combat: 1, weaponMastery: 3}
     },
     {
@@ -2165,6 +2165,26 @@ export const userEvents = [
         category: "특수",
         spawnChance: 100,
         text: "길드에서 당신의 행동에 경고를 줬다. 2회 이상 경고를 받으면 징계를 받을 것이다."
+    },
+    {
+        id: "auto_event_011",
+        checkFactionRequirement: "hunter_guild",
+        progress: 3,
+        title: "갈무리",
+        category: "일상",
+        spawnChance: 20,
+        text: "몬스터로부터 소재를 갈무리하며 값나가는 소재를 꽤 모았다.",
+        effects: {asset: 2}
+    },
+    {
+        id: "auto_event_012",
+        checkFactionRequirement: "hunter_guild",
+        progress: 3,
+        title: "무기 수련",
+        category: "일상",
+        spawnChance: 20,
+        text: "별다른 퀘스트가 없어 한가한 날, 수련장에서 무기 다루는 것을 연습했다.",
+        effects: {weaponMastery: 3}
     },
     {
         id: "temp_progress_3",
