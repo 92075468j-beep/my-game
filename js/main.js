@@ -1366,6 +1366,26 @@ function matchesBossCondition(value, required) {
     return values.every(item => value(item));
 }
 
+function isDefaultBossPoolBlocked(requirement) {
+    if (!requirement) return false;
+
+    const traitBlocked = matchesBossCondition(
+        trait => hasTrait(trait),
+        requirement.traits
+    );
+
+    const factionBlocked = matchesBossCondition(
+        factionId => hasFaction(factionId),
+        requirement.factions
+    );
+
+    const questBlocked = (requirement.quests || []).some(
+        quest => checkQuestRequirement(quest)
+    );
+
+    return traitBlocked || factionBlocked || questBlocked;
+}
+
 function getBossPoolCandidates(basePool = [], conditionalPool = []) {
     const candidates = [];
 
@@ -1446,6 +1466,10 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             entry.traitExclusion
         );
 
+        const questExcluded = !checkQuestRequirement(
+            entry.questExclusion
+        );
+
         const weight = Number(entry.weight ?? 100);
 
         if (
@@ -1454,6 +1478,7 @@ function getBossPoolCandidates(basePool = [], conditionalPool = []) {
             questOk &&
             factionExcluded &&
             traitExcluded &&
+            questExcluded &&
             Number.isFinite(weight) &&
             weight > 0
         ) {
@@ -1532,12 +1557,17 @@ function prepareBossPreviews() {
         stage.gatePool || []
     );
 }
-function chooseFinalBoss(previewBoss, conditionalPool) {
-    if (!previewBoss)
-        return null;
+function chooseFinalBoss(
+    previewBoss,
+    conditionalPool,
+    defaultPoolBlocked = false
+) {
+    const basePool = (
+        previewBoss && !defaultPoolBlocked
+    ) ? [previewBoss] : [];
 
     const candidates = getBossPoolCandidates(
-        [previewBoss],
+        basePool,
         conditionalPool || []
     );
 
@@ -1601,8 +1631,12 @@ function getBossPreviewText() {
 
     const names = [];
 
+    const defaultPoolBlocked = isDefaultBossPoolBlocked(
+        bossStages[state.progress]?.defaultPoolExclusion
+    );
+
     // 미리 추첨한 기본 보스
-    if (previewBoss) {
+    if (previewBoss && !defaultPoolBlocked) {
         const ids = previewBoss.isDuo
             ? previewBoss.ids
             : [previewBoss.id];
@@ -1663,7 +1697,8 @@ function checkBossTrigger() {
 
         const bossCandidate = chooseFinalBoss(
             state.normalBossPreview,
-            stage.normalConditionalPool || []
+            stage.normalConditionalPool || [],
+            isDefaultBossPoolBlocked(stage.normalPoolExclusion)
         );
 
         if (bossCandidate) {
@@ -1693,7 +1728,8 @@ function checkBossTrigger() {
 
         const bossCandidate = chooseFinalBoss(
             state.gateBossPreview,
-            stage.gateConditionalPool || []
+            stage.gateConditionalPool || [],
+            isDefaultBossPoolBlocked(stage.gatePoolExclusion)
         );
 
         if (bossCandidate) {
