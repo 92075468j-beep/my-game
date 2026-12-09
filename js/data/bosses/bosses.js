@@ -1254,5 +1254,41 @@ export const bosses = {
             weaponMastery: 8,
             weaponsAdd: "vorpal_sword"
         }
+    },
+    safijiiva: {
+        id: "safijiiva",
+        name: "무페토 지바",
+        maxHp: 5000,
+        intro: "임시 데이터",
+        weaponAffinity: {
+        },
+        attackDamage: 70,
+        weakAttackDamage: 20,
+        attackDifficulty: 83,
+        defendDifficulty: 83,
+        dodgeDifficulty: 83,
+        weakAttackDifficulty: 0,
+        phases: [
+            {
+                hpThreshold: 100,
+                patterns: [
+                    {
+                        id: "bite",
+                        weight: 20
+                    },
+                    {
+                        id: "charge",
+                        weight: 40
+                    },
+                    {
+                        id: "biting_neck",
+                        weight: 40
+                    }
+                ]
+            }
+        ],
+        rewards: {
+            weaponMastery: 8
+        }
     }
 };
