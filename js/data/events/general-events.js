@@ -1881,7 +1881,7 @@ export const userEvents = [
             {
                 text: "레나를 프리미엄 온천욕에 부른다.",
                 bondChoiceRequirement: { "레나": { unlocked: true, min: 6 } },
-                result: "\"응? 오, 온천?\"",
+                result: "\"응? 오, 온천?\"\n\n\"아, 아니! 헌터들끼리 온천 정도야..!\"",
                 effects: { asset: -6, hp: 20, bondAdd:{"레나": 1} }
             }
         ]
