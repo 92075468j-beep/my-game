@@ -1082,7 +1082,7 @@ export const bosses = {
         id: "woltaxerg",
         name: "흑의 기수 볼타제르크",
         bgm: "assets/bgm/woltaxerg.mp3",
-        progressDifficultyBonus: 12,
+        progressDifficultyBonus: 20,
         progressDifficultyStart: 2,
         maxHp: 444,
         intro: "삶에서는 도망칠 수 있을지언정, 죽음에게서는 도망칠 수 없다.",
