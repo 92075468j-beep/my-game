@@ -629,7 +629,8 @@ export const bosses = {
         text: "\"자, 잠깐! 내가 왜 보스인거야..?!\"",
          choices: [
             {
-                text: "죽여주마 메피스토"
+                text: "죽여주마 메피스토",
+                result: "\"에에에엑?!\""
             }
         ]
     },
@@ -642,6 +643,7 @@ export const bosses = {
         choices: [
             {
                 text: "동료로 데려간다.",
+                result: "메피스토를 얻었다.",
                 effects: { bondUnlock:"메피스토" }
             },
             {
