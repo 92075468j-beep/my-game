@@ -1776,6 +1776,89 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_058",
+        progress: {min:2, max:3},
+        title: "무역 마차",
+        category: "조우",
+        spawnChance: 60,
+        statRequirement: {asset: 40},
+        checkFactionRequirement: "hunter_guild",
+        text: "마을에 먼 곳에서 온 상단의 마차들이 들어왔다. 진귀한 몬스터 소재들을 가지고 왔다고 한다. 당신은 그중 하나를 살펴봤다.",
+        choices: [
+            {
+                text: "안쟈나프의 소재를 구매한다.",
+                result: "안쟈나프의 소재를 구매했다.",
+                effects: {asset: -30, traitsAdd: "안쟈나프의 소재를 보유"}
+            },
+            {
+                text: "셀레기오스의 소재를 구매한다.",
+                result: "셀레기오스의 소재를 구매했다.",
+                effects: {asset: -30, traitsAdd: "셀레기오스의 소재를 보유"}
+            },
+            {
+                text: "리오레우스의 소재를 구매한다.",
+                result: "리오레우스의 소재를 구매했다.",
+                effects: {asset: -40, traitsAdd: "리오레우스의 소재를 보유"}
+            },
+            {text: "상품을 사지 않고 돌아간다.", result: "당신에겐 살만한 상품이 없었다."}
+        ]
+    },
+    {
+        id: "event_059",
+        progress: 2,
+        title: "무기 시연회",
+        category: "조우",
+        spawnChance: 50,
+        checkFactionRequirement: "hunter_guild",
+        eventSeenExclusion: "event_059",
+        text: "거점의 집회소가 떠들석하다. 보아하니 누군가 희귀한 소재로 무기를 만들었다며 시연회를 보인다고 한다.",
+        choices: [
+            {
+                text: "직접 시연해보겠다고 나선다.",
+                roll: {stat: "combat", difficulty: 20},
+                success: {
+                    result: "당신이 나서서 무기를 잡아본다. 안정적인 감각이 손에 들어왔다. 당신이 화려한 무기술을 선보이자 구경꾼들이 감탄했다. 정작 개최자는 무기보다 당신에게 이목이 쏠려 마음에 안 드는 모양이다.",
+                    effects: {asset: 1, fame: 4}
+                },
+                failure: {
+                    result: "당신이 나서서 무기를 쥐고 무기술을 선보이려 했지만 반응은 영 미적지근했다... 구경꾼들은 제 할일이 있다며 모두 흩어졌다.",
+                    effects: { fame: -2 }
+                }
+            },
+            {text: "시연을 구경한다.", result: "당신은 화려한 무기의 시연을 구경했다. 이후 그 장면을 되새기며 무기술을 연습해봤다.",
+                effects: {weaponMastery:2}
+            }
+        ]
+    },
+    {
+        id: "event_060",
+        progress: {min:2, max:3},
+        title: "마을 축제",
+        category: "일상",
+        spawnChance: 50,
+        eventSeenExclusion: "event_060",
+        checkFactionRequirement: "hunter_guild",
+        text: "마을에서 풍요와 평화를 기원하며 축제가 열렸다. 화려한 구경거리와 다양한 먹거리로 거리가 떠들썩해졌다.",
+        choices: [
+            {
+                text: "값비싼 특산 음식을 먹어본다",
+                result: "평소 안 먹어보던 특산 요리를 먹어봤다. 혀끝에 남은 부드러운 맛이 잊혀지지 않았다.",
+                effects: { asset: -4, hp: 15 }
+            },
+            {
+                text: "헌터들의 술자리에 참여한다.",
+                result: "각지에서 모인 헌터들과 술잔을 기울이며 해가 지고 달이 넘어가도록 각자의 무용담을 떠들었다.",
+                effects: { fame: 3, hp: 5 }
+            },
+            {
+                text: "레나와 축제를 구경하자고 한다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                result: "레나를 만나 축제에 참여하기로 했다. 들뜬 그녀와 함께 각종 음식들을 먹어보며 밤이 깊도록 즐겼다. 헤어질 때, 그녀는 당신의 손을 맞잡고 또 이렇게 같이 놀자며 밝게 웃어보였다.",
+                effects: { hp: 6, bondAdd:{"레나": 1} }
+            }
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
