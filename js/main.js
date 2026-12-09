@@ -1369,14 +1369,12 @@ function matchesBossCondition(value, required) {
 function isDefaultBossPoolBlocked(requirement) {
     if (!requirement) return false;
 
-    const traitBlocked = matchesBossCondition(
-        trait => hasTrait(trait),
-        requirement.traits
+    const traitBlocked = (requirement.traits || []).some(
+        trait => hasTrait(trait)
     );
 
-    const factionBlocked = matchesBossCondition(
-        factionId => hasFaction(factionId),
-        requirement.factions
+    const factionBlocked = (requirement.factions || []).some(
+        factionId => hasFaction(factionId)
     );
 
     const questBlocked = (requirement.quests || []).some(
