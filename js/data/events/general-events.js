@@ -2047,7 +2047,7 @@ export const userEvents = [
     {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
-        title: "거점에서 만난 헌터",
+        title: "식당에서 만난 헌터",
         category: "조우",
         spawnChance: 90,
         statRequirement: {fame: 3},
