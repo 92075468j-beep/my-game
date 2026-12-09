@@ -507,7 +507,7 @@ export const bosses = {
         },
         attackDamage: 4,
         weakAttackDamage: 18,
-        attackDifficulty: 30,
+        attackDifficulty: 20,
         defendDifficulty: 30,
         dodgeDifficulty: 34,
         weakAttackDifficulty: 0,
