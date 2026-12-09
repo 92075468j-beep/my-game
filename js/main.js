@@ -21,6 +21,9 @@ import {
 } from "./data/game-data.js";
 
 let state = null, rng = null;
+// 레이드 체력 동기화
+let raidSyncTimer = null;
+let raidSyncBusy = false;
 // 보스전 BGM 시스템
 const bossBgm = new Audio();
 bossBgm.loop = true;
@@ -45,6 +48,74 @@ function playBossBgm(path) {
     bossBgm.play().catch(error => {
         console.warn("BGM 재생 실패:", error);
     });
+}
+
+// 레이드 공용 체력 주기적 동기화
+function startRaidSync() {
+    stopRaidSync();
+
+    raidSyncTimer = setInterval(async () => {
+        const f = state?.boss;
+
+        if (
+            !f?.isRaid ||
+            f.raidActionPending ||
+            raidSyncBusy
+        ) {
+            return;
+        }
+
+        raidSyncBusy = true;
+
+        try {
+            const response = await fetch(
+                `/api/raid/state?boss_id=${encodeURIComponent(f.id)}`
+            );
+
+            if (!response.ok)
+                throw new Error("레이드 상태 조회 실패");
+
+            const data = await response.json();
+
+            // 조회 중 전투가 종료되거나 변경된 경우 무시
+            if (state?.boss !== f)
+                return;
+
+            if (
+                data.boss.encounter_number !== f.encounterNumber
+            ) {
+                return;
+            }
+
+            // 서버 체력을 로컬 화면에 반영
+            f.hp = Number(data.boss.current_hp);
+            f.maxHp = Number(data.boss.max_hp);
+
+            // 다른 플레이어가 이미 토벌한 경우
+            if (data.boss.defeated) {
+                f.raidDefeated = true;
+                stopRaidSync();
+                alert("다른 플레이어가 레이드 보스를 토벌했습니다.");
+            }
+
+            renderBoss();
+
+        } catch (error) {
+            console.error("레이드 동기화 오류:", error);
+
+        } finally {
+            raidSyncBusy = false;
+        }
+
+    }, 5000);
+}
+
+// 레이드 동기화 중지
+function stopRaidSync() {
+    if (raidSyncTimer !== null) {
+        clearInterval(raidSyncTimer);
+        raidSyncTimer = null;
+    }
 }
 
 function stopBossBgm() {
@@ -2751,10 +2822,7 @@ async function startBoss(id, type = "normal") {
 
             raidData = await response.json();
 
-            if (raidData.boss.defeated) {
-                alert("이미 토벌된 레이드 보스입니다.");
-                return;
-            }
+
 
         } catch (error) {
             console.error("레이드 조회 오류:", error);
@@ -2841,7 +2909,11 @@ async function startBoss(id, type = "normal") {
             `사전 준비 효과 적용: ${prepLogs.join(" / ")}`
         );
     }
-    document.getElementById("log").textContent = state.log.join("\n\n");
+        document.getElementById("log").textContent = state.log.join("\n\n");
+
+    if (state.boss.isRaid) {
+        startRaidSync();
+    }
 
     bossTurn();
 }
@@ -3555,6 +3627,8 @@ function render() {
 }
 async function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
+        if (f?.raidDefeated)
+        return;
     const b = bosses[f.id];
     const p = f.pattern || bossPatterns.claw;
         // 계약 패턴에서는 계약 선택만 허용
@@ -3891,8 +3965,46 @@ async function bossAction(kind, index, targetIndex = null) {
             // 레이드 보스 피해를 서버에 먼저 적용
     let raidResult = null;
 
-    if (f.isRaid && bossDamage > 0) {
-        try {
+        if (f.isRaid && bossDamage > 0) {
+            f.raidActionPending = true;
+
+            try {
+                const response = await fetch("/api/raid/damage", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        boss_id: f.id,
+                        run_id: state.runId,
+                        character_name: state.name,
+                        damage: bossDamage
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error("레이드 피해 기록에 실패했습니다.");
+                }
+
+                const data = await response.json();
+
+                raidResult = Array.isArray(data.result)
+                    ? data.result[0]
+                    : data.result;
+
+                if (!raidResult) {
+                    throw new Error("레이드 서버 응답이 올바르지 않습니다.");
+                }
+
+            } catch (error) {
+                console.error("레이드 피해 전송 오류:", error);
+                alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
+                return;
+
+            } finally {
+                f.raidActionPending = false;
+            }
+        }
             const response = await fetch("/api/raid/damage", {
                 method: "POST",
                 headers: {
@@ -4071,6 +4183,7 @@ async function bossAction(kind, index, targetIndex = null) {
             return;
         }
 
+        stopRaidSync();
         stopBossBgm();
         state.boss = null;
         finishEvent(false);
@@ -4087,6 +4200,7 @@ async function bossAction(kind, index, targetIndex = null) {
 }
 
 function bossWin() {
+    stopRaidSync();
     stopBossBgm();
 
     const f = state.boss;
