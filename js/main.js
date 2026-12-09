@@ -1069,7 +1069,11 @@ function startGame(name, seed) {
             ? selectedStartWeapon
             : weaponIds[randInt(weaponIds.length)];
     state = {
-        name: name || "이름 없는 용병", seed, hp: 100, maxhp: 100,
+        name: name || "이름 없는 용병",
+        runId: crypto.randomUUID(),
+        seed,
+        hp: 100,
+        maxhp: 100,
         stats: { combat: 1, asset: 1, fame: 1 },
         traits: [],
         factions: {},
@@ -3549,7 +3553,7 @@ function render() {
 
     renderWeaponPanel();
 }
-function bossAction(kind, index, targetIndex = null) {
+async function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
     const b = bosses[f.id];
     const p = f.pattern || bossPatterns.claw;
@@ -3884,10 +3888,53 @@ function bossAction(kind, index, targetIndex = null) {
         ? Math.max(0, playerDamage)
         : 0;
 
-        // 보스 피해 적용
+            // 레이드 보스 피해를 서버에 먼저 적용
+    let raidResult = null;
+
+    if (f.isRaid && bossDamage > 0) {
+        try {
+            const response = await fetch("/api/raid/damage", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    boss_id: f.id,
+                    run_id: state.runId,
+                    character_name: state.name,
+                    damage: bossDamage
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("레이드 피해 기록에 실패했습니다.");
+            }
+
+            const data = await response.json();
+
+            raidResult = Array.isArray(data.result)
+                ? data.result[0]
+                : data.result;
+
+            if (!raidResult) {
+                throw new Error("레이드 서버 응답이 올바르지 않습니다.");
+            }
+
+        } catch (error) {
+            console.error("레이드 피해 전송 오류:", error);
+            alert("레이드 피해 기록에 실패했습니다. 이번 행동을 진행하지 않습니다.");
+            return;
+        }
+    }
+
+    // 보스 피해 적용
     const bossHpBefore = f.hp;
 
-    if (f.duo && kind === "attack") {
+    if (f.isRaid) {
+        if (raidResult) {
+            f.hp = Number(raidResult.result_current_hp);
+        }
+    } else if (f.duo && kind === "attack") {
         targetMember.hp = Math.max(
             0,
             Number(targetMember.hp || 0) - bossDamage
@@ -3906,7 +3953,9 @@ function bossAction(kind, index, targetIndex = null) {
     // 실제로 감소한 보스 HP
     const actualBossDamage = f.duo
         ? 0
-        : bossHpBefore - f.hp;
+        : f.isRaid
+            ? Number(raidResult?.result_actual_damage || 0)
+            : bossHpBefore - f.hp;
         
         // 강화 게이지 감소
     const rage = bosses[f.id].rageMechanic;
