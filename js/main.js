@@ -3964,8 +3964,9 @@ async function bossAction(kind, index, targetIndex = null) {
 
     // 레이드 보스 피해를 서버에 먼저 적용
 let raidResult = null;
+const raidFloorHp = Math.ceil(f.maxHp * 0.10);
 
-if (f.isRaid && bossDamage > 0) {
+if (f.isRaid && bossDamage > 0 && f.hp > raidFloorHp) {
     try {
         const response = await fetch("/api/raid/damage", {
             method: "POST",
@@ -4007,6 +4008,15 @@ if (f.isRaid && bossDamage > 0) {
     if (f.isRaid) {
         if (raidResult) {
             f.hp = Number(raidResult.result_current_hp);
+
+            // 다른 플레이어가 먼저 20%에 도달한 경우
+            // 이번 공격은 개인 전투에만 적용
+            if (Number(raidResult.result_actual_damage) === 0) {
+                f.hp = Math.max(0, f.hp - bossDamage);
+            }
+        } else {
+            // 공용 체력 20% 도달 이후 개인 피해 적용
+            f.hp = Math.max(0, f.hp - bossDamage);
         }
     } else if (f.duo && kind === "attack") {
         targetMember.hp = Math.max(
@@ -4026,10 +4036,8 @@ if (f.isRaid && bossDamage > 0) {
 
     // 실제로 감소한 보스 HP
     const actualBossDamage = f.duo
-        ? 0
-        : f.isRaid
-            ? Number(raidResult?.result_actual_damage || 0)
-            : bossHpBefore - f.hp;
+    ? 0
+    : bossHpBefore - f.hp;
         
         // 강화 게이지 감소
     const rage = bosses[f.id].rageMechanic;
