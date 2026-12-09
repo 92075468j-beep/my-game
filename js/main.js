@@ -88,8 +88,23 @@ function startRaidSync() {
             }
 
             // 서버 체력을 로컬 화면에 반영
-            f.hp = Number(data.boss.current_hp);
-            f.maxHp = Number(data.boss.max_hp);
+            const sharedHp = Number(data.boss.current_hp);
+            const sharedMaxHp = Number(data.boss.max_hp);
+            const raidFloorHp = Math.ceil(sharedMaxHp * 0.20);
+
+            f.maxHp = sharedMaxHp;
+
+            if (sharedHp <= raidFloorHp) {
+                if (f.hp > raidFloorHp) {
+                    f.hp = sharedHp;
+                }
+
+                stopRaidSync();
+                renderBoss();
+                return;
+            }
+
+            f.hp = sharedHp;
 
             // 다른 플레이어가 이미 토벌한 경우
             if (data.boss.defeated) {
@@ -2384,7 +2399,7 @@ function showEvent(e, countGeneral = true) {
                 completeGeneralEvent();
 
                 state.log.unshift(
-                    `[${state.turn}] ${e.title || "사건"} — ${choice.text || "2인 보스 조우"}`
+                    `[${state.turn}] ${e.title || "사건"} — ${choice.text || "관문 보스 조우"}`
                 );
 
                 document.getElementById("log").textContent =
