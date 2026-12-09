@@ -2268,6 +2268,7 @@ document.addEventListener("keydown", (event) => {
 
 
 // 보스 전용 스토리 이벤트 출력
+
 function showBossStory(story, onComplete, isContinuation = false) {
     const f = state.boss;
 
@@ -2289,22 +2290,22 @@ function showBossStory(story, onComplete, isContinuation = false) {
 
     // 선택지가 없는 스토리
     if (!Array.isArray(story.choices) || story.choices.length === 0) {
-        typeEventText(text, resultText, () => {
+        typeEventText(text, story.text || "", () => {
             showContinueButton(() => {
-                if (choice.nextScene) {
+                if (story.nextScene) {
                     showBossStory(
-                        choice.nextScene,
+                        story.nextScene,
                         onComplete,
                         true
                     );
                     return;
                 }
-        
+
                 f.storyActive = false;
                 onComplete?.();
             });
         });
-        
+
         return;
     }
 
@@ -2333,6 +2334,15 @@ function showBossStory(story, onComplete, isContinuation = false) {
 
                     typeEventText(text, resultText, () => {
                         showContinueButton(() => {
+                            if (choice.nextScene) {
+                                showBossStory(
+                                    choice.nextScene,
+                                    onComplete,
+                                    true
+                                );
+                                return;
+                            }
+
                             f.storyActive = false;
                             onComplete?.();
                         });
@@ -2344,6 +2354,7 @@ function showBossStory(story, onComplete, isContinuation = false) {
         });
     });
 }
+
 
 
 // 텍스트 출력 후 계속 버튼 표시
