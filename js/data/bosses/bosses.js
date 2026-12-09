@@ -1263,7 +1263,7 @@ export const bosses = {
         weaponAffinity: {
         },
         attackDamage: 70,
-        weakAttackDamage: 20,
+        weakAttackDamage: 500,
         attackDifficulty: 83,
         defendDifficulty: 83,
         dodgeDifficulty: 83,
@@ -1273,16 +1273,8 @@ export const bosses = {
                 hpThreshold: 100,
                 patterns: [
                     {
-                        id: "bite",
-                        weight: 20
-                    },
-                    {
-                        id: "charge",
-                        weight: 40
-                    },
-                    {
-                        id: "biting_neck",
-                        weight: 40
+                        id: "opening",
+                        weight: 100
                     }
                 ]
             }
