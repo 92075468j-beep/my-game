@@ -647,7 +647,8 @@ export const bosses = {
                 effects: { bondUnlock:"메피스토" }
             },
             {
-                text: "죽인다."
+                text: "죽인다.",
+                result: "목을 꺾고 사지를 갈가리 찢어 죽였다."
             }
         ]
     }
