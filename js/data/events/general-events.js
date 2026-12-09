@@ -1859,6 +1859,34 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_061",
+        progress: 3,
+        title: "온천 마을",
+        category: "일상",
+        spawnChance: 70,
+        eventSeenExclusion: "event_061",
+        checkFactionRequirement: "hunter_guild",
+        text: "명물 온천으로 유명한 마을의 소식을 들었다. 당신은 이참에 쌓인 피로를 풀며 휴식해볼까 한다.",
+        choices: [
+            {
+                text: "일반 온천에 몸을 담근다.",
+                result: "온천욕을 즐기자 피로가 녹아 없어지는 느낌이었다.",
+                effects: { hp: 10 }
+            },
+            {
+                text: "프리미엄 온천에 들어간다.",
+                result: "프리미엄 탕에 들어갔다. 평소라면 없을 호화로운 휴식에 피로가 싹 녹았다.",
+                effects: { asset: -6, hp: 20 }
+            },
+            {
+                text: "레나를 프리미엄 온천욕에 부른다.",
+                bondChoiceRequirement: { "레나": { unlocked: true, min: 6 } },
+                result: "\"응? 오, 온천?\"",
+                effects: { asset: -6, hp: 20, bondAdd:{"레나": 1} }
+            }
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "거점에서 만난 헌터",
