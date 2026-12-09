@@ -2965,7 +2965,11 @@ async function startBoss(id, type = "normal") {
         rageGauge: 0,
         rageCooldown: 0,
         ragePending: false,
-        rageOpeningPending: false
+        rageOpeningPending: false,
+
+        // 보스 스토리 이벤트 상태
+        storyActive: fase,
+        storyEventsSeen: []
     };
 
     
@@ -3021,7 +3025,20 @@ async function startBoss(id, type = "normal") {
         startRaidSync();
     }
 
-    bossTurn();
+    // 보스 조우 스토리 이벤트
+    const encounterStory = b.storyEvents?.find(
+        story => story.trigger === "start"
+    );
+
+    if (encounterStory) {
+        state.boss.storyEventsSeen.push(encounterStory.id);
+
+        showBossStory(encounterStory, () => {
+            bossTurn();
+        });
+    } else {
+        bossTurn();
+    }
 }
 // 2인 보스전의 현재 보스 데이터를 멤버에 저장
 function saveDuoBossMember() {
