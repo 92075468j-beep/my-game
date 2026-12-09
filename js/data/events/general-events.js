@@ -1968,14 +1968,52 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 62},
                 success: {
                     result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들의 전방 지원과 함께 활약을 아끼지 않으며 벌인 격한 전투 끝에 크샬다오라가 물러났다.",
-                    effects: {hp: -5, asset: 6, fame: 5, combat: 3, weaponMastery: 6}
+                    effects: {hp: -6, asset: 6, fame: 5, combat: 3, weaponMastery: 6}
                 },
                 failure: {
                     result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들이 나섰지만 고룡의 힘은 만만치 않았다. 결국 당신은 전투중 부상으로 도중에 전선에서 물러났지만 얼마 후 격퇴전의 성공 소식이 들려올 때 축하 자리에는 참석할 수 있었다.",
-                    effects: {hp: -10, asset: 4, fame: 3, combat: 3, weaponMastery: 4}
+                    effects: {hp: -13, asset: 4, fame: 3, combat: 3, weaponMastery: 4}
                 } 
             },
             {text: "참전하지 않는다.", result: "당신은 아직은 이런 자리에는 참여하지 않기로 했다."}
+        ]
+    },
+    {
+        id: "event_057",
+        progress: 3,
+        title: "사막에 핀 하얀 실꽃",
+        category: "의뢰",
+        spawnChance: 50,
+        statRequirement: {combat: {min:37, max:50}},
+        checkFactionRequirement: "hunter_guild",
+        text: "사막에 나타난 야츠카다키를 토벌하는 의뢰가 내걸렸다.\n[온몸에 실을 두른 하얀 천과 같은 모습이 특징적이며, 「비지주」라고도 한다. 실을 사용해 헌터를 꼼짝 못 하게 만들며, 연소시킨 가스를 내뿜어 공격한다.]",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 49},
+                success: {
+                    result: "실과 고온성 가스로 몰아넣는 아슬아슬한 공격을 받아내가며 야츠카다키를 무사히 토벌했다.",
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -4, weaponMastery: 6}
+                },
+                failure: {
+                    result: "레이기에나를 토벌했지만 점성의 실과 고온의 가스로 무장해 몰아넣는 사냥꾼을 피해 없이 받아내기는 쉽지 않았다.",
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -9, weaponMastery: 6}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 46},
+                success: {
+                    result: "레나와 협동하여 야츠카다키의 공격을 하나하나 대처해가며 역으로 몬스터를 몰아넣어 사냥하는데 성공했다. 레나는 옷과 얼굴에 끈적한 하얀 실이 잔뜩 들러붙어 떼어내느라 고생했다.",
+                    effects: {asset: 4, hp: -2, fame: 1, combat: 1, weaponMastery: 3, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나와 협동하여 야츠카다키의 공격에서 틈을 파고들었다. 끈적한 실에 다리가 얽혀 야츠카다키의 공격에 당하는 사고가 있었지만 어쨌든 토벌에는 성공했다. 레나와 함께 온몸에 들러붙은 끈적한 실을 떼어내느라 고생했다,",
+                    effects: {asset: 4, hp: -7, combat: 1, weaponMastery: 3, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
     {
