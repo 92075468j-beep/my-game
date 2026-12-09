@@ -1138,6 +1138,10 @@ function choicePreviewText(choice) {
 }
 
 function startGame(name, seed) {
+    // 이전 보스전 상태 초기화
+    stopRaidSync();
+    stopBossBgm();
+
     rng = makeRng(seed);
     const weaponIds = Object.entries(weaponCatalog)
         .filter(([, weapon]) => weapon.tier === "basic")
