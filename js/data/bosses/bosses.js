@@ -674,7 +674,7 @@ export const bosses = {
         },
         attackDamage: 4,
         weakAttackDamage: 12,
-        attackDifficulty: 34,
+        attackDifficulty: 28,
         defendDifficulty: 27,
         dodgeDifficulty: 36,
         weakAttackDifficulty: 0,
@@ -751,7 +751,7 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 0,
+        attackDamage: -2,
         weakAttackDamage: 15,
         attackDifficulty: 34,
         defendDifficulty: 27,
@@ -832,7 +832,7 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 0,
+        attackDamage: -5,
         weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,
@@ -841,18 +841,18 @@ export const bosses = {
         patternOverrides: {
             rathalos_01: {
                 damageBonus: 1,
-                defendDifficultyBonus: 15,
-                dodgeDifficultyBonus: 16,
+                defendDifficultyBonus: 16,
+                dodgeDifficultyBonus: 17,
             },
             rathalos_02: {
                 damageBonus: 2,
-                defendDifficultyBonus: 15,
-                dodgeDifficultyBonus: 16,
+                defendDifficultyBonus: 16,
+                dodgeDifficultyBonus: 17,
             },
             rathalos_03: {
                 damageBonus: 2,
-                defendDifficultyBonus: 15,
-                dodgeDifficultyBonus: 16,
+                defendDifficultyBonus: 17,
+                dodgeDifficultyBonus: 17,
             },
             rathalos_04: {
                 damageBonus: 3,
@@ -928,7 +928,7 @@ export const bosses = {
             polearm: 1.2,
             sword: 1.2
         },
-        attackDamage: 0,
+        attackDamage: -5,
         weakAttackDamage: 10,
         attackDifficulty: 34,
         defendDifficulty: 27,

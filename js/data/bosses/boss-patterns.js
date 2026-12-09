@@ -255,8 +255,8 @@ export const bossPatterns = {
         name: "화염탄",
         description: "리오레이아가 입에서 거대한 불덩이를 발사한다.",
         damage: 13,
-        defendDifficulty: 61,
-        dodgeDifficulty: 56,
+        defendDifficulty: 64,
+        dodgeDifficulty: 58,
         cooldown: 1
     },
     rathian_04: {

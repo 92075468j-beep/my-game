@@ -40,7 +40,7 @@ export const userEvents = [
                 text: "물자를 건네준다.",
                 randomOutcomes: [
                     {
-                        weight: 80,
+                        weight: 90,
                         result: "그들은 대단히 감사하며 물자를 받아갔다. 이후 간혹 당신의 이름을 알아보는 사람이 생겼다.",
                         effects: {asset: -2, fame: 2}
                     },
@@ -1791,11 +1791,6 @@ export const userEvents = [
                 effects: {asset: -30, traitsAdd: "안쟈나프의 소재를 보유"}
             },
             {
-                text: "셀레기오스의 소재를 구매한다.",
-                result: "셀레기오스의 소재를 구매했다.",
-                effects: {asset: -30, traitsAdd: "셀레기오스의 소재를 보유"}
-            },
-            {
                 text: "리오레우스의 소재를 구매한다.",
                 result: "리오레우스의 소재를 구매했다.",
                 effects: {asset: -40, traitsAdd: "리오레우스의 소재를 보유"}
@@ -1854,7 +1849,7 @@ export const userEvents = [
                 text: "레나와 축제를 구경하자고 한다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
                 result: "레나를 만나 축제에 참여하기로 했다. 들뜬 그녀와 함께 각종 음식들을 먹어보며 밤이 깊도록 즐겼다. 헤어질 때, 그녀는 당신의 손을 맞잡고 또 이렇게 같이 놀자며 밝게 웃어보였다.",
-                effects: { hp: 6, bondAdd:{"레나": 1} }
+                effects: { hp: 6, bondAdd:{ "레나": 1} }
             }
         ]
     },
@@ -1882,8 +1877,105 @@ export const userEvents = [
                 text: "레나를 프리미엄 온천욕에 부른다.",
                 bondChoiceRequirement: { "레나": { unlocked: true, min: 6 } },
                 result: "\"응? 오, 온천?\"\n\n\"아, 아니! 헌터들끼리 온천 정도야..!\"\n\n그렇게 레나와 함께 수건 한장씩만을 걸치고 프리미엄 온천탕에 들어갔다. 호화로운 휴식은 육체의 피로를 풀어주기에 최상이었지만 어째서인지 레나는 당신에게 시선을 마주치지 못하고 말수가 적어졌었다.\n\n\"응? 오늘 온천욕? 무..물론 좋았지! 아무것도 아니야!\"",
-                effects: { asset: -6, hp: 20, bondAdd:{"레나": 1} }
+                effects: { asset: -6, hp: 20, bondAdd:{ "레나": 1} }
             }
+        ]
+    },
+    {
+        id: "event_062",
+        progress: {min: 1, max: 4},
+        title: "리오레우스의 소재",
+        category: "일상",
+        spawnChance: 100,
+        traitRequirement: "리오레우스의 소재를 보유",
+        checkFactionRequirement: "hunter_guild",
+        text: "당신은 리오레우스의 소재를 어떻게 사용할지 고민한다.",
+        choices: [
+            {
+                text: "소재로 태도를 제작한다.",
+                result: "리오레우스의 소재로 태도를 제작했다.",
+                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_long_sword"}
+            },
+            {
+                text: "소재로 활을 제작한다.",
+                result: "리오레우스의 소재로 활을 제작했다.",
+                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_bow"}
+            },
+            {
+                text: "소재로 랜스를 제작한다.",
+                result: "리오레우스의 소재로 랜스를 제작했다.",
+                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_lance"}
+            },
+            {
+                text: "판매한다.",
+                result: "소재를 판매했다.",
+                effects: {asset: 16}
+            }
+        ]
+    },
+    {
+        id: "event_063",
+        progress: 3,
+        title: "미개척지 조사",
+        category: "의뢰",
+        spawnChance: 50,
+        eventSeenExclusion: "event_063",
+        checkFactionRequirement: "hunter_guild",
+        text: "헌터 길드에서 정보가 부족한 미개척 지역에 조사를 나갈 조사단을 모집한다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 조사에 참여한다.",
+                randomOutcomes: [
+                    {
+                        weight: 40,
+                        result: "미지에 주의하며 조사를 나섰다. 몬스터들과 마주치긴 했지만 별다른 사고는 없었다. 당신은 지역의 환경과 생태를 기록하여 보고했다.",
+                        effects: {asset: 3, fame: 1}
+                    },
+                    {
+                        weight: 40,
+                        result: "미지에 주의하며 조사를 나섰다. 위험한 몬스터나 환경때문에 조금 고된 일도 있었지만 그러는 사이 조사단의 다른 헌터들과 친해졌다. 무사히 그들과 함께 돌아온 당신은 지역의 환경과 생태를 기록하여 보고했다.",
+                        effects: {asset: 3, fame: 3}
+                    },
+                    {
+                        weight: 20,
+                        result: "미지에 주의하며 조사를 나섰다. 몬스터들과 마주치긴 했지만 별다른 사고는 없었다. 무엇보다 지역엔 예상보다 고급진 자원이 풍족했고 조사단원들과 함께 자원을 채집해오며 추가 수익을 벌었다.",
+                        effects: {asset: 6, fame: 1}
+                    }
+                ]
+            },
+            {
+                text: "레나에게 연락해 함께 조사단에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                result: "레나와 함께 조사단에 참여해 지역의 환경과 생태를 조사하고 기록했다. 캠프에선 다른 조사단원들이 잠든 동안 레나와 함께 불침번을 서며 둘끼리 이야기를 주고받는 시간을 가졌다.",
+                effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
+        id: "event_064",
+        progress: 3,
+        title: "강철 날개가 드리우는 그림자",
+        category: "의뢰",
+        spawnChance: 45,
+        eventSeenExclusion: "event_064",
+        statRequirement: {combat:54},
+        checkFactionRequirement: "hunter_guild",
+        text: "크샬다오라가 나타나고 격퇴를 위해 각지에서 헌터들이 모여들고 있다. 당신 앞의 게시판에도 크샬다오라 격퇴전이라는 문구가 보인다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 크샬다오라 격퇴에 참전한다.",
+                roll: {stat: "combat", difficulty: 62},
+                success: {
+                    result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들의 전방 지원과 함께 활약을 아끼지 않으며 벌인 격한 전투 끝에 크샬다오라가 물러났다.",
+                    effects: {hp: -5, asset: 6, fame: 5, combat: 3, weaponMastery: 6}
+                },
+                failure: {
+                    result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들이 나섰지만 고룡의 힘은 만만치 않았다. 결국 당신은 전투중 부상으로 도중에 전선에서 물러났지만 얼마 후 격퇴전의 성공 소식이 들려올 때 축하 자리에는 참석할 수 있었다.",
+                    effects: {hp: -10, asset: 4, fame: 3, combat: 3, weaponMastery: 4}
+                } 
+            },
+            {text: "참전하지 않는다.", result: "당신은 아직은 이런 자리에는 참여하지 않기로 했다."}
         ]
     },
     {

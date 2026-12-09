@@ -163,7 +163,7 @@ export const weaponCatalog = {
         id: "anjanath_dual_blade",
         name: "블레이즈해체트",
         type: "sword",
-        attack: 13,
+        attack: 11,
         tier: "advanced",
         description: "안쟈나프의 쌍검. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
     },
@@ -171,7 +171,7 @@ export const weaponCatalog = {
         id: "anjanath_gunlance",
         name: "블레이즈건랜스",
         type: "polearm",
-        attack: 10,
+        attack: 9,
         effects: {
             defendReductionRate: 0.08
         },
@@ -182,7 +182,7 @@ export const weaponCatalog = {
         id: "anjanath_light_bowgun",
         name: "블레이즈라이플",
         type: "ranged",
-        attack: 13,
+        attack: 11,
         effects: {},
         tier: "advanced",
         description: "안쟈나프의 라이트보우건. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
@@ -191,12 +191,41 @@ export const weaponCatalog = {
         id: "anjanath_hammer",
         name: "블레이즈해머",
         type: "blunt",
-        attack: 16,
+        attack: 13,
         effects: {
             combatBonus: -3
         },
         tier: "advanced",
         description: "안쟈나프의 해머. 작열의 숨결에 노출해 단단하게 만든 모피를 감아 보강했다."
+    },
+    rathalos_long_sword: {
+        id: "rathalos_long_sword",
+        name: "비룡도【홍엽】",
+        type: "sword",
+        attack: 11,
+        effects: {
+            dodgeBonus: 2
+        },
+        tier: "advanced",
+        description: "리오레우스의 태도. 붉고 튼튼한 칼날이 뜨거운 폭염의 공격을 선사한다."
+    },
+    rathalos_bow: {
+        id: "rathalos_bow",
+        name: "화룡의강궁",
+        type: "ranged",
+        attack: 14,
+        effects: { },
+        tier: "advanced",
+        description: "리오레우스의 활. 화룡의 분노가 봉인된 화살이 대지를 뚫고 하늘을 꿰뚫는다."
+    },
+    rathalos_lance: {
+        id: "rathalos_lance",
+        name: "플레임랜스",
+        type: "ranged",
+        attack: 12,
+        effects: { defendReductionRate: 0.05 },
+        tier: "advanced",
+        description: "리오레우스의 랜스. 추가된 화룡 소재로 인해 고열을 띤 공격을 할 수 있다."
     },
     broken_paladin_hammer: {
         id: "broken_paladin_hammer",
@@ -235,7 +264,7 @@ export const weaponCatalog = {
         type: "sword",
         attack: 30,
         effects: {
-            defendReductionRate: 0.15,
+            defendReductionRate: 0.05,
             combatBonus: 4
         },
         tier: "legend",
