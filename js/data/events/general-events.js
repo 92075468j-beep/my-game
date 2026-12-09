@@ -1491,6 +1491,7 @@ export const userEvents = [
         category: "일상",
         spawnChance: 100,
         traitRequirement: "안쟈나프의 소재를 보유",
+        statRequirement: {asset: 10},
         checkFactionRequirement: "hunter_guild",
         text: "당신은 안쟈나프를 처치하고 얻은 소재를 어떻게 사용할지 고민한다.",
         choices: [
@@ -1517,7 +1518,7 @@ export const userEvents = [
             {
                 text: "판매한다.",
                 result: "소재를 판매했다.",
-                effects: {asset: 16}
+                effects: {asset: 18}
             }
         ]
     },
@@ -1781,19 +1782,19 @@ export const userEvents = [
         title: "무역 마차",
         category: "조우",
         spawnChance: 60,
-        statRequirement: {asset: 40},
+        statRequirement: {asset: 30},
         checkFactionRequirement: "hunter_guild",
         text: "마을에 먼 곳에서 온 상단의 마차들이 들어왔다. 진귀한 몬스터 소재들을 가지고 왔다고 한다. 당신은 그중 하나를 살펴봤다.",
         choices: [
             {
                 text: "안쟈나프의 소재를 구매한다.",
                 result: "안쟈나프의 소재를 구매했다.",
-                effects: {asset: -30, traitsAdd: "안쟈나프의 소재를 보유"}
+                effects: {asset: -19, traitsAdd: "안쟈나프의 소재를 보유"}
             },
             {
                 text: "리오레우스의 소재를 구매한다.",
                 result: "리오레우스의 소재를 구매했다.",
-                effects: {asset: -40, traitsAdd: "리오레우스의 소재를 보유"}
+                effects: {asset: -28, traitsAdd: "리오레우스의 소재를 보유"}
             },
             {text: "상품을 사지 않고 돌아간다.", result: "당신에겐 살만한 상품이 없었다."}
         ]
@@ -1888,28 +1889,29 @@ export const userEvents = [
         category: "일상",
         spawnChance: 100,
         traitRequirement: "리오레우스의 소재를 보유",
+        statRequirement: {asset: 18},
         checkFactionRequirement: "hunter_guild",
         text: "당신은 리오레우스의 소재를 어떻게 사용할지 고민한다.",
         choices: [
             {
                 text: "소재로 태도를 제작한다.",
                 result: "리오레우스의 소재로 태도를 제작했다.",
-                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_long_sword"}
+                effects: {asset: -18, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_long_sword"}
             },
             {
                 text: "소재로 활을 제작한다.",
                 result: "리오레우스의 소재로 활을 제작했다.",
-                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_bow"}
+                effects: {asset: -18, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_bow"}
             },
             {
                 text: "소재로 랜스를 제작한다.",
                 result: "리오레우스의 소재로 랜스를 제작했다.",
-                effects: {asset: -14, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_lance"}
+                effects: {asset: -18, traitsRemove: "리오레우스의 소재를 보유", weaponsAdd: "rathalos_lance"}
             },
             {
                 text: "판매한다.",
                 result: "소재를 판매했다.",
-                effects: {asset: 16}
+                effects: {asset: 24}
             }
         ]
     },
@@ -2031,6 +2033,23 @@ export const userEvents = [
             result: "\"잘먹겠습니다~\"\n\n그녀의 이름은 레나라고 했다. 레나와 식사하며 헌터 생활에 관한 이야기를 나눴다. 어째 갈수록 이야기보다 그녀가 비우는 그릇의 양에 눈길이 갔지만 당신은 티를 내지 않기로 했다.",
             effects: { fame: 1, hp: 5, bondUnlock:"레나"} },
             { text: "사양한다.", result: "당신이 정중히 사양하자 그녀는 아쉽다는 투를 보이며 다른 곳으로 떠났다." }
+        ]
+    },
+    {
+        id: "character_event_02",
+        progress: { min: 2, max: 3 },
+        title: "바다의 고독한 헌터",
+        category: "조우",
+        spawnChance: 20,
+        factionSpawnMultiplier: { "hunter_guild": 1.2 },
+        statRequirement: {combat: 26},
+        eventSeenExclusion: "character_event_02",
+        text: "해변에서 의문의 몬스터가 나타났다난 의뢰를 처리하러 왔을 때, 검을 빼들고 몬스터와 대치하려던 흰 머리칼의 여성과 마주쳤다.\n\n\"...돌아가. 여긴 아무나 끼어들 영역이 아니야.\"\n\n그녀는 상대중인 몬스터들보다 당신에게 경계심어린 시선을 보냈다.",
+        choices: [
+            { text: "그녀를 도와 몬스터들을 처리한다.",
+            result: "\"돌아가라고 했을텐데.\"\n\n그녀와 함께 손쉽게 해변의 몬스터들을 처리했다. 사실 당신의 도움이 없었어도 그녀의 실력으로 어려움은 없었을지도 모른다. 검을 집어넣은 그녀가 당신을 돌아봤다.\n\n\"...서로 없던 일로 하자. 방금 상대한 괴물들은 잊어. 그리고 이 해변에 다시 오지 마.\"\n\n그녀는 잠시 당신을 보고 고민하듯 싶더니 이내 어디론가 자리를 떴다.",
+            effects: { combat: 1, bondUnlock:"알바레스"} },
+            { text: "돌아간다.", result: "당신은 그녀에게 현장을 맡기고 돌아갔다." }
         ]
     },
     {
@@ -2185,6 +2204,17 @@ export const userEvents = [
         spawnChance: 20,
         text: "별다른 퀘스트가 없어 한가한 날, 수련장에서 무기 다루는 것을 연습했다.",
         effects: {weaponMastery: 3}
+    },
+    {
+        id: "auto_event_013",
+        progress: {min: 3, max: 4},
+        eventSeenExclusion: "auto_event_013",
+        traitRequirement: "보물지도를 얻음",
+        title: "숨겨진 보물",
+        category: "발견",
+        spawnChance: 90,
+        text: "이전에 구해둔 지도를 따라가보자 값진 패물들이 묻혀있는 장소를 발견했다.",
+        effects: {asset: 34, traitsRemove: "보물지도를 얻음"}
     },
     {
         id: "temp_progress_3",

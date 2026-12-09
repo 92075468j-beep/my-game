@@ -7,5 +7,8 @@ export const bondCharacters = {
     },
     메피스토: {
         max: 10
+    },
+    알바레스: {
+        max: 10
     }
 };
