@@ -32,7 +32,8 @@ export async function onRequestGet({ request, env }) {
         const bossResponse = await fetch(bossUrl, { headers });
 
         if (!bossResponse.ok) {
-            throw new Error("Failed to fetch raid boss");
+            const detail = await bossResponse.text();
+            throw new Error(`Boss query failed (${bossResponse.status}): ${detail}`);
         }
 
         const bosses = await bossResponse.json();
@@ -67,7 +68,8 @@ export async function onRequestGet({ request, env }) {
         );
 
         if (!contributionResponse.ok) {
-            throw new Error("Failed to fetch contributions");
+            const detail = await contributionResponse.text();
+            throw new Error(`Contribution query failed (${contributionResponse.status}): ${detail}`);
         }
 
         const contributions = await contributionResponse.json();
@@ -79,9 +81,9 @@ export async function onRequestGet({ request, env }) {
 
     } catch (error) {
         console.error("Raid state error:", error);
-
+    
         return Response.json(
-            { error: "Failed to load raid state" },
+            { error: error.message },
             { status: 500 }
         );
     }
