@@ -35,6 +35,18 @@ export const bossStages = {
         ]
     },
     "2": {
+        normalPoolExclusion: {
+            traits: [ ],
+            factions: [ ],
+            quests: [ ]
+        },
+
+        gatePoolExclusion: {
+            traits: [ ],
+            factions: [ "hunter_guild" ],
+            quests: [ {id: "인도하는 땅", active: true} ]
+        },
+        
         normalPool: [
             "trapper"
         ],
@@ -56,7 +68,8 @@ export const bossStages = {
             {
                 id: "rathalos",
                 weight: 800,
-                factionRequirement: "hunter_guild"
+                factionRequirement: "hunter_guild",
+                questExclusion: [ {id: "인도하는 땅", active: true} ]
             },
             {
                 id: "zinogre",
