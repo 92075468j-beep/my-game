@@ -511,3 +511,17 @@ code {
         min-height: 50px;
     }
 }
+
+
+/* 장신구 패널 */
+.accessory-panel { margin-top: 12px; }
+.accessory-panel h3 { margin-top: 0; }
+.accessory-list { display: grid; gap: 8px; }
+.accessory-row {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+}
+.accessory-row p { margin: 5px 0; }
+.accessory-row small { display: block; color: var(--good); }
