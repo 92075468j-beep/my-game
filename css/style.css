@@ -525,3 +525,69 @@ code {
 }
 .accessory-row p { margin: 5px 0; }
 .accessory-row small { display: block; color: var(--good); }
+
+
+/* 장비 및 스킬 상세 정보 접기/펼치기 */
+.item-details {
+    min-width: 0;
+}
+.item-details summary {
+    cursor: pointer;
+    list-style: none;
+}
+.item-details summary::-webkit-details-marker {
+    display: none;
+}
+.item-details summary::after {
+    content: "상세 보기 ▼";
+    float: right;
+    margin-left: 8px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+.item-details[open] summary::after {
+    content: "접기 ▲";
+}
+.item-detail-content {
+    margin-top: 7px;
+}
+.item-detail-content p {
+    margin: 5px 0;
+}
+.item-detail-content small {
+    display: block;
+}
+.weapon-item {
+    min-width: 0;
+    flex: 1;
+}
+.weapon-item .item-detail-content .weapon-description {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+.weapon-item .item-detail-content .weapon-effects {
+    color: var(--good);
+    font-size: 0.8rem;
+}
+.accessory-row .item-detail-content small,
+.skill-row .item-detail-content small {
+    color: var(--good);
+}
+.skill-panel {
+    margin-top: 12px;
+}
+.skill-panel h3 {
+    margin-top: 0;
+}
+.skill-list {
+    display: grid;
+    gap: 8px;
+}
+.skill-row {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel2);
+}
