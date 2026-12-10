@@ -10,7 +10,9 @@ export const startEvents = [
         text: "당신은 특별한 혈통이나 배경 없이, 떠돌이 모험가로서 새로운 여정을 시작했다.",
         effects: {
             traitsAdd: "떠돌이",
-            combat: 2
+            combat: 2,
+            accessoriesAdd: "sample_guard_charm",
+            skillsAdd: "sample_combat_instinct"
         }
     },
     {
