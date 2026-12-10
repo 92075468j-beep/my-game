@@ -4459,7 +4459,10 @@ async function bossAction(kind, index, targetIndex = null) {
             ? 0
             : Math.max(
                 0,
-                Math.round(incomingDamage * (1 - finalReductionRate))
+                Math.max(
+                    incomingDamage > 0 ? 1 : 0,
+                    Math.round(incomingDamage * (1 - finalReductionRate))
+                )
             );
 
         msg =
@@ -4488,7 +4491,7 @@ async function bossAction(kind, index, targetIndex = null) {
                 : incomingDamage;
 
         msg =
-            `회피 판정 ${r.total}/${r.difficulty} ` +
+            `회피 판정 주사위 ${r.roll} · 성공 확률 ${r.successChance}% · ` +
             `${r.success ? "성공" : "실패"}`;
     }
 
@@ -4636,7 +4639,7 @@ async function bossAction(kind, index, targetIndex = null) {
             );
             playerDamage = Math.max(
                 0,
-                Math.round(playerDamage * (1 - damageReductionRate))
+                Math.max(1, Math.round(playerDamage * (1 - damageReductionRate)))
             );
         }
     }
