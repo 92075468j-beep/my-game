@@ -4250,8 +4250,10 @@ async function bossAction(kind, index, targetIndex = null) {
         );
 
         const reductionRate = r.success ? 0.7 : 0.4;
-        const weaponReductionRate =
+        const defendReductionRate =
             getSharedEffect("defendReductionRate");
+        const damageReductionRate =
+            getSharedEffect("damageReductionRate");
 
         playerDamage = p.opening
             ? 0
@@ -4259,7 +4261,7 @@ async function bossAction(kind, index, targetIndex = null) {
                 0,
                 Math.round(
                     incomingDamage *
-                    (1 - reductionRate - weaponReductionRate)
+                    (1 - reductionRate - defendReductionRate - damageReductionRate)
                 )
             );
 
@@ -4429,11 +4431,13 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.preparation?.bossDamageReduction || 0)
         );
 
-        const damageReductionRate = getSharedEffect("damageReductionRate");
-        playerDamage = Math.max(
-            0,
-            Math.round(playerDamage * (1 - damageReductionRate))
-        );
+        if (kind !== "defend") {
+            const damageReductionRate = getSharedEffect("damageReductionRate");
+            playerDamage = Math.max(
+                0,
+                Math.round(playerDamage * (1 - damageReductionRate))
+            );
+        }
     }
     
     // 덫 피해는 일반 피해 감소 효과와 별도로 적용
