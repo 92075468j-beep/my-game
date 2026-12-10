@@ -868,12 +868,34 @@ function checkFactionGroupExclusion(exclusion) {
         return faction && excludedGroups.includes(faction.group);
     });
 }
-function statRoll(stat, difficulty, bonus = 0) {
+function getRollSuccessChance(stat, difficulty, bonus = 0, limits = {}) {
+    const statValue = stat === "hp"
+        ? state.hp
+        : (state.stats[stat] || 0);
+    let successfulRolls = 0;
+
+    for (let roll = 1; roll <= 10; roll++) {
+        if (statValue + roll + bonus >= difficulty) successfulRolls++;
+    }
+
+    const minRolls = Math.ceil(Number(limits.minChance ?? 0) / 10);
+    const maxRolls = Math.floor(Number(limits.maxChance ?? 100) / 10);
+    successfulRolls = Math.max(minRolls, Math.min(maxRolls, successfulRolls));
+
+    return successfulRolls * 10;
+}
+
+function formatRollSuccessChance(stat, difficulty, bonus = 0, limits = {}) {
+    return `성공 확률 ${getRollSuccessChance(stat, difficulty, bonus, limits)}%`;
+}
+
+function statRoll(stat, difficulty, bonus = 0, limits = {}) {
     const roll = randRange(1, 10);
     const statValue = stat === "hp"
         ? state.hp
         : (state.stats[stat] || 0);
     const total = statValue + roll + bonus;
+    const successChance = getRollSuccessChance(stat, difficulty, bonus, limits);
 
     return {
         roll,
@@ -881,8 +903,65 @@ function statRoll(stat, difficulty, bonus = 0) {
         bonus,
         total,
         difficulty,
-        success: total >= difficulty
+        successChance,
+        success: roll >= 11 - successChance / 10
     };
+}
+
+function getBossActionRollChance(kind, optionIndex = null, targetBoss = null) {
+    const f = state?.boss;
+    if (!f) return 0;
+
+    const b = bosses[f.id];
+    const p = f.pattern || bossPatterns.claw;
+    let difficulty;
+    let bonus = 0;
+    let limits = {};
+
+    if (kind === "attack") {
+        const target = targetBoss || b;
+        difficulty = (target.attackDifficulty ?? 10) +
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0);
+        bonus = getSharedEffect("combatBonus") +
+            getSharedEffect("attackCheckBonus") +
+            Number(f.preparation?.bossAttackBonus || 0);
+    } else if (kind === "defend") {
+        difficulty = (p.defendDifficulty ?? b.defendDifficulty ?? 8) +
+            Number(p.defendDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0);
+        bonus = getSharedEffect("combatBonus") +
+            getSharedEffect("defendCheckBonus") +
+            Number(f.preparation?.bossDefenseBonus || 0);
+    } else if (kind === "dodge") {
+        difficulty = (p.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) +
+            Number(p.dodgeDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0);
+        bonus = getSharedEffect("combatBonus") +
+            getSharedEffect("dodgeBonus") +
+            Number(f.preparation?.bossDefenseBonus || 0);
+        limits = { minChance: 10, maxChance: 90 };
+    } else if (kind === "removeTrap") {
+        difficulty = 24 + Number(f.phaseDifficultyBonus || 0);
+    } else if (kind === "special") {
+        const option = p.special?.[optionIndex];
+        if (!option) return 0;
+        difficulty = Number(option.difficulty ?? 10) +
+            Number(p.specialDifficultyBonus || 0) +
+            Number(f.contractDifficultyBonus || 0) +
+            Number(f.progressDifficultyBonus || 0) +
+            Number(f.phaseDifficultyBonus || 0);
+        bonus = getSharedEffect("combatBonus") +
+            Number(f.preparation?.bossDefenseBonus || 0);
+    } else {
+        return 0;
+    }
+
+    return getRollSuccessChance("combat", difficulty, bonus, limits);
 }
 function rollBossTarget(type) {
     const range = BOSS_COUNT_RANGES[type];
@@ -2915,12 +2994,19 @@ function showEvent(
         let info = "";
 
         if (choice.roll) {
-            info += `판정: ${statNames[choice.roll.stat] || choice.roll.stat}` +
-                ` · 난이도 ${choice.roll.difficulty}`;
-
-            if (choice.roll.bonus) {
-                info += ` · 보너스 ${choice.roll.bonus >= 0 ? "+" : ""}${choice.roll.bonus}`;
+            let rollBonus = Number(choice.roll.bonus || 0);
+            if (choice.roll.traitBonus) {
+                for (const [trait, value] of Object.entries(choice.roll.traitBonus)) {
+                    if (hasTrait(trait)) rollBonus += Number(value || 0);
+                }
             }
+
+            info += `판정: ${statNames[choice.roll.stat] || choice.roll.stat}` +
+                ` · ${formatRollSuccessChance(
+                    choice.roll.stat,
+                    choice.roll.difficulty,
+                    rollBonus
+                )}`;
         }
 
         if (choice.traitRequirement) {
@@ -3963,12 +4049,7 @@ function renderBoss() {
                     ${escapeHtml(f.pattern.description)}
                 </p>
 
-                ${Number(f.pattern.damage) > 0 ? `
-                <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0) + Number(f.phaseDifficultyBonus || 0)}
-                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0) + Number(f.contractDifficultyBonus || 0) + Number(f.progressDifficultyBonus || 0) + Number(f.phaseDifficultyBonus || 0)}
-                </p>
-                ` : ""}
+
 
                 ${f.weak
                     ? '<p class="gold">보스의 약점이 노출되었다.</p>'
@@ -4037,12 +4118,7 @@ function renderBoss() {
                     ${escapeHtml(f.pattern.description)}
                 </p>
 
-                ${Number(f.pattern.damage) > 0 ? `
-                <p class="muted" style="font-size: 0.8em;">
-                    방어 난이도 ${(f.pattern.defendDifficulty ?? b.defendDifficulty ?? 8) + Number(f.pattern.defendDifficultyBonus || 0)}
-                    · 회피 난이도 ${(f.pattern.dodgeDifficulty ?? b.dodgeDifficulty ?? 12) + Number(f.pattern.dodgeDifficultyBonus || 0)}
-                </p>
-                ` : ""}
+
 
                 ${f.weak
                     ? '<p class="gold">보스의 약점이 노출되었다.</p>'
@@ -4082,14 +4158,30 @@ function renderBoss() {
 
             addBossButton(
                 `${targetBoss.name}을(를) 공격한다`,
-                "현재 행동을 예고한 보스의 공격은 그대로 적용된다.",
+                `현재 행동을 예고한 보스의 공격은 그대로 적용된다. · ${formatRollSuccessChance(
+                    "combat",
+                    (targetBoss.attackDifficulty ?? 10) +
+                        Number(f.contractDifficultyBonus || 0) +
+                        Number(f.phaseDifficultyBonus || 0),
+                    getSharedEffect("combatBonus") +
+                        getSharedEffect("attackCheckBonus") +
+                        Number(f.preparation?.bossAttackBonus || 0)
+                )}`,
                 () => bossAction("attack", null, index)
             );
         });
     } else {
         addBossButton(
             "공격한다",
-            "무기로 보스를 공격한다.",
+            `무기로 보스를 공격한다. · ${formatRollSuccessChance(
+                "combat",
+                (b.attackDifficulty ?? 10) +
+                    Number(f.contractDifficultyBonus || 0) +
+                    Number(f.phaseDifficultyBonus || 0),
+                getSharedEffect("combatBonus") +
+                    getSharedEffect("attackCheckBonus") +
+                    Number(f.preparation?.bossAttackBonus || 0)
+            )}`,
             () => bossAction("attack")
         );
     }
@@ -4098,7 +4190,10 @@ function renderBoss() {
     if (f.id === "trapper" && f.trapActive) {
         addBossButton(
             "덫을 해체한다",
-            "무력 판정 28 · 실패 시 피해 6을 입고 덫이 제거됨.",
+            `실패 시 피해 6을 입고 덫이 제거됨. · ${formatRollSuccessChance(
+                "combat",
+                24 + Number(f.phaseDifficultyBonus || 0)
+            )}`,
             () => bossAction("removeTrap")
         );
     }
@@ -4106,13 +4201,13 @@ function renderBoss() {
     // 방어와 회피
     addBossButton(
         "방어한다",
-        "현재 보스의 공격 피해를 줄인다.",
+        `현재 보스의 공격 피해를 줄인다. · 성공 확률 ${getBossActionRollChance("defend")}%`,
         () => bossAction("defend")
     );
 
     addBossButton(
         "회피한다",
-        "현재 보스의 공격을 피한다.",
+        `현재 보스의 공격을 피한다. · 성공 확률 ${getBossActionRollChance("dodge")}%`,
         () => bossAction("dodge")
     );
 
@@ -4128,13 +4223,9 @@ function renderBoss() {
     // 기존 특수 대응
     if (Array.isArray(f.pattern.special)) {
         f.pattern.special.forEach((option, index) => {
-            const difficulty =
-                Number(option.difficulty ?? 10) +
-                Number(f.pattern.specialDifficultyBonus || 0);
-
             addBossButton(
-                `${option.text} (난이도 ${difficulty})`,
-                "현재 보스의 패턴에 특수 대응한다.",
+                option.text,
+                `현재 보스의 패턴에 특수 대응한다. · 성공 확률 ${getBossActionRollChance("special", index)}%`,
                 () => bossAction("special", index)
             );
         });
@@ -4357,19 +4448,18 @@ async function bossAction(kind, index, targetIndex = null) {
         );
 
         const reductionRate = r.success ? 0.7 : 0.4;
-        const defendReductionRate =
-            getSharedEffect("defendReductionRate");
-        const damageReductionRate =
-            getSharedEffect("damageReductionRate");
+        const defendReductionRate = getSharedEffect("defendReductionRate");
+        const damageReductionRate = getSharedEffect("damageReductionRate");
+        const finalReductionRate = Math.min(
+            0.85,
+            Math.max(0, reductionRate + defendReductionRate + damageReductionRate)
+        );
 
         playerDamage = p.opening
             ? 0
             : Math.max(
                 0,
-                Math.round(
-                    incomingDamage *
-                    (1 - reductionRate - defendReductionRate - damageReductionRate)
-                )
+                Math.round(incomingDamage * (1 - finalReductionRate))
             );
 
         msg =
@@ -4388,7 +4478,8 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.phaseDifficultyBonus || 0),
             getSharedEffect("combatBonus") +
             getSharedEffect("dodgeBonus") +
-            Number(f.preparation?.bossDefenseBonus || 0)
+            Number(f.preparation?.bossDefenseBonus || 0),
+            { minChance: 10, maxChance: 90 }
         );
 
         playerDamage =
@@ -4539,7 +4630,10 @@ async function bossAction(kind, index, targetIndex = null) {
         );
 
         if (kind !== "defend") {
-            const damageReductionRate = getSharedEffect("damageReductionRate");
+            const damageReductionRate = Math.min(
+                0.85,
+                Math.max(0, getSharedEffect("damageReductionRate"))
+            );
             playerDamage = Math.max(
                 0,
                 Math.round(playerDamage * (1 - damageReductionRate))
