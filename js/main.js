@@ -150,6 +150,7 @@ function createBgmControl() {
     const control = document.createElement("div");
     control.id = "bgmControl";
     control.innerHTML = `
+        <button type="button" id="bgmToggleBtn" aria-label="BGM 음량 조절 열기" aria-expanded="false">♫</button>
         <label for="bgmVolume">BGM 음량</label>
         <input
             id="bgmVolume"
@@ -181,6 +182,16 @@ function createBgmControl() {
 
     const slider = control.querySelector("#bgmVolume");
     const volumeText = control.querySelector("#bgmVolumeText");
+    const toggleButton = control.querySelector("#bgmToggleBtn");
+
+    toggleButton.addEventListener("click", () => {
+        const expanded = control.classList.toggle("bgm-expanded");
+        toggleButton.setAttribute("aria-expanded", String(expanded));
+        toggleButton.setAttribute(
+            "aria-label",
+            expanded ? "BGM 음량 조절 닫기" : "BGM 음량 조절 열기"
+        );
+    });
 
     slider.addEventListener("input", () => {
         const volume = Number(slider.value);
@@ -188,7 +199,6 @@ function createBgmControl() {
         volumeText.textContent = `${volume}%`;
     });
 }
-
 createBgmControl();
 let selectedStartWeapon = "random";
 
