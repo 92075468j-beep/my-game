@@ -3,6 +3,7 @@
 
 export { weaponTypes, weaponCatalog, masteryLevels } from "./weapons/weapons.js";
 export { accessoryCatalog } from "./accessories/accessories.js";
+export { skillCatalog } from "./skills/skills.js";
 export { effectDefinitions } from "./effect-definitions.js";
 
 export { startEvents } from "./events/start-events.js";
