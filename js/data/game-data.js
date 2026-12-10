@@ -2,6 +2,7 @@
 // 실제 데이터는 기능별 파일에서 관리합니다.
 
 export { weaponTypes, weaponCatalog, masteryLevels } from "./weapons/weapons.js";
+export { accessoryCatalog } from "./accessories/accessories.js";
 
 export { startEvents } from "./events/start-events.js";
 export { defaultEvents, userEvents } from "./events/general-events.js";
@@ -20,5 +21,6 @@ export {
     statLimits,
     combatLimitsByProgress,
     MAX_CYCLE_EVENTS,
-    MAX_WEAPONS
+    MAX_WEAPONS,
+    MAX_ACCESSORIES
 } from "./game-rules.js";
