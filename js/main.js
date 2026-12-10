@@ -1258,7 +1258,7 @@ function showWeaponRewardDetails(groups) {
         modal.innerHTML = `
             <section class="reward-details-dialog" role="dialog" aria-modal="true" aria-labelledby="rewardDetailsTitle">
                 <div class="reward-details-header">
-                    <h2 id="rewardDetailsTitle">무기 상세 정보</h2>
+                    <h2 id="rewardDetailsTitle">보상 상세 정보</h2>
                     <button type="button" class="reward-details-close" aria-label="닫기">닫기</button>
                 </div>
                 <div class="reward-details-content"></div>
@@ -2778,7 +2778,7 @@ function showEvent(
             const detailsButton = document.createElement("button");
             detailsButton.type = "button";
             detailsButton.className = "choice-details-button";
-            detailsButton.textContent = "무기 상세 정보 확인";
+            detailsButton.textContent = "보상 상세 정보 확인";
             detailsButton.addEventListener("click", event => {
                 event.stopPropagation();
                 showWeaponRewardDetails(rewardGroups);
