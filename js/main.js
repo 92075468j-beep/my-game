@@ -1207,6 +1207,121 @@ function choicePreviewText(choice) {
     return preview;
 }
 
+function getChoiceWeaponRewardGroups(choice) {
+    const groups = [];
+    const addGroup = (label, effects) => {
+        if (!effects) return;
+        const ids = [];
+        const additions = effects.weaponsAdd
+            ? (Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd])
+            : [];
+        ids.push(...additions);
+
+        if (effects.weaponRandom) {
+            const randomIds = Array.isArray(effects.weaponRandom)
+                ? effects.weaponRandom
+                : [effects.weaponRandom];
+            if (Object.prototype.hasOwnProperty.call(choice, "_weaponRandomId")) {
+                if (choice._weaponRandomId && randomIds.includes(choice._weaponRandomId)) {
+                    ids.push(choice._weaponRandomId);
+                }
+            } else {
+                ids.push(...randomIds);
+            }
+        }
+
+        const weapons = [...new Set(ids)]
+            .map(id => ({ id, weapon: weaponCatalog[id] }))
+            .filter(item => item.weapon);
+        if (weapons.length) groups.push({ label, weapons });
+    };
+
+    if (choice.roll) {
+        addGroup("판정 성공 시", choice.success?.effects);
+        addGroup("판정 실패 시", choice.failure?.effects);
+    } else if (choice.randomOutcomes) {
+        choice.randomOutcomes.forEach((outcome, index) => {
+            addGroup(outcome.result || `확률 결과 ${index + 1}`, outcome.effects);
+        });
+    } else {
+        addGroup("선택 보상", choice.effects);
+    }
+    return groups;
+}
+
+function showWeaponRewardDetails(groups) {
+    let modal = document.getElementById("rewardDetailsModal");
+    if (!modal) {
+        modal = document.createElement("div");
+        modal.id = "rewardDetailsModal";
+        modal.className = "reward-details-backdrop hidden";
+        modal.innerHTML = `
+            <section class="reward-details-dialog" role="dialog" aria-modal="true" aria-labelledby="rewardDetailsTitle">
+                <div class="reward-details-header">
+                    <h2 id="rewardDetailsTitle">무기 상세 정보</h2>
+                    <button type="button" class="reward-details-close" aria-label="닫기">닫기</button>
+                </div>
+                <div class="reward-details-content"></div>
+            </section>
+        `;
+        document.body.appendChild(modal);
+        const close = () => modal.classList.add("hidden");
+        modal.querySelector(".reward-details-close").addEventListener("click", close);
+        modal.addEventListener("click", event => {
+            if (event.target === modal) close();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !modal.classList.contains("hidden")) close();
+        });
+    }
+
+    const content = modal.querySelector(".reward-details-content");
+    content.innerHTML = "";
+    groups.forEach(group => {
+        const section = document.createElement("section");
+        section.className = "reward-details-group";
+        const heading = document.createElement("h3");
+        heading.textContent = group.label;
+        section.appendChild(heading);
+
+        group.weapons.forEach(({ weapon }) => {
+            const article = document.createElement("article");
+            article.className = "reward-weapon-detail";
+            const name = document.createElement("h4");
+            name.textContent = weapon.name;
+            article.appendChild(name);
+
+            const stats = document.createElement("p");
+            stats.className = "muted";
+            stats.textContent = `${weaponTypes[weapon.type] || weapon.type} · 공격력 +${weapon.attack}`;
+            article.appendChild(stats);
+
+            const description = document.createElement("p");
+            description.textContent = weapon.description || "상세 설명이 등록되지 않은 무기입니다.";
+            article.appendChild(description);
+
+            const effects = weapon.effects || {};
+            const effectTexts = [];
+            if (effects.dodgeBonus) effectTexts.push(`회피 판정 ${effects.dodgeBonus > 0 ? "+" : ""}${effects.dodgeBonus}`);
+            if (effects.combatBonus) effectTexts.push(`무력 판정 ${effects.combatBonus > 0 ? "+" : ""}${effects.combatBonus}`);
+            if (effects.defendReductionRate) effectTexts.push(`방어 피해 감소 ${Math.round(effects.defendReductionRate * 100)}%`);
+            if (effects.attackDamageBonus) effectTexts.push(`일반 공격 피해 +${effects.attackDamageBonus}`);
+            if (effects.weakAttackBonus) effectTexts.push(`약점 공격 피해 +${effects.weakAttackBonus}`);
+            if (effects.bossVictoryHeal) effectTexts.push(`보스 격파 후 HP +${effects.bossVictoryHeal}`);
+            const effect = document.createElement("p");
+            effect.className = "reward-weapon-effects";
+            effect.textContent = effectTexts.length
+                ? `특수 효과: ${effectTexts.join(" · ")}`
+                : "특수 효과 없음";
+            article.appendChild(effect);
+            section.appendChild(article);
+        });
+        content.appendChild(section);
+    });
+    modal.classList.remove("hidden");
+    modal.querySelector(".reward-details-close").focus();
+}
+
 function startGame(name, seed) {
     // 이전 보스전 상태 초기화
     stopRaidSync();
@@ -2562,6 +2677,8 @@ function showEvent(
     });
 
     visibleChoices.forEach(choice => {
+        const option = document.createElement("div");
+        option.className = "choice-option";
         const button = document.createElement("button");
         button.className = "choice";
 
@@ -2655,7 +2772,20 @@ function showEvent(
         );
         };
 
-        choicesContainer.appendChild(button);
+        option.appendChild(button);
+        const rewardGroups = getChoiceWeaponRewardGroups(choice);
+        if (rewardGroups.length) {
+            const detailsButton = document.createElement("button");
+            detailsButton.type = "button";
+            detailsButton.className = "choice-details-button";
+            detailsButton.textContent = "무기 상세 정보 확인";
+            detailsButton.addEventListener("click", event => {
+                event.stopPropagation();
+                showWeaponRewardDetails(rewardGroups);
+            });
+            option.appendChild(detailsButton);
+        }
+        choicesContainer.appendChild(option);
     });
 
     if (!visibleChoices.length) {
