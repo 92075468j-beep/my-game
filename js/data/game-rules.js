@@ -18,3 +18,11 @@ export const statLimits = {
     asset: { min: 0, max: 80 },
     fame: { min: 0, max: 80 }
 };
+
+// 진행도별 무력 최대치
+export const combatLimitsByProgress = {
+    1: 20,
+    2: 40,
+    3: 60,
+    4: 80
+};

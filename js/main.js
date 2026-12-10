@@ -17,7 +17,8 @@ import {
     statNames,
     statLimits,
     MAX_CYCLE_EVENTS,
-    MAX_WEAPONS
+    MAX_WEAPONS,
+    combatLimitsByProgress,
 } from "./data/game-data.js";
 
 let state = null, rng = null;
@@ -1936,8 +1937,15 @@ function applyEffects(effects = {}) {
             Number(effects.bossDamageReduction);
     }
     for (const k of statsKeys) {
+        const max = k === "combat"
+            ? combatLimitsByProgress[state.progress] ?? statLimits.combat.max
+            : statLimits[k].max;
+
         state.stats[k] += Number(effects[k] || 0);
-        state.stats[k] = Math.max(statLimits[k].min, Math.min(statLimits[k].max, state.stats[k]));
+        state.stats[k] = Math.max(
+            statLimits[k].min,
+            Math.min(max, state.stats[k])
+        );
     }
     state.hp = Math.max(0, Math.min(state.maxhp, state.hp));
     if (effects.traitsAdd) {
@@ -3938,7 +3946,6 @@ async function bossAction(kind, index, targetIndex = null) {
 
         const baseDamage =
             Number(targetBoss.attackDamage ?? 12) +
-            Math.floor(Number(state.stats.combat || 0) / 2) +
             Number(weapon.attack || 0) +
             Number(mastery.bonus || 0) +
             getWeaponEffect("attackDamageBonus");
@@ -4051,7 +4058,6 @@ async function bossAction(kind, index, targetIndex = null) {
 
         const baseDamage =
             Number(b.weakAttackDamage ?? 30) +
-            Number(state.stats.combat || 0) +
             getWeaponEffect("weakAttackBonus");
 
         bossDamage = Math.round(baseDamage * multiplier);
