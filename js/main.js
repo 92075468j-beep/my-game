@@ -926,6 +926,75 @@ function grantWeapon(id) {
     if (!state.equippedWeapon) state.equippedWeapon = id;
     return true;
 }
+function processWeaponRewards(queue, logs, onComplete, contextLabel = "새 무기") {
+    const choices = document.getElementById("choices");
+
+    const processNext = index => {
+        if (index >= queue.length) {
+            onComplete();
+            return;
+        }
+
+        const weaponId = queue[index];
+        const newWeapon = weaponCatalog[weaponId];
+
+        if (!newWeapon) {
+            logs.push(`무기 획득 실패: 알 수 없는 무기 (${weaponId})`);
+            processNext(index + 1);
+            return;
+        }
+
+        if (state.weapons.includes(weaponId)) {
+            logs.push(`무기 획득 실패: 이미 보유 중인 무기 (${newWeapon.name})`);
+            processNext(index + 1);
+            return;
+        }
+
+        if (state.weapons.length < MAX_WEAPONS) {
+            if (grantWeapon(weaponId)) logs.push(`무기 획득: ${newWeapon.name}`);
+            processNext(index + 1);
+            return;
+        }
+
+        choices.innerHTML = "";
+        choices.classList.remove("hidden");
+
+        const message = document.createElement("p");
+        message.textContent = `${contextLabel} [${newWeapon.name}]를 획득하려면 기존 무기를 교체해야 합니다.`;
+        choices.appendChild(message);
+
+        state.weapons.forEach((oldId, weaponIndex) => {
+            const oldWeapon = weaponCatalog[oldId];
+            if (!oldWeapon) return;
+
+            const button = document.createElement("button");
+            button.className = "choice";
+            button.innerHTML =
+                `${escapeHtml(oldWeapon.name)} 버리고 획득` +
+                `<small>${escapeHtml(newWeapon.name)}으로 교체합니다.</small>`;
+
+            button.onclick = () => {
+                const wasEquipped = state.equippedWeapon === oldId;
+                state.weapons[weaponIndex] = weaponId;
+                if (wasEquipped) state.equippedWeapon = weaponId;
+                logs.push(`무기 교체: ${oldWeapon.name} → ${newWeapon.name}`);
+                processNext(index + 1);
+            };
+            choices.appendChild(button);
+        });
+
+        const declineButton = document.createElement("button");
+        declineButton.className = "choice";
+        declineButton.textContent = "무기 획득 포기";
+        declineButton.onclick = () => {
+            logs.push(`무기 획득 포기: ${newWeapon.name}`);
+            processNext(index + 1);
+        };
+        choices.appendChild(declineButton);
+    };
+
+    processNext(0);
+}
 function renderWeaponPanel() {
     if (!state) return;
     let panel = document.getElementById("weaponPanel");
@@ -2417,50 +2486,49 @@ function showEvent(
 
     
     if (!Array.isArray(e.choices) || e.choices.length === 0) {
-        const effects = e.effects || {};
-        const factionChanges = applyEffects(effects);
-        const detail = effectSummary(effects, factionChanges);
+        const effects = { ...(e.effects || {}) };
+        const weaponQueue = effects.weaponsAdd
+            ? (Array.isArray(effects.weaponsAdd) ? [...effects.weaponsAdd] : [effects.weaponsAdd])
+            : [];
+        delete effects.weaponsAdd;
 
-        const logEntry =
-            `[${isScene ? state.turn : (countGeneral ? state.turn : "시작")}] ${e.title || "이름 없는 사건"}\n${e.text || ""}` +
-            `${detail ? `\n${detail}` : ""}`;
+        const weaponLogs = [];
+        const finishEventReward = () => {
+            const factionChanges = applyEffects(effects);
+            factionChanges.push(...weaponLogs);
+            const detail = effectSummary(effects, factionChanges);
+            const logEntry =
+                `[${isScene ? state.turn : (countGeneral ? state.turn : "시작")}] ${e.title || "이름 없는 사건"}\\n${e.text || ""}` +
+                `${detail ? `\\n${detail}` : ""}`;
 
-        state.log.unshift(logEntry);
-        document.getElementById("log").textContent = state.log.join("\n\n");
+            state.log.unshift(logEntry);
+            document.getElementById("log").textContent = state.log.join("\\n\\n");
 
-        // 획득 효과 표시 영역 생성
-        const meta = document.createElement("div");
-        meta.id = "eventResultMeta";
-        meta.className = "event-result-meta";
+            const meta = document.createElement("div");
+            meta.id = "eventResultMeta";
+            meta.className = "event-result-meta";
 
-        if (detail) {
-            meta.textContent = `획득 효과\n${detail}`;
-            eventText.insertAdjacentElement("afterend", meta);
-        }
+            if (detail) {
+                meta.textContent = `획득 효과\\n${detail}`;
+                eventText.insertAdjacentElement("afterend", meta);
+            }
 
-        // 선택지 영역 초기화 및 숨기기
-        choicesContainer.innerHTML = "";
-        choicesContainer.classList.add("hidden");
+            choicesContainer.innerHTML = "";
+            choicesContainer.classList.add("hidden");
+            render();
 
-        render();
-
-        // 사건 내용 출력 후 계속 버튼 표시
-        typeEventText(eventText, fullText, () => {
-            showContinueButton(() => {
-                if (e.nextScene) {
-                    showEvent(
-                        e.nextScene,
-                        false,
-                        true,
-                        finalCountGeneral
-                    );
-                    return;
-                }
-                
-                finishEvent(finalCountGeneral);
+            typeEventText(eventText, fullText, () => {
+                showContinueButton(() => {
+                    if (e.nextScene) {
+                        showEvent(e.nextScene, false, true, finalCountGeneral);
+                        return;
+                    }
+                    finishEvent(finalCountGeneral);
+                });
             });
-        });
+        };
 
+        processWeaponRewards(weaponQueue, weaponLogs, finishEventReward, "사건 보상 무기");
         return;
     }
 
