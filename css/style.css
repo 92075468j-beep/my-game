@@ -406,10 +406,14 @@ code {
     width: 100%;
     min-height: 48px;
     padding: 10px 14px;
-    border-color: var(--accent);
-    background: transparent;
-    color: var(--accent);
+    border-color: #586575;
+    background: var(--panel2);
+    color: #c3ccd7;
     text-align: center;
+}
+.choice-details-button:hover {
+    border-color: #7b8795;
+    color: #e9eef5;
 }
 .reward-details-backdrop {
     position: fixed;
