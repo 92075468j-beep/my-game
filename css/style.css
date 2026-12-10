@@ -844,3 +844,82 @@ code {
         display: none;
     }
 }
+
+
+/* 모바일 장신구·스킬 동일 크기 2열 배치 및 숙련도 추가 압축 */
+@media (max-width: 600px) {
+    #accessoryPanel,
+    #skillPanel {
+        grid-row: 4;
+        width: 100%;
+        box-sizing: border-box;
+        align-self: start;
+        padding: 9px;
+        margin: 0;
+    }
+
+    #accessoryPanel {
+        grid-column: 1;
+    }
+
+    #skillPanel {
+        grid-column: 2;
+    }
+
+    #accessoryPanel .accessory-row,
+    #skillPanel .skill-row {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+    }
+
+    #accessoryPanel .item-details summary,
+    #skillPanel .item-details summary {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+        overflow-wrap: anywhere;
+    }
+
+    #accessoryPanel .item-details summary::after,
+    #skillPanel .item-details summary::after {
+        float: none;
+        margin: 0;
+    }
+
+    /* 숙련도는 3열의 작은 항목으로 표시 */
+    #weaponPanel .mastery-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 7px;
+        row-gap: 2px;
+    }
+
+    #weaponPanel .mastery-row {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 2px;
+        min-width: 0;
+        padding: 4px 0;
+    }
+
+    #weaponPanel .mastery-row b {
+        display: block;
+        font-size: 0.68rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    #weaponPanel .mastery-row small {
+        display: block;
+        font-size: 0.59rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    #weaponPanel .mastery-bar {
+        height: 4px;
+        margin-top: 1px;
+    }
+}
