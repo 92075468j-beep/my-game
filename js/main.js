@@ -12,6 +12,7 @@ import {
     weaponCatalog,
     masteryLevels,
     accessoryCatalog,
+    skillCatalog,
     factions,
     bondCharacters,
     statsKeys,
@@ -908,7 +909,8 @@ function getEquippedWeapon() {
 function getSharedEffect(effectName) {
     const sources = [
         getEquippedWeapon(),
-        ...(state?.accessories || []).map(id => accessoryCatalog[id])
+        ...(state?.accessories || []).map(id => accessoryCatalog[id]),
+        ...(state?.skills || []).map(id => skillCatalog[id])
     ];
     return sources.reduce(
         (sum, source) => sum + Number(source?.effects?.[effectName] || 0),
@@ -934,6 +936,12 @@ function formatEffectText(effects = {}) {
 function grantAccessory(id) {
     if (!accessoryCatalog[id] || state.accessories.includes(id) || state.accessories.length >= MAX_ACCESSORIES) return false;
     state.accessories.push(id);
+    return true;
+}
+
+function grantSkill(id) {
+    if (!skillCatalog[id] || state.skills.includes(id)) return false;
+    state.skills.push(id);
     return true;
 }
 
@@ -1205,6 +1213,34 @@ function renderAccessoryPanel() {
     `;
 }
 
+function renderSkillPanel() {
+    if (!state) return;
+    let panel = document.getElementById("skillPanel");
+    if (!panel) {
+        panel = document.createElement("section");
+        panel.id = "skillPanel";
+        panel.className = "card skill-panel";
+        document.getElementById("weaponSidebar")?.appendChild(panel);
+    }
+
+    const rows = (state.skills || []).map(id => {
+        const skill = skillCatalog[id];
+        if (!skill) return "";
+        const effectText = skill.effectDescription || formatEffectText(skill.effects || {});
+        return `<article class="skill-row">
+            <b>${escapeHtml(skill.name)}</b>
+            <p>${escapeHtml(skill.description || "설명 없음")}</p>
+            ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+        </article>`;
+    }).join("");
+
+    panel.innerHTML = `
+        <h3>스킬</h3>
+        <p class="muted">보유: ${state.skills.length}</p>
+        <div class="skill-list">${rows || '<small class="muted">습득한 스킬이 없습니다.</small>'}</div>
+    `;
+}
+
 function previewEffectText(effects = {}) {
     const parts = [];
     const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
@@ -1242,6 +1278,10 @@ function previewEffectText(effects = {}) {
     weapons.forEach(id => parts.push(`무기 획득: ${weaponCatalog[id]?.name || id}`));
     const accessories = effects.accessoriesAdd ? (Array.isArray(effects.accessoriesAdd) ? effects.accessoriesAdd : [effects.accessoriesAdd]) : [];
     accessories.forEach(id => parts.push(`장신구 획득: ${accessoryCatalog[id]?.name || id}`));
+    const skills = effects.skillsAdd
+        ? (Array.isArray(effects.skillsAdd) ? effects.skillsAdd : [effects.skillsAdd])
+        : [];
+    skills.forEach(id => parts.push(`스킬 습득: ${skillCatalog[id]?.name || id}`));
 
     if (Number(effects.weaponMastery) > 0) {
         parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
@@ -1329,7 +1369,15 @@ function getChoiceWeaponRewardGroups(choice) {
         const accessories = [...new Set(accessoryIds)]
             .map(id => ({ id, accessory: accessoryCatalog[id] }))
             .filter(item => item.accessory);
-        if (weapons.length || accessories.length) groups.push({ label, weapons, accessories });
+        const skillIds = effects.skillsAdd
+            ? (Array.isArray(effects.skillsAdd) ? effects.skillsAdd : [effects.skillsAdd])
+            : [];
+        const skills = [...new Set(skillIds)]
+            .map(id => ({ id, skill: skillCatalog[id] }))
+            .filter(item => item.skill);
+        if (weapons.length || accessories.length || skills.length) {
+            groups.push({ label, weapons, accessories, skills });
+        }
     };
 
     if (choice.roll) {
@@ -1424,6 +1472,24 @@ function showWeaponRewardDetails(groups) {
             article.appendChild(effect);
             section.appendChild(article);
         });
+
+        (group.skills || []).forEach(({ skill }) => {
+            const article = document.createElement("article");
+            article.className = "reward-weapon-detail";
+            const name = document.createElement("h4");
+            name.textContent = skill.name;
+            article.appendChild(name);
+            const description = document.createElement("p");
+            description.textContent = skill.description || "설명 없음";
+            article.appendChild(description);
+            const effect = document.createElement("p");
+            effect.className = "reward-weapon-effects";
+            effect.textContent = skill.effectDescription ||
+                formatEffectText(skill.effects || {}) ||
+                "등록된 효과 설명이 없습니다.";
+            article.appendChild(effect);
+            section.appendChild(article);
+        });
         content.appendChild(section);
     });
     modal.classList.remove("hidden");
@@ -1456,6 +1522,7 @@ function startGame(name, seed) {
         weapons: [startingWeaponId],
         equippedWeapon: startingWeaponId,
         accessories: [],
+        skills: [],
         weaponMastery: { sword: 0, blunt: 0, polearm: 0, ranged: 0, magic: 0 },
         turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
         cycleEventCount: 0,
@@ -2206,6 +2273,19 @@ function applyEffects(effects = {}) {
             const item = accessoryCatalog[id];
             if (grantAccessory(id)) factionChanges.push(`장신구 획득: ${item.name}`);
             else factionChanges.push(`장신구 획득 실패: ${item?.name || id} (보유 한도 ${MAX_ACCESSORIES}개 또는 이미 보유)`);
+        });
+    }
+    if (effects.skillsAdd) {
+        const additions = Array.isArray(effects.skillsAdd)
+            ? effects.skillsAdd
+            : [effects.skillsAdd];
+        additions.forEach(id => {
+            const skill = skillCatalog[id];
+            if (grantSkill(id)) {
+                factionChanges.push(`스킬 습득: ${skill.name}`);
+            } else {
+                factionChanges.push(`스킬 습득 실패: ${skill?.name || id} (이미 보유했거나 존재하지 않는 스킬)`);
+            }
         });
     }
     // 장착 무기 유형의 숙련도 증가
@@ -4108,6 +4188,7 @@ function render() {
 
     renderWeaponPanel();
     renderAccessoryPanel();
+    renderSkillPanel();
 }
 async function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
