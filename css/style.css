@@ -923,3 +923,118 @@ code {
         margin-top: 1px;
     }
 }
+
+
+/* 모바일 패널 그리드 배치 오류 수정 */
+@media (max-width: 600px) {
+    .game-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "event event"
+            "character character"
+            "weapon weapon"
+            "accessory skill"
+            "log log";
+        align-items: start;
+    }
+
+    .game-main > .card:first-child {
+        grid-area: event;
+        order: 0;
+    }
+
+    #characterSidebar > .card:first-child {
+        grid-area: character;
+        order: 0;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #weaponPanel {
+        grid-area: weapon;
+        order: 0;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #accessoryPanel {
+        grid-area: accessory;
+        order: 0;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    /* 스킬 패널은 캐릭터 사이드바의 일반 카드 규칙에서 분리 */
+    #characterSidebar > #skillPanel,
+    #skillPanel {
+        grid-area: skill;
+        order: 0;
+        grid-column: auto;
+        grid-row: auto;
+        min-width: 0;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 9px;
+        overflow: hidden;
+    }
+
+    #accessoryPanel,
+    #skillPanel {
+        align-self: start;
+    }
+
+    #accessoryPanel .accessory-list,
+    #skillPanel .skill-list,
+    #accessoryPanel .accessory-row,
+    #skillPanel .skill-row,
+    #accessoryPanel .item-details,
+    #skillPanel .item-details,
+    #accessoryPanel .item-details summary,
+    #skillPanel .item-details summary,
+    #accessoryPanel .item-detail-content,
+    #skillPanel .item-detail-content {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    #logCard {
+        grid-area: log;
+        order: 0;
+    }
+
+    /* 숙련도 항목 높이와 글자 크기 추가 축소 */
+    #weaponPanel .mastery-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 6px;
+        row-gap: 1px;
+    }
+
+    #weaponPanel .mastery-row {
+        padding: 3px 0;
+        gap: 1px;
+    }
+
+    #weaponPanel .mastery-row b {
+        font-size: 0.64rem;
+        line-height: 1.15;
+    }
+
+    #weaponPanel .mastery-row small {
+        font-size: 0.55rem;
+        line-height: 1.15;
+    }
+
+    #weaponPanel .mastery-bar {
+        height: 3px;
+        margin-top: 1px;
+    }
+}
