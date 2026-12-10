@@ -21,6 +21,7 @@ import {
     MAX_WEAPONS,
     MAX_ACCESSORIES,
     combatLimitsByProgress,
+    effectDefinitions,
 } from "./data/game-data.js";
 
 let state = null, rng = null;
@@ -904,12 +905,30 @@ function getEquippedWeapon() {
 
     return weaponCatalog[equippedId] || null;
 }
-function getEquipmentEffect(effectName) {
-    const weapon = getEquippedWeapon();
-    const weaponValue = Number(weapon?.effects?.[effectName] || 0);
-    const accessoryValue = (state?.accessories || []).reduce((sum, id) =>
-        sum + Number(accessoryCatalog[id]?.effects?.[effectName] || 0), 0);
-    return weaponValue + accessoryValue;
+function getSharedEffect(effectName) {
+    const sources = [
+        getEquippedWeapon(),
+        ...(state?.accessories || []).map(id => accessoryCatalog[id])
+    ];
+    return sources.reduce(
+        (sum, source) => sum + Number(source?.effects?.[effectName] || 0),
+        0
+    );
+}
+
+function formatEffectText(effects = {}) {
+    return Object.entries(effects)
+        .filter(([key, value]) => Number(value) !== 0)
+        .map(([key, value]) => {
+            const definition = effectDefinitions[key];
+            const amount = Number(value);
+            if (!definition)
+                return `${key}: ${amount > 0 ? "+" : ""}${amount}`;
+            if (definition.type === "rate")
+                return `${definition.label} ${Math.round(amount * 100)}%`;
+            return `${definition.label} ${amount > 0 ? "+" : ""}${amount}`;
+        })
+        .join(" · ");
 }
 
 function grantAccessory(id) {
@@ -1082,32 +1101,7 @@ function renderWeaponPanel() {
         if (!weapon) return "";
         const selected = id === state.equippedWeapon;
         const effects = weapon.effects || {};
-        const effectTexts = [];
-
-        if (effects.dodgeBonus) {
-            effectTexts.push(`회피 +${effects.dodgeBonus}`);
-        }
-        if (effects.combatBonus) {
-            effectTexts.push(`무력 판정 +${effects.combatBonus}`);
-        }
-        if (effects.defendReductionRate) {
-            effectTexts.push(
-                `방어 피해 감소 ${Math.round(effects.defendReductionRate * 100)}%`
-            );
-        }
-        if (effects.attackDamageBonus) {
-            effectTexts.push(`일반 공격 피해 +${effects.attackDamageBonus}`);
-        }
-
-        if (effects.weakAttackBonus) {
-            effectTexts.push(`약점 공격 피해 +${effects.weakAttackBonus}`);
-        }
-
-        if (effects.bossVictoryHeal) {
-            effectTexts.push(`보스 격파 후 HP +${effects.bossVictoryHeal}`);
-        }
-
-        const effectText = effectTexts.join(" · ");
+        const effectText = formatEffectText(effects);
         return `<div class="weapon-row">
             <div>
                 <b>${escapeHtml(weapon.name)}</b>
@@ -1197,8 +1191,7 @@ function renderAccessoryPanel() {
     const rows = (state.accessories || []).map(id => {
         const item = accessoryCatalog[id];
         if (!item) return "";
-        const effectText = item.effectDescription ||
-            Object.entries(item.effects || {}).map(([key, value]) => `${key}: ${value > 0 ? "+" : ""}${value}`).join(" · ");
+        const effectText = item.effectDescription || formatEffectText(item.effects || {});
         return `<article class="accessory-row">
             <b>${escapeHtml(item.name)}</b>
             <p>${escapeHtml(item.description || "설명 없음")}</p>
@@ -1404,17 +1397,11 @@ function showWeaponRewardDetails(groups) {
             article.appendChild(description);
 
             const effects = weapon.effects || {};
-            const effectTexts = [];
-            if (effects.dodgeBonus) effectTexts.push(`회피 판정 ${effects.dodgeBonus > 0 ? "+" : ""}${effects.dodgeBonus}`);
-            if (effects.combatBonus) effectTexts.push(`무력 판정 ${effects.combatBonus > 0 ? "+" : ""}${effects.combatBonus}`);
-            if (effects.defendReductionRate) effectTexts.push(`방어 피해 감소 ${Math.round(effects.defendReductionRate * 100)}%`);
-            if (effects.attackDamageBonus) effectTexts.push(`일반 공격 피해 +${effects.attackDamageBonus}`);
-            if (effects.weakAttackBonus) effectTexts.push(`약점 공격 피해 +${effects.weakAttackBonus}`);
-            if (effects.bossVictoryHeal) effectTexts.push(`보스 격파 후 HP +${effects.bossVictoryHeal}`);
+            const effectTexts = formatEffectText(effects);
             const effect = document.createElement("p");
             effect.className = "reward-weapon-effects";
-            effect.textContent = effectTexts.length
-                ? `특수 효과: ${effectTexts.join(" · ")}`
+            effect.textContent = effectTexts
+                ? `특수 효과: ${effectTexts}`
                 : "특수 효과 없음";
             article.appendChild(effect);
             section.appendChild(article);
@@ -1432,7 +1419,7 @@ function showWeaponRewardDetails(groups) {
             const effect = document.createElement("p");
             effect.className = "reward-weapon-effects";
             effect.textContent = accessory.effectDescription ||
-                Object.entries(accessory.effects || {}).map(([key, value]) => `${key}: ${value > 0 ? "+" : ""}${value}`).join(" · ") ||
+                formatEffectText(accessory.effects || {}) ||
                 "등록된 효과 설명이 없습니다.";
             article.appendChild(effect);
             section.appendChild(article);
@@ -4191,7 +4178,8 @@ async function bossAction(kind, index, targetIndex = null) {
             (targetBoss.attackDifficulty ?? 10) +
             Number(f.contractDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getEquipmentEffect("combatBonus") +
+            getSharedEffect("combatBonus") +
+            getSharedEffect("attackCheckBonus") +
             Number(f.preparation?.bossAttackBonus || 0)
         );
 
@@ -4202,7 +4190,7 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(targetBoss.attackDamage ?? 12) +
             Number(weapon.attack || 0) +
             Number(mastery.bonus || 0) +
-            getEquipmentEffect("attackDamageBonus");
+            getSharedEffect("attackDamageBonus");
 
         // 공격 대상 보스의 무기 상성
         const affinity = Number(
@@ -4256,13 +4244,14 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getEquipmentEffect("combatBonus") +
+            getSharedEffect("combatBonus") +
+            getSharedEffect("defendCheckBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
         const reductionRate = r.success ? 0.7 : 0.4;
         const weaponReductionRate =
-            getEquipmentEffect("defendReductionRate");
+            getSharedEffect("defendReductionRate");
 
         playerDamage = p.opening
             ? 0
@@ -4288,8 +4277,8 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getEquipmentEffect("combatBonus") +
-            getEquipmentEffect("dodgeBonus") +
+            getSharedEffect("combatBonus") +
+            getSharedEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
@@ -4312,7 +4301,7 @@ async function bossAction(kind, index, targetIndex = null) {
 
         const baseDamage =
             Number(b.weakAttackDamage ?? 30) +
-            getEquipmentEffect("weakAttackBonus");
+            getSharedEffect("weakAttackBonus");
 
         bossDamage = Math.round(baseDamage * multiplier);
 
@@ -4339,7 +4328,7 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getEquipmentEffect("combatBonus") +
+            getSharedEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
@@ -4438,6 +4427,12 @@ async function bossAction(kind, index, targetIndex = null) {
             0,
             playerDamage -
             Number(f.preparation?.bossDamageReduction || 0)
+        );
+
+        const damageReductionRate = getSharedEffect("damageReductionRate");
+        playerDamage = Math.max(
+            0,
+            Math.round(playerDamage * (1 - damageReductionRate))
         );
     }
     
@@ -4777,7 +4772,7 @@ function bossWin() {
     });
 
     // 장착 무기의 보스 격파 후 회복 효과
-    const victoryHeal = getEquipmentEffect("bossVictoryHeal");
+    const victoryHeal = getSharedEffect("bossVictoryHeal");
     let weaponHealText = "";
 
     if (victoryHeal > 0) {
