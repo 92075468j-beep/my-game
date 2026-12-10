@@ -11,6 +11,7 @@ import {
     weaponTypes,
     weaponCatalog,
     masteryLevels,
+    accessoryCatalog,
     factions,
     bondCharacters,
     statsKeys,
@@ -18,6 +19,7 @@ import {
     statLimits,
     MAX_CYCLE_EVENTS,
     MAX_WEAPONS,
+    MAX_ACCESSORIES,
     combatLimitsByProgress,
 } from "./data/game-data.js";
 
@@ -902,9 +904,76 @@ function getEquippedWeapon() {
 
     return weaponCatalog[equippedId] || null;
 }
-function getWeaponEffect(effectName) {
+function getEquipmentEffect(effectName) {
     const weapon = getEquippedWeapon();
-    return Number(weapon?.effects?.[effectName] || 0);
+    const weaponValue = Number(weapon?.effects?.[effectName] || 0);
+    const accessoryValue = (state?.accessories || []).reduce((sum, id) =>
+        sum + Number(accessoryCatalog[id]?.effects?.[effectName] || 0), 0);
+    return weaponValue + accessoryValue;
+}
+
+function grantAccessory(id) {
+    if (!accessoryCatalog[id] || state.accessories.includes(id) || state.accessories.length >= MAX_ACCESSORIES) return false;
+    state.accessories.push(id);
+    return true;
+}
+
+function processAccessoryRewards(queue, logs, onComplete, contextLabel = "새 장신구") {
+    const choices = document.getElementById("choices");
+    const processNext = index => {
+        if (index >= queue.length) {
+            onComplete();
+            return;
+        }
+        const id = queue[index];
+        const incoming = accessoryCatalog[id];
+        if (!incoming) {
+            logs.push(`장신구 획득 실패: 알 수 없는 장신구 (${id})`);
+            processNext(index + 1);
+            return;
+        }
+        if (state.accessories.includes(id)) {
+            logs.push(`장신구 획득 실패: 이미 보유 중인 장신구 (${incoming.name})`);
+            processNext(index + 1);
+            return;
+        }
+        if (state.accessories.length < MAX_ACCESSORIES) {
+            if (grantAccessory(id)) logs.push(`장신구 획득: ${incoming.name}`);
+            processNext(index + 1);
+            return;
+        }
+
+        choices.innerHTML = "";
+        choices.classList.remove("hidden");
+        const message = document.createElement("p");
+        message.textContent = `${contextLabel} [${incoming.name}]를 획득하려면 기존 장신구를 교체해야 합니다.`;
+        choices.appendChild(message);
+
+        state.accessories.forEach((oldId, slot) => {
+            const oldItem = accessoryCatalog[oldId];
+            if (!oldItem) return;
+            const button = document.createElement("button");
+            button.className = "choice";
+            button.innerHTML = `${escapeHtml(oldItem.name)} 버리고 획득<small>${escapeHtml(incoming.name)}으로 교체합니다.</small>`;
+            button.onclick = () => {
+                state.accessories[slot] = id;
+                logs.push(`장신구 교체: ${oldItem.name} → ${incoming.name}`);
+                render();
+                processNext(index + 1);
+            };
+            choices.appendChild(button);
+        });
+
+        const decline = document.createElement("button");
+        decline.className = "choice";
+        decline.textContent = "장신구 획득 포기";
+        decline.onclick = () => {
+            logs.push(`장신구 획득 포기: ${incoming.name}`);
+            processNext(index + 1);
+        };
+        choices.appendChild(decline);
+    };
+    processNext(0);
 }
 function getWeaponMastery(type) {
     return Number(state?.weaponMastery?.[type] || 0);
@@ -1117,6 +1186,32 @@ function renderWeaponPanel() {
         });
     });
 }
+function renderAccessoryPanel() {
+    let panel = document.getElementById("accessoryPanel");
+    if (!panel) {
+        panel = document.createElement("section");
+        panel.id = "accessoryPanel";
+        panel.className = "card accessory-panel";
+        document.getElementById("weaponSidebar")?.appendChild(panel);
+    }
+    const rows = (state.accessories || []).map(id => {
+        const item = accessoryCatalog[id];
+        if (!item) return "";
+        const effectText = item.effectDescription ||
+            Object.entries(item.effects || {}).map(([key, value]) => `${key}: ${value > 0 ? "+" : ""}${value}`).join(" · ");
+        return `<article class="accessory-row">
+            <b>${escapeHtml(item.name)}</b>
+            <p>${escapeHtml(item.description || "설명 없음")}</p>
+            ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+        </article>`;
+    }).join("");
+    panel.innerHTML = `
+        <h3>장신구</h3>
+        <p class="muted">장착 중: ${state.accessories.length}/${MAX_ACCESSORIES}</p>
+        <div class="accessory-list">${rows || '<small class="muted">장착한 장신구가 없습니다.</small>'}</div>
+    `;
+}
+
 function previewEffectText(effects = {}) {
     const parts = [];
     const labels = { hp: "HP", combat: "무력", asset: "자산", fame: "명성" };
@@ -1152,6 +1247,8 @@ function previewEffectText(effects = {}) {
     });
     const weapons = effects.weaponsAdd ? (Array.isArray(effects.weaponsAdd) ? effects.weaponsAdd : [effects.weaponsAdd]) : [];
     weapons.forEach(id => parts.push(`무기 획득: ${weaponCatalog[id]?.name || id}`));
+    const accessories = effects.accessoriesAdd ? (Array.isArray(effects.accessoriesAdd) ? effects.accessoriesAdd : [effects.accessoriesAdd]) : [];
+    accessories.forEach(id => parts.push(`장신구 획득: ${accessoryCatalog[id]?.name || id}`));
 
     if (Number(effects.weaponMastery) > 0) {
         parts.push(`장착 무기 숙련도 +${Number(effects.weaponMastery)}`);
@@ -1233,7 +1330,13 @@ function getChoiceWeaponRewardGroups(choice) {
         const weapons = [...new Set(ids)]
             .map(id => ({ id, weapon: weaponCatalog[id] }))
             .filter(item => item.weapon);
-        if (weapons.length) groups.push({ label, weapons });
+        const accessoryIds = effects.accessoriesAdd
+            ? (Array.isArray(effects.accessoriesAdd) ? effects.accessoriesAdd : [effects.accessoriesAdd])
+            : [];
+        const accessories = [...new Set(accessoryIds)]
+            .map(id => ({ id, accessory: accessoryCatalog[id] }))
+            .filter(item => item.accessory);
+        if (weapons.length || accessories.length) groups.push({ label, weapons, accessories });
     };
 
     if (choice.roll) {
@@ -1316,6 +1419,24 @@ function showWeaponRewardDetails(groups) {
             article.appendChild(effect);
             section.appendChild(article);
         });
+
+        (group.accessories || []).forEach(({ accessory }) => {
+            const article = document.createElement("article");
+            article.className = "reward-weapon-detail";
+            const name = document.createElement("h4");
+            name.textContent = accessory.name;
+            article.appendChild(name);
+            const description = document.createElement("p");
+            description.textContent = accessory.description || "상세 설명이 등록되지 않은 장신구입니다.";
+            article.appendChild(description);
+            const effect = document.createElement("p");
+            effect.className = "reward-weapon-effects";
+            effect.textContent = accessory.effectDescription ||
+                Object.entries(accessory.effects || {}).map(([key, value]) => `${key}: ${value > 0 ? "+" : ""}${value}`).join(" · ") ||
+                "등록된 효과 설명이 없습니다.";
+            article.appendChild(effect);
+            section.appendChild(article);
+        });
         content.appendChild(section);
     });
     modal.classList.remove("hidden");
@@ -1347,6 +1468,7 @@ function startGame(name, seed) {
         factions: {},
         weapons: [startingWeaponId],
         equippedWeapon: startingWeaponId,
+        accessories: [],
         weaponMastery: { sword: 0, blunt: 0, polearm: 0, ranged: 0, magic: 0 },
         turn: 0, progress: 1, completedEvents: 0, stageEventCount: 0,
         cycleEventCount: 0,
@@ -2091,6 +2213,14 @@ function applyEffects(effects = {}) {
             else factionChanges.push(`무기 획득 실패: ${weapon?.name || id} (보유 한도 ${MAX_WEAPONS}개 또는 이미 보유)`);
         });
     }
+    if (effects.accessoriesAdd) {
+        const additions = Array.isArray(effects.accessoriesAdd) ? effects.accessoriesAdd : [effects.accessoriesAdd];
+        additions.forEach(id => {
+            const item = accessoryCatalog[id];
+            if (grantAccessory(id)) factionChanges.push(`장신구 획득: ${item.name}`);
+            else factionChanges.push(`장신구 획득 실패: ${item?.name || id} (보유 한도 ${MAX_ACCESSORIES}개 또는 이미 보유)`);
+        });
+    }
     // 장착 무기 유형의 숙련도 증가
     if (Number(effects.weaponMastery) > 0) {
         const weapon = getEquippedWeapon();
@@ -2605,7 +2735,11 @@ function showEvent(
         const weaponQueue = effects.weaponsAdd
             ? (Array.isArray(effects.weaponsAdd) ? [...effects.weaponsAdd] : [effects.weaponsAdd])
             : [];
+        const accessoryQueue = effects.accessoriesAdd
+            ? (Array.isArray(effects.accessoriesAdd) ? [...effects.accessoriesAdd] : [effects.accessoriesAdd])
+            : [];
         delete effects.weaponsAdd;
+        delete effects.accessoriesAdd;
 
         const weaponLogs = [];
         const finishEventReward = () => {
@@ -2643,7 +2777,10 @@ function showEvent(
             });
         };
 
-        processWeaponRewards(weaponQueue, weaponLogs, finishEventReward, "사건 보상 무기");
+        processWeaponRewards(weaponQueue, weaponLogs, () =>
+            processAccessoryRewards(accessoryQueue, weaponLogs, finishEventReward, "사건 보상 장신구"),
+            "사건 보상 무기"
+        );
         return;
     }
 
@@ -2778,7 +2915,7 @@ function showEvent(
             const detailsButton = document.createElement("button");
             detailsButton.type = "button";
             detailsButton.className = "choice-details-button";
-            detailsButton.textContent = "보상 상세 정보 확인";
+            detailsButton.textContent = rewardGroups.some(group => group.accessories?.length) ? "장신구/무기 상세 정보 확인" : "보상 상세 정보 확인";
             detailsButton.addEventListener("click", event => {
                 event.stopPropagation();
                 showWeaponRewardDetails(rewardGroups);
@@ -2976,13 +3113,17 @@ function resolve(
             ? [...effects.weaponsAdd]
             : [effects.weaponsAdd])
         : [];
+    const accessoryQueue = effects.accessoriesAdd
+        ? (Array.isArray(effects.accessoriesAdd)
+            ? [...effects.accessoriesAdd]
+            : [effects.accessoriesAdd])
+        : [];
 
-    if (newWeaponId) {
-        weaponQueue.push(newWeaponId);
-    }
+    if (newWeaponId) weaponQueue.push(newWeaponId);
 
-    // 무기 보상은 아래의 공통 처리에서 직접 지급
+    // 장비 보상은 별도 처리기에서 교체 여부를 확인
     delete effects.weaponsAdd;
+    delete effects.accessoriesAdd;
 
     // 나머지 효과와 결과 기록
     const finishResolution = () => {
@@ -3016,7 +3157,10 @@ function resolve(
     };
 
     // 무기 보상은 공통 처리기로 순서대로 지급
-    processWeaponRewards(weaponQueue, weaponLogs, finishResolution, "새 무기");
+    processWeaponRewards(weaponQueue, weaponLogs, () =>
+        processAccessoryRewards(accessoryQueue, weaponLogs, finishResolution, "새 장신구"),
+        "새 무기"
+    );
 }
 function bossEncounter(
     id,
@@ -3976,6 +4120,7 @@ function render() {
         (factionList.length ? factionList.join(", ") : "없음");
 
     renderWeaponPanel();
+    renderAccessoryPanel();
 }
 async function bossAction(kind, index, targetIndex = null) {
     const f = state.boss;
@@ -4046,7 +4191,7 @@ async function bossAction(kind, index, targetIndex = null) {
             (targetBoss.attackDifficulty ?? 10) +
             Number(f.contractDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getWeaponEffect("combatBonus") +
+            getEquipmentEffect("combatBonus") +
             Number(f.preparation?.bossAttackBonus || 0)
         );
 
@@ -4057,7 +4202,7 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(targetBoss.attackDamage ?? 12) +
             Number(weapon.attack || 0) +
             Number(mastery.bonus || 0) +
-            getWeaponEffect("attackDamageBonus");
+            getEquipmentEffect("attackDamageBonus");
 
         // 공격 대상 보스의 무기 상성
         const affinity = Number(
@@ -4111,13 +4256,13 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getWeaponEffect("combatBonus") +
+            getEquipmentEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
         const reductionRate = r.success ? 0.7 : 0.4;
         const weaponReductionRate =
-            getWeaponEffect("defendReductionRate");
+            getEquipmentEffect("defendReductionRate");
 
         playerDamage = p.opening
             ? 0
@@ -4143,8 +4288,8 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getWeaponEffect("combatBonus") +
-            getWeaponEffect("dodgeBonus") +
+            getEquipmentEffect("combatBonus") +
+            getEquipmentEffect("dodgeBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
@@ -4167,7 +4312,7 @@ async function bossAction(kind, index, targetIndex = null) {
 
         const baseDamage =
             Number(b.weakAttackDamage ?? 30) +
-            getWeaponEffect("weakAttackBonus");
+            getEquipmentEffect("weakAttackBonus");
 
         bossDamage = Math.round(baseDamage * multiplier);
 
@@ -4194,7 +4339,7 @@ async function bossAction(kind, index, targetIndex = null) {
             Number(f.contractDifficultyBonus || 0) +
             Number(f.progressDifficultyBonus || 0) +
             Number(f.phaseDifficultyBonus || 0),
-            getWeaponEffect("combatBonus") +
+            getEquipmentEffect("combatBonus") +
             Number(f.preparation?.bossDefenseBonus || 0)
         );
 
@@ -4584,6 +4729,7 @@ function bossWin() {
 
     const rewardLines = [];
     const weaponQueue = [];
+    const accessoryQueue = [];
     const factionRewardChanges = [];
 
     // 각 보스의 보상을 개별 적용
@@ -4600,6 +4746,13 @@ function bossWin() {
         }
 
         delete reward.weaponsAdd;
+        if (reward.accessoriesAdd) {
+            const additions = Array.isArray(reward.accessoriesAdd)
+                ? [...reward.accessoriesAdd]
+                : [reward.accessoriesAdd];
+            accessoryQueue.push(...additions);
+        }
+        delete reward.accessoriesAdd;
 
         // 일반 보상 적용
         const rewardChanges = applyEffects(reward);
@@ -4624,7 +4777,7 @@ function bossWin() {
     });
 
     // 장착 무기의 보스 격파 후 회복 효과
-    const victoryHeal = getWeaponEffect("bossVictoryHeal");
+    const victoryHeal = getEquipmentEffect("bossVictoryHeal");
     let weaponHealText = "";
 
     if (victoryHeal > 0) {
@@ -4740,7 +4893,10 @@ function bossWin() {
     };
 
     // 보스 무기 보상 처리
-    processWeaponRewards(weaponQueue, weaponLogs, finishBossWin, "보상 무기");
+    processWeaponRewards(weaponQueue, weaponLogs, () =>
+        processAccessoryRewards(accessoryQueue, weaponLogs, finishBossWin, "보상 장신구"),
+        "보상 무기"
+    );
 }
 
 
