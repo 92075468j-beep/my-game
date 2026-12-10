@@ -591,3 +591,256 @@ code {
     border-radius: 8px;
     background: var(--panel2);
 }
+
+
+/* 모바일 화면 공간 최적화 */
+@media (max-width: 600px) {
+    .game-layout {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        align-items: start;
+    }
+
+    /* 사이드바 내부 패널을 모바일 그리드에 직접 배치 */
+    .character-sidebar,
+    .weapon-sidebar {
+        display: contents;
+    }
+
+    .game-main {
+        display: contents;
+    }
+
+    .game-main > .card:first-child {
+        order: 1;
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    #logCard {
+        order: 6;
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin-top: 0;
+    }
+
+    #characterSidebar > .card {
+        order: 2;
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin-top: 0;
+        padding: 12px;
+    }
+
+    #weaponPanel {
+        order: 3;
+        grid-column: 1 / -1;
+        min-width: 0;
+        margin-top: 0;
+        padding: 12px;
+    }
+
+    #accessoryPanel {
+        order: 4;
+        grid-column: 1;
+        min-width: 0;
+        margin-top: 0;
+        padding: 10px;
+    }
+
+    #skillPanel {
+        order: 5;
+        grid-column: 2;
+        min-width: 0;
+        margin-top: 0;
+        padding: 10px;
+    }
+
+    /* 캐릭터 능력치를 한 줄에 4개 배치 */
+    .character-sidebar .statgrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+        margin: 8px 0;
+    }
+
+    .character-sidebar .stat {
+        min-width: 0;
+        padding: 8px 3px;
+        gap: 3px;
+        text-align: center;
+    }
+
+    .character-sidebar .stat span {
+        font-size: 0.72rem;
+    }
+
+    .character-sidebar .stat b {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+
+    .character-header {
+        gap: 5px;
+    }
+
+    .character-header p,
+    #traitsDisplay,
+    #factionsDisplay,
+    #bossPreviewDisplay {
+        margin: 5px 0;
+        font-size: 0.78rem;
+        line-height: 1.45;
+    }
+
+    .character-header button {
+        padding: 5px 9px;
+        font-size: 0.8rem;
+    }
+
+    /* 무기 숙련도를 2열로 압축 */
+    #weaponPanel .mastery-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 10px;
+        row-gap: 3px;
+    }
+
+    #weaponPanel .mastery-row {
+        min-width: 0;
+        gap: 3px;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    #weaponPanel .mastery-row b {
+        font-size: 0.78rem;
+    }
+
+    #weaponPanel .mastery-row small {
+        font-size: 0.68rem;
+        line-height: 1.35;
+        white-space: normal;
+    }
+
+    #weaponPanel .mastery-bar {
+        height: 5px;
+        margin-top: 1px;
+    }
+
+    #weaponPanel .weapon-layout {
+        gap: 9px;
+    }
+
+    #weaponPanel .weapon-section h3,
+    #weaponPanel .mastery-section h3 {
+        font-size: 0.95rem;
+        margin: 3px 0 5px;
+    }
+
+    #weaponPanel .weapon-section > .muted {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    #weaponPanel .weapon-row {
+        align-items: center;
+        gap: 5px;
+    }
+
+    #weaponPanel .weapon-row small {
+        font-size: 0.72rem;
+    }
+
+    #weaponPanel .weapon-equip {
+        padding: 4px 7px;
+        font-size: 0.72rem;
+    }
+
+    /* 장신구·스킬 패널의 내부 여백과 글자 크기 축소 */
+    #accessoryPanel h3,
+    #skillPanel h3 {
+        margin: 2px 0 6px;
+        font-size: 0.95rem;
+    }
+
+    #accessoryPanel > .muted,
+    #skillPanel > .muted {
+        margin: 4px 0 7px;
+        font-size: 0.72rem;
+    }
+
+    .accessory-list,
+    .skill-list {
+        gap: 5px;
+    }
+
+    .accessory-row,
+    .skill-row {
+        padding: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .accessory-row b,
+    .skill-row b {
+        font-size: 0.76rem;
+        line-height: 1.35;
+    }
+
+    .accessory-row .item-details summary::after,
+    .skill-row .item-details summary::after {
+        display: block;
+        float: none;
+        margin: 4px 0 0;
+        font-size: 0.65rem;
+    }
+
+    .accessory-row p,
+    .skill-row p,
+    .accessory-row small,
+    .skill-row small {
+        font-size: 0.7rem;
+        line-height: 1.4;
+    }
+
+    /* 모바일 BGM 조절기는 작은 버튼으로 접어두기 */
+    #bgmControl {
+        right: 10px !important;
+        bottom: 10px !important;
+        gap: 6px !important;
+        padding: 7px 9px !important;
+        border-radius: 10px !important;
+    }
+
+    #bgmToggleBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        font-size: 1.1rem;
+    }
+
+    #bgmControl:not(.bgm-expanded) label,
+    #bgmControl:not(.bgm-expanded) input,
+    #bgmControl:not(.bgm-expanded) #bgmVolumeText {
+        display: none;
+    }
+
+    #bgmControl.bgm-expanded {
+        max-width: calc(100vw - 20px);
+    }
+
+    #bgmControl.bgm-expanded input {
+        width: min(38vw, 180px);
+    }
+}
+
+@media (min-width: 601px) {
+    #bgmToggleBtn {
+        display: none;
+    }
+}
