@@ -3,6 +3,7 @@
 
 export const MAX_CYCLE_EVENTS = 40;
 export const MAX_WEAPONS = 3;
+export const MAX_ACCESSORIES = 2;
 
 export const statsKeys = ["combat", "asset", "fame"];
 
