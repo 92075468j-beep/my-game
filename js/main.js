@@ -26,6 +26,9 @@ import {
 } from "./data/game-data.js";
 
 let state = null, rng = null;
+const expandedWeaponDetails = new Set();
+const expandedAccessoryDetails = new Set();
+const expandedSkillDetails = new Set();
 // 레이드 체력 동기화
 let raidSyncTimer = null;
 let raidSyncBusy = false;
@@ -1094,15 +1097,15 @@ function processWeaponRewards(queue, logs, onComplete, contextLabel = "새 무�
 function renderWeaponPanel() {
     if (!state) return;
     let panel = document.getElementById("weaponPanel");
-        if (!panel) {
-            const weaponSidebar = document.getElementById("weaponSidebar");
-            if (!weaponSidebar) return;
+    if (!panel) {
+        const weaponSidebar = document.getElementById("weaponSidebar");
+        if (!weaponSidebar) return;
+        panel = document.createElement("section");
+        panel.id = "weaponPanel";
+        panel.className = "card";
+        weaponSidebar.appendChild(panel);
+    }
 
-            panel = document.createElement("section");
-            panel.id = "weaponPanel";
-            panel.className = "card";
-            weaponSidebar.appendChild(panel);
-        }
     const equipped = getEquippedWeapon();
     const weaponRows = state.weapons.map(id => {
         const weapon = weaponCatalog[id];
@@ -1111,74 +1114,64 @@ function renderWeaponPanel() {
         const effects = weapon.effects || {};
         const effectText = formatEffectText(effects);
         return `<div class="weapon-row">
-            <div>
-                <b>${escapeHtml(weapon.name)}</b>
-                <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small>
-                <small class="weapon-description">${escapeHtml(weapon.description || "설명 없음")}</small>
-                ${effectText ? `<small class="weapon-effects">${escapeHtml(effectText)}</small>` : ""}
+            <div class="weapon-item">
+                <details class="item-details" data-detail-id="${escapeHtml(id)}" ${expandedWeaponDetails.has(id) ? "open" : ""}>
+                    <summary>
+                        <b>${escapeHtml(weapon.name)}</b>
+                        <small>${escapeHtml(weaponTypes[weapon.type])} · 공격력 +${weapon.attack}</small>
+                    </summary>
+                    <div class="item-detail-content">
+                        <small class="weapon-description">${escapeHtml(weapon.description || "설명 없음")}</small>
+                        ${effectText ? `<small class="weapon-effects">${escapeHtml(effectText)}</small>` : ""}
+                    </div>
+                </details>
             </div>
             ${selected ? '<span class="weapon-equipped">장착 중</span>'
                 : `<button type="button" class="weapon-equip" data-weapon="${escapeHtml(id)}">장착</button>`}
         </div>`;
     }).join("");
-    const masteryRows = Object.entries(weaponTypes).map(([type, label]) => {
-    const value = getWeaponMastery(type);
-    const level = getMasteryLevel(type);
-    const next = masteryLevels.find(item => item.value > value);
 
-    if (!next) {
+    const masteryRows = Object.entries(weaponTypes).map(([type, label]) => {
+        const value = getWeaponMastery(type);
+        const level = getMasteryLevel(type);
+        const next = masteryLevels.find(item => item.value > value);
+        if (!next) {
+            return `
+                <div class="mastery-row">
+                    <div><b>${label} · 달인</b><small>숙련도 ${value} · 전투 보너스 +${level.bonus} · 최대 등급</small></div>
+                    <div class="mastery-bar"><div style="width:100%"></div></div>
+                </div>`;
+        }
+        const current = value - level.value;
+        const required = next.value - level.value;
+        const percent = Math.max(0, Math.min(100, current / required * 100));
         return `
             <div class="mastery-row">
-                <div>
-                    <b>${label} · 달인</b>
-                    <small>숙련도 ${value} · 전투 보너스 +${level.bonus} · 최대 등급</small>
-                </div>
-                <div class="mastery-bar">
-                    <div style="width:100%"></div>
-                </div>
-            </div>
-        `;
-    }
+                <div><b>${label} · ${level.name}</b><small>${current} / ${required} · 총 ${value} · 전투 보너스 +${level.bonus}</small></div>
+                <div class="mastery-bar"><div style="width:${percent}%"></div></div>
+            </div>`;
+    }).join("");
 
-    const current = value - level.value;
-    const required = next.value - level.value;
-    const percent = Math.max(0, Math.min(100, current / required * 100));
-
-    return `
-        <div class="mastery-row">
-            <div>
-                <b>${label} · ${level.name}</b>
-                <small>
-                    ${current} / ${required} · 총 ${value}
-                    · 전투 보너스 +${level.bonus}
-                </small>
-            </div>
-            <div class="mastery-bar">
-                <div style="width:${percent}%"></div>
-            </div>
-        </div>
-    `;
-}).join("");
     panel.innerHTML = `
-    <div class="weapon-layout">
-        <div class="weapon-section">
-            <h3>무기</h3>
-            <p class="muted">
-                장착 무기: ${escapeHtml(equipped.name)}
-                · ${escapeHtml(weaponTypes[equipped.type])}
-                · 공격력 +${equipped.attack}
-            </p>
-            <div class="weapon-list">
-                ${weaponRows || '<small>보유 무기가 없습니다.</small>'}
+        <div class="weapon-layout">
+            <div class="weapon-section">
+                <h3>무기</h3>
+                <p class="muted">장착 무기: ${escapeHtml(equipped.name)} · ${escapeHtml(weaponTypes[equipped.type])} · 공격력 +${equipped.attack}</p>
+                <div class="weapon-list">${weaponRows || '<small>보유 무기가 없습니다.</small>'}</div>
             </div>
-        </div>
+            <div class="mastery-section">
+                <h3>무기 숙련도</h3>
+                <div class="mastery-list">${masteryRows}</div>
+            </div>
+        </div>`;
 
-        <div class="mastery-section">
-            <h3>무기 숙련도</h3>
-            <div class="mastery-list">${masteryRows}</div>
-        </div>
-    </div>
-`;
+    panel.querySelectorAll("details[data-detail-id]").forEach(details => {
+        details.addEventListener("toggle", () => {
+            const id = details.dataset.detailId;
+            if (details.open) expandedWeaponDetails.add(id);
+            else expandedWeaponDetails.delete(id);
+        });
+    });
     panel.querySelectorAll("[data-weapon]").forEach(button => {
         button.addEventListener("click", () => {
             const id = button.dataset.weapon;
@@ -1188,7 +1181,9 @@ function renderWeaponPanel() {
         });
     });
 }
+
 function renderAccessoryPanel() {
+    if (!state) return;
     let panel = document.getElementById("accessoryPanel");
     if (!panel) {
         panel = document.createElement("section");
@@ -1201,16 +1196,26 @@ function renderAccessoryPanel() {
         if (!item) return "";
         const effectText = item.effectDescription || formatEffectText(item.effects || {});
         return `<article class="accessory-row">
-            <b>${escapeHtml(item.name)}</b>
-            <p>${escapeHtml(item.description || "설명 없음")}</p>
-            ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+            <details class="item-details" data-detail-id="${escapeHtml(id)}" ${expandedAccessoryDetails.has(id) ? "open" : ""}>
+                <summary><b>${escapeHtml(item.name)}</b></summary>
+                <div class="item-detail-content">
+                    <p>${escapeHtml(item.description || "설명 없음")}</p>
+                    ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+                </div>
+            </details>
         </article>`;
     }).join("");
     panel.innerHTML = `
         <h3>장신구</h3>
         <p class="muted">장착 중: ${state.accessories.length}/${MAX_ACCESSORIES}</p>
-        <div class="accessory-list">${rows || '<small class="muted">장착한 장신구가 없습니다.</small>'}</div>
-    `;
+        <div class="accessory-list">${rows || '<small class="muted">장착한 장신구가 없습니다.</small>'}</div>`;
+    panel.querySelectorAll("details[data-detail-id]").forEach(details => {
+        details.addEventListener("toggle", () => {
+            const id = details.dataset.detailId;
+            if (details.open) expandedAccessoryDetails.add(id);
+            else expandedAccessoryDetails.delete(id);
+        });
+    });
 }
 
 function renderSkillPanel() {
@@ -1220,25 +1225,33 @@ function renderSkillPanel() {
         panel = document.createElement("section");
         panel.id = "skillPanel";
         panel.className = "card skill-panel";
-        document.getElementById("weaponSidebar")?.appendChild(panel);
+        document.getElementById("characterSidebar")?.appendChild(panel);
     }
-
     const rows = (state.skills || []).map(id => {
         const skill = skillCatalog[id];
         if (!skill) return "";
         const effectText = skill.effectDescription || formatEffectText(skill.effects || {});
         return `<article class="skill-row">
-            <b>${escapeHtml(skill.name)}</b>
-            <p>${escapeHtml(skill.description || "설명 없음")}</p>
-            ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+            <details class="item-details" data-detail-id="${escapeHtml(id)}" ${expandedSkillDetails.has(id) ? "open" : ""}>
+                <summary><b>${escapeHtml(skill.name)}</b></summary>
+                <div class="item-detail-content">
+                    <p>${escapeHtml(skill.description || "설명 없음")}</p>
+                    ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+                </div>
+            </details>
         </article>`;
     }).join("");
-
     panel.innerHTML = `
         <h3>스킬</h3>
         <p class="muted">보유: ${state.skills.length}</p>
-        <div class="skill-list">${rows || '<small class="muted">습득한 스킬이 없습니다.</small>'}</div>
-    `;
+        <div class="skill-list">${rows || '<small class="muted">습득한 스킬이 없습니다.</small>'}</div>`;
+    panel.querySelectorAll("details[data-detail-id]").forEach(details => {
+        details.addEventListener("toggle", () => {
+            const id = details.dataset.detailId;
+            if (details.open) expandedSkillDetails.add(id);
+            else expandedSkillDetails.delete(id);
+        });
+    });
 }
 
 function previewEffectText(effects = {}) {
@@ -1497,6 +1510,9 @@ function showWeaponRewardDetails(groups) {
 }
 
 function startGame(name, seed) {
+    expandedWeaponDetails.clear();
+    expandedAccessoryDetails.clear();
+    expandedSkillDetails.clear();
     // 이전 보스전 상태 초기화
     stopRaidSync();
     stopBossBgm();
