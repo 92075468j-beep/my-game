@@ -4419,10 +4419,16 @@ async function bossAction(kind, index, targetIndex = null) {
         if (critical)
             msg += "\n치명타!";
 
-        if (r.success)
-            addWeaponMastery(weapon.type, 5);
-        else
-            addWeaponMastery(weapon.type, 2);
+        const masteryGain = {
+            1: {success: 1, failure: 0},
+            2: {success: 2, failure: 1},
+            3: {success: 3, failure: 1},
+            4: {success: 4, failure: 2}
+        }[state.progress] || {success: 4, failure: 2};
+        addWeaponMastery(
+            weapon.type,
+            r.success ? masteryGain.success : masteryGain.failure
+        );
 
         msg +=
             `\n사용 무기: ${weapon.name}` +
@@ -4897,6 +4903,12 @@ function bossWin() {
 
     if (!f) return;
 
+    // 일반 보스 격파 후 해당 진행도의 후반 구간 플래그 기록
+    if (f.type === "normal") {
+        const flag = `normalBossDefeated:${state.progress}`;
+        if (!state.eventFlags.includes(flag)) state.eventFlags.push(flag);
+    }
+
     // 보스 처치 스토리 이벤트
     if (!f.duo && !f.defeatStoryPending) {
         const b = bosses[f.id];
@@ -5000,10 +5012,11 @@ function bossWin() {
 
     // 보스전 승리 숙련도 보상
     let masteryText = "";
+    const masteryReward = ({1: 4, 2: 5, 3: 5, 4: 8})[state.progress] ?? 8;
 
     if (state.equippedWeapon) {
-        addWeaponMastery(getEquippedWeapon().type, 10);
-        masteryText = "무기 숙련도 +10";
+        addWeaponMastery(getEquippedWeapon().type, masteryReward);
+        masteryText = `무기 숙련도 +${masteryReward}`;
     }
 
     // 전투 종료
