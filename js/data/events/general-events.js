@@ -174,11 +174,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 14},
                 success: {
                     result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
-                    effects: {asset: 3, fame: 1, hp: -3, weaponMastery: 3}
+                    effects: {asset: 3, fame: 1, hp: -3}
                 },
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
-                    effects: {hp: -8, fame: -1, combat: 1}
+                    effects: {hp: -8, fame: -1}
                 }
             },
             {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -219,7 +219,7 @@ export const userEvents = [
             {
                 text: "대련을 요청한다.",
                 result: "\"딱 살아있는 눈빛이군.\"\n       \n       그와 몇 수를 겨뤘다. 결국 당신의 무기가 손에서 떨어졌지만 감각은 익은 것 같다.",
-                effects: {asset: -1, combat: 1, weaponMastery: 4}
+                effects: {asset: -1, combat: 1, weaponMastery: 2}
             },
             {text: "관심이 없다.", result: "\"그거 아쉽구만.\"\n\n노인은 터벅터벅 제 길을 걸어갔다."}
         ]
@@ -294,11 +294,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 12},
                 success: {
                     result: "어렵지 않게 마물을 사냥하고 의뢰 목표물을 모아왔다.",
-                    effects: {asset: 2, fame: 2, combat: 1, weaponMastery: 2}
+                    effects: {asset: 2, fame: 2}
                 },
                 failure: {
                     result: "마물이 생각보다 강했다. 소재는 모았지만 부상을 입었다.",
-                    effects: {hp: -8, fame: 1, asset: 2, weaponMastery: 2}
+                    effects: {hp: -8, fame: 1, asset: 2}
                 }
             },
             {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -375,6 +375,7 @@ export const userEvents = [
     },
     {
         id: "event_013",
+        eventSeenExclusion: "event_013",
         progress: {min: 1, max: 2},
         statRequirement: {
             hp: {max: 80}, combat: {max:30}
@@ -394,13 +395,14 @@ export const userEvents = [
                 text: "강화제를 하나 산다.",
                 statRequirement: {asset: 5},
                 result: "그의 약은 어딘가 수상했지만 효과는 확실했다.",
-                effects: {combat: 2, asset: -5}
+                effects: {combat: 1, asset: -5}
             },
             {text: "거절한다.", result: "그는 아쉽다는 말을 남기고 돌아갔다."}
         ]
     },
     {
         id: "event_013_lunatic",
+        eventSeenExclusion: "event_013_lunatic",
         progress: {min: 1, max: 2},
         title: "수상한 약사",
         category: "조우",
@@ -430,6 +432,7 @@ export const userEvents = [
     },
     {
         id: "event_014",
+        eventSeenExclusion: "event_014",
         progress: {min: 1, max: 2},
         title: "장비 상점",
         category: "일상",
@@ -546,6 +549,7 @@ export const userEvents = [
     },
     {
         id: "event_018",
+        eventSeenExclusion: "event_018",
         title: "달의 목소리",
         category: "특수",
         traitRequirement: "달의 부적",
@@ -558,12 +562,12 @@ export const userEvents = [
                     {
                         weight: 70,
                         result: "목소리는 밤새도록 속삭였다. 이제 다른 목소리는 잘 들리지 않는다.",
-                        effects: {hp: -10, fame: -5, combat: 3}
+                        effects: {hp: -10, fame: -5, combat: 2}
                     },
                     {
                         weight: 30,
                         result: "목소리를 거부할 수 없었다.",
-                        effects: {hp: 100, combat: 6, traitsRemove: "달의 부적", traitsAdd: "광기"}
+                        effects: {hp: 100, combat: 4, traitsRemove: "달의 부적", traitsAdd: "광기"}
                     }
                 ]
             },
@@ -798,6 +802,7 @@ export const userEvents = [
     },
     {
         id: "event_027",
+        eventSeenExclusion: "event_027",
         progress: 2,
         title: "희귀한 약초",
         category: "발견",
@@ -1050,7 +1055,7 @@ export const userEvents = [
             {
                 text: "함께 수련한다.",
                 result: "서로의 무기를 맞대고 노하우를 공유하며 오래도록 무기술을 단련했다.",
-                effects: {weaponMastery: 5, combat: 2, fame: 1}
+                effects: {weaponMastery: 4, fame: 1}
             },
             {
                 text: "헌터들과 친목을 다진다.",
@@ -1233,6 +1238,7 @@ export const userEvents = [
     },
     {
         id: "event_041",
+        eventSeenExclusion: "event_041",
         progress: 2,
         title: "캠프에서의 야습",
         category: "돌발",
@@ -1268,6 +1274,7 @@ export const userEvents = [
     },
     {
         id: "event_042",
+        eventSeenExclusion: "event_042",
         progress: 2,
         title: "진귀한 소재의 몬스터",
         category: "모험",
@@ -1296,7 +1303,7 @@ export const userEvents = [
                 roll: {stat: "fame", difficulty: 34},
                 success: {
                     result: "몬스터를 수렵하고 소재를 챙겼다. 소재는 장비의 성능을 크게 올려줬다. 길드에는 몬스터에게 공격받아 정당방위로 대응했다고 보고됐지만 접수원은 어딘가 의심스러운 눈치였다.",
-                    effects: {combat: 5, fame: -2}
+                    effects: {combat: 2, fame: -2}
                 },
                 failure: {
                     result: "길드는 당신의 변명을 믿지 않았다.",
@@ -1347,12 +1354,12 @@ export const userEvents = [
             {
                 text: "무기술을 단련한다.",
                 result: "당신은 무기를 다루는 법을 전문적으로 단련했다.",
-                effects: {weaponMastery: 4}
+                effects: {weaponMastery: 3}
             },
             {
                 text: "전투 감각을 익힌다.",
                 result: "당신은 훈련장의 사람들과 함께 전투 감각을 익히는 훈련을 했다.",
-                effects: {combat: 2}
+                effects: {combat: 1}
             }
         ]
     },
@@ -1369,17 +1376,17 @@ export const userEvents = [
             {
                 text: "무기술을 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 기초적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 7, traitsAdd: "숙련된 헌터에게 배움"}
+                effects: {weaponMastery: 5, traitsAdd: "숙련된 헌터에게 배움"}
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
                 result: "그는 몇가지 이론을 이야기해주더니 당신을 퀘스트에 데려가 실전에서 대응하는 법을 전수해주었다.",
-                effects: {combat: 3, traitsAdd: "숙련된 헌터에게 배움"}
+                effects: {combat: 1, traitsAdd: "숙련된 헌터에게 배움"}
             },
             {
                 text: "몬스터의 대응법을 알려달라고 한다.",
                 result: "그는 몬스터에 대한 이론과 자신만이 아는 유용한 정보들을 전수해주었다.",
-                effects: {bossAttackBonus: 4, bossDefenseBonus: 4, traitsAdd: "숙련된 헌터에게 배움"}
+                effects: {bossAttackBonus: 3, bossDefenseBonus: 3, traitsAdd: "숙련된 헌터에게 배움"}
             },
             {text: "사양한다.", result: "당신은 바쁜 일이 있어 정중히 사양했다."}
         ]
@@ -1433,7 +1440,7 @@ export const userEvents = [
                         fame: 1,
                         combat: 2,
                         hp: -4,
-                        weaponMastery: 6,
+                        asset: 3,
                         questProgress: {"색채 추적": 1}
                     }
                 },
@@ -1443,7 +1450,7 @@ export const userEvents = [
                         fame: 1,
                         combat: 2,
                         hp: -10,
-                        weaponMastery: 5,
+                        asset: 3,
                         questProgress: {"색채 추적": 1}
                     }
                 }
@@ -1542,7 +1549,7 @@ export const userEvents = [
                         fame: 1,
                         combat: 2,
                         hp: -6,
-                        weaponMastery: 7,
+                        asset: 5,
                         questProgress: {"색채 추적": 1}
                     }
                 },
@@ -1706,17 +1713,17 @@ export const userEvents = [
             {
                 text: "무기술을 더욱 전문적으로 알려달라고 한다.",
                 result: "그는 숙련된 시범을 여럿 보이며 당신에게 무기 다루는 전문적인 노하우를 전수해주었다.",
-                effects: {weaponMastery: 8}
+                effects: {weaponMastery: 5}
             },
             {
                 text: "전투 감각을 전수해달라고 한다.",
                 result: "그는 자신의 경험을 이야기해주더니 당신을 퀘스트에 데려가 실전의 감걱을 익히는 과정을 도와주었다.",
-                effects: {combat: 4}
+                effects: {combat: 2}
             },
             {
                 text: "강한 몬스터의 대응법을 알려달라고 한다.",
                 result: "그는 강한 몬스터들이 어떻게 행동하고 그에 어떻게 대처하면 유용한지 방대한 지식을 풀어주었다.",
-                effects: {bossAttackBonus: 4, bossDefenseBonus: 3}
+                effects: {bossAttackBonus: 3, bossDefenseBonus: 2}
             },
             {text: "사양한다.", result: "당신은 바쁜 일이 있어 정중히 사양했다."}
         ]
@@ -1734,7 +1741,7 @@ export const userEvents = [
             {
                 text: "붙잡히고 말았다...",
                 result: "그가 데려간 퀘스트는... 위험도 6의 토벌이었다. 세상에. 그는 한 손으로 커다란 톱을 들고, 한 손으로는 당신의 손목을 붙잡은 채 날듯이 뛰어다니면서 용이 해체되는 것을 보여줬다.\n\n\"어때? 재밌었지?\"\n\n...적어도 그에게 끌려다니면서 본 장면들은 잊혀지지는 않을 경험이었다.",
-                effects: { combat: 3, weaponMastery: 4, fame: 2 }
+                effects: { combat: 2, weaponMastery: 2, fame: 2 }
             }
         ]
     },
@@ -1970,11 +1977,11 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 62},
                 success: {
                     result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들의 전방 지원과 함께 활약을 아끼지 않으며 벌인 격한 전투 끝에 크샬다오라가 물러났다.",
-                    effects: {hp: -6, asset: 6, fame: 5, combat: 3, weaponMastery: 6}
+                    effects: {hp: -6, asset: 6, fame: 5, combat: 2, weaponMastery: 4}
                 },
                 failure: {
                     result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들이 나섰지만 고룡의 힘은 만만치 않았다. 결국 당신은 전투중 부상으로 도중에 전선에서 물러났지만 얼마 후 격퇴전의 성공 소식이 들려올 때 축하 자리에는 참석할 수 있었다.",
-                    effects: {hp: -13, asset: 4, fame: 3, combat: 3, weaponMastery: 4}
+                    effects: {hp: -13, asset: 4, fame: 3, combat: 2, weaponMastery: 3}
                 } 
             },
             {text: "참전하지 않는다.", result: "당신은 아직은 이런 자리에는 참여하지 않기로 했다."}
@@ -1982,6 +1989,7 @@ export const userEvents = [
     },
     {
         id: "event_065",
+        eventSeenExclusion: "event_065",
         progress: 3,
         title: "사막에 핀 하얀 실꽃",
         category: "의뢰",
@@ -1995,7 +2003,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 49},
                 success: {
                     result: "실과 고온성 가스로 몰아넣는 아슬아슬한 공격을 받아내가며 야츠카다키를 무사히 토벌했다.",
-                    effects: {asset: 5, fame: 1, combat: 1, hp: -4, weaponMastery: 6}
+                    effects: {asset: 5, fame: 1, combat: 1, hp: -4, weaponMastery: 2}
                 },
                 failure: {
                     result: "레이기에나를 토벌했지만 점성의 실과 고온의 가스로 무장해 몰아넣는 사냥꾼을 피해 없이 받아내기는 쉽지 않았다.",
@@ -2153,6 +2161,7 @@ export const userEvents = [
     },
     {
         id: "auto_event_002",
+        eventSeenExclusion: "auto_event_002",
         progress: 1,
         title: "단련",
         category: "일상",
@@ -2188,12 +2197,13 @@ export const userEvents = [
     },
     {
         id: "auto_event_006",
+        eventSeenExclusion: "auto_event_006",
         progress: 1,
         title: "전투 훈련",
         category: "일상",
         spawnChance: 25,
         text: "시간이 남아 혼자 전투 상황을 머릿속으로 그리며 전투 기술을 연습했다.",
-        effects: {combat: 1, weaponMastery: 3}
+        effects: {weaponMastery: 2}
     },
     {
         id: "auto_event_007",
@@ -2239,13 +2249,14 @@ export const userEvents = [
     },
     {
         id: "auto_event_012",
+        eventSeenExclusion: "auto_event_012",
         checkFactionRequirement: "hunter_guild",
         progress: 3,
         title: "무기 수련",
         category: "일상",
         spawnChance: 20,
         text: "별다른 퀘스트가 없어 한가한 날, 수련장에서 무기 다루는 것을 연습했다.",
-        effects: {weaponMastery: 3}
+        effects: {weaponMastery: 2}
     },
     {
         id: "auto_event_013",
@@ -2258,29 +2269,154 @@ export const userEvents = [
         text: "이전에 구해둔 지도를 따라가보자 값진 패물들이 묻혀있는 장소를 발견했다.",
         effects: {asset: 34, traitsRemove: "보물지도를 얻음"}
     },
+    
+    
+    
+
     {
-        id: "temp_progress_3",
-        progress: 3,
-        title: "미정 사건 3",
-        category: "임시",
-        spawnChance: 100,
-        text: "진행도 3에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
+        id: "growth_event_001",
+        progress: 1,
+        eventSeenExclusion: "growth_event_001",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 60,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 3}}
+        ]
     },
     {
-        id: "temp_progress_03",
-        progress: 3,
-        title: "임시 성장 사건",
-        category: "임시",
-        spawnChance: 100,
-        text: "진행도 3에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다.",
-        effects: {combat: 2}
+        id: "growth_event_002",
+        progress: 2,
+        eventSeenExclusion: "growth_event_002",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 55,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 4}}
+        ]
     },
     {
-        id: "temp_progress_4",
+        id: "growth_event_003",
+        progress: 3,
+        eventSeenExclusion: "growth_event_003",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 50,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 6}}
+        ]
+    },
+    {
+        id: "growth_event_004",
         progress: 4,
-        title: "미정 사건 4",
-        category: "임시",
-        spawnChance: 100,
-        text: "진행도 4에 배치된 임시 사건입니다. 추후 정식 사건으로 교체할 수 있습니다."
-    }
+        eventSeenExclusion: "growth_event_004",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 50,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
+        ]
+    },
+    {
+        id: "growth_event_005",
+        progress: 4,
+        eventFlagRequirement: "normalBossDefeated:4",
+        eventSeenExclusion: "growth_event_005",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
+        ]
+    },
+    {
+        id: "accessory_event_001",
+        progress: {min: 1, max: 2},
+        eventSeenExclusion: "accessory_event_001",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 45,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "hunter_bracer"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "keen_sight"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "windstep_buckle"}}
+        ]
+    },
+    {
+        id: "accessory_event_002",
+        progress: 2,
+        eventSeenExclusion: "accessory_event_002",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "iron_ward"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "guard_insignia"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "weakpoint_medal"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "veteran_charm"}}
+        ]
+    },
+    {
+        id: "skill_event_001",
+        progress: 2,
+        eventSeenExclusion: "skill_event_001",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "steady_aim"}},
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "guard_training"}}
+        ]
+    },
+    {
+        id: "skill_event_002",
+        progress: 3,
+        eventSeenExclusion: "skill_event_002",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "evasive_footwork"}},
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "battle_instinct"}}
+        ]
+    },
+    {
+        id: "skill_event_003",
+        progress: 3,
+        eventSeenExclusion: "skill_event_003",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 35,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "weakpoint_analysis"}},
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "iron_skin"}}
+        ]
+    },
+    {
+        id: "skill_event_004",
+        progress: 4,
+        eventSeenExclusion: "skill_event_004",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 35,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "battle_medicine"}}
+        ]
+    },
 ];
