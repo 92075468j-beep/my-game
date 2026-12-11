@@ -2356,6 +2356,7 @@ export const userEvents = [
     },
     {
         id: "accessory_event_002",
+        eventSeenRequirement: "accessory_event_001",
         progress: 2,
         eventSeenExclusion: "accessory_event_002",
         title: "[제목 입력]",
@@ -2384,6 +2385,7 @@ export const userEvents = [
     },
     {
         id: "skill_event_002",
+        eventSeenRequirement: "skill_event_001",
         progress: 3,
         eventSeenExclusion: "skill_event_002",
         title: "[제목 입력]",
@@ -2397,6 +2399,7 @@ export const userEvents = [
     },
     {
         id: "skill_event_003",
+        eventSeenRequirement: "skill_event_002",
         progress: 3,
         eventSeenExclusion: "skill_event_003",
         title: "[제목 입력]",
@@ -2410,6 +2413,7 @@ export const userEvents = [
     },
     {
         id: "skill_event_004",
+        eventSeenRequirement: "skill_event_003",
         progress: 4,
         eventSeenExclusion: "skill_event_004",
         title: "[제목 입력]",
