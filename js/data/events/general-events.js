@@ -125,13 +125,13 @@ export const userEvents = [
         title: "도스쟈그라스를 사냥하라",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :3, max: 5} },
+        statRequirement: { combat: {min :3, max: 6} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 사냥감을 통째로 삼키는 도스쟈그라스는, 현지 조사원에게 있어선 극히 위험한 존재다. 조사원들의 안전을 위해 도스쟈그라스를 사냥해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 6},
+                roll: {stat: "combat", difficulty: 8},
                 success: {
                     result: "도스쟈그라스를 어렵지 않게 사냥했다.",
                     effects: {asset: 2, combat: 2, weaponMastery: 1}
@@ -200,7 +200,7 @@ export const userEvents = [
         title: "독요조 푸케푸케",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :3, max: 12} },
+        statRequirement: { combat: {min :9, max: 12} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 영역이 어지럽혀진 푸케푸케가 흥분해 있다고 한다. 방치하면 위험하니 푸케푸케를 토벌해달라는 퀘스트다.",
         choices: [
@@ -225,13 +225,13 @@ export const userEvents = [
         title: "진흙 근처에 다가오는 쥬라토도스",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :4, max: 11} },
+        statRequirement: { combat: {min :6, max: 11} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 쥬라토도스에 대한 위험이 보고됐으며 몬스터에 대한 추가적인 조사를 위해 쥬라토도스를 사냥해오라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 14},
+                roll: {stat: "combat", difficulty: 12},
                 success: {
                     result: "진흙 속에서 쥬라토도스를 어렵지 않게 토벌했다.",
                     effects: {asset: 2, combat: 1, fame: 1, weaponMastery: 2}
@@ -250,13 +250,13 @@ export const userEvents = [
         title: "날아라, 파오우르무!",
         category: "전투",
         spawnChance: 65,
-        statRequirement: { combat: {min :7, max: 15} },
+        statRequirement: { combat: {min :11, max: 15} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 파오우르무를 토벌해 연구기지의 위험요소를 처리하는 동시에 몬스터의 소재를 구해올 것을 요청하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 17},
+                roll: {stat: "combat", difficulty: 15},
                 success: {
                     result: "파오우르무를 무사히 토벌하고 소재를 구해왔다.",
                     effects: {asset: 3, combat: 2, fame: 1, hp: -1, weaponMastery: 3}
@@ -275,7 +275,7 @@ export const userEvents = [
         title: "뼈전차, 골짜기를 달리다",
         category: "전투",
         spawnChance: 65,
-        statRequirement: { combat: {min :7, max: 14} },
+        statRequirement: { combat: {min :10, max: 14} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 뼈를 두르고 굴러다니는 몬스터 라도발킨에 의해 독기의 골짜기를 안전히 조사할 수가 없기에 라도발킨을 토벌해달라는 퀘스트다.",
         choices: [
@@ -300,7 +300,7 @@ export const userEvents = [
         title: "어둠 속의 치치야크",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {min :7, max: 14} },
+        statRequirement: { combat: {min :10, max: 14} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 육산호의 대지에 서식하는 치치야크의 조사를 위해 사냥해오라는 퀘스트다.",
         choices: [
@@ -325,7 +325,7 @@ export const userEvents = [
         title: "적열의 윤무곡",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {min :7, max: 15} },
+        statRequirement: { combat: {min :13, max: 15} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 조사에 위협이 되는 랑그로토라를 토벌하라는 퀘스트다.",
         choices: [
