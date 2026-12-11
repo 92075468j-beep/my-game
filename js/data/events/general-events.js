@@ -209,7 +209,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 7},
                 success: {
                     result: "푸케푸케를 어렵지 않게 토벌했다.",
-                    effects: {asset: 2, combat: 2, fame: 1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 1, fame: 1, weaponMastery: 2}
                 },
                 failure: {
                     result: "푸케푸케를 토벌했지만 독액에 당한 피해가 적지 않았다.",
@@ -234,7 +234,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 9},
                 success: {
                     result: "진흙 속에서 쥬라토도스를 어렵지 않게 토벌했다.",
-                    effects: {asset: 2, combat: 2, fame: 1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 1, fame: 1, weaponMastery: 2}
                 },
                 failure: {
                     result: "쥬라토도스를 토벌했지만 진흙에 몸이 빠진 사이 공격을 당해 조금 다쳤다.",
@@ -409,7 +409,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 8},
                 success: {
                     result: "배회하는 해골들에게 다시 안식을 주었다.",
-                    effects: {asset: 1, combat: 2, weaponMastery: 1}
+                    effects: {asset: 1, combat: 1, weaponMastery: 1}
                 },
                 failure: {
                     result: "의뢰를 처리했지만 조금 부상을 당했다. 해골이더라도 무시할 힘은 아니었다.",
@@ -434,7 +434,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 9},
                 success: {
                     result: "성가신 벌들을 퇴치하고 보수를 받았다.",
-                    effects: {asset: 1, combat: 2, hp: -1, weaponMastery: 2}
+                    effects: {asset: 1, combat: 1, hp: -1, weaponMastery: 2}
                 },
                 failure: {
                     result: "벌들을 꽤나 성가셨다. 둥지를 파괴하여 퇴치했지만 벌들에게 꽤나 당하고 말았다.",
