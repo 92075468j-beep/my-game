@@ -717,7 +717,7 @@ export const userEvents = [
         title: "푸케푸케 사냥",
         category: "의뢰",
         spawnChance: 80,
-        statRequirement: {max: 12}},
+        statRequirement: {combat: {min: 8, max: 12}},,
         checkFactionRequirement: "hunter_guild",
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
         choices: [
@@ -978,7 +978,7 @@ export const userEvents = [
         title: "도스기르오스는 마비의 향기",
         category: "의뢰",
         spawnChance: 70,
-        statRequirement: {max:26}},
+        statRequirement: {combat: 26},,
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
         choices: [
@@ -1649,7 +1649,7 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
         spawnChance: 60,
-        statRequirement: {max:29}},
+        statRequirement: {combat: 29},,
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
         choices: [
@@ -1751,7 +1751,7 @@ export const userEvents = [
         title: "빙결의 소나타",
         category: "의뢰",
         spawnChance: 50,
-        statRequirement: {max:50}},
+        statRequirement: {combat: 50},,
         checkFactionRequirement: "hunter_guild",
         text: "레이기에나를 토벌하는 퀘스트가 내걸렸다.\n[육산호의 대지의 주인. 포식대상인 라피노스 무리를 노리고 나타나서 전신에 냉기를 뿜어 사냥감의 움직임을 둔화시키면서 사냥을 한다.]",
         choices: [
@@ -2020,7 +2020,7 @@ export const userEvents = [
                 },
                 failure: {
                     result: "레나와 협동하여 야츠카다키의 공격에서 틈을 파고들었다. 끈적한 실에 다리가 얽혀 야츠카다키의 공격에 당하는 사고가 있었지만 어쨌든 토벌에는 성공했다. 레나와 함께 온몸에 들러붙은 끈적한 실을 떼어내느라 고생했다,",
-                    effects: {asset: 4, hp: -7, combat: 1, weaponMastery: 3, bondAdd:{"레나": 1}}
+                    effects: {asset: 4, hp: -7, combat: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
