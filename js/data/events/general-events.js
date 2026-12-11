@@ -979,7 +979,7 @@ export const userEvents = [
         title: "도스기르오스는 마비의 향기",
         category: "의뢰",
         spawnChance: 70,
-        statRequirement: {combat: 26},,
+        statRequirement: {combat: 26},
         checkFactionRequirement: "hunter_guild",
         text: "독기의 골짜기에서 도스기르오스를 토벌하는 퀘스트다.\n\n[육산호의 대지에서 떨어지는 사냥감을 찾아 기르오스를 거느리며 배회하는 몬스터. 커다란 이빨의 마비 독으로 사냥감을 덮친다.]",
         choices: [
@@ -1650,7 +1650,7 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "의뢰",
         spawnChance: 60,
-        statRequirement: {combat: 29},,
+        statRequirement: {combat: 29},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 그라비모스를 토벌하는 의뢰를 내걸었다.\n[기름 솟는 계곡에 나타나는 대형 비룡. 몸집이 크게 발달했고 강력한 열선을 쏘며 몸에서 다양한 가스를 분출한다. 특이한 껍데기는 매우 딱딱해서 웬만한 공격은 통하지 않으나, 껍데기가 파괴되면 예상치 못한 약점을 드러내기도 한다.]",
         choices: [
@@ -1752,7 +1752,7 @@ export const userEvents = [
         title: "빙결의 소나타",
         category: "의뢰",
         spawnChance: 50,
-        statRequirement: {combat: 50},,
+        statRequirement: {combat: 50},
         checkFactionRequirement: "hunter_guild",
         text: "레이기에나를 토벌하는 퀘스트가 내걸렸다.\n[육산호의 대지의 주인. 포식대상인 라피노스 무리를 노리고 나타나서 전신에 냉기를 뿜어 사냥감의 움직임을 둔화시키면서 사냥을 한다.]",
         choices: [
