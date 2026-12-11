@@ -171,7 +171,7 @@ export const bossPatterns = {
         name: "쪼기",
         description: "보스가 강하하며 부리로 타격한다.",
         damage: 7,
-        defendDifficulty: 8,
+        defendDifficulty: 7,
         dodgeDifficulty: 14
     },
     slam: {

@@ -11,15 +11,13 @@ export const startEvents = [
         effects: {
             traitsAdd: "떠돌이",
             combat: 2,
-            accessoriesAdd: "sample_guard_charm",
-            skillsAdd: "sample_combat_instinct"
         }
     },
     {
         id: "start_002",
         title: "새로운 시작",
         category: "시작",
-        spawnWeight: 30,
+        spawnWeight: 10,
         text: "당신은 떠돌이지만 평판이 알려진 모험가다.",
         effects: {
             traitsAdd: [
@@ -33,7 +31,7 @@ export const startEvents = [
         id: "start_003",
         title: "새로운 시작",
         category: "시작",
-        spawnWeight: 30,
+        spawnWeight: 10,
         text: "당신은 떠돌이 모험가지만, 손버릇이 조금 나쁘다.",
         effects: {
             traitsAdd: [
