@@ -1,16 +1,11 @@
-// 스킬 목록
-// effects는 effect-definitions.js에 정의된 공통 효과 키를 사용합니다.
-// 스킬은 습득 즉시 상시 적용되며, 중복 습득할 수 없습니다.
-// 아래 샘플은 데이터 양식 확인용이며, 이벤트나 보상에 연결하지 않았습니다.
+// 정식 스킬 목록
+// 명칭과 설명은 사용자가 작성할 수 있도록 임시 표시로 남겨둡니다.
 export const skillCatalog = {
-    sample_combat_instinct: {
-        id: "sample_combat_instinct",
-        name: "[샘플] 전투 본능",
-        description: "스킬 데이터 구조를 확인하기 위한 임시 샘플입니다. 습득하면 공격 판정과 일반 공격 피해가 증가합니다.",
-        effects: {
-            attackCheckBonus: 2,
-            attackDamageBonus: 1
-        },
-        effectDescription: "공격 판정 +2 · 일반 공격 피해 +1"
-    }
+    steady_aim: {id: "steady_aim", name: "[이름 입력]", description: "[설명 입력]", effects: {attackCheckBonus: 1}, effectDescription: "공격 판정 +1"},
+    guard_training: {id: "guard_training", name: "[이름 입력]", description: "[설명 입력]", effects: {defendCheckBonus: 1}, effectDescription: "방어 판정 +1"},
+    evasive_footwork: {id: "evasive_footwork", name: "[이름 입력]", description: "[설명 입력]", effects: {dodgeBonus: 1}, effectDescription: "회피 판정 +1"},
+    battle_instinct: {id: "battle_instinct", name: "[이름 입력]", description: "[설명 입력]", effects: {combatBonus: 1}, effectDescription: "공통 판정 +1"},
+    weakpoint_analysis: {id: "weakpoint_analysis", name: "[이름 입력]", description: "[설명 입력]", effects: {weakAttackBonus: 2}, effectDescription: "약점 공격 피해 +2"},
+    iron_skin: {id: "iron_skin", name: "[이름 입력]", description: "[설명 입력]", effects: {damageReductionRate: 0.05}, effectDescription: "받는 피해 감소 5%"},
+    battle_medicine: {id: "battle_medicine", name: "[이름 입력]", description: "[설명 입력]", effects: {bossVictoryHeal: 5}, effectDescription: "보스 격파 후 HP +5"}
 };
