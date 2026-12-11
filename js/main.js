@@ -998,16 +998,53 @@ function getEquippedWeapon() {
 
     return weaponCatalog[equippedId] || null;
 }
+function getAccessorySetEffects() {
+    const groups = new Map();
+
+    for (const id of state?.accessories || []) {
+        const item = accessoryCatalog[id];
+        const bonus = item?.setBonus;
+        if (!bonus?.id) continue;
+
+        if (!groups.has(bonus.id)) {
+            groups.set(bonus.id, { count: 0, bonus });
+        }
+
+        groups.get(bonus.id).count++;
+    }
+
+    const result = {};
+    const equippedSetId = getEquippedWeapon()?.setId;
+
+    for (const [setId, group] of groups) {
+        if (group.count < 2) continue;
+
+        for (const [key, value] of Object.entries(group.bonus.twoPieceEffects || {})) {
+            result[key] = Number(result[key] || 0) + Number(value || 0);
+        }
+
+        if (equippedSetId === setId) {
+            for (const [key, value] of Object.entries(group.bonus.threePieceEffects || {})) {
+                result[key] = Number(result[key] || 0) + Number(value || 0);
+            }
+        }
+    }
+
+    return result;
+}
+
 function getSharedEffect(effectName) {
     const sources = [
         getEquippedWeapon(),
         ...(state?.accessories || []).map(id => accessoryCatalog[id]),
         ...(state?.skills || []).map(id => skillCatalog[id])
     ];
-    return sources.reduce(
+    const itemEffects = sources.reduce(
         (sum, source) => sum + Number(source?.effects?.[effectName] || 0),
         0
     );
+
+    return itemEffects + Number(getAccessorySetEffects()[effectName] || 0);
 }
 
 function formatEffectText(effects = {}) {
@@ -1280,16 +1317,36 @@ function renderAccessoryPanel() {
         panel.className = "card accessory-panel";
         document.getElementById("weaponSidebar")?.appendChild(panel);
     }
+    const accessoryCounts = new Map();
+    for (const id of state.accessories || []) {
+        const setId = accessoryCatalog[id]?.setBonus?.id;
+        if (setId) accessoryCounts.set(setId, (accessoryCounts.get(setId) || 0) + 1);
+    }
+    const equippedSetId = getEquippedWeapon()?.setId;
     const rows = (state.accessories || []).map(id => {
         const item = accessoryCatalog[id];
         if (!item) return "";
         const effectText = item.effectDescription || formatEffectText(item.effects || {});
+        const bonus = item.setBonus;
+        let setText = "";
+        if (bonus?.id) {
+            const count = accessoryCounts.get(bonus.id) || 0;
+            const twoActive = count >= 2;
+            const threeActive = twoActive && equippedSetId === bonus.id;
+            const twoText = bonus.twoPieceDescription || formatEffectText(bonus.twoPieceEffects || {});
+            const threeText = bonus.threePieceDescription || formatEffectText(bonus.threePieceEffects || {});
+            setText = `<small>세트 효과 (장신구 2개 · ${twoActive ? "활성화" : "미활성화"}): ${escapeHtml(twoText || "효과 미설정")}</small>` +
+                (bonus.threePieceEffects || bonus.threePieceDescription
+                    ? `<small>세트 효과 (세트 무기 · ${threeActive ? "활성화" : "미활성화"}): ${escapeHtml(threeText || "효과 미설정")}</small>`
+                    : "");
+        }
         return `<article class="accessory-row">
             <details class="item-details" data-detail-id="${escapeHtml(id)}" ${expandedAccessoryDetails.has(id) ? "open" : ""}>
                 <summary><b>${escapeHtml(item.name)}</b></summary>
                 <div class="item-detail-content">
                     <p>${escapeHtml(item.description || "설명 없음")}</p>
                     ${effectText ? `<small>${escapeHtml(effectText)}</small>` : ""}
+                    ${setText}
                 </div>
             </details>
         </article>`;
