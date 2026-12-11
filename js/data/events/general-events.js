@@ -225,7 +225,7 @@ export const userEvents = [
         title: "진흙 근처에 다가오는 쥬라토도스",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :4, max: 11 },
+        statRequirement: { combat: {min :4, max: 11} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 쥬라토도스에 대한 위험이 보고됐으며 몬스터에 대한 추가적인 조사를 위해 쥬라토도스를 사냥해오라는 퀘스트다.",
         choices: [
