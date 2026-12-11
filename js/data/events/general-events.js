@@ -1573,7 +1573,7 @@ export const userEvents = [
         title: "적열의 윤무곡",
         category: "의뢰",
         spawnChance: 50,
-        statRequirement: {max:26}},
+        statRequirement: {combat: 26},
         checkFactionRequirement: "hunter_guild",
         text: "길드에서 랑그로토라를 토벌하는 의뢰를 내걸었다.\n[마그마도 견뎌내는 두꺼운 붉은 갑각을 가져 「적갑수」라고도 불리는 아수. 몸을 둥글게 말아 뜨거운 지표면을 구르듯 이동한다.]",
         choices: [
