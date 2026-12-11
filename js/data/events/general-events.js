@@ -2275,9 +2275,9 @@ export const userEvents = [
     
 
     {
-        id: "growth_event_001",
+        id: "event_067",
         progress: 1,
-        eventSeenExclusion: "growth_event_001",
+        eventSeenExclusion: "event_067",
         title: "[제목 입력]",
         category: "성장",
         spawnChance: 60,
@@ -2288,9 +2288,9 @@ export const userEvents = [
         ]
     },
     {
-        id: "growth_event_002",
+        id: "event_068",
         progress: 2,
-        eventSeenExclusion: "growth_event_002",
+        eventSeenExclusion: "event_068",
         title: "[제목 입력]",
         category: "성장",
         spawnChance: 55,
@@ -2301,9 +2301,9 @@ export const userEvents = [
         ]
     },
     {
-        id: "growth_event_003",
+        id: "event_069",
         progress: 3,
-        eventSeenExclusion: "growth_event_003",
+        eventSeenExclusion: "event_069",
         title: "[제목 입력]",
         category: "성장",
         spawnChance: 50,
@@ -2314,9 +2314,9 @@ export const userEvents = [
         ]
     },
     {
-        id: "growth_event_004",
+        id: "event_070",
         progress: 4,
-        eventSeenExclusion: "growth_event_004",
+        eventSeenExclusion: "event_070",
         title: "[제목 입력]",
         category: "성장",
         spawnChance: 50,
@@ -2327,10 +2327,10 @@ export const userEvents = [
         ]
     },
     {
-        id: "growth_event_005",
+        id: "event_071",
         progress: 4,
         eventFlagRequirement: "normalBossDefeated:4",
-        eventSeenExclusion: "growth_event_005",
+        eventSeenExclusion: "event_071",
         title: "[제목 입력]",
         category: "성장",
         spawnChance: 40,
@@ -2341,9 +2341,9 @@ export const userEvents = [
         ]
     },
     {
-        id: "accessory_event_001",
+        id: "event_072",
         progress: {min: 1, max: 2},
-        eventSeenExclusion: "accessory_event_001",
+        eventSeenExclusion: "event_072",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 45,
@@ -2355,10 +2355,10 @@ export const userEvents = [
         ]
     },
     {
-        id: "accessory_event_002",
-        eventSeenRequirement: "accessory_event_001",
+        id: "event_073",
+        eventSeenRequirement: "event_072",
         progress: 2,
-        eventSeenExclusion: "accessory_event_002",
+        eventSeenExclusion: "event_073",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 40,
@@ -2371,9 +2371,9 @@ export const userEvents = [
         ]
     },
     {
-        id: "skill_event_001",
+        id: "event_074",
         progress: 2,
-        eventSeenExclusion: "skill_event_001",
+        eventSeenExclusion: "event_074",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 40,
@@ -2384,10 +2384,10 @@ export const userEvents = [
         ]
     },
     {
-        id: "skill_event_002",
-        eventSeenRequirement: "skill_event_001",
+        id: "event_075",
+        eventSeenRequirement: "event_074",
         progress: 3,
-        eventSeenExclusion: "skill_event_002",
+        eventSeenExclusion: "event_075",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 40,
@@ -2398,10 +2398,10 @@ export const userEvents = [
         ]
     },
     {
-        id: "skill_event_003",
-        eventSeenRequirement: "skill_event_002",
+        id: "event_076",
+        eventSeenRequirement: "event_075",
         progress: 3,
-        eventSeenExclusion: "skill_event_003",
+        eventSeenExclusion: "event_076",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 35,
@@ -2412,10 +2412,10 @@ export const userEvents = [
         ]
     },
     {
-        id: "skill_event_004",
-        eventSeenRequirement: "skill_event_003",
+        id: "event_077",
+        eventSeenRequirement: "event_076",
         progress: 4,
-        eventSeenExclusion: "skill_event_004",
+        eventSeenExclusion: "event_077",
         title: "[제목 입력]",
         category: "보상",
         spawnChance: 35,
