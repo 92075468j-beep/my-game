@@ -518,6 +518,7 @@ export const userEvents = [
     },
     {
         id: "event_017",
+        eventSeenExclusion: "event_017",
         title: "수상한 부적 상인",
         category: "조우",
         traitExclusion: ["달의 부적", "불사의 부적"],
