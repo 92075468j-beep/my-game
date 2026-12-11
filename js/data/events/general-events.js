@@ -718,7 +718,7 @@ export const userEvents = [
         title: "푸케푸케 사냥",
         category: "의뢰",
         spawnChance: 80,
-        statRequirement: {combat: {min: 8, max: 12}},,
+        statRequirement: {combat: {min: 8, max: 12}},
         checkFactionRequirement: "hunter_guild",
         text: "헌터 길드에서 푸케푸케 토벌 퀘스트를 내걸었다.\n \n[체내에 독액을 가진 조룡종. 펑펑호두 등의 식물을 먹어 입안이나 꼬리에 축적하는 성질이 있으며 독액이 섞인 강력한 독 브레스를 뿜는다.]",
         choices: [
