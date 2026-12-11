@@ -297,17 +297,17 @@ export const masteryLevels = [
     },
     {
         name: "능숙자",
-        value: 80,
+        value: 50,
         bonus: 6
     },
     {
         name: "전문가",
-        value: 180,
+        value: 100,
         bonus: 10
     },
     {
         name: "달인",
-        value: 320,
+        value: 200,
         bonus: 14
     }
 ];
