@@ -328,8 +328,8 @@ export const bosses = {
         rewards: {
             asset: 15,
             fame: 5,
-            combat: 5,
-            weaponMastery: 7,
+            combat: 2,
+            weaponMastery: 0,
             hp: 30,
             traitsAdd: "안쟈나프의 소재를 보유"
         },
@@ -410,8 +410,8 @@ export const bosses = {
         rewards: {
             asset: 12,
             fame: 3,
-            combat: 4,
-            weaponMastery: 6,
+            combat: 2,
+            weaponMastery: 0,
             hp: 30
         }
     },
@@ -483,8 +483,8 @@ export const bosses = {
         rewards: {
             asset: 12,
             fame: 3,
-            combat: 4,
-            weaponMastery: 6,
+            combat: 2,
+            weaponMastery: 0,
             hp: 30
         }
     },
@@ -537,8 +537,8 @@ export const bosses = {
         rewards: {
             asset: 18,
             fame: 2,
-            combat: 4,
-            weaponMastery: 8,
+            combat: 2,
+            weaponMastery: 0,
             hp: 30
         }
     },
@@ -616,8 +616,8 @@ export const bosses = {
         rewards: {
             asset: 21,
             fame: 3,
-            combat: 5,
-            weaponMastery: 10,
+            combat: 3,
+            weaponMastery: 0,
             hp: 40
         },
         storyEvents: [
@@ -725,8 +725,8 @@ export const bosses = {
         rewards: {
             asset: 15,
             fame: 2,
-            combat: 5,
-            weaponMastery: 10,
+            combat: 2,
+            weaponMastery: 0,
             hp: 30,
             questProgress: {
                 "색채 추적": 1
@@ -808,8 +808,8 @@ export const bosses = {
         rewards: {
             asset: 20,
             fame: 3,
-            combat: 6,
-            weaponMastery: 10,
+            combat: 3,
+            weaponMastery: 0,
             traitsAdd: "리오레우스의 소재를 보유",
             hp: 40,
         },
@@ -911,8 +911,8 @@ export const bosses = {
         rewards: {
             asset: 14,
             fame: 1,
-            combat: 4,
-            weaponMastery: 5,
+            combat: 2,
+            weaponMastery: 0,
             traitsAdd: "리오레우스의 소재를 보유",
             hp: 20,
         }
@@ -985,8 +985,8 @@ export const bosses = {
         rewards: {
             asset: 14,
             fame: 1,
-            combat: 4,
-            weaponMastery: 5,
+            combat: 2,
+            weaponMastery: 0,
             traitsAdd: "리오레이아의 소재를 보유",
             hp: 20,
         }
@@ -1056,8 +1056,8 @@ export const bosses = {
         rewards: {
             asset: 20,
             fame: 2,
-            combat: 6,
-            weaponMastery: 12,
+            combat: 3,
+            weaponMastery: 0,
             traitsAdd: "진오우거 아종의 소재를 보유",
             hp: 45
         },
@@ -1124,8 +1124,8 @@ export const bosses = {
         rewards: {
             asset: 20,
             fame: 2,
-            combat: 6,
-            weaponMastery: 12,
+            combat: 3,
+            weaponMastery: 0,
             hp: 60
         }
     },
@@ -1195,8 +1195,8 @@ export const bosses = {
         ],
         rewards: {
             asset: 14,
-            weaponMastery: 18,
-            combat: 6,
+            weaponMastery: 8,
+            combat: 4,
             traitsAdd: "죽음살해자"
         }
     },
@@ -1278,8 +1278,8 @@ export const bosses = {
         ],
         rewards: {
             asset: 44,
-            weaponMastery: 20,
-            combat: 8,
+            weaponMastery: 10,
+            combat: 5,
             traitsAdd: "죽음모독자"
         }
     },
@@ -1344,7 +1344,7 @@ export const bosses = {
             }
         ],
         rewards: {
-            weaponMastery: 8,
+            weaponMastery: 4,
             weaponsAdd: "vorpal_sword"
         }
     },
@@ -1373,7 +1373,7 @@ export const bosses = {
             }
         ],
         rewards: {
-            weaponMastery: 8
+            weaponMastery: 4
         }
     }
 };
