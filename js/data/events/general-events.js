@@ -2054,6 +2054,99 @@ export const userEvents = [
         ]
     },
     {
+        id: "event_067",
+        progress: 1,
+        eventSeenExclusion: "event_067",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 60,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 3}}
+        ]
+    },
+    {
+        id: "event_068",
+        progress: 2,
+        eventSeenExclusion: "event_068",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 55,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 4}}
+        ]
+    },
+    {
+        id: "event_069",
+        progress: 3,
+        eventSeenExclusion: "event_069",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 50,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 6}}
+        ]
+    },
+    {
+        id: "event_070",
+        progress: 4,
+        eventSeenExclusion: "event_070",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 50,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
+        ]
+    },
+    {
+        id: "event_071",
+        progress: 4,
+        eventFlagRequirement: "normalBossDefeated:4",
+        eventSeenExclusion: "event_071",
+        title: "[제목 입력]",
+        category: "성장",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
+            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
+        ]
+    },
+    {
+        id: "event_072",
+        progress: {min: 1, max: 2},
+        eventSeenExclusion: "event_072",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 45,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "hunter_bracer"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "keen_sight"}},
+            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "windstep_buckle"}}
+        ]
+    },
+    {
+        id: "event_074",
+        progress: 2,
+        eventSeenExclusion: "event_074",
+        title: "[제목 입력]",
+        category: "보상",
+        spawnChance: 40,
+        text: "[텍스트 입력]",
+        choices: [
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "steady_aim"}},
+            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "guard_training"}}
+        ]
+    },
+    {
         id: "character_event_01",
         progress: { min: 1, max: 2 },
         title: "식당에서 만난 헌터",
@@ -2269,159 +2362,5 @@ export const userEvents = [
         spawnChance: 90,
         text: "이전에 구해둔 지도를 따라가보자 값진 패물들이 묻혀있는 장소를 발견했다.",
         effects: {asset: 34, traitsRemove: "보물지도를 얻음"}
-    },
-    
-    
-    
-
-    {
-        id: "event_067",
-        progress: 1,
-        eventSeenExclusion: "event_067",
-        title: "[제목 입력]",
-        category: "성장",
-        spawnChance: 60,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
-            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 3}}
-        ]
-    },
-    {
-        id: "event_068",
-        progress: 2,
-        eventSeenExclusion: "event_068",
-        title: "[제목 입력]",
-        category: "성장",
-        spawnChance: 55,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {combat: 1}},
-            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 4}}
-        ]
-    },
-    {
-        id: "event_069",
-        progress: 3,
-        eventSeenExclusion: "event_069",
-        title: "[제목 입력]",
-        category: "성장",
-        spawnChance: 50,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
-            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 6}}
-        ]
-    },
-    {
-        id: "event_070",
-        progress: 4,
-        eventSeenExclusion: "event_070",
-        title: "[제목 입력]",
-        category: "성장",
-        spawnChance: 50,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
-            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
-        ]
-    },
-    {
-        id: "event_071",
-        progress: 4,
-        eventFlagRequirement: "normalBossDefeated:4",
-        eventSeenExclusion: "event_071",
-        title: "[제목 입력]",
-        category: "성장",
-        spawnChance: 40,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {combat: 2}},
-            {text: "[선택지 작성]", result: "", effects: {weaponMastery: 8}}
-        ]
-    },
-    {
-        id: "event_072",
-        progress: {min: 1, max: 2},
-        eventSeenExclusion: "event_072",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 45,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "hunter_bracer"}},
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "keen_sight"}},
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "windstep_buckle"}}
-        ]
-    },
-    {
-        id: "event_073",
-        eventSeenRequirement: "event_072",
-        progress: 2,
-        eventSeenExclusion: "event_073",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 40,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "iron_ward"}},
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "guard_insignia"}},
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "weakpoint_medal"}},
-            {text: "[선택지 작성]", result: "", effects: {accessoriesAdd: "veteran_charm"}}
-        ]
-    },
-    {
-        id: "event_074",
-        progress: 2,
-        eventSeenExclusion: "event_074",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 40,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "steady_aim"}},
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "guard_training"}}
-        ]
-    },
-    {
-        id: "event_075",
-        eventSeenRequirement: "event_074",
-        progress: 3,
-        eventSeenExclusion: "event_075",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 40,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "evasive_footwork"}},
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "battle_instinct"}}
-        ]
-    },
-    {
-        id: "event_076",
-        eventSeenRequirement: "event_075",
-        progress: 3,
-        eventSeenExclusion: "event_076",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 35,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "weakpoint_analysis"}},
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "iron_skin"}}
-        ]
-    },
-    {
-        id: "event_077",
-        eventSeenRequirement: "event_076",
-        progress: 4,
-        eventSeenExclusion: "event_077",
-        title: "[제목 입력]",
-        category: "보상",
-        spawnChance: 35,
-        text: "[텍스트 입력]",
-        choices: [
-            {text: "[선택지 작성]", result: "", effects: {skillsAdd: "battle_medicine"}}
-        ]
-    },
+    }
 ];
