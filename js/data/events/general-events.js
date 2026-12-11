@@ -174,7 +174,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 14},
                 success: {
                     result: "둥지를 찾아가 로 스트룸을 떨구었다. 조금 다쳤지만 결과는 성공적이었다.",
-                    effects: {asset: 3, fame: 1, hp: -3}
+                    effects: {asset: 3, fame: 1, hp: -3, weaponMastery: 3}
                 },
                 failure: {
                     result: "마물이 너무 강했다. 후퇴하고 의뢰를 포기했지만 전투 경험은 앞으로 도움이 될 것이다.",
