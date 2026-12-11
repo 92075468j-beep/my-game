@@ -445,7 +445,7 @@ export const userEvents = [
         ]
     },
     {
-        id: "battle_event_015",
+        id: "battle_event_016",
         progress: 1,
         title: "박쥐 처리",
         category: "전투",
@@ -470,7 +470,7 @@ export const userEvents = [
         ]
     },
     {
-        id: "battle_event_016",
+        id: "battle_event_017",
         progress: 1,
         title: "비대한 들쥐들",
         category: "전투",
