@@ -3384,7 +3384,6 @@ function resolve(
 
         factionChanges.push(...weaponLogs);
 
-        if (weaponLog) factionChanges.push(weaponLog);
 
         const detail = effectSummary(effects, factionChanges);
 
