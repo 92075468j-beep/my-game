@@ -268,7 +268,7 @@ export const bosses = {
         id: "anjanath",
         name: "안쟈나프",
         bgm: "assets/bgm/anjanath.mp3",
-        maxHp: 224,
+        maxHp: 124,
         intro: "[난폭한 놈, 더 날뛰다]\n" +
             "\n" +
             "안쟈나프가 나타나 사람들과 생태를 위협하자 길드는 안쟈나프 토벌 퀘스트를 내걸었다.\n" +
@@ -345,7 +345,7 @@ export const bosses = {
         id: "ro_strum",
         name: "로 스트룸 : 변이",
         bgm: "assets/bgm/rostrum.mp3",
-        maxHp: 172,
+        maxHp: 102,
         intro: "로 스트룸의 강력한 변이 개체가 나타나자 막대한 현상금이 걸렸다. 당신은 무기를 빼들고 로 스트룸의 서식지를 찾아갔다.\n" +
             "        \n" +
             "[조류형 마물 로 스트룸의 변이 개체. 사냥에 있어 더 날렵하고 정확해졌기에 회피하려는 시도보다는 정면으로 방어하는 편이 적절할 것이다.]",
@@ -419,7 +419,7 @@ export const bosses = {
         id: "snake",
         name: "갑각뱀 바실리스크",
         bgm: "assets/bgm/snake.mp3",
-        maxHp: 194,
+        maxHp: 114,
         intro: "당신은 숲을 탐사하던 중 지형이 꿈틀거리는 것을 발견했다. 이윽고 그것은 잠들어있던 거대한 뱀이 깨어난 것이었다는 것을 알아챘다. 두꺼운 비늘로 무장한 " +
             "거대한 뱀이 당신을 노려오자 당신은 무기를 꺼내들었다.\n" +
             "        \n" +
@@ -492,7 +492,7 @@ export const bosses = {
         id: "trapper",
         name: "덫사냥꾼",
         bgm: "assets/bgm/trapper.mp3",
-        maxHp: 216,
+        maxHp: 166,
         intro: "콧노래를 흥얼거리며 가죽을 벗기는 사내와 마주했다. 자세히 보니, 벗기고 있는 것은 사람 가죽이었다.\n" +
             "\n" +
             "그는 미소지으며 자리에서 일어나 당신에게 걸어온다.\n" +
@@ -546,7 +546,7 @@ export const bosses = {
         id: "mephisto",
         name: "메피스토",
         bgm: "assets/bgm/mephisto.mp3",
-        maxHp: 246,
+        maxHp: 146,
         intro: "죽여주마 메피스토",
         weaponAffinity: {
             sword: 1.2,
@@ -658,7 +658,7 @@ export const bosses = {
         id: "seregios",
         name: "변이된 셀레기오스",
         bgm: "assets/bgm/seregios.mp3",
-        maxHp: 252,
+        maxHp: 152,
         intro: "색채 현상을 따라 추적하던 도중 색채에 강력하게 변이된 셀레기오스가 발견됐다고 한다.\n" +
             "\n" +
             "셀레기오스는 기존의 신체조직 일부가 괴사하고 반투명한 결정이 자라난 모습으로 매우 공격적인 모습을 보였다고 보고됐다.\n" +
@@ -737,7 +737,7 @@ export const bosses = {
         id: "rathalos",
         name: "리오레우스",
         bgm: "assets/bgm/rathalos.mp3",
-        maxHp: 276,
+        maxHp: 226,
         intro: "[왕자 아래의 드넓은 하늘]\n" +
             "\n" +
             "화룡 리오레우스가 갑작스럽게 출현하자 토벌 퀘스트가 지정됐다.\n" +
@@ -824,7 +824,7 @@ export const bosses = {
     rathalos_duo: {
         id: "rathalos_duo",
         name: "리오레우스",
-        maxHp: 206,
+        maxHp: 186,
         intro: " ",
         weaponAffinity: {
             ranged: 1.4,
@@ -920,7 +920,7 @@ export const bosses = {
     rathian_duo: {
         id: "rathian_duo",
         name: "리오레이아",
-        maxHp: 203,
+        maxHp: 173,
         intro: " ",
         weaponAffinity: {
             ranged: 1.3,
@@ -995,7 +995,7 @@ export const bosses = {
         id: "zinogre",
         name: "진오우거",
         bgm: "assets/bgm/zinogre.mp3",
-        maxHp: 272,
+        maxHp: 212,
         rageMechanic: {
             triggerPattern: "zinogre_06",
 
@@ -1058,7 +1058,7 @@ export const bosses = {
             fame: 2,
             combat: 3,
             weaponMastery: 0,
-            traitsAdd: "진오우거 아종의 소재를 보유",
+            traitsAdd: "진오우거의 소재를 보유",
             hp: 45
         },
         factionRewards: [
