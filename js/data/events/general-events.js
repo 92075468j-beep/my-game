@@ -676,7 +676,7 @@ export const userEvents = [
         id: "battle_event_022",
         progress: 3,
         progress: {min:2, max:3},
-        category: "의뢰",
+        category: "전투",
         spawnChance: 45,
         eventSeenExclusion: "battle_event_022",
         statRequirement: {combat:37},
@@ -702,7 +702,7 @@ export const userEvents = [
         id: "battle_event_023",
         progress: 2,
         title: "색채에 변이된 라도발킨",
-        category: "의뢰",
+        category: "전투",
         spawnChance: 60,
         eventSeenExclusion: "battle_event_023",
         checkFactionRequirement: "hunter_guild",
@@ -724,6 +724,32 @@ export const userEvents = [
                 }
             },
             {text: "멀리서 살펴보기만 하고 돌아간다.", result: "당장은 직접 뛰어들기보단 안전하게 조사만 하고 복귀했다."}
+        ]
+    },
+    {
+        id: "battle_event_024",
+        progress: 2,
+        title: "고대수의 숲 소탕",
+        category: "전투",
+        spawnChance: 70,
+        eventSeenExclusion: "battle_event_024",
+        statRequirement: {combat:28},
+        checkFactionRequirement: "hunter_guild",
+        text: "길드의 퀘스트가 걸렸다. 고대수의 숲에 서식하는 위험한 몬스터들을 모두 소탕하라는 퀘스트다. 긴 싸움이 되겠지만 완료한다면 값진 보상을 준다고 한다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 소탕하러 나선다.",
+                roll: {stat: "combat", difficulty: 34},
+                success: {
+                    result: "고대수의 숲에서 도스쟈그라스, 안쟈나프 등의 위험한 몬스터들을 모두 소탕하고 보상을 받았다.",
+                    effects: {asset: 4, comabt: 2, fame: 1, hp: -4, accessoryRandom: ["accessory_008","accessory_009","accessory_010"]}
+                },
+                failure: {
+                    result: "겨우 소탕을 끝마쳤지만 긴 싸움으로 크고작은 부상을 입게 되었다. 그래도 보상은 받아냈다.",
+                    effects: {asset: 3, comabt: 2, fame: 1, hp: -13, accessoryRandom: ["accessory_008","accessory_009","accessory_010"]}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
 
