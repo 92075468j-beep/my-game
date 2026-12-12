@@ -247,7 +247,7 @@ export const userEvents = [
     {
         id: "battle_event_008",
         progress: 1,
-        title: "날아라, 파오우르무!",
+        title: "날아라, 파오우르무",
         category: "전투",
         spawnChance: 65,
         statRequirement: { combat: {min :8, max: 15} },
@@ -325,7 +325,7 @@ export const userEvents = [
         title: "적열의 윤무곡",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {min :10, max: 15} },
+        statRequirement: { combat: {min :10, max: 16} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 조사에 위협이 되는 랑그로토라를 토벌하라는 퀘스트다.",
         choices: [
@@ -434,7 +434,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 9},
                 success: {
                     result: "성가신 벌들을 퇴치하고 보수를 받았다.",
-                    effects: {asset: 1, combat: 1, hp: -1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 1, hp: -1, weaponMastery: 2}
                 },
                 failure: {
                     result: "벌들을 꽤나 성가셨다. 둥지를 파괴하여 퇴치했지만 벌들에게 꽤나 당하고 말았다.",
@@ -459,7 +459,7 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 9},
                 success: {
                     result: "동굴을 찾아가 성가신 박쥐들을 물리쳤다.",
-                    effects: {asset: 1, combat: 2, hp: -1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 2, hp: -1, weaponMastery: 2}
                 },
                 failure: {
                     result: "동굴을 찾아가 박쥐들을 물리쳤지만 박쥐들이 물어뜯으며 흘린 부식성 침에 피해를 입었다.",
@@ -484,11 +484,36 @@ export const userEvents = [
                 roll: {stat: "combat", difficulty: 8},
                 success: {
                     result: "마물들을 성공적으로 소탕했다.",
-                    effects: {asset: 1, combat: 2, weaponMastery: 2}
+                    effects: {asset: 2, combat: 2, weaponMastery: 2}
                 },
                 failure: {
                     result: "마물들을 소탕했지만 반격이 거세어 이곳저곳을 물렸다.",
                     effects: {asset: 1, combat: 1, hp: -3, weaponMastery: 1}
+                }
+            },
+            {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
+        id: "battle_event_018",
+        progress: 1,
+        title: "마차 호위",
+        category: "전투",
+        spawnChance: 70,
+        statRequirement: { combat: 5 },
+        checkFactionRequirement: "adventurer",
+        text: "모험가 협회에서 공개 의뢰를 걸었다. 상단 마차가 도적들에게 노려지고 있기에 상단에서 호위를 요청했다고 한다.",
+        choices: [
+            {
+                text: "의뢰를 수주한다.",
+                roll: {stat: "combat", difficulty: 11},
+                success: {
+                    result: "예상대로 잠복한 도적들이 나타났지만 당신이 순식간에 도적 몇을 해치우자 나머지 도적들은 혼비백산하며 도망갔다. 상단에선 당신의 이름을 마을에 알렸다.",
+                    effects: {asset: 3, combat: 2, fame: 2, weaponMastery: 2}
+                },
+                failure: {
+                    result: "예상대로 잠복한 도적들이 나타났지만 수가 너무 많았다. 도적들과 사투를 벌이는 사이 짐을 일부 털리고 말았다.",
+                    effects: {fame: -2, combat: 1, hp: -4, weaponMastery: 1}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -589,6 +614,40 @@ export const userEvents = [
             {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
+    {
+        id: "request_event_004",
+        progress: 1,
+        title: "재료 운송",
+        category: "의뢰",
+        spawnChance: 70,
+        statRequirement: { combat: 5 },
+        factionSpawnMultiplier: {hunter_guild: 0.5, adventurer: 1.5},
+        text: "모험가 협회에서 내건 특정 물품을 무사히 운송하는 의뢰다. 운송하는 경로에 산적이 출몰한다는 소문이 있다.",
+        choices: [
+            {
+                text: "의뢰를 수주한다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "무사히 물품을 운송하고 보수를 받았다.",
+                        effects: {asset: 2, fame: 1}
+                    },
+                    {
+                        weight: 30,
+                        result: "운송 도중 산적과 마주쳐 싸워야 했다. 시간이 조금 지연됐지만 운송은 마쳤다.",
+                        effects: {asset: 1, hp: -2}
+                    },
+                    {
+                        weight: 10,
+                        result: "운송 도중 산적에게 기습당해 물품을 빼앗겼다.",
+                        effects: {fame: -3, hp: -4}
+                    }
+                ]
+            },
+            {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+
 
     {
         id: "encounter_event_001",
@@ -793,7 +852,6 @@ export const userEvents = [
             }
         ]
     },
-
     {
         id: "store_event_001",
         eventSeenExclusion: "store_event_001",
