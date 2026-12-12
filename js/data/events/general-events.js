@@ -736,7 +736,7 @@ export const userEvents = [
         category: "의뢰",
         spawnChance: 70,
         checkFactionRequirement: "hunter_guild",
-        text: "헌터 길드에서 생태 조사 퀘스트를 내걸었다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 퀘스트다. 최근 그 숲에 강한 몬스터가 출몰했다는 뜬소문이 있다.",
+        text: "길드의 퀘스트가 걸렸다. 정기적으로 생태 환경을 조사할 시기가 와서 어떤 숲의 환경을 조사해달라는 퀘스트다. 최근 그 숲에 강한 몬스터가 출몰했다는 뜬소문이 있다.",
         choices: [
             {
                 text: "의뢰를 받고 조심히 탐사한다.",
@@ -824,7 +824,6 @@ export const userEvents = [
             {text: "조사에 참여하지 않는다.", result: "당신은 불확실한 미스터리에 참여하지 않기로 했다."}
         ]
     },
-
     {
         id: "request_event_004",
         progress: 1,
@@ -858,8 +857,38 @@ export const userEvents = [
             {text: "의뢰를 거절한다.", result: "당신은 이번 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
-
-
+    {
+        id: "request_event_005",
+        progress: 2,
+        title: "호랑이 굴에 가야 고기를 얻는다",
+        category: "의뢰",
+        spawnChance: 70,
+        checkFactionRequirement: "hunter_guild",
+        text: "길드의 게시판에 퀘스트가 걸렸다. 독기의 골짜기에서 나는 고기와 각종 식재료들을 구해달라는 퀘스트다.",
+        choices: [
+            {
+                text: "의뢰를 수주한다.",
+                randomOutcomes: [
+                    {
+                        weight: 70,
+                        result: "독기의 골짜기를 찾아가 각종 식재료들을 구해오고 보수를 받았다.",
+                        effects: {asset: 2, fame: 1}
+                    },
+                    {
+                        weight: 20,
+                        result: "독기의 골짜기에서 식재료들을 구해오는 과정에서 적대적인 몬스터들과 만나 충돌이 있었다.",
+                        effects: {asset: 2, fame: 1, hp: -3}
+                    },
+                    {
+                        weight: 10,
+                        result: "독기의 골짜기를 찾아갔다가 운 좋게 희귀한 식재료를 잔뜩 구해가자 많은 보수를 받았다.",
+                        effects: {asset: 4, fame: 1 }
+                    }
+                ]
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
     {
         id: "encounter_event_001",
         progress: 1,
@@ -1073,12 +1102,12 @@ export const userEvents = [
         ]
     },
     {
-        id: "encounter_event_007",
+        id: "encounter_event_009",
         progress: 2,
         title: "수련하는 헌터들",
         category: "조우",
         spawnChance: 60,
-        eventSeenExclusion: "encounter_event_007",
+        eventSeenExclusion: "encounter_event_009",
         statRequirement: {fame: 12},
         checkFactionRequirement: "hunter_guild",
         text: "헌터에게 무기술은 자존심이다. 무기술을 단련하는 헌터들의 모임에서 당신을 초대했다.",
