@@ -3017,37 +3017,45 @@ function showEvent(
     const reservedWeaponIds = new Set();
     const reservedAccessoryIds = new Set();
 
-    const assignRandomReward = (choice, effectKey, catalog, ownedIds, reservedIds, resultKey) => {
-        const pool = choice.effects?.[effectKey];
-        if (!pool) return true;
-
-        const ids = Array.isArray(pool) ? pool : [pool];
-        const candidates = [...new Set(ids)].filter(id =>
-            catalog[id] && !ownedIds.includes(id) && !reservedIds.has(id)
-        );
-
-        if (!candidates.length) return false;
-
-        const selectedId = candidates[randInt(candidates.length)];
-        choice[resultKey] = selectedId;
-        reservedIds.add(selectedId);
-        return true;
-    };
-
     const choicesWithRewards = visibleChoices.filter(choice => {
         choice._weaponRandomId = null;
         choice._accessoryRandomId = null;
 
-        const weaponAvailable = assignRandomReward(
-            choice, "weaponRandom", weaponCatalog, state.weapons,
-            reservedWeaponIds, "_weaponRandomId"
+        const getCandidates = (effectKey, catalog, ownedIds, reservedIds) => {
+            const pool = choice.effects?.[effectKey];
+            if (!pool) return null;
+
+            const ids = Array.isArray(pool) ? pool : [pool];
+            return [...new Set(ids)].filter(id =>
+                catalog[id] && !ownedIds.includes(id) && !reservedIds.has(id)
+            );
+        };
+
+        const weaponCandidates = getCandidates(
+            "weaponRandom", weaponCatalog, state.weapons, reservedWeaponIds
         );
-        const accessoryAvailable = assignRandomReward(
-            choice, "accessoryRandom", accessoryCatalog, state.accessories,
-            reservedAccessoryIds, "_accessoryRandomId"
+        const accessoryCandidates = getCandidates(
+            "accessoryRandom", accessoryCatalog, state.accessories, reservedAccessoryIds
         );
 
-        return weaponAvailable && accessoryAvailable;
+        // 필요한 무작위 보상 중 하나라도 없으면 이 선택지는 숨깁니다.
+        if (
+            (weaponCandidates && !weaponCandidates.length) ||
+            (accessoryCandidates && !accessoryCandidates.length)
+        ) {
+            return false;
+        }
+
+        if (weaponCandidates) {
+            choice._weaponRandomId = weaponCandidates[randInt(weaponCandidates.length)];
+            reservedWeaponIds.add(choice._weaponRandomId);
+        }
+        if (accessoryCandidates) {
+            choice._accessoryRandomId = accessoryCandidates[randInt(accessoryCandidates.length)];
+            reservedAccessoryIds.add(choice._accessoryRandomId);
+        }
+
+        return true;
     });
 
     choicesWithRewards.forEach(choice => {
