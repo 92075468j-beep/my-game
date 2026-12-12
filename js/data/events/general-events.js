@@ -698,6 +698,35 @@ export const userEvents = [
             {text: "참전하지 않는다.", result: "당신은 아직은 이런 자리에는 참여하지 않기로 했다."}
         ]
     },
+    {
+        id: "battle_event_023",
+        progress: 2,
+        title: "색채에 변이된 라도발킨",
+        category: "의뢰",
+        spawnChance: 60,
+        eventSeenExclusion: "battle_event_023",
+        checkFactionRequirement: "hunter_guild",
+        questRequirement: {id: "색채 추적", active: true, min: 0},
+        text: "색채 현상을 계속해서 추적하던 도중 변이가 강하게 일어난 라도발킨과 조우했다. 본래의 라도발킨과 다르게 매우 공격적인 행동 양상을 보였다.",
+        choices: [
+            {
+                text: "길드에 보고 후 토벌한다.",
+                roll: {stat: "combat", difficulty: 30},
+                success: {
+                    result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상도 달랐다. 라도발킨을 무사히 토벌했지만 더 조사가 필요할듯하다.",
+                    effects: {combat: 2, hp: -4, questProgress: {"색채 추적": 1}
+                    }
+                },
+                failure: {
+                    result: "변이가 발생한 라도발킨은 보다 공격적이고 행동 양상이 달라 전투가 까다로웠다. 라도발킨을 겨우 토벌했지만 더 조사가 필요할듯하다.",
+                    effects: {combat: 1, hp: -8, questProgress: {"색채 추적": 1}
+                    }
+                }
+            },
+            {text: "멀리서 살펴보기만 하고 돌아간다.", result: "당장은 직접 뛰어들기보단 안전하게 조사만 하고 복귀했다."}
+        ]
+    },
+
 
 
     {
@@ -825,7 +854,7 @@ export const userEvents = [
         ]
     },
     {
-        id: "request_event_004",
+        id: "request_event_005",
         progress: 1,
         title: "재료 운송",
         category: "의뢰",
@@ -858,7 +887,7 @@ export const userEvents = [
         ]
     },
     {
-        id: "request_event_005",
+        id: "request_event_006",
         progress: 2,
         title: "호랑이 굴에 가야 고기를 얻는다",
         category: "의뢰",
@@ -1330,6 +1359,47 @@ export const userEvents = [
             {text: "상품을 사지 않고 돌아간다.", result: "당신에겐 살만한 상품이 없었다."}
         ]
     },
+    {
+        id: "store_event_005",
+        progress: {min: 2, max: 3},
+        title: "떠돌이 상인",
+        category: "조우",
+        spawnChance: 25,
+        eventSeenExclusion: "store_event_005",
+        statRequirement: {asset: 20},
+        factionSpawnMultiplier: {adventurer: 1.5},
+        text: "길에서 두꺼운 코트를 쓴 자를 마주쳤다. 특이한 모자를 쓴 그자는 자신을 행상인이라 소개했다.\n        \n\"어디서도 못 구하는 것들이지. 그렇고말고. 하나 사겠어? 진귀한 걸로.\"\n\n그자는 허리춤의 열쇠들을 짤랑이며 특이하게 생긴 물건들을 들여놓았다.",
+        choices: [
+            {
+                text: "허리춤의 열쇠를 달라고 한다.",
+                statRequirement: {asset: 70},
+                result: "\"...이걸 사겠다고? 정말로 이것을.\"\n\n상인은 잠시간 고민하더니 이내 거래를 결정했다.\n\n\"잘 써보라고. 보는 눈이 좋아.\"",
+                effects: {asset: -70, traitsAdd: "관문열쇠를 얻음"}
+            },
+            {
+                text: "진귀한 무기를 구매한다.",
+                statRequirement: {asset: 40},
+                result: "특이하게 생긴 무기를 구매했다. 상인은 표정이 변하지 않았지만 거래에 만족스러운듯 보인다.\n\"잘 쓰도록 해. 아깝지 않게.\"",
+                effects: {
+                    asset: -40,
+                    weaponRandom: ["necronomicon_replica", "tentacle_sword", "broken_paladin_hammer"]
+                }
+            },
+            {
+                text: "진귀한 기력 포션을 구매한다.",
+                statRequirement: {asset: 20},
+                result: "특이한 색상의 포션을 구매했다. 상인은 흥얼거리며 돈을 받아갔다.\n\"잘 선택했어. 그렇고말고.\"",
+                effects: {asset: -20, hp: 40}
+            },
+            {
+                text: "보물지도를 구매한다.",
+                statRequirement: {asset: 20},
+                result: "상인에게서 알 수 없는 보물지도를 구매했다.\n                \n\"모험은 즐거운 법이지. 그렇고말고.\"",
+                effects: {asset: -20, traitsAdd: "보물지도를 얻음"}
+            },
+            {text: "사양하고 지나친다.", result: "당신은 정중히 사양하고 그자를 지나쳤다. 그자는 입맛을 다시듯 아쉬워한다."}
+        ]
+    },
 
     {
         id: "accident_event_001",
@@ -1653,6 +1723,38 @@ export const userEvents = [
             }
         ]
     },
+    {
+        id: "daily_event_005",
+        progress: {min: 2, max: 3},
+        title: "고기 굽기",
+        category: "모험",
+        spawnChance: 45,
+        checkFactionRequirement: "daily_event_005",
+        text: "헌터들과 협동으로 퀘스트를 완료한 후 캠프에서 고기를 굽기로 했다. 그런데 고기를 구우려는 헌터의 실력이 영 못미덥다.",
+        choices: [
+            {
+                text: "대신 굽겠다고 나선다.",
+                randomOutcomes: [
+                    {
+                        weight: 60,
+                        result: "당신이 고기를 완벽하게 굽자 모두가 만족하며 당신의 실력을 칭찬했다.",
+                        effects: {hp: 12, fame: 3}
+                    },
+                    {
+                        weight: 40,
+                        result: "고기를 태워버렸다. 다른 헌터들이 당신을 못미덥게 바라봤다.",
+                        effects: {fame: -2}
+                    }
+                ]
+            },
+            {
+                text: "그냥 구워준 고기를 먹는다.",
+                result: "조금... 탔지만 못 먹을 건 아니었다.",
+                effects: {hp: 5}
+            }
+        ]
+    },
+
 
 
     {
