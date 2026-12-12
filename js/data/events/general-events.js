@@ -564,13 +564,13 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 20},
+        statRequirement: {combat: 12},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 그라비모스를 토벌하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 27},
+                roll: {stat: "combat", difficulty: 18},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -602,13 +602,13 @@ export const userEvents = [
         title: "방황하는 설귀수",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 20},
+        statRequirement: {combat: 12},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 고샤하기를 사냥하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 27},
+                roll: {stat: "combat", difficulty: 20},
                 success: {
                     result: "얼음을 무기로 쓰는 공격을 무사히 받아내며 고샤하기를 사냥했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -640,13 +640,13 @@ export const userEvents = [
         title: "빙결의 소나타",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 33},
+        statRequirement: {combat: 28},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 조사단이 레이기에나에게 공격받아 독기의 골짜기에 진입할 수 없다고 하여 레이기에나를 토벌하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 42},
+                roll: {stat: "combat", difficulty: 36},
                 success: {
                     result: "빙결시키는 공격에 주의하며 레이기에나를 토벌했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -3}
@@ -685,7 +685,7 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 받고 크샬다오라 격퇴에 참전한다.",
-                roll: {stat: "combat", difficulty: 43},
+                roll: {stat: "combat", difficulty: 37},
                 success: {
                     result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들의 전방 지원과 함께 활약을 아끼지 않으며 벌인 격한 전투 끝에 크샬다오라가 물러났다.",
                     effects: {hp: -6, asset: 6, fame: 3, combat: 2, weaponMastery: 4}
@@ -739,7 +739,7 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 받고 소탕하러 나선다.",
-                roll: {stat: "combat", difficulty: 34},
+                roll: {stat: "combat", difficulty: 37},
                 success: {
                     result: "고대수의 숲에서 도스쟈그라스, 안쟈나프 등의 위험한 몬스터들을 모두 소탕하고 보상을 받았다.",
                     effects: {asset: 4, comabt: 2, fame: 1, hp: -4, accessoryRandom: ["accessory_008","accessory_009","accessory_010"]}
