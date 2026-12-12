@@ -3074,33 +3074,30 @@ function showEvent(
                 }
             }
 
-            info += `판정: ${statNames[choice.roll.stat] || choice.roll.stat}` +
-                ` · ${formatRollSuccessChance(
-                    choice.roll.stat,
-                    choice.roll.difficulty,
-                    rollBonus
-                )}`;
-        }
+            info = formatRollSuccessChance(
+                choice.roll.stat,
+                choice.roll.difficulty,
+                rollBonus
+            );
+        } else {
+            if (choice.traitRequirement) {
+                const requiredTraits = Array.isArray(choice.traitRequirement)
+                    ? choice.traitRequirement
+                    : [choice.traitRequirement];
 
-        if (choice.traitRequirement) {
-            if (info) info += "\n";
+                info += `필요 특성: ${requiredTraits.join(", ")}`;
+            }
 
-            const requiredTraits = Array.isArray(choice.traitRequirement)
-                ? choice.traitRequirement
-                : [choice.traitRequirement];
+            if (choice.randomOutcomes) {
+                if (info) info += "\n";
+                info += "결과가 확률적으로 결정됩니다.";
+            }
 
-            info += `필요 특성: ${requiredTraits.join(", ")}`;
-        }
-
-        if (choice.randomOutcomes) {
-            if (info) info += "\n";
-            info += "결과가 확률적으로 결정됩니다.";
-        }
-
-        const preview = choicePreviewText(choice);
-        if (preview) {
-            if (info) info += "\n";
-            info += `예상 효과: ${preview}`;
+            const preview = choicePreviewText(choice);
+            if (preview) {
+                if (info) info += "\n";
+                info += `예상 효과: ${preview}`;
+            }
         }
 
         button.innerHTML =
@@ -4122,7 +4119,9 @@ function renderBoss() {
                     ${escapeHtml(f.pattern.description)}
                 </p>
 
-
+                ${!f.pattern.opening && (Number(f.pattern.damage || 0) + Number(f.pattern.damageBonus || 0)) > 0 ? `
+                    <p class="danger">공격 피해: ${Number(f.pattern.damage || 0) + Number(f.pattern.damageBonus || 0)}</p>
+                ` : ""}
 
                 ${f.weak
                     ? '<p class="gold">보스의 약점이 노출되었다.</p>'
@@ -4191,7 +4190,9 @@ function renderBoss() {
                     ${escapeHtml(f.pattern.description)}
                 </p>
 
-
+                ${!f.pattern.opening && (Number(f.pattern.damage || 0) + Number(f.pattern.damageBonus || 0)) > 0 ? `
+                    <p class="danger">공격 피해: ${Number(f.pattern.damage || 0) + Number(f.pattern.damageBonus || 0)}</p>
+                ` : ""}
 
                 ${f.weak
                     ? '<p class="gold">보스의 약점이 노출되었다.</p>'
