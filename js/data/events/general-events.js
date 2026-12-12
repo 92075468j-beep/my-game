@@ -520,6 +520,83 @@ export const userEvents = [
         ]
     },
     {
+        id: "battle_event_019",
+        progress: 2,
+        title: "높은 산처럼 에워싼 갑옷",
+        category: "전투",
+        spawnChance: 60,
+        statRequirement: {combat: 20},
+        checkFactionRequirement: "hunter_guild",
+        text: "길드의 퀘스트가 걸렸다. 그라비모스를 토벌하는 퀘스트다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 27},
+                success: {
+                    result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
+                    effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
+                },
+                failure: {
+                    result: "그라비모스를 토벌했지만 단단한 암석을 뚫어내기 위해 고전하다가 부상을 입었다.",
+                    effects: {asset: 3, comabt: 1, fame: 1, hp: -7}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 21},
+                success: {
+                    result: "레나가 도와주자 그라비모스의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 무리하게 그라비모스의 갑각을 뚫으려다 공격에 당하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 3, hp: -3, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+    {
+        id: "battle_event_020",
+        progress: 2,
+        title: "방황하는 설귀수",
+        category: "전투",
+        spawnChance: 60,
+        statRequirement: {combat: 20},
+        checkFactionRequirement: "hunter_guild",
+        text: "길드의 퀘스트가 걸렸다. 고샤하기를 사냥하는 퀘스트다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 27},
+                success: {
+                    result: "얼음을 무기로 쓰는 공격을 무사히 받아내며 고샤하기를 사냥했다.",
+                    effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
+                },
+                failure: {
+                    result: "고샤하기를 사냥했지만 전투의 부상이 적지 않았ㄷ.",
+                    effects: {asset: 3, comabt: 1, fame: 1, hp: -7}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 21},
+                success: {
+                    result: "레나가 도와주자 고샤하기의 사냥은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 고샤하기의 공격에 당해 부상을 입고 말았다. 사냥을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 3, hp: -3, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+
+    {
         id: "request_event_001",
         progress: 1,
         title: "슬슬 선인장의 계절이네요",
