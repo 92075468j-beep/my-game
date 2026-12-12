@@ -328,7 +328,7 @@ export const bosses = {
         rewards: {
             asset: 15,
             fame: 5,
-            combat: 2,
+            combat: 5,
             weaponMastery: 0,
             hp: 30,
             traitsAdd: "안쟈나프의 소재를 보유"
@@ -410,7 +410,7 @@ export const bosses = {
         rewards: {
             asset: 12,
             fame: 3,
-            combat: 2,
+            combat: 4,
             weaponMastery: 0,
             hp: 30
         }
@@ -483,7 +483,7 @@ export const bosses = {
         rewards: {
             asset: 12,
             fame: 3,
-            combat: 2,
+            combat: 4,
             weaponMastery: 0,
             hp: 30
         }
