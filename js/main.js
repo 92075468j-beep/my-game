@@ -1479,21 +1479,14 @@ function choicePreviewText(choice) {
 
     const preview = previewEffectText(choice.effects || {});
 
-    if (choice.effects?.weaponRandom) {
-        const weapon = weaponCatalog[choice._weaponRandomId];
+    const weapon = weaponCatalog[choice._weaponRandomId];
+    const accessory = accessoryCatalog[choice._accessoryRandomId];
+    const randomRewards = [
+        weapon ? `무기 획득: ${weapon.name}` : "",
+        accessory ? `장신구 획득: ${accessory.name}` : ""
+    ].filter(Boolean);
 
-        if (weapon) {
-            return [preview, `무기 획득: ${weapon.name}`]
-                .filter(Boolean)
-                .join(" · ");
-        }
-
-        return [preview, "획득 가능한 무기가 없음"]
-            .filter(Boolean)
-            .join(" · ");
-    }
-
-    return preview;
+    return [...(preview ? [preview] : []), ...randomRewards].join(" · ");
 }
 
 function getChoiceWeaponRewardGroups(choice) {
@@ -1507,16 +1500,7 @@ function getChoiceWeaponRewardGroups(choice) {
         ids.push(...additions);
 
         if (effects.weaponRandom) {
-            const randomIds = Array.isArray(effects.weaponRandom)
-                ? effects.weaponRandom
-                : [effects.weaponRandom];
-            if (Object.prototype.hasOwnProperty.call(choice, "_weaponRandomId")) {
-                if (choice._weaponRandomId && randomIds.includes(choice._weaponRandomId)) {
-                    ids.push(choice._weaponRandomId);
-                }
-            } else {
-                ids.push(...randomIds);
-            }
+            if (choice._weaponRandomId) ids.push(choice._weaponRandomId);
         }
 
         const weapons = [...new Set(ids)]
@@ -1525,6 +1509,9 @@ function getChoiceWeaponRewardGroups(choice) {
         const accessoryIds = effects.accessoriesAdd
             ? (Array.isArray(effects.accessoriesAdd) ? effects.accessoriesAdd : [effects.accessoriesAdd])
             : [];
+        if (effects.accessoryRandom && choice._accessoryRandomId) {
+            accessoryIds.push(choice._accessoryRandomId);
+        }
         const accessories = [...new Set(accessoryIds)]
             .map(id => ({ id, accessory: accessoryCatalog[id] }))
             .filter(item => item.accessory);
@@ -3026,23 +3013,44 @@ function showEvent(
     // 텍스트 출력이 끝날 때까지 선택지 숨기기
     choicesContainer.classList.add("hidden");
 
-    // 이벤트가 등장하는 시점에 무작위 무기 보상을 결정합니다.
-    visibleChoices.forEach(choice => {
-        choice._weaponRandomId = null;
+    // 이벤트 안의 모든 선택지가 무작위 장비 후보를 공유하며 중복 배정을 방지합니다.
+    const reservedWeaponIds = new Set();
+    const reservedAccessoryIds = new Set();
 
-        const pool = choice.effects?.weaponRandom;
-        if (!Array.isArray(pool)) return;
+    const assignRandomReward = (choice, effectKey, catalog, ownedIds, reservedIds, resultKey) => {
+        const pool = choice.effects?.[effectKey];
+        if (!pool) return true;
 
-        const candidates = pool.filter(id =>
-            weaponCatalog[id] && !state.weapons.includes(id)
+        const ids = Array.isArray(pool) ? pool : [pool];
+        const candidates = [...new Set(ids)].filter(id =>
+            catalog[id] && !ownedIds.includes(id) && !reservedIds.has(id)
         );
 
-        if (candidates.length > 0) {
-            choice._weaponRandomId = candidates[randInt(candidates.length)];
-        }
+        if (!candidates.length) return false;
+
+        const selectedId = candidates[randInt(candidates.length)];
+        choice[resultKey] = selectedId;
+        reservedIds.add(selectedId);
+        return true;
+    };
+
+    const choicesWithRewards = visibleChoices.filter(choice => {
+        choice._weaponRandomId = null;
+        choice._accessoryRandomId = null;
+
+        const weaponAvailable = assignRandomReward(
+            choice, "weaponRandom", weaponCatalog, state.weapons,
+            reservedWeaponIds, "_weaponRandomId"
+        );
+        const accessoryAvailable = assignRandomReward(
+            choice, "accessoryRandom", accessoryCatalog, state.accessories,
+            reservedAccessoryIds, "_accessoryRandomId"
+        );
+
+        return weaponAvailable && accessoryAvailable;
     });
 
-    visibleChoices.forEach(choice => {
+    choicesWithRewards.forEach(choice => {
         const option = document.createElement("div");
         option.className = "choice-option";
         const button = document.createElement("button");
@@ -3161,15 +3169,14 @@ function showEvent(
         choicesContainer.appendChild(option);
     });
 
-    if (!visibleChoices.length) {
-        choicesContainer.innerHTML =
-            "<p class='muted'>현재 조건으로 선택할 수 있는 선택지가 없습니다.</p>";
-    }
-
     render();
 
-    // 사건 텍스트 출력 시작
+    // 선택 가능한 선택지가 없으면 사건을 자동으로 종료합니다.
     typeEventText(eventText, fullText, () => {
+        if (!choicesWithRewards.length) {
+            finishEvent(finalCountGeneral);
+            return;
+        }
         choicesContainer.classList.remove("hidden");
     });
     }
@@ -3313,37 +3320,38 @@ function resolve(
     const bonusResult = applyFactionBonuses(e, outcome.effects || {});
     const effects = { ...bonusResult.effects };
 
-    // 무작위 무기 보상 후보 선정
-    // 이벤트 등장 시 미리 결정된 무기 보상 사용
-    // 무기 보상 처리
-    let weaponLog = "";
+    // 이벤트 표시 시 미리 배정한 무작위 장비 보상을 사용합니다.
     const weaponLogs = [];
     let newWeaponId = null;
+    let newAccessoryId = null;
 
-    // 무작위 무기 보상 후보 선정
-    if (Array.isArray(effects.weaponRandom)) {
-        const candidates = effects.weaponRandom.filter(id =>
-            weaponCatalog[id] &&
-            !state.weapons.includes(id)
-        );
-
+    if (effects.weaponRandom) {
         if (
             ch._weaponRandomId &&
-            candidates.includes(ch._weaponRandomId)
+            weaponCatalog[ch._weaponRandomId] &&
+            !state.weapons.includes(ch._weaponRandomId)
         ) {
             newWeaponId = ch._weaponRandomId;
-        } else if (candidates.length > 0) {
-            newWeaponId = candidates[randInt(candidates.length)];
+        } else {
+            weaponLogs.push("무기 획득 실패: 사전 배정된 무기를 획득할 수 없습니다.");
         }
-
-        if (!newWeaponId) {
-            weaponLogs.push("무기 획득 실패: 획득 가능한 무기가 없습니다.");
-        }
-
         delete effects.weaponRandom;
     }
 
-    // 일반 무기 보상과 랜덤 무기 보상을 하나의 목록으로 통합
+    if (effects.accessoryRandom) {
+        if (
+            ch._accessoryRandomId &&
+            accessoryCatalog[ch._accessoryRandomId] &&
+            !state.accessories.includes(ch._accessoryRandomId)
+        ) {
+            newAccessoryId = ch._accessoryRandomId;
+        } else {
+            weaponLogs.push("장신구 획득 실패: 사전 배정된 장신구를 획득할 수 없습니다.");
+        }
+        delete effects.accessoryRandom;
+    }
+
+    // 일반 장비 보상과 무작위 장비 보상을 하나의 목록으로 통합
     const weaponQueue = effects.weaponsAdd
         ? (Array.isArray(effects.weaponsAdd)
             ? [...effects.weaponsAdd]
@@ -3356,6 +3364,7 @@ function resolve(
         : [];
 
     if (newWeaponId) weaponQueue.push(newWeaponId);
+    if (newAccessoryId) accessoryQueue.push(newAccessoryId);
 
     // 장비 보상은 별도 처리기에서 교체 여부를 확인
     delete effects.weaponsAdd;
