@@ -266,6 +266,19 @@ export const userEvents = [
                     effects: {asset: 2, combat: 1, hp: -6, weaponMastery: 1}
                 }
             },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 21},
+                success: {
+                    result: "레나가 도와주자 파오우르무를 토벌하고 소재를 구하는 것은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 3, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 당신은 몬스터의 공격을 피하지 못해 부상을 입고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 2, hp: -5, weaponMastery: 1, bondAdd:{"레나": 1}}
+                }
+            },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
@@ -289,6 +302,19 @@ export const userEvents = [
                 failure: {
                     result: "라도발킨을 토벌했지만 단단한 뼈를 두르고 구르는 공격은 무시할 수 없었다.",
                     effects: {asset: 2, combat: 1, hp: -6, weaponMastery: 1}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 21},
+                success: {
+                    result: "레나가 도와주자 라도발킨의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 2, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 당신은 몬스터의 공격을 피하지 못해 부상을 입고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 2, hp: -5, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -339,6 +365,19 @@ export const userEvents = [
                 failure: {
                     result: "랑그로토라를 토벌했지만 거슬리는 마비성 침에 애를 먹었다.",
                     effects: {asset: 2, combat: 1, hp: -6, weaponMastery: 1}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 21},
+                success: {
+                    result: "레나가 도와주자 그라비모스의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
+                    effects: {asset: 2, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나가 도와주자 토벌은 수월했지만 전투 중 마비성 침에 당하여 몬스터의 공격을 허용하고 말았다. 토벌을 완료한 후 레나는 걱정하며 당신의 상처를 살폈다.",
+                    effects: {asset: 2, hp: -3, weaponMastery: 1, bondAdd:{"레나": 1}}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -575,7 +614,7 @@ export const userEvents = [
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
                 },
                 failure: {
-                    result: "고샤하기를 사냥했지만 전투의 부상이 적지 않았ㄷ.",
+                    result: "고샤하기를 사냥했지만 전투의 부상이 적지 않았다.",
                     effects: {asset: 3, comabt: 1, fame: 1, hp: -7}
                 }
             },
@@ -595,6 +634,71 @@ export const userEvents = [
             {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
         ]
     },
+    {
+        id: "battle_event_021",
+        progress: {min:2, max:3},
+        title: "빙결의 소나타",
+        category: "전투",
+        spawnChance: 60,
+        statRequirement: {combat: 33},
+        checkFactionRequirement: "hunter_guild",
+        text: "길드의 퀘스트가 걸렸다. 조사단이 레이기에나에게 공격받아 독기의 골짜기에 진입할 수 없다고 하여 레이기에나를 토벌하는 퀘스트다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 토벌하러 나선다.",
+                roll: {stat: "combat", difficulty: 42},
+                success: {
+                    result: "빙결시키는 공격에 주의하며 레이기에나를 토벌했다.",
+                    effects: {asset: 3, comabt: 2, fame: 1, hp: -3}
+                },
+                failure: {
+                    result: "레이기에나를 토벌했지만 냉기에 몸이 둔해진 사이 공격을 정통으로 당하고 말았다.",
+                    effects: {asset: 3, comabt: 1, fame: 1, hp: -7}
+                }
+            },
+            {
+                text: "레나에게 연락해 파티로 퀘스트에 나선다.",
+                bondChoiceRequirement: { "레나": { unlocked: true } },
+                roll: {stat: "combat", difficulty: 40},
+                success: {
+                    result: "레나가 도와주자 레이기에나의 토벌은 꽤나 할만했다. 토벌 직후 함께 추위에 떨어 몸을 맞붙이며 거점으로 돌아갔다.",
+                    effects: {asset: 3, combat: 1, fame: 1, bondAdd:{"레나": 1}}
+                },
+                failure: {
+                    result: "레나의 도움으로 레이기에나를 상대하는것은 할만했지만 무리해서 싸우려다 부상을 당하고 말았다. 토벌이 끝나고 레나는 한기에 떨면서도 당신의 상처를 걱정했다.",
+                    effects: {asset: 3, hp: -5, bondAdd:{"레나": 1}}
+                }
+            },
+            {text: "퀘스트를 무시한다.", result: "당신은 이번 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
+        ]
+    },
+     {
+        id: "battle_event_022",
+        progress: 3,
+        progress: {min:2, max:3},
+        category: "의뢰",
+        spawnChance: 45,
+        eventSeenExclusion: "battle_event_022",
+        statRequirement: {combat:37},
+        checkFactionRequirement: "hunter_guild",
+        text: "크샬다오라가 나타나고 격퇴를 위해 각지에서 헌터들이 모여들고 있다. 당신 앞의 게시판에도 크샬다오라 격퇴전이라는 문구가 보인다.",
+        choices: [
+            {
+                text: "퀘스트를 받고 크샬다오라 격퇴에 참전한다.",
+                roll: {stat: "combat", difficulty: 43},
+                success: {
+                    result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들의 전방 지원과 함께 활약을 아끼지 않으며 벌인 격한 전투 끝에 크샬다오라가 물러났다.",
+                    effects: {hp: -6, asset: 6, fame: 3, combat: 2, weaponMastery: 4}
+                },
+                failure: {
+                    result: "당신은 각지에서 모인 헌터들과 만났고, 얼마 후 크샬다오라가 모습을 드러냈다. 각종 숙련된 헌터들이 나섰지만 고룡의 힘은 만만치 않았다. 결국 당신은 전투중 부상으로 도중에 전선에서 물러났지만 얼마 후 격퇴전의 성공 소식이 들려올 때 축하 자리에는 참석할 수 있었다.",
+                    effects: {hp: -13, asset: 4, fame: 1, combat: 2, weaponMastery: 3}
+                } 
+            },
+            {text: "참전하지 않는다.", result: "당신은 아직은 이런 자리에는 참여하지 않기로 했다."}
+        ]
+    },
+
 
     {
         id: "request_event_001",
