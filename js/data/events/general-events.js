@@ -564,13 +564,13 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 18},
+        statRequirement: {combat: {min :20, max: 23}},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 그라비모스를 토벌하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 25},
+                roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -583,7 +583,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 23},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
@@ -602,13 +602,13 @@ export const userEvents = [
         title: "방황하는 설귀수",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 16},
+        statRequirement: {combat: {min :22, max: 15}},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 고샤하기를 사냥하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 24},
+                roll: {stat: "combat", difficulty: 28},
                 success: {
                     result: "얼음을 무기로 쓰는 공격을 무사히 받아내며 고샤하기를 사냥했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -621,7 +621,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 22},
+                roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "레나가 도와주자 고샤하기의 사냥은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
