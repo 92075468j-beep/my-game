@@ -3043,7 +3043,6 @@ function showEvent(
             if (!candidates.length) return false;
 
             effects[resultKey] = candidates[randInt(candidates.length)];
-            reservedIds.add(effects[resultKey]);
             return true;
         };
 
@@ -3065,6 +3064,15 @@ function showEvent(
                 choice._accessoryRandomId = effects._accessoryRandomId || null;
             }
         }
+
+        // 같은 선택지 안의 판정·확률 분기는 서로 배타적이므로 후보를 공유할 수 있습니다.
+        // 배정이 끝난 뒤에만 다른 선택지에서 중복 사용하지 않도록 예약합니다.
+        rewardEffects.forEach(effects => {
+            if (effects._weaponRandomId)
+                reservedWeaponIds.add(effects._weaponRandomId);
+            if (effects._accessoryRandomId)
+                reservedAccessoryIds.add(effects._accessoryRandomId);
+        });
 
         return true;
     });
