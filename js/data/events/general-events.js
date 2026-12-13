@@ -608,7 +608,7 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 20},
+                roll: {stat: "combat", difficulty: 23},
                 success: {
                     result: "얼음을 무기로 쓰는 공격을 무사히 받아내며 고샤하기를 사냥했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -621,7 +621,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 20},
                 success: {
                     result: "레나가 도와주자 고샤하기의 사냥은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}

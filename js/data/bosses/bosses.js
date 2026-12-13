@@ -282,8 +282,8 @@ export const bosses = {
         attackDamage: 6,
         weakAttackDamage: 22,
         attackDifficulty: 10,
-        defendDifficulty: 11,
-        dodgeDifficulty: 13,
+        defendDifficulty: 16,
+        dodgeDifficulty: 18,
         weakAttackDifficulty: 0,
         phases: [
             {
