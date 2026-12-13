@@ -269,7 +269,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 13},
                 success: {
                     result: "레나가 도와주자 파오우르무를 토벌하고 소재를 구하는 것은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -307,7 +307,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 16},
                 success: {
                     result: "레나가 도와주자 라도발킨의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 2, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
