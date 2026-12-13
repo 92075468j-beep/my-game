@@ -81,14 +81,14 @@ export const userEvents = [
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 5},
+                roll: {stat: "combat", difficulty: 6},
                 success: {
                     result: "고대수의 숲에서 쟈그라스 무리를 조사 및 토벌했다.",
-                    effects: {asset: 1, combat: 1}
+                    effects: {asset: 1, combat: 2}
                 },
                 failure: {
                     result: "고대수의 숲에서 쟈그라스 무리를 조사 및 토벌하는 과정에서 조금 부상을 당했다.",
-                    effects: {asset: 1, combat: 1, hp: -2}
+                    effects: {asset: 1, combat: 2, hp: -2}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -100,20 +100,20 @@ export const userEvents = [
         title: "케스토돈은 불온과 함께",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {max: 5} },
+        statRequirement: { combat: {min :2, max: 5} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 케스토돈의 서식 영역이 변화했으며, 동시에 신경이 곤두서서 대단히 위험하단 보고가 올라왔다고 한다. 안전을 위해 토벌해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 6},
+                roll: {stat: "combat", difficulty: 8},
                 success: {
                     result: "고대수의 숲에서 케스토돈을 어렵지 않게 토벌했다.",
-                    effects: {asset: 1, combat: 1}
+                    effects: {asset: 1, combat: 2}
                 },
                 failure: {
                     result: "고대수의 숲에서 케스토돈을 토벌하는 과정에서 조금 부상을 당했다.",
-                    effects: {asset: 1, combat: 1, hp: -3}
+                    effects: {asset: 1, combat: 2, hp: -3}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -125,20 +125,20 @@ export const userEvents = [
         title: "도스쟈그라스를 사냥하라",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :3, max: 8} },
+        statRequirement: { combat: {min :6, max: 9} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 사냥감을 통째로 삼키는 도스쟈그라스는, 현지 조사원에게 있어선 극히 위험한 존재다. 조사원들의 안전을 위해 도스쟈그라스를 사냥해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 10},
+                roll: {stat: "combat", difficulty: 12},
                 success: {
                     result: "도스쟈그라스를 어렵지 않게 사냥했다.",
                     effects: {asset: 2, combat: 2, weaponMastery: 1}
                 },
                 failure: {
                     result: "도스쟈그라스를 사냥했지만 몬스터와 싸우는 도중 조금 부상을 당했다.",
-                    effects: {asset: 2, combat: 1, hp: -4}
+                    effects: {asset: 2, combat: 2, hp: -4}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -150,20 +150,20 @@ export const userEvents = [
         title: "맛있는 물고기에는 어금니가 있다",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {max: 4} },
+        statRequirement: { combat: {min : 4, max: 7} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 난폭하지만 좋은 식재료인 가쟈우를 사냥해오는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 4},
+                roll: {stat: "combat", difficulty: 10},
                 success: {
                     result: "가쟈우 여러 마리를 어렵지 않게 사냥했다. 보상으로 간단한 요리를 얻어먹었다.",
-                    effects: {asset: 2, combat: 1, hp: 2}
+                    effects: {asset: 2, combat: 2, hp: 2}
                 },
                 failure: {
                     result: "가쟈우 여러 마리를 사냥해왔지만 그 과정에서 몬스터에게 조금 물렸다.",
-                    effects: {asset: 2, combat: 1, hp: -1}
+                    effects: {asset: 2, combat: 2, hp: -4}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -175,20 +175,20 @@ export const userEvents = [
         title: "황야의 벌레 퇴치",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {max: 6} },
+        statRequirement: { combat: {min:8, max:11} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 식재료 및 각종 소재 조달에 골칫거리인 랑고스타들을 퇴치해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 7},
+                roll: {stat: "combat", difficulty: 14},
                 success: {
                     result: "벌레 무리를 어렵지 않게 퇴치했다.",
-                    effects: {asset: 2, combat: 1}
+                    effects: {asset: 2, combat: 2}
                 },
                 failure: {
                     result: "벌레들을 퇴치했지만 마비독에 조금 당하고 말았다.",
-                    effects: {asset: 2, combat: 1, hp: -3}
+                    effects: {asset: 2, combat: 2, hp: -5}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -200,20 +200,20 @@ export const userEvents = [
         title: "독요조 푸케푸케",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :7, max: 12} },
+        statRequirement: { combat: {min :10, max: 13} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 영역이 어지럽혀진 푸케푸케가 흥분해 있다고 한다. 방치하면 위험하니 푸케푸케를 토벌해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 13},
+                roll: {stat: "combat", difficulty: 16},
                 success: {
                     result: "푸케푸케를 어렵지 않게 토벌했다.",
-                    effects: {asset: 2, combat: 1, fame: 1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 2, fame: 1, weaponMastery: 2}
                 },
                 failure: {
                     result: "푸케푸케를 토벌했지만 독액에 당한 피해가 적지 않았다.",
-                    effects: {asset: 2, combat: 1, hp: -5, weaponMastery: 1}
+                    effects: {asset: 2, combat: 2, hp: -5, weaponMastery: 1}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -225,20 +225,20 @@ export const userEvents = [
         title: "진흙 근처에 다가오는 쥬라토도스",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min :6, max: 11} },
+        statRequirement: { combat: {min :12, max: 15} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 쥬라토도스에 대한 위험이 보고됐으며 몬스터에 대한 추가적인 조사를 위해 쥬라토도스를 사냥해오라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 12},
+                roll: {stat: "combat", difficulty: 18},
                 success: {
                     result: "진흙 속에서 쥬라토도스를 어렵지 않게 토벌했다.",
-                    effects: {asset: 2, combat: 1, fame: 1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 2, fame: 1, weaponMastery: 2}
                 },
                 failure: {
                     result: "쥬라토도스를 토벌했지만 진흙에 몸이 빠진 사이 공격을 당해 조금 다쳤다.",
-                    effects: {asset: 2, combat: 1, hp: -5, weaponMastery: 1}
+                    effects: {asset: 2, combat: 2, hp: -5, weaponMastery: 1}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -250,26 +250,26 @@ export const userEvents = [
         title: "날아라, 파오우르무",
         category: "전투",
         spawnChance: 65,
-        statRequirement: { combat: {min :8, max: 15} },
+        statRequirement: { combat: {min :14, max: 17} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 파오우르무를 토벌해 연구기지의 위험요소를 처리하는 동시에 몬스터의 소재를 구해올 것을 요청하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 15},
+                roll: {stat: "combat", difficulty: 20},
                 success: {
                     result: "파오우르무를 무사히 토벌하고 소재를 구해왔다.",
                     effects: {asset: 3, combat: 2, fame: 1, hp: -1, weaponMastery: 3}
                 },
                 failure: {
                     result: "파오우르무를 토벌했지만 몬스터에게 부상을 입고 말았다.",
-                    effects: {asset: 2, combat: 1, hp: -6, weaponMastery: 1}
+                    effects: {asset: 2, combat: 2, hp: -6, weaponMastery: 1}
                 }
             },
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 13},
+                roll: {stat: "combat", difficulty: 18},
                 success: {
                     result: "레나가 도와주자 파오우르무를 토벌하고 소재를 구하는 것은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -284,30 +284,30 @@ export const userEvents = [
     },
     {
         id: "battle_event_009",
-        progress: 1,
+        progress: {min :1, max: 2},
         title: "뼈전차, 골짜기를 달리다",
         category: "전투",
         spawnChance: 65,
-        statRequirement: { combat: 11 },
+        statRequirement: { combat: {min :16, max: 19} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 뼈를 두르고 굴러다니는 몬스터 라도발킨에 의해 독기의 골짜기를 안전히 조사할 수가 없기에 라도발킨을 토벌해달라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 18},
+                roll: {stat: "combat", difficulty: 22},
                 success: {
                     result: "라도발킨을 무사히 토벌하여 안전하게 조사할 수 있는 환경을 마련했다.",
                     effects: {asset: 2, combat: 2, fame: 1, hp: -2, weaponMastery: 3}
                 },
                 failure: {
                     result: "라도발킨을 토벌했지만 단단한 뼈를 두르고 구르는 공격은 무시할 수 없었다.",
-                    effects: {asset: 2, combat: 1, hp: -6, weaponMastery: 1}
+                    effects: {asset: 2, combat: 2, hp: -6, weaponMastery: 1}
                 }
             },
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 16},
+                roll: {stat: "combat", difficulty: 20},
                 success: {
                     result: "레나가 도와주자 라도발킨의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 2, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -322,24 +322,24 @@ export const userEvents = [
     },
     {
         id: "battle_event_010",
-        progress: 1,
+        progress: {min :1, max: 2},
         title: "어둠 속의 치치야크",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {min :8, max: 14} },
+        statRequirement: { combat: {min :18, max: 21} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 육산호의 대지에 서식하는 치치야크의 조사를 위해 사냥해오라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 16},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "섬광에 당하지 않게 주의하며 치치야크를 무사히 토벌했다.",
                     effects: {asset: 2, combat: 2, fame: 1, hp: -1, weaponMastery: 3}
                 },
                 failure: {
                     result: "퀘스트는 완료했지만 치치야크와 싸우던 도중 섬광에 당해 공격을 피하지 못했다.",
-                    effects: {asset: 2, combat: 1, hp: -5, weaponMastery: 1}
+                    effects: {asset: 2, combat: 2, hp: -5, weaponMastery: 1}
                 }
             },
             {text: "퀘스트를 무시한다.", result: "당신은 이 퀘스트에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -347,17 +347,17 @@ export const userEvents = [
     },
     {
         id: "battle_event_011",
-        progress: 1,
+        progress: {min :1, max: 2},
         title: "적열의 윤무곡",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {min :10, max: 16} },
+        statRequirement: { combat: {min :20, max: 23} },
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 조사에 위협이 되는 랑그로토라를 토벌하라는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 수주한다.",
-                roll: {stat: "combat", difficulty: 17},
+                roll: {stat: "combat", difficulty: 26},
                 success: {
                     result: "마비성 침에 주의하며 랑그로토라를 무사히 토벌했다.",
                     effects: {asset: 2, combat: 2, fame: 1, hp: -1, weaponMastery: 3}
@@ -370,7 +370,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 2, comabat: 1, fame: 1, weaponMastery: 1, bondAdd:{"레나": 1}}
@@ -389,20 +389,20 @@ export const userEvents = [
         title: "무리 밖의 늑대",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {max: 4} },
+        statRequirement: { combat: {min :1, max: 4} },
         factionSpawnMultiplier: {hunter_guild: 0.4, adventurer: 1.5},
         text: "모험가 협회에서 공개 의뢰를 걸었다. 무리에서 떨어진 늑대형 마물이 마을 주변을 배회하며 보이는 것을 무차별적으로 공격하여 사람들을 위협하고 있다고 한다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 5},
+                roll: {stat: "combat", difficulty: 6},
                 success: {
                     result: "마물의 강한 공격성에 주의하며 어렵지 않게 마물을 토벌했다.",
-                    effects: {asset: 1, combat: 1}
+                    effects: {asset: 1, combat: 2}
                 },
                 failure: {
                     result: "마물을 퇴치했지만 마물의 공격으로 조금 부상을 당했다.",
-                    effects: {asset: 1, combat: 1, hp: -3}
+                    effects: {asset: 1, combat: 2, hp: -3}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -414,20 +414,20 @@ export const userEvents = [
         title: "숲의 마물 사냥",
         category: "전투",
         spawnChance: 60,
-        statRequirement: { combat: {max: 4} },
+        statRequirement: { combat: {min :2, max: 5} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 숲에 서식하는 소형 마물들을 사냥하여 소재를 구해오는 의뢰다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 6},
+                roll: {stat: "combat", difficulty: 8},
                 success: {
                     result: "어렵지 않게 마물들을 사냥하여 소재를 모아왔다.",
-                    effects: {asset: 1, combat: 1}
+                    effects: {asset: 1, combat: 2}
                 },
                 failure: {
                     result: "소재는 충분히 모았지만 마물을 사냥하다가 마물의 반격에 조금 부상을 당했다.",
-                    effects: {asset: 1, combat: 1, hp: -3}
+                    effects: {asset: 1, combat: 2, hp: -3}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -439,20 +439,20 @@ export const userEvents = [
         title: "무덤에서 온 손님",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min: 3, max: 6} },
+        statRequirement: { combat: {min: 4, max: 7} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 누군가 불안정한 마법으로 되살려낸 해골들이 배회하며 사람들을 위협하고 있기에 토벌하는 의뢰다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 8},
+                roll: {stat: "combat", difficulty: 10},
                 success: {
                     result: "배회하는 해골들에게 다시 안식을 주었다.",
-                    effects: {asset: 1, combat: 1, weaponMastery: 1}
+                    effects: {asset: 1, combat: 2, weaponMastery: 1}
                 },
                 failure: {
                     result: "의뢰를 처리했지만 조금 부상을 당했다. 해골이더라도 무시할 힘은 아니었다.",
-                    effects: {asset: 1, combat: 1, hp: -4, weaponMastery: 1}
+                    effects: {asset: 1, combat: 2, hp: -4, weaponMastery: 1}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -464,20 +464,20 @@ export const userEvents = [
         title: "집 지키는 벌",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min: 4, max: 7} },
+        statRequirement: { combat: {min: 6, max: 9} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 마을 근처에 벌 형태의 소형 마물들이 커다란 둥지를 지으며 다가오는 사람들을 공격하고 있기에 처리하는 의뢰다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 9},
+                roll: {stat: "combat", difficulty: 12},
                 success: {
                     result: "성가신 벌들을 퇴치하고 보수를 받았다.",
-                    effects: {asset: 2, combat: 1, hp: -1, weaponMastery: 2}
+                    effects: {asset: 2, combat: 2, hp: -1, weaponMastery: 2}
                 },
                 failure: {
                     result: "벌들을 꽤나 성가셨다. 둥지를 파괴하여 퇴치했지만 벌들에게 꽤나 당하고 말았다.",
-                    effects: {asset: 1, combat: 1, hp: -5, weaponMastery: 1}
+                    effects: {asset: 1, combat: 2, hp: -5, weaponMastery: 1}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -489,20 +489,20 @@ export const userEvents = [
         title: "박쥐 처리",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min: 4, max: 7} },
+        statRequirement: { combat: {min: 8, max: 11} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 마을 근처 동굴에 자리잡은 박쥐형 마물들이 밤이 되면 사람과 가축들을 공격하고 다니며 부식성 침을 흘려 건물에 피해를 주고 있기에 처리하는 의뢰다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 9},
+                roll: {stat: "combat", difficulty: 14},
                 success: {
                     result: "동굴을 찾아가 성가신 박쥐들을 물리쳤다.",
                     effects: {asset: 2, combat: 2, hp: -1, weaponMastery: 2}
                 },
                 failure: {
                     result: "동굴을 찾아가 박쥐들을 물리쳤지만 박쥐들이 물어뜯으며 흘린 부식성 침에 피해를 입었다.",
-                    effects: {asset: 1, combat: 1, hp: -4, weaponMastery: 1}
+                    effects: {asset: 1, combat: 2, hp: -4, weaponMastery: 1}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -514,20 +514,20 @@ export const userEvents = [
         title: "비대한 들쥐들",
         category: "전투",
         spawnChance: 80,
-        statRequirement: { combat: {min: 3, max: 6} },
+        statRequirement: { combat: {min: 10, max: 13} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 마을에 나타난 거대한 들쥐 마물들이 음식을 훔쳐먹고 다가오는 사람들을 공격하기에 처리하는 의뢰다.",
         choices: [
             {
                 text: "의뢰를 처리한다.",
-                roll: {stat: "combat", difficulty: 8},
+                roll: {stat: "combat", difficulty: 16},
                 success: {
                     result: "마물들을 성공적으로 소탕했다.",
                     effects: {asset: 2, combat: 2, weaponMastery: 2}
                 },
                 failure: {
                     result: "마물들을 소탕했지만 반격이 거세어 이곳저곳을 물렸다.",
-                    effects: {asset: 1, combat: 1, hp: -3, weaponMastery: 1}
+                    effects: {asset: 1, combat: 2, hp: -3, weaponMastery: 1}
                 }
             },
             {text: "의뢰를 무시한다.", result: "당신은 이 의뢰에 별다른 관심을 보이지 않고 지나쳤다."}
@@ -539,13 +539,13 @@ export const userEvents = [
         title: "마차 호위",
         category: "전투",
         spawnChance: 70,
-        statRequirement: { combat: 5 },
+        statRequirement: { combat: {min: 12, max: 15} },
         checkFactionRequirement: "adventurer",
         text: "모험가 협회에서 공개 의뢰를 걸었다. 상단 마차가 도적들에게 노려지고 있기에 상단에서 호위를 요청했다고 한다.",
         choices: [
             {
                 text: "의뢰를 수주한다.",
-                roll: {stat: "combat", difficulty: 11},
+                roll: {stat: "combat", difficulty: 18},
                 success: {
                     result: "예상대로 잠복한 도적들이 나타났지만 당신이 순식간에 도적 몇을 해치우자 나머지 도적들은 혼비백산하며 도망갔다. 상단에선 당신의 이름을 마을에 알렸다.",
                     effects: {asset: 3, combat: 2, fame: 2, weaponMastery: 2}
