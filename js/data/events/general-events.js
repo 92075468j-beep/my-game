@@ -564,13 +564,13 @@ export const userEvents = [
         title: "높은 산처럼 에워싼 갑옷",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 12},
+        statRequirement: {combat: 18},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 그라비모스를 토벌하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 18},
+                roll: {stat: "combat", difficulty: 25},
                 success: {
                     result: "단단한 암석을 뚫어내어 약점이 드러난 그라비모스를 무사히 토벌했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -583,7 +583,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 21},
+                roll: {stat: "combat", difficulty: 23},
                 success: {
                     result: "레나가 도와주자 그라비모스의 토벌은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
@@ -602,13 +602,13 @@ export const userEvents = [
         title: "방황하는 설귀수",
         category: "전투",
         spawnChance: 60,
-        statRequirement: {combat: 12},
+        statRequirement: {combat: 16},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 고샤하기를 사냥하는 퀘스트다.",
         choices: [
             {
                 text: "퀘스트를 받고 토벌하러 나선다.",
-                roll: {stat: "combat", difficulty: 23},
+                roll: {stat: "combat", difficulty: 24},
                 success: {
                     result: "얼음을 무기로 쓰는 공격을 무사히 받아내며 고샤하기를 사냥했다.",
                     effects: {asset: 3, comabt: 2, fame: 1, hp: -2}
@@ -621,7 +621,7 @@ export const userEvents = [
             {
                 text: "레나에게 연락해 파티로 퀘스트에 나선다.",
                 bondChoiceRequirement: { "레나": { unlocked: true } },
-                roll: {stat: "combat", difficulty: 20},
+                roll: {stat: "combat", difficulty: 22},
                 success: {
                     result: "레나가 도와주자 고샤하기의 사냥은 손쉬웠다. 그녀는 다음에 밥이나 한 번 사 주라고 하곤 퀘스트 보상은 당신이 전부 받았다.",
                     effects: {asset: 3, fame: 1, bondAdd:{"레나": 1}}
@@ -733,13 +733,13 @@ export const userEvents = [
         category: "전투",
         spawnChance: 70,
         eventSeenExclusion: "battle_event_024",
-        statRequirement: {combat:28},
+        statRequirement: {combat:27},
         checkFactionRequirement: "hunter_guild",
         text: "길드의 퀘스트가 걸렸다. 고대수의 숲에 서식하는 위험한 몬스터들을 모두 소탕하라는 퀘스트다. 긴 싸움이 되겠지만 완료한다면 값진 보상을 준다고 한다.",
         choices: [
             {
                 text: "퀘스트를 받고 소탕하러 나선다.",
-                roll: {stat: "combat", difficulty: 37},
+                roll: {stat: "combat", difficulty: 34},
                 success: {
                     result: "고대수의 숲에서 도스쟈그라스, 안쟈나프 등의 위험한 몬스터들을 모두 소탕하고 보상을 받았다.",
                     effects: {asset: 4, comabt: 2, fame: 1, hp: -4, accessoryRandom: ["accessory_008","accessory_009","accessory_010"]}
