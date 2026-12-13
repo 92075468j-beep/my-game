@@ -6,7 +6,7 @@ export const startEvents = [
         id: "start_001",
         title: "새로운 시작",
         category: "시작",
-        spawnWeight: 75,
+        spawnWeight: 80,
         text: "당신은 특별한 혈통이나 배경 없이, 떠돌이 모험가로서 새로운 여정을 시작했다.",
         effects: {
             traitsAdd: "떠돌이",
@@ -24,7 +24,7 @@ export const startEvents = [
                 "떠돌이",
                 "평판 좋은 모험가"
             ],
-            fame: 10
+            fame: 5
         }
     },
     {
@@ -40,17 +40,6 @@ export const startEvents = [
             ],
             fame: -1,
             asset: 4
-        }
-    },
-    {
-        id: "start_dragon_blood",
-        title: "새로운 시작",
-        category: "시작",
-        spawnWeight: 5,
-        text: "당신은 용의 혈통으로 태어났다. 평범한 인간과는 다른 힘이 당신의 혈관 속에 흐르고 있다.",
-        effects: {
-            traitsAdd: "용의 혈통",
-            fame: 5
         }
     }
 ];
